@@ -65,7 +65,6 @@ fun AboutScreen(
     onDonateClicked: () -> Unit,
     onSourceCodeClicked: () -> Unit,
     onLicensesClicked: () -> Unit,
-    onAboutKdeClicked: () -> Unit,
     onWebsiteClicked: () -> Unit
 ) {
     val bottomPadding = safeDrawingBottomPadding()
@@ -94,7 +93,6 @@ fun AboutScreen(
                 onDonateClicked = onDonateClicked,
                 onSourceCodeClicked = onSourceCodeClicked,
                 onLicensesClicked = onLicensesClicked,
-                onAboutKdeClicked = onAboutKdeClicked,
                 onWebsiteClicked = onWebsiteClicked
             )
         }
@@ -177,7 +175,6 @@ private fun ActionButtons(
     onDonateClicked: () -> Unit,
     onSourceCodeClicked: () -> Unit,
     onLicensesClicked: () -> Unit,
-    onAboutKdeClicked: () -> Unit,
     onWebsiteClicked: () -> Unit
 ) {
     val buttons = remember(aboutData) {
@@ -217,14 +214,6 @@ private fun ActionButtons(
                 onClick = onLicensesClicked
             )
         }
-        list.add {
-            ActionIconTextButton(
-                textRes = R.string.about_kde,
-                iconRes = R.drawable.ic_kde_24dp,
-                onClick = onAboutKdeClicked
-            )
-        }
-
         if (aboutData.websiteURL != null) {
             list.add {
                 ActionIconTextButton(
@@ -355,7 +344,6 @@ private fun AboutScreenPreview() {
                 onDonateClicked = {},
                 onSourceCodeClicked = {},
                 onLicensesClicked = {},
-                onAboutKdeClicked = {},
                 onWebsiteClicked = {}
             )
         }

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="kde_connect">KDE Connect</string>
+  <string name="app_name">Override Connect</string>
   <string name="manifest_label_share">Senda til tækis</string>
   <string name="foreground_notification_no_devices">Ekki tengt við nein tæki</string>
   <string name="foreground_notification_devices">Tengt við: %s</string>
@@ -44,7 +44,7 @@
   <string name="send_ping">"Senda ping-beiðni "</string>
   <string name="open_mpris_controls">Margmiðlunarstýring</string>
   <string name="remotekeyboard_editing_only_title">Aðeins meðhöndla fjartengda lykla við breytingar/ritun</string>
-  <string name="remotekeyboard_not_connected">Engin fjartenging lyklaborðs er virk, virkjaðu eina slíka í KDE Connect</string>
+  <string name="remotekeyboard_not_connected">Engin fjartenging lyklaborðs er virk, virkjaðu eina slíka í Override Connect</string>
   <string name="remotekeyboard_connected">Fjartenging lyklaborðs er virk</string>
   <string name="remotekeyboard_multiple_connections">Það eru fleiri en ein tenging fjartengds lyklaborðs, veldu það tæki sem á að stilla</string>
   <string name="open_mousepad">Fjartengd ritun</string>
@@ -183,7 +183,7 @@
     <item>2 mínútur</item>
   </string-array>
   <string name="mpris_notification_settings_title">Birta tilkynningar fyrir margmiðlunarstýringar</string>
-  <string name="mpris_notification_settings_summary">Gerir kleift að stýra margmiðlunarspilurunum þínum án þess að opna KDE-tengingar</string>
+  <string name="mpris_notification_settings_summary">Gerir kleift að stýra margmiðlunarspilurunum þínum án þess að opna Override Connect</string>
   <string name="share_to">Deila með…</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
   <string name="protocol_version">Útgáfa samskiptamáta:</string>
@@ -228,8 +228,8 @@
     <item>Bottom left</item>
     <item>Bottom right</item>
   </string-array>
-  <string name="pairing_title">KDE Connect tæki</string>
-  <string name="pairing_description">Önnur tæki sem keyra KDE-tengingar á sama netkerfi ættu að birtast hér.</string>
+  <string name="pairing_title">Override Connect tæki</string>
+  <string name="pairing_description">Önnur tæki sem keyra Override Connect á sama netkerfi ættu að birtast hér.</string>
   <string name="device_rename_title">Endurnefna tæki</string>
   <string name="device_rename_confirm">Endurnefna</string>
   <string name="refresh">Endurlesa</string>
@@ -259,7 +259,7 @@
   <string name="presenter_exit">Fara úr kynningu</string>
   <string name="add_command">Bæta við skipun</string>
   <string name="addcommand_explanation">Það eru engar skipanir skráðar</string>
-  <string name="addcommand_explanation2">Þú getur bætt við nýjum skipunum í stillingum KDE Connect</string>
+  <string name="addcommand_explanation2">Þú getur bætt við nýjum skipunum í stillingum Override Connect</string>
   <string name="add_command_description">Þú getur bætt við skipunum á skjáborðinu</string>
   <string name="pref_plugin_mprisreceiver">Margmiðlunarstýring</string>
   <string name="pref_plugin_mprisreceiver_desc">Stýrðu margmiðlunarspilurum símans þíns frá öðru tæki</string>
@@ -288,7 +288,7 @@
   <string name="all">Allt</string>
   <string name="devices">Tæki</string>
   <string name="settings_rename">Heiti tækis</string>
-  <string name="settings_export_logs">Flytja út atvikaskrár KDE Connect</string>
+  <string name="settings_export_logs">Flytja út atvikaskrár Override Connect</string>
   <string name="settings_more_settings_title">Fleiri stillingar</string>
   <string name="setting_persistent_notification">Birta viðvarandi tilkynningu</string>
   <string name="setting_persistent_notification_oreo">Viðvarandi tilkynning</string>
@@ -300,7 +300,7 @@
   <string name="block_images">Loka á myndir í tilkynningum</string>
   <string name="notification_channel_receivenotification">Tilkynningar frá öðrum tækjum</string>
   <string name="no_app_for_opening">Ekkert hentugt forrit fannst til að opna þessa skrá</string>
-  <string name="remote_keyboard_service">Fjartengt lyklaborð KDE Connect</string>
+  <string name="remote_keyboard_service">Fjartengt lyklaborð Override Connect</string>
   <string name="presenter_pointer">Bendill</string>
   <string name="trusted_networks">Treyst netkerfi</string>
   <string name="trusted_networks_desc">Takmarka sjálfvirka uppgötvun við þekkt netkerfi</string>
@@ -351,9 +351,6 @@
   <string name="authors">Höfundar</string>
   <string name="easter_egg">Páskaegg</string>
   <string name="version">Útgáfa %s</string>
-  <string name="about_kde">Um KDE</string>
-  <string name="kde_be_free">KDE - Vertu frjáls!</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Ýttu hér til að skrifa</string>
   <string name="clear_compose">Hreinsa</string>
   <string name="send_compose">Senda</string>
@@ -371,7 +368,7 @@
   <string name="maxim_leshchenko_task">Endurbætur á viðmóti og þessi síða</string>
   <string name="holger_kaelberer_task">Viðbót fyrir fjartengt lyklaborð og lagfæringar á villum</string>
   <string name="shellwen_chen_task">Bætt öryggi SFTP, betra viðhald verkefnisins, villuleiðréttingar og almennar endurbætur</string>
-  <string name="everyone_else">Allir aðrir sem hafa lagt af mörkum til KDE Connect í gegnum árin</string>
+  <string name="everyone_else">Allir aðrir sem hafa lagt af mörkum til Override Connect í gegnum árin</string>
   <string name="send_clipboard">Senda klippispjald</string>
   <string name="tap_to_execute">Pikkaðu til að keyra</string>
   <string name="plugin_stats">Tölfræði forritsviðbótar</string>

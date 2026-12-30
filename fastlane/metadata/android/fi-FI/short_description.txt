@@ -1,1 +1,1 @@
-KDE Connect eheyttää älypuhelimen ja tietokoneen
+Override Connect eheyttää älypuhelimen ja tietokoneen

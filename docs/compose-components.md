@@ -1,6 +1,6 @@
 # Catálogo de componentes reutilizables de Jetpack Compose
 
-Documentación técnica de los componentes Compose reutilizables de KDE Connect Android
+Documentación técnica de los componentes Compose reutilizables de Override Connect Android
 (`org.kde.kdeconnect`). Todas las firmas corresponden al código fuente actual del
 repositorio.
 
@@ -122,7 +122,7 @@ Archivo: `ui/compose/KdeTopAppBar.kt`
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun KdeTopAppBar(
-    title: String = stringResource(R.string.kde_connect),
+    title: String = stringResource(R.string.app_name),
     subTitle: String? = null,
     navIcon: ImageVector = Icons.AutoMirrored.Filled.ArrowBack,
     navIconDescription: String = "",
@@ -378,7 +378,7 @@ private fun MainDrawerContent(
   `navigateOverview` lo limpia con `null`.
 - `MainDrawerContent` (privado) recibe `currentDestination: MainDestination?` y pinta:
   - Cabecera con icono del dispositivo local (`uiState.localDeviceIconRes`, 48 dp),
-    "KDE Connect" (`titleLarge`) y nombre del dispositivo local (`bodyMedium`,
+    "Override Connect" (`titleLarge`) y nombre del dispositivo local (`bodyMedium`,
     `onSurfaceVariant`, una línea con elipsis).
   - `HorizontalDivider`, sección "Dispositivos" (`titleSmall`, color `primary`) y un
     `NavigationDrawerItem` por dispositivo con icono y selección según tipo de destino
@@ -658,7 +658,7 @@ annotation class KdeThemePreviews
   claro/oscuro con un dispositivo especificado de 411×891 dp y 420 dpi).
 - Se aplican a funciones `@Preview` privadas que envuelven el contenido en
   `KdeTheme(context = LocalContext.current)`. Se usan en `Texts.kt`, `SectionHeader.kt`,
-  `LicensesScreen.kt`, `PairingScreen.kt`, `AboutScreen.kt`, `AboutKDEScreen.kt`,
+  `LicensesScreen.kt`, `PairingScreen.kt`, `AboutScreen.kt`,
   `ShareScreen.kt`, `PluginsScreen.kt`, `DevicePairingScreen.kt`, `DeviceErrorScreen.kt`
   y `CustomDevicesScreen.kt`.
 

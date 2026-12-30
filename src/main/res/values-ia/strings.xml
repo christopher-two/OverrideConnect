@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="kde_connect">KDE Connect</string>
+  <string name="app_name">Override Connect</string>
   <string name="manifest_label_share">Invia a dispositivo</string>
   <string name="foreground_notification_no_devices">Non connectite a ulle dispositivo</string>
   <string name="foreground_notification_devices">Connectite : %s</string>
@@ -137,7 +137,7 @@
   <string name="all">Omne</string>
   <string name="devices">Dispositivos</string>
   <string name="settings_rename">Nomine de dispositivo</string>
-  <string name="settings_export_logs">Exporta registros (log) de KDE Connect</string>
+  <string name="settings_export_logs">Exporta registros (log) de Override Connect</string>
   <string name="settings_more_settings_title">Altere preferentias</string>
   <string name="extra_options">Optiones extra</string>
   <string name="privacy_options">Optiones de confidentialitate</string>
@@ -188,9 +188,6 @@
   <string name="authors">Autores</string>
   <string name="easter_egg">Ovo de Pascha</string>
   <string name="version">Version %s</string>
-  <string name="about_kde">A proposito de KDE</string>
-  <string name="kde_be_free">KDE- Vos Sia Libere!</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Tocca hic pro typar</string>
   <string name="clear_compose">Clara</string>
   <string name="send_compose">Invia</string>
@@ -200,7 +197,7 @@
   <string name="developer">Disveloppator</string>
   <string name="bug_fixes_and_general_improvements">Fixationes de bug e melioramentos general</string>
   <string name="holger_kaelberer_task">Plugin de claviero remote e correctiones de falta</string>
-  <string name="everyone_else">Alcun altere qui ha contribuite a KDE Connect durante le annos</string>
+  <string name="everyone_else">Alcun altere qui ha contribuite a Override Connect durante le annos</string>
   <string name="send_clipboard">Invia Area de transferentia</string>
   <string name="tap_to_execute">Toccaper executar</string>
   <string name="plugin_stats">"Statisticas de plugin "</string>

@@ -17,7 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
-import org.kde.kdeconnect.ui.about.AboutKDEActivity
 import org.kde.kdeconnect.ui.about.EasterEggActivity
 import org.kde.kdeconnect.ui.about.LicensesActivity
 import org.kde.kdeconnect.ui.about.applicationAboutData
@@ -58,9 +57,6 @@ fun AboutRoute(onOpenDrawer: () -> Unit) {
                 onSourceCodeClicked = { openUrl(aboutData.sourceCodeURL) },
                 onLicensesClicked = {
                     context.startActivity(Intent(context, LicensesActivity::class.java))
-                },
-                onAboutKdeClicked = {
-                    context.startActivity(Intent(context, AboutKDEActivity::class.java))
                 },
                 onWebsiteClicked = { openUrl(aboutData.websiteURL) },
             )

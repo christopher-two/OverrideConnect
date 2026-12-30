@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="kde_connect">KDE Connect</string>
+  <string name="app_name">Override Connect</string>
   <string name="manifest_label_share">Send to Device</string>
   <string name="foreground_notification_no_devices">Not connected to any device</string>
   <string name="foreground_notification_devices">Connected to: %s</string>
@@ -42,7 +42,7 @@
   <string name="send_ping">Send ping</string>
   <string name="open_mpris_controls">Multimedia control</string>
   <string name="remotekeyboard_editing_only_title">Handle remote keys only when editing</string>
-  <string name="remotekeyboard_not_connected">There is no active remote keyboard connection, establish one in kdeconnect</string>
+  <string name="remotekeyboard_not_connected">There is no active remote keyboard connection, establish one in Override Connect</string>
   <string name="remotekeyboard_connected">Remote keyboard connection is active</string>
   <string name="remotekeyboard_multiple_connections">There is more than one remote keyboard connection, select the device to configure</string>
   <string name="open_mousepad">Remote input</string>
@@ -178,7 +178,7 @@
   </string-array>
   <string name="mpris_notifications_explanation">The notifications permission is needed to show remote media in the notifications drawer</string>
   <string name="mpris_notification_settings_title">Show media control notification</string>
-  <string name="mpris_notification_settings_summary">Allow controlling your media players without opening KDE Connect</string>
+  <string name="mpris_notification_settings_summary">Allow controlling your media players without opening Override Connect</string>
   <string name="share_to">Share to…</string>
   <string name="unreachable_device_url_share_text">URLs shared to an unreachable device will be delivered to it once it becomes reachable.\n\n</string>
   <string name="protocol_version_newer">This device uses a newer protocol version</string>
@@ -213,7 +213,7 @@
   <string name="sftp_action_mode_menu_delete">Delete</string>
   <string name="sftp_no_storage_locations_configured">No storage locations configured</string>
   <string name="sftp_saf_permission_explanation">To access files remotely you have to configure storage locations</string>
-  <string name="sftp_manage_storage_permission_explanation">To allow remote access to files on this device you need to allow KDE Connect to manage the storage.</string>
+  <string name="sftp_manage_storage_permission_explanation">To allow remote access to files on this device you need to allow Override Connect to manage the storage.</string>
   <string name="no_players_connected">No players found</string>
   <string name="send_files">Send files</string>
   <string-array name="digitizer_preference_entries_draw_button_side">
@@ -222,8 +222,8 @@
     <item>Bottom left</item>
     <item>Bottom right</item>
   </string-array>
-  <string name="pairing_title">KDE Connect Devices</string>
-  <string name="pairing_description">Other devices running KDE Connect in your same network should appear here.</string>
+  <string name="pairing_title">Override Connect Devices</string>
+  <string name="pairing_description">Other devices running Override Connect in your same network should appear here.</string>
   <string name="device_rename_title">Rename device</string>
   <string name="device_rename_confirm">Rename</string>
   <string name="refresh">Refresh</string>
@@ -250,14 +250,14 @@
   <string name="telephony_permission_explanation">To see phone calls on the desktop you need to give permission to phone call logs and phone state</string>
   <string name="telephony_optional_permission_explanation">To see a contact name instead of a phone number you need to give access to the phone\'s contacts</string>
   <string name="contacts_permission_explanation">To share your contacts book with the desktop, you need to give contacts permission</string>
-  <string name="contacts_per_device_confirmation">Your phone contacts will be copied over to this device, so they can be used by the KDE Connect SMS app and other apps.</string>
+  <string name="contacts_per_device_confirmation">Your phone contacts will be copied over to this device, so they can be used by the Override Connect SMS app and other apps.</string>
   <string name="select_ringtone">Select a ringtone</string>
   <string name="telephony_pref_blocked_title">Blocked numbers</string>
   <string name="presenter_fullscreen">Full-screen</string>
   <string name="presenter_exit">Exit presentation</string>
   <string name="add_command">Add a command</string>
   <string name="addcommand_explanation">There are no commands registered</string>
-  <string name="addcommand_explanation2">You can add new commands in the KDE Connect System Settings</string>
+  <string name="addcommand_explanation2">You can add new commands in the desktop app settings</string>
   <string name="add_command_description">You can add commands on the desktop</string>
   <string name="pref_plugin_mprisreceiver">Media Player Control</string>
   <string name="pref_plugin_mprisreceiver_desc">Control your phone\'s media players from another device</string>
@@ -300,7 +300,7 @@
   <string name="block_images">Block images in notifications</string>
   <string name="notification_channel_receivenotification">Notifications from other devices</string>
   <string name="no_app_for_opening">No suitable app found to open this file</string>
-  <string name="remote_keyboard_service">KDE Connect Remote Keyboard</string>
+  <string name="remote_keyboard_service">Override Connect Remote Keyboard</string>
   <string name="presenter_pointer">Pointer</string>
   <string name="trusted_networks">Trusted networks</string>
   <string name="trusted_networks_desc">Restrict autodiscovery to known networks</string>
@@ -308,8 +308,8 @@
   <string name="empty_trusted_networks_list_text">You have not added any trusted network yet</string>
   <string name="allow_all_networks_text">Allow all</string>
   <string name="location_permission_needed_title">Permission required</string>
-  <string name="bluetooth_permission_needed_desc">KDE Connect needs permission to connect to nearby devices to make devices paired using Bluetooth available in KDE Connect.</string>
-  <string name="location_permission_needed_desc">KDE Connect needs the background location permission to know the WiFi network you are connected to even when the app is in the background. This is because the name of the WiFi networks around you could be used to find your location, even when this is not what KDE Connect does.</string>
+  <string name="bluetooth_permission_needed_desc">Override Connect needs permission to connect to nearby devices to make devices paired using Bluetooth available in Override Connect.</string>
+  <string name="location_permission_needed_desc">Override Connect needs the background location permission to know the WiFi network you are connected to even when the app is in the background. This is because the name of the WiFi networks around you could be used to find your location, even when this is not what Override Connect does.</string>
   <string name="mpris_open_url">Continue playing here</string>
   <string name="cant_open_url">Cannot open URL to continue playing</string>
   <string name="bigscreen_home">Home</string>
@@ -353,9 +353,6 @@
   <string name="authors">Authors</string>
   <string name="easter_egg">Easter Egg</string>
   <string name="version">Version %s</string>
-  <string name="about_kde">About KDE</string>
-  <string name="kde_be_free">KDE - Be Free!</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Tap here to type</string>
   <string name="clear_compose">Clear</string>
   <string name="send_compose">Send</string>
@@ -363,10 +360,6 @@
   <string name="open_compose_send">Compose text</string>
   <string name="double_tap_to_drag">Double tap to drag</string>
   <string name="hold_to_drag">Hold to drag</string>
-  <string name="about_kde_about">&lt;h1&gt;About&lt;/h1&gt; &lt;p&gt;KDE is a world-wide community of software engineers, artists, writers, translators and creators who are committed to &lt;a href=https://www.gnu.org/philosophy/free-sw.html&gt;Free Software&lt;/a&gt; development. KDE produces the Plasma desktop environment, hundreds of applications, and the many software libraries that support them.&lt;/p&gt; &lt;p&gt;KDE is a cooperative enterprise: no single entity controls its direction or products. Instead, we work together to achieve the common goal of building the world\'s finest Free Software. Everyone is welcome to &lt;a href=https://community.kde.org/Get_Involved&gt;join and contribute&lt;/a&gt; to KDE, including you.&lt;/p&gt; Visit &lt;a href=https://www.kde.org/&gt;https://www.kde.org/&lt;/a&gt; for more information about the KDE community and the software we produce.</string>
-  <string name="about_kde_report_bugs_or_wishes">&lt;h1&gt;Report Bugs or Wishes&lt;/h1&gt; &lt;p&gt;Software can always be improved, and the KDE team is ready to do so. However, you - the user - must tell us when something does not work as expected or could be done better.&lt;/p&gt; &lt;p&gt;KDE has a bug tracking system. Visit &lt;a href=https://bugs.kde.org/&gt;https://bugs.kde.org/&lt;/a&gt; or use the \"Report Bug\" button from the about screen to report bugs.&lt;/p&gt; If you have a suggestion for improvement then you are welcome to use the bug tracking system to register your wish. Make sure you use the severity called \"Wishlist\".</string>
-  <string name="about_kde_join_kde">&lt;h1&gt;Join KDE&lt;/h1&gt; &lt;p&gt;You do not have to be a software developer to be a member of the KDE team. You can join the language teams that translate program interfaces. You can provide graphics, themes, sounds, and improved documentation. You decide!&lt;/p&gt; &lt;p&gt;Visit &lt;a href=https://community.kde.org/Get_Involved&gt;https://community.kde.org/Get_Involved&lt;/a&gt; for information on some projects in which you can participate.&lt;/p&gt; If you need more information or documentation, then a visit to &lt;a href=https://techbase.kde.org/&gt;https://techbase.kde.org/&lt;/a&gt; will provide you with what you need.</string>
-  <string name="about_kde_support_kde">&lt;h1&gt;Support KDE&lt;/h1&gt; &lt;p&gt;KDE software is and will always be available free of charge, however creating it is not free.&lt;/p&gt; &lt;p&gt;To support development the KDE community has formed the KDE e.V., a non-profit organisation legally founded in Germany. KDE e.V. represents the KDE community in legal and financial matters. See &lt;a href=https://ev.kde.org/&gt;https://ev.kde.org/&lt;/a&gt; for information on KDE e.V.&lt;/p&gt; &lt;p&gt;KDE benefits from many kinds of contributions, including financial. We use the funds to reimburse members and others for expenses they incur when contributing. Further funds are used for legal support and organising conferences and meetings.&lt;/p&gt; &lt;p&gt;We would like to encourage you to support our efforts with a financial donation, using one of the ways described at &lt;a href=https://www.kde.org/community/donations/&gt;https://www.kde.org/community/donations/&lt;/a&gt;.&lt;/p&gt; Thank you very much in advance for your support.</string>
   <string name="maintainer_and_developer">Maintainer and developer</string>
   <string name="developer">Developer</string>
   <string name="apple_support">macOS support. Working on iOS support</string>
@@ -378,7 +371,7 @@
   <string name="holger_kaelberer_task">Remote keyboard plugin and bug fixes</string>
   <string name="saikrishna_arcot_task">Support for using the keyboard in the remote input plugin, bug fixes and general improvements</string>
   <string name="shellwen_chen_task">Improve the security of SFTP, improve the maintainability of this project, bug fixes and general improvements</string>
-  <string name="everyone_else">Everyone else who has contributed to KDE Connect over the years</string>
+  <string name="everyone_else">Everyone else who has contributed over the years</string>
   <string name="send_clipboard">Send clipboard</string>
   <string name="tap_to_execute">Tap to execute</string>
   <string name="plugin_stats">Plugin stats</string>

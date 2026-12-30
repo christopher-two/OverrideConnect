@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="kde_connect">KDE Connect</string>
+  <string name="app_name">Override Connect</string>
   <string name="manifest_label_share">Odoslať do zariadenia</string>
   <string name="foreground_notification_no_devices">Nepripojené k žiadnemu zariadeniu</string>
   <string name="foreground_notification_devices">Pripojené k: %s</string>
@@ -51,12 +51,12 @@
   <string name="open_input_settings">Otvoriť nastavenia klávesnice</string>
   <string name="no_permissions">Musíte udeliť oprávnenia na prístup k upozorneniam</string>
   <string name="no_permission_mprisreceiver">Aby ste mohli ovládať multimediálne prehrávače, musíte udeliť prístup k upozorneniam</string>
-  <string name="no_permissions_remotekeyboard_ime">Na prijímanie stlačení klávesov musíte aktivovať vzdialenú klávesnicu KDE Connect ako metódu vstupu Androidu</string>
+  <string name="no_permissions_remotekeyboard_ime">Na prijímanie stlačení klávesov musíte aktivovať vzdialenú klávesnicu Override Connect ako metódu vstupu Androidu</string>
   <string name="no_permissions_remotekeyboard_accessibility">Na prijímanie stlačení klávesov musíte udeliť oprávnenia Prístupnosti</string>
   <string name="send_ping">Odoslať ping</string>
   <string name="open_mpris_controls">Multimediálny ovládač</string>
   <string name="remotekeyboard_editing_only_title">Spracovať vzdialené klávesy iba počas upravovania</string>
-  <string name="remotekeyboard_not_connected">Nie je žiadne aktívne pripojenie k vzdialenej klávesnici. Vytvorte nejaké v aplikácii kdeconnect</string>
+  <string name="remotekeyboard_not_connected">Nie je žiadne aktívne pripojenie k vzdialenej klávesnici. Vytvorte nejaké v aplikácii Override Connect</string>
   <string name="remotekeyboard_connected">Pripojenie k vzdialenej klávesnici je aktívne</string>
   <string name="remotekeyboard_multiple_connections">Je dostupných viac pripojení k vzdialeným klávesniciam, vyberte zariadenie na nastavenie</string>
   <string name="open_mousepad">Vzdialený vstup</string>
@@ -222,7 +222,7 @@
   </string-array>
   <string name="mpris_notifications_explanation">Oprávnenie na oznámenia je potrebné na zobrazenie vzdialených médií v zásuvke oznámení</string>
   <string name="mpris_notification_settings_title">Zobraziť upozornenie ovládania médií</string>
-  <string name="mpris_notification_settings_summary">Umožní ovládanie vašich multimediálnych prehrávačov bez otvorenia aplikácie KDE Connect</string>
+  <string name="mpris_notification_settings_summary">Umožní ovládanie vašich multimediálnych prehrávačov bez otvorenia aplikácie Override Connect</string>
   <string name="share_to">Zdieľať do…</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
   <string name="unreachable_device_url_share_text">URL adresy zdieľané s nedostupným zariadením mu budú doručené, akonáhle sa stane dostupným.\n\n</string>
@@ -262,7 +262,7 @@
   <string name="sftp_action_mode_menu_delete">Odstrániť</string>
   <string name="sftp_no_storage_locations_configured">Nie sú nastavené žiadne umiestnenia úložísk</string>
   <string name="sftp_saf_permission_explanation">Na vzdialený prístup k súborom musíte nastaviť umiestnenia úložísk</string>
-  <string name="sftp_manage_storage_permission_explanation">Na povolenie vzdialeného prístupu k súborom na tomto zariadení musíte povoliť KDE Connect spravovať úložisko.</string>
+  <string name="sftp_manage_storage_permission_explanation">Na povolenie vzdialeného prístupu k súborom na tomto zariadení musíte povoliť Override Connect spravovať úložisko.</string>
   <string name="sftp_missing_permission_error">Chýbajúce oprávnenia: prístup k súborovému systému</string>
   <string name="sftp_could_not_determine_ip">Nepodarilo sa zistiť lokálnu IP adresu</string>
   <string name="no_players_connected">Nenašli sa žiadne prehrávače</string>
@@ -278,8 +278,8 @@
     <item>Vľavo dole</item>
     <item>Vpravo dole</item>
   </string-array>
-  <string name="pairing_title">Zariadenia aplikácie KDE Connect</string>
-  <string name="pairing_description">Tu by sa mali objaviť iné zariadenie so spustenou aplikáciou KDE Connect v rovnakej sieti.</string>
+  <string name="pairing_title">Zariadenia aplikácie Override Connect</string>
+  <string name="pairing_description">Tu by sa mali objaviť iné zariadenie so spustenou aplikáciou Override Connect v rovnakej sieti.</string>
   <string name="device_rename_title">Premenovanie zariadenia</string>
   <string name="device_rename_confirm">Premenovať</string>
   <string name="refresh">Obnoviť</string>
@@ -307,7 +307,7 @@
   <string name="telephony_permission_explanation">Na prezeranie telefónnych hovorov z vášho počítača, musíte udeliť oprávnenie k záznamom hovorov a stavu telefónu</string>
   <string name="telephony_optional_permission_explanation">Na prezeranie mien kontaktov namiesto telefónnych čísel, musíte udeliť prístup k telefónnym kontaktom</string>
   <string name="contacts_permission_explanation">Na zdieľanie vášho adresára kontaktov s počítačom, musíte udeliť oprávnenie ku kontaktom</string>
-  <string name="contacts_per_device_confirmation">Kontakty z vášho telefónu budú skopírované do tohto zariadenia, aby ich mohla používať aplikácia KDE Connect SMS a iné aplikácie.</string>
+  <string name="contacts_per_device_confirmation">Kontakty z vášho telefónu budú skopírované do tohto zariadenia, aby ich mohla používať aplikácia Override Connect SMS a iné aplikácie.</string>
   <string name="select_ringtone">Vybrať zvonenie</string>
   <string name="telephony_pref_blocked_title">Blokované čísla</string>
   <string name="telephony_pref_blocked_dialog_desc">Z týchto čísel sa nebudú zobrazovať hovory. Prosím, zadajte jedno číslo na riadok</string>
@@ -321,7 +321,7 @@
   <string name="presenter_zoom_out">Oddialiť</string>
   <string name="add_command">Pridať príkaz</string>
   <string name="addcommand_explanation">Nie sú registrované žiadne príkazy</string>
-  <string name="addcommand_explanation2">Môžete pridať nové príkazy v systémových nastaveniach aplikácie KDE Connect</string>
+  <string name="addcommand_explanation2">Môžete pridať nové príkazy v systémových nastaveniach aplikácie Override Connect</string>
   <string name="add_command_description">Môžete pridať príkazy na počítači</string>
   <string name="pref_plugin_mprisreceiver">Multimediálny ovládač</string>
   <string name="pref_plugin_mprisreceiver_desc">Ovláda multimediálne prehrávače vášho telefónu z iného zariadenia</string>
@@ -355,7 +355,7 @@
   <string name="all">Všetko</string>
   <string name="devices">Zariadenia</string>
   <string name="settings_rename">Názov zariadenia</string>
-  <string name="settings_export_logs">Nastavenia KDE Connect</string>
+  <string name="settings_export_logs">Nastavenia Override Connect</string>
   <string name="settings_export_logs_text">Vygenerovať súbor s informáciami o vykonaní, ktorý môže pomôcť pri riešení problémov.</string>
   <string name="settings_more_settings_title">Viac nastavení</string>
   <string name="settings_more_settings_text">Nastavenia zariadenia môžete nájsť v ponuke \"Nastavenia zás. modulov\" pri každom zariadení.</string>
@@ -370,7 +370,7 @@
   <string name="notification_channel_receivenotification">Upozornenia z iných zariadení</string>
   <string name="findmyphone_preference_title_flashlight">Blikať baterkou</string>
   <string name="no_app_for_opening">Nenašla sa vhodná aplikácia na otvorenie tohto súboru</string>
-  <string name="remote_keyboard_service">KDE Connect Vzdialená Klávesnica</string>
+  <string name="remote_keyboard_service">Override Connect Vzdialená Klávesnica</string>
   <string name="presenter_pointer">Ukazovateľ</string>
   <string name="trusted_networks">Dôveryhodné siete</string>
   <string name="trusted_networks_desc">Obmedzí automatické objavovanie iba na známe siete</string>
@@ -378,8 +378,8 @@
   <string name="empty_trusted_networks_list_text">Zatiaľ ste nepridali žiadnu dôveryhodnú sieť</string>
   <string name="allow_all_networks_text">Povoliť všetky</string>
   <string name="location_permission_needed_title">Potrebné oprávnenia</string>
-  <string name="bluetooth_permission_needed_desc">KDE Connect potrebuje oprávnenie na pripojenie k blízkym zariadeniam, aby boli zariadenia spárované cez Bluetooth dostupné v KDE Connect.</string>
-  <string name="location_permission_needed_desc">KDE Connect potrebuje oprávnenie na polohu na pozadí, aby poznal WiFi sieť, ku ktorej ste pripojení, aj keď je aplikácia na pozadí. Je to preto, že názvy WiFi sietí vo vašom okolí by sa mohli použiť na zistenie vašej polohy, aj keď to nie je to, čo KDE Connect robí.</string>
+  <string name="bluetooth_permission_needed_desc">Override Connect potrebuje oprávnenie na pripojenie k blízkym zariadeniam, aby boli zariadenia spárované cez Bluetooth dostupné v Override Connect.</string>
+  <string name="location_permission_needed_desc">Override Connect potrebuje oprávnenie na polohu na pozadí, aby poznal WiFi sieť, ku ktorej ste pripojení, aj keď je aplikácia na pozadí. Je to preto, že názvy WiFi sietí vo vašom okolí by sa mohli použiť na zistenie vašej polohy, aj keď to nie je to, čo Override Connect robí.</string>
   <string name="mpris_open_url">Pokračovať v prehrávaní tu</string>
   <string name="cant_open_url">Nedá sa otvoriť URL pre pokračovanie v prehrávaní</string>
   <string name="bigscreen_home">Domov</string>
@@ -426,9 +426,6 @@
   <string name="authors">Tvorcovia</string>
   <string name="easter_egg">Veľkonočné vajíčko</string>
   <string name="version">Verzia %s</string>
-  <string name="about_kde">O prostredí KDE</string>
-  <string name="kde_be_free">KDE - Buďte voľní!</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Ťuknutím otvoríte</string>
   <string name="clear_compose">Vyčistiť</string>
   <string name="send_compose">Poslať</string>
@@ -436,10 +433,6 @@
   <string name="open_compose_send">Vybrať tému</string>
   <string name="double_tap_to_drag">Dvojité ťuknutie na ťahanie</string>
   <string name="hold_to_drag">Podržať na ťahanie</string>
-  <string name="about_kde_about">&lt;h1&gt;O KDE&lt;/h1&gt; &lt;p&gt;KDE je celosvetová komunita softvérových inžinierov, umelcov, spisovateľov, prekladateľov a tvorcov, ktorí sa venujú vývoju &lt;a href=https://www.gnu.org/philosophy/free-sw.html&gt;slobodného softvéru&lt;/a&gt;. KDE vytvára pracovné prostredie Plasma, stovky aplikácií a mnohé softvérové knižnice, ktoré ich podporujú.&lt;/p&gt; &lt;p&gt;KDE je kooperatívny podnik: žiadna jediná entita neovláda jeho smerovanie ani produkty. Namiesto toho spolupracujeme na dosiahnutí spoločného cieľa vytvoriť najlepší slobodný softvér na svete. Každý je vítaný &lt;a href=https://community.kde.org/Get_Involved&gt;pripojiť sa a prispieť&lt;/a&gt; do KDE, vrátane vás.&lt;/p&gt; Navštívte &lt;a href=https://www.kde.org/&gt;https://www.kde.org/&lt;/a&gt; pre viac informácií o komunite KDE a softvéri, ktorý vytvárame.</string>
-  <string name="about_kde_report_bugs_or_wishes">&lt;h1&gt;Nahlásenie chýb alebo prianí&lt;/h1&gt; &lt;p&gt;Softvér sa dá vždy vylepšiť a tím KDE je pripravený tak urobiť. Avšak vy - používateľ - nám musíte povedať, keď niečo nefunguje podľa očakávaní alebo by sa to dalo urobiť lepšie.&lt;/p&gt; &lt;p&gt;KDE má systém sledovania chýb. Navštívte &lt;a href=https://bugs.kde.org/&gt;https://bugs.kde.org/&lt;/a&gt; alebo použite tlačidlo \"Nahlásiť chybu\" z obrazovky O aplikácii na nahlásenie chýb.&lt;/p&gt; Ak máte návrh na vylepšenie, ste vítaní použiť systém sledovania chýb na zaregistrovanie vášho priania. Uistite sa, že použijete závažnosť s názvom \"Wishlist\".</string>
-  <string name="about_kde_join_kde">&lt;h1&gt;Pridajte sa ku KDE&lt;/h1&gt; &lt;p&gt;Nemusíte byť softvérový vývojár, aby ste boli členom tímu KDE. Môžete sa pripojiť k jazykovým tímom, ktoré prekladajú rozhrania programov. Môžete poskytnúť grafiku, témy, zvuky a vylepšenú dokumentáciu. Rozhodnite sa!&lt;/p&gt; &lt;p&gt;Navštívte &lt;a href=https://community.kde.org/Get_Involved&gt;https://community.kde.org/Get_Involved&lt;/a&gt; pre informácie o niektorých projektoch, na ktorých sa môžete zúčastniť.&lt;/p&gt; Ak potrebujete viac informácií alebo dokumentáciu, navštívte &lt;a href=https://techbase.kde.org/&gt;https://techbase.kde.org/&lt;/a&gt;, kde nájdete, čo potrebujete.</string>
-  <string name="about_kde_support_kde">&lt;h1&gt;Podporte KDE&lt;/h1&gt; &lt;p&gt;Softvér KDE je a vždy bude dostupný bezplatne, avšak jeho tvorba nie je zadarmo.&lt;/p&gt; &lt;p&gt;Na podporu vývoja komunita KDE vytvorila KDE e.V., neziskovú organizáciu právne založenú v Nemecku. KDE e.V. zastupuje komunitu KDE v právnych a finančných záležitostiach. Pozrite &lt;a href=https://ev.kde.org/&gt;https://ev.kde.org/&lt;/a&gt; pre informácie o KDE e.V.&lt;/p&gt; &lt;p&gt;KDE profituje z mnohých druhov príspevkov, vrátane finančných. Finančné prostriedky používame na preplatenie výdavkov členom a iným prispievateľom. Ďalšie prostriedky sa používajú na právnu podporu a organizovanie konferencií a stretnutí.&lt;/p&gt; &lt;p&gt;Radi by sme vás povzbudili, aby ste podporili naše úsilie finančným darom, jedným zo spôsobov popísaných na &lt;a href=https://www.kde.org/community/donations/&gt;https://www.kde.org/community/donations/&lt;/a&gt;.&lt;/p&gt; Vopred vám veľmi ďakujeme za vašu podporu.</string>
   <string name="maintainer_and_developer">Správca a vývojár</string>
   <string name="developer">Vývojár</string>
   <string name="apple_support">Podpora macOS. Práca na podpore iOS</string>
@@ -451,7 +444,7 @@
   <string name="holger_kaelberer_task">Zásuvný modul vzdialenej klávesnice a opravy chýb</string>
   <string name="saikrishna_arcot_task">Podpora používania klávesnice v zásuvnom module vzdialeného vstupu, opravy chýb a všeobecné vylepšenia</string>
   <string name="shellwen_chen_task">Vylepšenie bezpečnosti SFTP, vylepšenie udržiavateľnosti tohto projektu, opravy chýb a všeobecné vylepšenia</string>
-  <string name="everyone_else">Všetci ostatní, ktorí v priebehu rokov prispeli do KDE Connect</string>
+  <string name="everyone_else">Všetci ostatní, ktorí v priebehu rokov prispeli do Override Connect</string>
   <string name="send_clipboard">Odoslať schránku</string>
   <string name="tap_to_execute">Ťuknutím otvoríte</string>
   <string name="plugin_stats">Nastavenia zás. modulu</string>

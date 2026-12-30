@@ -1,6 +1,6 @@
 # Guía de desarrollo, build, testing y mantenimiento
 
-Esta guía documenta el estado real del proyecto **KDE Connect Android** tras la migración de la UI a **Jetpack Compose** y la navegación a **AndroidX Navigation 3**, y la limpieza de recursos/dependencias XML. Todas las versiones, tareas y rutas citadas proceden de `build.gradle.kts`, `gradle/libs.versions.toml`, `settings.gradle.kts`, `gradle.properties`, `gradle/wrapper/gradle-wrapper.properties` y del código fuente del repositorio.
+Esta guía documenta el estado real del proyecto **Override Connect Android** tras la migración de la UI a **Jetpack Compose** y la navegación a **AndroidX Navigation 3**, y la limpieza de recursos/dependencias XML. Todas las versiones, tareas y rutas citadas proceden de `build.gradle.kts`, `gradle/libs.versions.toml`, `settings.gradle.kts`, `gradle.properties`, `gradle/wrapper/gradle-wrapper.properties` y del código fuente del repositorio.
 
 > Contexto de la migración: las pantallas de la app son `@Composable`; no quedan `Fragment`, `DialogFragment`, `PreferenceFragmentCompat`, `ViewBinding`, `setContentView(...)` ni layouts XML de pantallas. Los únicos layouts XML que permanecen son los de `RemoteViews` del widget de comandos. El detalle de componentes y arquitectura está en `docs/compose-components.md` y en el resto de documentos de `docs/`.
 
@@ -110,7 +110,7 @@ No se usa BOM de Compose: las versiones están fijadas explícitamente en el cat
 
 | Dependencia | Versión | Uso / notas |
 |---|---|---|
-| `org.kde.invent.sredman:android-smsmms` | **`kdeconnect-1-21-0`** | Fork de KDE de `android-smsmms` para SMS/MMS (comentario en `build.gradle.kts`) |
+| `org.kde.invent.sredman:android-smsmms` | **`kdeconnect-1-21-0`** | Dependencia externa `android-smsmms` para SMS/MMS (comentario en `build.gradle.kts`) |
 | `com.klinkerapps:logger` | **1.0.3** | Logging de la librería SMS/MMS |
 
 > ProGuard/R8 mantiene `com.google.android.mms.**` porque la librería SMS/MMS usa casts y reflexión; R8 rompe `PduPersister` y provocaría un crash en `SMSPlugin.onCreate()`.
@@ -178,12 +178,12 @@ Se mantienen en cambio `androidx.media`, `androidx.core:core-ktx`, `androidx.doc
 
 ### 3.1 Módulo y source sets
 
-El proyecto es un único módulo Gradle (`rootProject.name = "kdeconnect-android"`), sin módulos `include(...)`.
+El proyecto es un único módulo Gradle (`rootProject.name = "override-connect"`), sin módulos `include(...)`.
 
 | Source set | Ruta | Contenido / particularidades |
 |---|---|---|
 | `main` | `src/main` | Código y recursos de la app (205 archivos Kotlin en `src/main/java`). Además, `sourceSets["main"].res.directories += "$projectDir/build/dependency-license-res"` añade el recurso generado por el license report. |
-| `debug` | `src/debug` | `AndroidManifest.xml` con `QuitActivity` (`Theme.NoDisplay`, sin UI), `QuitActivity.kt`, recursos/strings de debug (`Debug KDE Connect`), iconos y shortcuts de debug |
+| `debug` | `src/debug` | `AndroidManifest.xml` con `QuitActivity` (`Theme.NoDisplay`, sin UI), `QuitActivity.kt`, recursos/strings de debug (`Debug Override Connect`), iconos y shortcuts de debug |
 | `test` | `src/test` | Tests unitarios JVM, mocks y stubs de Android (`android.util.Log`, `android.os.SystemClock`). No hay `src/androidTest`. |
 
 No hay configuración adicional de `testOptions` ni de `sourceSets` para `test`/`debug`; las rutas son las convencionales de AGP.
@@ -284,8 +284,8 @@ lint {
 | Comando | Resultado esperado | Artefactos / reportes |
 |---|---|---|
 | `./gradlew testDebugUnitTest` | `BUILD SUCCESSFUL`; en el estado actual **145 tests** en **24 suites**, 0 fallos, 0 errores, 0 omitidos | HTML: `build/reports/tests/testDebugUnitTest/index.html`; XML: `build/test-results/testDebugUnitTest/*.xml` |
-| `./gradlew assembleDebug` | `BUILD SUCCESSFUL`; APK debug firmado con `debug.keystore` y sufijo `.debug` | `build/outputs/apk/debug/kdeconnect-android-debug.apk` y `output-metadata.json` |
-| `./gradlew assembleRelease` | `BUILD SUCCESSFUL`; APK release minificado y con recursos reducidos, **unsigned** (sin `signingConfig` release) | `build/outputs/apk/release/kdeconnect-android-release-unsigned.apk`, `output-metadata.json`, `build/outputs/apk/release/baselineProfiles/`, mapping en `build/outputs/mapping/release/mapping.txt` |
+| `./gradlew assembleDebug` | `BUILD SUCCESSFUL`; APK debug firmado con `debug.keystore` y sufijo `.debug` | `build/outputs/apk/debug/override-connect-debug.apk` y `output-metadata.json` |
+| `./gradlew assembleRelease` | `BUILD SUCCESSFUL`; APK release minificado y con recursos reducidos, **unsigned** (sin `signingConfig` release) | `build/outputs/apk/release/override-connect-release-unsigned.apk`, `output-metadata.json`, `build/outputs/apk/release/baselineProfiles/`, mapping en `build/outputs/mapping/release/mapping.txt` |
 | `./gradlew lintDebug` | La tarea termina y escribe el reporte; no falla por errores de lint (`abortOnError = false`). El reporte de referencia actual muestra **462 errores, 127 warnings y 2 hints** (mayoría `MissingTranslation`: 394 y `MissingQuantity`: 48) | `build/reports/lint-results-debug.html`, `.txt`, `.xml` y `.sarif` |
 | `./gradlew generateLicenseReport` | Regenera el aviso de terceros y `build/dependency-license-res/raw/license` (también se ejecuta vía `preBuild`) | `build/reports/dependency-license/THIRD-PARTY-NOTICES.txt`, `build/dependency-license-res/raw/license` |
 
@@ -634,7 +634,7 @@ Los archivos nuevos deben incluir cabecera SPDX. En Kotlin el formato usado es:
 
 ```kotlin
 /*
- * SPDX-FileCopyrightText: 2026 KDE Connect contributors
+ * SPDX-FileCopyrightText: 2026 Override Connect contributors
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
  */
@@ -644,7 +644,7 @@ En XML:
 
 ```xml
 <!--
-SPDX-FileCopyrightText: 2026 KDE Connect contributors
+SPDX-FileCopyrightText: 2026 Override Connect contributors
 
 SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
 -->
@@ -656,7 +656,7 @@ Usar el año y titular correspondientes (existen archivos heredados con otros au
 
 - Añadir los textos nuevos en `src/main/res/values/strings.xml` (inglés como idioma fuente).
 - En Compose usar `stringResource(...)`, `stringArrayResource(...)`; en código no composable, `context.getString(...)`.
-- **No editar manualmente** los `values-*/strings.xml` de traducciones: KDE gestiona las traducciones con su equipo de localización (`l10n.kde.org`) y el script `StaticMessages.sh` (a2po/gettext). Las cadenas nuevas aparecerán como `MissingTranslation` en lint hasta que se integren las traducciones; es deuda esperada del proyecto.
+- **No editar manualmente** los `values-*/strings.xml` de traducciones: las traducciones se mantienen por locale y el script `StaticMessages.sh` (a2po/gettext). Las cadenas nuevas aparecerán como `MissingTranslation` en lint hasta que se integren las traducciones; es deuda esperada del proyecto.
 - Evitar texto visible hardcodeado en composables nuevos. (Hay algunos restos históricos en pantallas existentes, pero las nuevas contribuciones deben usar recursos.)
 - `generateLocaleConfig = true` está activado; no eliminar los recursos de idioma.
 
@@ -777,7 +777,7 @@ Usar el año y titular correspondientes (existen archivos heredados con otros au
 
 ### 7.6 APK release unsigned o falta de `mapping.txt`
 
-**Síntoma**: `assembleRelease` produce `kdeconnect-android-release-unsigned.apk` o el asistente de Android Studio no copia `mapping.txt`.
+**Síntoma**: `assembleRelease` produce `override-connect-release-unsigned.apk` o el asistente de Android Studio no copia `mapping.txt`.
 
 **Causa**: no hay `signingConfig` para release en `build.gradle.kts`; la copia de extras (`copySigningExtraOutputs<Variant>`) solo se ejecuta cuando Gradle recibe `android.injected.apk.location` (asistente de APK firmado de Android Studio).
 

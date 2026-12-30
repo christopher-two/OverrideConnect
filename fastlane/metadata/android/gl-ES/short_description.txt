@@ -1,1 +1,1 @@
-KDE Connect integra teléfono e computador.
+Override Connect integra teléfono e computador.

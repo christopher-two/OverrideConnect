@@ -1,4 +1,4 @@
-# Documentación — KDE Connect Android (UI 100% Jetpack Compose)
+# Documentación — Override Connect Android (UI 100% Jetpack Compose)
 
 Esta carpeta reúne la documentación técnica del proyecto tras la migración completa de la UI de XML/Views a **Jetpack Compose**.
 

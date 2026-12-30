@@ -108,8 +108,8 @@ object SslHelper {
             try {
                 val nameBuilder = X500NameBuilder(BCStyle.INSTANCE)
                 nameBuilder.addRDN(BCStyle.CN, deviceId)
-                nameBuilder.addRDN(BCStyle.OU, "KDE Connect")
-                nameBuilder.addRDN(BCStyle.O, "KDE")
+                nameBuilder.addRDN(BCStyle.OU, "Override Connect")
+                nameBuilder.addRDN(BCStyle.O, "Override")
                 val localDate = LocalDate.now()
                 val notBefore = localDate.minusYears(1).atStartOfDay(ZoneId.systemDefault()).toInstant()
                 val notAfter = localDate.plusYears(10).atStartOfDay(ZoneId.systemDefault()).toInstant()

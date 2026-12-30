@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="kde_connect">КДЕ‑конекција</string>
+  <string name="app_name">Override Connect</string>
   <string name="manifest_label_share">Пошаљи на уређај</string>
   <string name="foreground_notification_no_devices">Нема повезаних уређаја</string>
   <string name="foreground_notification_devices">Повезани уређаји: %s</string>
@@ -418,9 +418,6 @@
   <string name="authors">Аутори</string>
   <string name="easter_egg">Ускршње јаје</string>
   <string name="version">Верзија %s</string>
-  <string name="about_kde">О КДЕ‑у</string>
-  <string name="kde_be_free">КДЕ — ка слободи!</string>
-  <string name="konqi">Конки</string>
   <string name="click_here_to_type">Тапните овде за куцање</string>
   <string name="clear_compose">Очисти</string>
   <string name="send_compose">Пошаљи</string>
@@ -428,10 +425,6 @@
   <string name="open_compose_send">Састави текст</string>
   <string name="double_tap_to_drag">Двапут тапните за превлачење</string>
   <string name="hold_to_drag">Задржите за превлачење</string>
-  <string name="about_kde_about">&lt;h1&gt;О КДЕ‑у&lt;/h1&gt; &lt;p&gt;КДЕ је светска заједница софтверских инжењера, графичара, писаца, преводилаца и стваралаца посвећених развоју &lt;a href=https://www.gnu.org/philosophy/free-sw.html&gt;слободног софтвера&lt;/a&gt;. КДЕ ствара окружење површи Плазма, стотине програма и многе софтверске библиотеке које их подржавају.&lt;/p&gt; &lt;p&gt;КДЕ је заједнички подухват: ниједан ентитет не управља његовим смером ни производима. Уместо тога, радимо заједно на заједничком циљу — стварању најбољег слободног софтвера на свету. Сви су добродошли да се &lt;a href=https://community.kde.org/Get_Involved&gt;прикључе и допринесу&lt;/a&gt; КДЕ‑у, укључујући и вас.&lt;/p&gt; Посетите &lt;a href=https://www.kde.org/&gt;https://www.kde.org/&lt;/a&gt; за детаљније информације о заједници КДЕ‑а и софтверу који развијамо.</string>
-  <string name="about_kde_report_bugs_or_wishes">&lt;h1&gt;Пријавите грешке или жеље&lt;/h1&gt; &lt;p&gt;Софтвер увек може бити побољшан, и тим КДЕ‑а постојано ради на томе. Ипак, ви — корисник — морате известити програмере када нешто не ради како је очекивано, или може бити урађено на бољи начин.&lt;/p&gt; &lt;p&gt;КДЕ поседује систем за праћење грешака. Посетите &lt;a href=https://bugs.kde.org/&gt;https://bugs.kde.org/&lt;/a&gt; или употребите дугме „Пријави грешку“ на страници о програму да бисте пријавили грешку.&lt;/p&gt; Уколико имате предлог за побољшање, такође можете искористити систем за праћење грешака да региструјете своју жељу. Не заборавите да тада за озбиљност изаберете „Wishlist“ (списак жеља).</string>
-  <string name="about_kde_join_kde">&lt;h1&gt;Придружите се КДЕ‑у&lt;/h1&gt; &lt;p&gt;Не морате бити програмер да бисте постали члан тима КДЕ‑а. Можете се придружити језичким тимовима који преводе програмска сучеља. Можете цртати графику, теме, снимати звукове, или писати документацију. На вама је да одлучите!&lt;/p&gt; &lt;p&gt;Посетите &lt;a href=https://community.kde.org/Get_Involved&gt;https://community.kde.org/Get_Involved&lt;/a&gt; за детаље о неким пројектима у којима можете учествовати.&lt;/p&gt; Ако вам је потребно још информација или документације, посетите &lt;a href=https://techbase.kde.org/&gt;https://techbase.kde.org/&lt;/a&gt; и пронаћи ћете што вас занима.</string>
-  <string name="about_kde_support_kde">&lt;h1&gt;Подржите КДЕ&lt;/h1&gt; &lt;p&gt;Софтвер КДЕ‑а је доступан бесплатно, и то ће увек бити тако, али се у његово стварање улажу средства.&lt;/p&gt; &lt;p&gt;Ради подршке развоју, заједница КДЕ‑а је оформила КДЕ е.В., непрофитну организацију са седиштем у Немачкој. КДЕ е.В. представља заједницу КДЕ‑а у правним и финансијским питањима. Погледајте &lt;a href=https://ev.kde.org/&gt;https://ev.kde.org/&lt;/a&gt; за информације о КДЕ‑у е.В..&lt;/p&gt; &lt;p&gt;КДЕ‑у значе разноврсни видови подршке, укључујући и финансијску. Новчаним средствима покривамо издатке настале током доприношења, члановима и другима. Средства се такође користе за законску заштиту и организовање конференција и сусрета.&lt;/p&gt; &lt;p&gt;Желимо да вас подстакнемо да подржите КДЕ новчаном донацијом, на један од начина описаних на &lt;a href=https://www.kde.org/community/donations/&gt;https://www.kde.org/community/donations/&lt;/a&gt;.&lt;/p&gt; Унапред вам се захваљујемо на подршци.</string>
   <string name="maintainer_and_developer">Одржавалац и програмер</string>
   <string name="developer">Програмер</string>
   <string name="apple_support">Подршка за МекОС. Ради на подршци за iOS</string>

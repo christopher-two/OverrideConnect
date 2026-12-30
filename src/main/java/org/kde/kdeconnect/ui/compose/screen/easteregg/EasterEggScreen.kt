@@ -29,7 +29,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -51,8 +50,7 @@ import org.kde.kdeconnect_tp.R
 import kotlin.math.PI
 import kotlin.math.atan2
 
-private val KDE_ICON_BACKGROUND_COLOR = Color(29, 153, 243)
-private val KONQI_BACKGROUND_COLOR = Color(191, 255, 0)
+private val OVERRIDE_ICON_BACKGROUND_COLOR = Color(0xFF111111)
 
 @Composable
 fun EasterEggScreen() {
@@ -62,8 +60,7 @@ fun EasterEggScreen() {
     val accelerometer = remember { sensorManager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) }
 
     var currentAngle by remember { mutableFloatStateOf(0f) }
-    var currentIcon by remember { mutableIntStateOf(R.drawable.ic_kde_48dp) }
-    var backgroundColor by remember { mutableStateOf(KDE_ICON_BACKGROUND_COLOR) }
+    var currentIcon by remember { mutableIntStateOf(R.drawable.ic_override_48dp) }
 
     val animatedRotation by animateFloatAsState(
         targetValue = currentAngle,
@@ -86,7 +83,7 @@ fun EasterEggScreen() {
             R.drawable.ic_delete, R.drawable.ic_warning,
             R.drawable.ic_volume, R.drawable.ic_wifi,
             R.drawable.ic_add, R.drawable.touchpad_plugin_action_24dp,
-            R.drawable.konqi, R.drawable.run_command_plugin_icon_24dp,
+            R.drawable.ic_override_48dp, R.drawable.run_command_plugin_icon_24dp,
             R.drawable.ic_phonelink_36dp, R.drawable.ic_phonelink_off_36dp,
             R.drawable.ic_error_outline_48dp, R.drawable.ic_home_black_24dp,
             R.drawable.ic_settings_white_32dp, R.drawable.ic_stop,
@@ -96,7 +93,7 @@ fun EasterEggScreen() {
             R.drawable.ic_next_black, R.drawable.ic_previous_black,
             R.drawable.ic_presenter_24dp, R.drawable.ic_key,
             R.drawable.ic_keyboard_return_black_24dp, R.drawable.ic_keyboard_hide_36dp,
-            R.drawable.ic_kde_24dp, R.drawable.ic_album_art_placeholder,
+            R.drawable.ic_override_24dp, R.drawable.ic_album_art_placeholder,
             R.drawable.ic_arrow_back_black_24dp, R.drawable.share_plugin_action_24dp
         )
     }
@@ -135,15 +132,9 @@ fun EasterEggScreen() {
     }
 
     val activity = context as? ComponentActivity
-    LaunchedEffect(backgroundColor) {
-        val isDarkBackground = backgroundColor == KDE_ICON_BACKGROUND_COLOR
+    LaunchedEffect(Unit) {
         val transparentArgb = Color.Transparent.toArgb()
-
-        val barStyle = if (isDarkBackground) {
-            SystemBarStyle.dark(transparentArgb)
-        } else {
-            SystemBarStyle.light(transparentArgb, transparentArgb)
-        }
+        val barStyle = SystemBarStyle.dark(transparentArgb)
 
         activity?.enableEdgeToEdge(
             statusBarStyle = barStyle,
@@ -154,17 +145,11 @@ fun EasterEggScreen() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(backgroundColor)
+            .background(OVERRIDE_ICON_BACKGROUND_COLOR)
             .pointerInput(Unit) {
                 detectTapGestures(
                     onLongPress = {
-                        val icon = icons.random()
-                        currentIcon = icon
-                        backgroundColor = if (icon == R.drawable.konqi) {
-                            KONQI_BACKGROUND_COLOR
-                        } else {
-                            KDE_ICON_BACKGROUND_COLOR
-                        }
+                        currentIcon = icons.random()
                     }
                 )
             },
@@ -177,7 +162,7 @@ fun EasterEggScreen() {
                 modifier = Modifier
                     .size(396.dp)
                     .rotate(animatedRotation),
-                colorFilter = if (currentIcon == R.drawable.konqi) null else ColorFilter.tint(Color.White)
+                colorFilter = ColorFilter.tint(Color.White)
             )
 
             if (accelerometer != null) {

@@ -201,7 +201,7 @@ class BackgroundService : Service() {
 
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
             // Pre-oreo, the notification will have an empty title line without this
-            notification.setContentTitle(getString(R.string.kde_connect))
+            notification.setContentTitle(getString(R.string.app_name))
         }
 
         if (connectedDevices.isEmpty()) {

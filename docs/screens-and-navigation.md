@@ -1,6 +1,6 @@
 # Pantallas, rutas y actividades
 
-Documentación técnica de la navegación y de todas las pantallas/actividades actuales de KDE Connect Android tras la migración a Jetpack Compose y AndroidX Navigation 3.
+Documentación técnica de la navegación y de todas las pantallas/actividades actuales de Override Connect Android tras la migración a Jetpack Compose y AndroidX Navigation 3.
 
 Ruta base del código: `src/main/java/org/kde/kdeconnect/`.
 Manifiesto principal: `src/main/AndroidManifest.xml` (y `src/debug/AndroidManifest.xml` para `QuitActivity`).
@@ -33,7 +33,6 @@ Todas las actividades de UI heredan de `ComposeActivity` (`base/ComposeActivity.
 | `PluginSettingsActivity` | `ui/PluginSettingsActivity.kt` | `exported=false`, `label=@string/device_menu_plugins`, `parentActivityName=MainActivity` |
 | `CustomDevicesActivity` | `ui/CustomDevicesActivity.kt` | `exported=false`, `label=@string/custom_devices_settings`, `parentActivityName=MainActivity` |
 | `TrustedNetworksActivity` | `ui/TrustedNetworksActivity.kt` | `label=@string/trusted_networks`, `parentActivityName=MainActivity` |
-| `AboutKDEActivity` | `ui/about/AboutKDEActivity.kt` | `label=@string/about_kde`, `parentActivityName=MainActivity` |
 | `LicensesActivity` | `ui/about/LicensesActivity.kt` | `label=@string/licenses`, `parentActivityName=MainActivity` |
 | `EasterEggActivity` | `ui/about/EasterEggActivity.kt` | `label=@string/easter_egg`, `parentActivityName=MainActivity` |
 | `FindMyPhoneActivity` | `plugins/findmyphone/FindMyPhoneActivity.kt` | `configChanges=orientation\|screenSize`, `excludeFromRecents=true`, `label=@string/findmyphone_title`, `launchMode=singleInstance` |
@@ -48,7 +47,7 @@ Todas las actividades de UI heredan de `ComposeActivity` (`base/ComposeActivity.
 | `SendKeystrokesToHostActivity` | `plugins/mousepad/SendKeystrokesToHostActivity.kt` | `exported=true`, `label=@string/pref_plugin_mousepad_send_keystrokes`, `parentActivityName=MainActivity`; filtro `SEND` con `mimeType=text/x-keystrokes` |
 | `PresenterActivity` | `plugins/presenter/PresenterActivity.kt` | `configChanges=orientation\|keyboardHidden\|screenSize`, `exported=false`, `label=@string/pref_plugin_presenter`, `parentActivityName=MainActivity`, `windowSoftInputMode=stateHidden\|adjustResize` |
 | `ShareActivity` | `plugins/share/ShareActivity.kt` | `exported=true`, `label=@string/manifest_label_share`; filtros `SEND` y `SEND_MULTIPLE` (`mimeType=*/*`); meta-data `chooser_target_service` → `ShareChooserTargetService` |
-| `SendFileActivity` | `plugins/share/SendFileActivity.kt` | `exported=true`, `label=@string/kde_connect`, `parentActivityName=MainActivity` |
+| `SendFileActivity` | `plugins/share/SendFileActivity.kt` | `exported=true`, `label=@string/app_name`, `parentActivityName=MainActivity` |
 | `DigitizerActivity` | `plugins/digitizer/DigitizerActivity.kt` | `configChanges=orientation\|screenSize`, `exported=false`, `label=@string/pref_plugin_digitizer`, `launchMode=singleTop`, `parentActivityName=MainActivity` |
 | `QuitActivity` (solo debug) | `src/debug/java/org/kde/kdeconnect/QuitActivity.kt` | `exported=true`, `excludeFromRecents=true`, `noHistory=true`, `theme=@android:style/Theme.NoDisplay` |
 
@@ -160,7 +159,7 @@ Responsabilidades:
 
 Composable privado en `KdeConnectApp.kt`. Recibe `currentDestination: MainDestination?` y compara por tipo de destino. Contenido:
 
-- Cabecera con icono del dispositivo local (`uiState.localDeviceIconRes` si es distinto de `0`), título `R.string.kde_connect` y nombre del dispositivo local (`uiState.localDeviceName`, máximo 1 línea con ellipsis).
+- Cabecera con icono del dispositivo local (`uiState.localDeviceIconRes` si es distinto de `0`), título `R.string.app_name` y nombre del dispositivo local (`uiState.localDeviceName`, máximo 1 línea con ellipsis).
 - Sección `R.string.devices` con un `NavigationDrawerItem` por cada `MainDeviceItem` de `uiState.devices`; icono `device.iconRes`, etiqueta `device.name`, seleccionado si `currentDestination is DeviceDestination && currentDestination.deviceId == device.id`, `onClick = onDeviceClick(device.id)`.
 - Item `R.string.pair_new_device` (icono `ic_action_content_add_circle_outline_32dp`), seleccionado si `currentDestination is OverviewDestination`, `onClick = onOverviewClick`.
 - Divisor.
@@ -635,7 +634,7 @@ Launchers:
 - `customDevicesLauncher` (`StartActivityForResult`): al volver actualiza `customDevicesCount`.
 - `trustedNetworksLauncher` (`StartActivityForResult`): al volver ejecuta `BackgroundService.ForceRefreshConnections(context)`.
 - `bluetoothPermissionsLauncher` (`RequestMultiplePermissions`): si API >= S y `BLUETOOTH_CONNECT` y `BLUETOOTH_SCAN` son `true`, guarda `KEY_BLUETOOTH_ENABLED = true` y llama a `BackendRefreshHelper.refresh(context)` (que ejecuta `ForceRefreshConnections`).
-- `exportLogsLauncher` (`CreateFileResultContract`): al recibir URI abre `contentResolver.openOutputStream(uri)`, en `Dispatchers.IO` ejecuta `Runtime.getRuntime().exec(arrayOf("logcat", "-d"))`, escribe una cabecera `"KDE Connect ${BuildConfig.VERSION_NAME}\n"` y `"Android ${Build.VERSION.RELEASE} (${Build.MANUFACTURER} ${Build.MODEL})\n"` y copia la salida de logcat.
+- `exportLogsLauncher` (`CreateFileResultContract`): al recibir URI abre `contentResolver.openOutputStream(uri)`, en `Dispatchers.IO` ejecuta `Runtime.getRuntime().exec(arrayOf("logcat", "-d"))`, escribe una cabecera `"Override Connect ${BuildConfig.VERSION_NAME}\n"` y `"Android ${Build.VERSION.RELEASE} (${Build.MANUFACTURER} ${Build.MODEL})\n"` y copia la salida de logcat.
 
 UI (`Scaffold` + `KdeTopAppBar` con título `R.string.settings`, icono menú → `onOpenDrawer`, `LazyColumn`):
 
@@ -662,7 +661,7 @@ Diálogos:
 
 ---
 
-### 3.4 `AboutRoute` / `AboutScreen` / `AboutKDEScreen` / `LicensesScreen` / `EasterEggScreen`
+### 3.4 `AboutRoute` / `AboutScreen` / `LicensesScreen` / `EasterEggScreen`
 
 #### `AboutRoute`
 
@@ -682,10 +681,9 @@ fun AboutRoute(onOpenDrawer: () -> Unit)
   - `onDonateClicked` → `openUrl(aboutData.donateURL)`.
   - `onSourceCodeClicked` → `openUrl(aboutData.sourceCodeURL)`.
   - `onLicensesClicked` → abre `LicensesActivity`.
-  - `onAboutKdeClicked` → abre `AboutKDEActivity`.
   - `onWebsiteClicked` → `openUrl(aboutData.websiteURL)`.
 
-`AboutData` (`ui/about/AboutData.kt`): `name`, `icon`, `versionName`, `bugURL?`, `websiteURL?`, `sourceCodeURL?`, `donateURL?`, `authorsFooterText?`, `authors: List<AboutPerson>`. `applicationAboutData` usa `BuildConfig.VERSION_NAME`, URLs de KDE y la lista de autores.
+`AboutData` (`ui/about/AboutData.kt`): `name`, `icon`, `versionName`, `bugURL?`, `websiteURL?`, `sourceCodeURL?`, `donateURL?`, `authorsFooterText?`, `authors: List<AboutPerson>`. `applicationAboutData` usa `BuildConfig.VERSION_NAME`, las URLs del repositorio del fork y la lista de autores.
 
 #### `AboutScreen`
 
@@ -700,7 +698,6 @@ fun AboutScreen(
     onDonateClicked: () -> Unit,
     onSourceCodeClicked: () -> Unit,
     onLicensesClicked: () -> Unit,
-    onAboutKdeClicked: () -> Unit,
     onWebsiteClicked: () -> Unit
 )
 ```
@@ -716,27 +713,9 @@ fun AboutScreen(
    - `donate` (`ic_baseline_attach_money_24`) si `donateURL != null`.
    - `source_code` (`ic_baseline_code_24`) si `sourceCodeURL != null`.
    - `licenses` (`ic_baseline_gavel_24`) siempre.
-   - `about_kde` (`ic_kde_24dp`) siempre.
    - `website` (`ic_baseline_web_24`) si `websiteURL != null`.
    - `maxItemsInEachRow` es el total si cabe en el ancho, si no `3`.
 3. **`AuthorsCard`**: `ElevatedCard` con título `R.string.authors`, lista de `AboutPerson` (`name` y `task` opcional) y `authorsFooterText` opcional.
-
-#### `AboutKDEScreen`
-
-Archivo: `ui/compose/screen/aboutkde/AboutKDEScreen.kt`
-
-```kotlin
-@Composable
-fun AboutKDEScreen(contentPadding: PaddingValues = PaddingValues(0.dp))
-```
-
-`LazyColumn` con padding horizontal de `16.dp` y vertical derivado de `contentPadding`:
-
-- Cabecera con icono `ic_kde_48dp` tintado y texto `R.string.kde_be_free`.
-- Cuatro `HtmlCard` con textos `about_kde_about`, `about_kde_report_bugs_or_wishes`, `about_kde_join_kde`, `about_kde_support_kde`; convierten HTML con `AnnotatedString.fromHtml` (añadiendo `<br>` tras `</p>` y `</h1>`), enlaces con color primario y subrayado.
-- Imagen `R.drawable.konqi` de `256.dp` de alto centrada.
-
-Se usa desde `AboutKDEActivity` (que añade un `Scaffold` con `TopAppBar` propio y `onBackPressedDispatcher`).
 
 #### `LicensesScreen`
 
@@ -767,10 +746,10 @@ Archivo: `ui/compose/screen/easteregg/EasterEggScreen.kt`
 fun EasterEggScreen()
 ```
 
-- Fondo a pantalla completa (`KDE_ICON_BACKGROUND_COLOR = Color(29, 153, 243)`; `KONQI_BACKGROUND_COLOR = Color(191, 255, 0)`).
+- Fondo oscuro a pantalla completa (`OVERRIDE_ICON_BACKGROUND_COLOR = Color(0xFF111111)`).
 - Icono grande (`396.dp`) con rotación animada (`animateFloatAsState` con `tween(300)`) según el acelerómetro (`Sensor.TYPE_ACCELEROMETER`): `currentAngle = (atan2(axisX, axisY) / (PI / 180)).toFloat()`; registro del listener en `ON_RESUME` y baja en `ON_PAUSE` mediante `LifecycleEventObserver`; muestra el ángulo en grados si hay acelerómetro disponible.
-- Long press (`detectTapGestures(onLongPress)`) elige un icono aleatorio de una lista interna de `R.drawable.*`; si el icono es `konqi`, cambia el fondo al verde `KONQI_BACKGROUND_COLOR`, si no al azul KDE.
-- Ajusta el estilo de barras del sistema con `enableEdgeToEdge(statusBarStyle, navigationBarStyle)` en `LaunchedEffect(backgroundColor)`: usa `SystemBarStyle.dark` para el fondo azul KDE y `SystemBarStyle.light` para el fondo verde (Konqi).
+- Long press (`detectTapGestures(onLongPress)`) elige un icono aleatorio de una lista interna de `R.drawable.*` (incluido el logo de Override).
+- Ajusta el estilo de barras del sistema con `enableEdgeToEdge(statusBarStyle, navigationBarStyle)` en `LaunchedEffect(Unit)`: usa `SystemBarStyle.dark`.
 - Se usa desde `EasterEggActivity`, que fija orientación `SCREEN_ORIENTATION_NOSENSOR`.
 
 ---
@@ -1426,7 +1405,7 @@ Archivo: `plugins/findmyphone/FindMyPhoneActivity.kt` (`ComposeActivity`, `confi
   - API >= O_MR1: `setShowWhenLocked(true)` y `setTurnScreenOn(true)`.
   - Anterior: `window.addFlags(FLAG_DISMISS_KEYGUARD or FLAG_SHOW_WHEN_LOCKED or FLAG_TURN_SCREEN_ON)`.
   - Siempre: `window.addFlags(FLAG_KEEP_SCREEN_ON)`.
-- UI Compose: `Scaffold` con `KdeTopAppBar` título `R.string.kde_connect`, icono `ArrowBack` → `finish()`; cuerpo con un gran `Button` que ocupa toda la pantalla y muestra `R.string.findmyphone_found` a `50.sp`, centrado; al pulsar `finish()`.
+- UI Compose: `Scaffold` con `KdeTopAppBar` título `R.string.app_name`, icono `ArrowBack` → `finish()`; cuerpo con un gran `Button` que ocupa toda la pantalla y muestra `R.string.findmyphone_found` a `50.sp`, centrado; al pulsar `finish()`.
 - Ciclo de vida:
   - `onStart`: obtiene `FindMyPhonePlugin` por `deviceId`; llama a `plugin.startPlaying()`, `plugin.startFlashing()` y `plugin.hideNotification()`. El plugin solo activa la linterna si está habilitada en ajustes y tiene permiso `CAMERA` (`startFlashing` comprueba `isFlashlightEnabledInSettings() && isPermissionGranted(Manifest.permission.CAMERA)`).
   - `onStop`: `plugin.stopPlaying()` y `plugin.stopFlashing()`.
@@ -1526,7 +1505,7 @@ Descrita en 3.7 (`plugins/share/ShareActivity.kt`). `ComposeActivity`, `exported
 
 Archivo: `plugins/share/SendFileActivity.kt`
 
-- **No tiene UI propia** (`ComponentActivity` directa, sin `setContent` ni Compose). `exported=true`, `label=@string/kde_connect`, padre `MainActivity`.
+- **No tiene UI propia** (`ComponentActivity` directa, sin `setContent` ni Compose). `exported=true`, `label=@string/app_name`, padre `MainActivity`.
 - Extra: `EXTRA_DEVICE_ID = "deviceId"`; si falta, `finish()`.
 - En `onCreate` lanza un selector del sistema:
   - `Intent(Intent.ACTION_GET_CONTENT)` con `type = "*/*"`, `EXTRA_ALLOW_MULTIPLE = true`, `CATEGORY_OPENABLE`.
@@ -1647,14 +1626,7 @@ Archivo: `ui/CustomDevicesActivity.kt` (`ComposeActivity`, `exported=false`, `la
   - `getCustomDeviceList(context): ArrayList<DeviceHost>` lee `"<packageName>_preferences"`, parte por `,`, valida con `DeviceHost.toDeviceHostOrNull` y ordena por `host.toString()`.
 - Toda la UI/estado está en `CustomDevicesRoute`/`CustomDevicesScreen`/`CustomDevicesViewModel` (sección 3.6).
 
-### 5.15 `AboutKDEActivity`
-
-Archivo: `ui/about/AboutKDEActivity.kt` (`ComposeActivity`, `label=about_kde`, padre `MainActivity`).
-
-- Sin extras. `onCreate`: `setContent { KdeTheme(this) { Scaffold(topBar = { AboutKDETopBar(onNavigateBack = { onBackPressedDispatcher.onBackPressed() }) }) { padding -> AboutKDEScreen(contentPadding = padding) } } }`.
-- Usa un `TopAppBar` de Material3 (no `KdeTopAppBar`) con título `R.string.about_kde` y botón de flecha atrás con icono `ic_arrow_back_black_24dp` y `contentDescription = "Back"` literal. Sin ViewModel.
-
-### 5.16 `LicensesActivity`
+### 5.15 `LicensesActivity`
 
 Archivo: `ui/about/LicensesActivity.kt` (`ComposeActivity`, `label=licenses`, padre `MainActivity`).
 
@@ -1665,14 +1637,14 @@ Archivo: `ui/about/LicensesActivity.kt` (`ComposeActivity`, `label=licenses`, pa
   - Acciones: flecha arriba (`ic_arrow_upward_black_24dp`, descripción `"Scroll to top"`) emite `LicensesEvent.ScrollToTop` en `lifecycleScope`; flecha abajo (`ic_arrow_downward_black_24dp`, descripción `"Scroll to bottom"`) emite `LicensesEvent.ScrollToBottom`.
 - Sin ViewModel.
 
-### 5.17 `EasterEggActivity`
+### 5.16 `EasterEggActivity`
 
 Archivo: `ui/about/EasterEggActivity.kt` (`ComposeActivity`, `label=easter_egg`, padre `MainActivity`).
 
 - Sin extras. En `onCreate`: `requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_NOSENSOR`; `setContent { KdeTheme(this) { EasterEggScreen() } }`.
-- La UI y lógica (acelerómetro, long press, fondos, icono Konqi) están en `EasterEggScreen` (sección 3.4). Sin ViewModel.
+- La UI y lógica (acelerómetro, long press e iconos) están en `EasterEggScreen` (sección 3.4). Sin ViewModel.
 
-### 5.18 `QuitActivity` (solo debug)
+### 5.17 `QuitActivity` (solo debug)
 
 Archivo: `src/debug/java/org/kde/kdeconnect/QuitActivity.kt`; declarada solo en `src/debug/AndroidManifest.xml` (`exported=true`, `excludeFromRecents=true`, `noHistory=true`, `theme=@android:style/Theme.NoDisplay`).
 
@@ -1834,7 +1806,7 @@ Además, aunque no son recursos XML de layout, existen dos vistas de plataforma 
 | Destino | `OverviewDestination` (`data object`) | `ui/compose/screen/pairing/PairingRoute.kt` | Emparejamiento y listado de dispositivos (conectados, disponibles, recordados) |
 | Destino | `DeviceDestination(deviceId: String)` (`data class`) | `ui/compose/screen/device/DeviceRoute.kt` | Estado del dispositivo, emparejamiento, plugins y acciones del dispositivo |
 | Destino | `SettingsDestination` (`data object`) | `ui/compose/screen/settings/SettingsRoute.kt` | Ajustes generales de la app |
-| Destino | `AboutDestination` (`data object`) | `ui/compose/screen/about/AboutRoute.kt` | Información de la aplicación, autores y accesos a licencias/KDE/easter egg |
+| Destino | `AboutDestination` (`data object`) | `ui/compose/screen/about/AboutRoute.kt` | Información de la aplicación, autores y accesos a licencias/easter egg |
 | Shell | `KdeConnectApp` | `ui/compose/KdeConnectApp.kt` | `NavDisplay`, `NavBackStack`, drawer modal/adaptativo y ciclo de vida |
 | Drawer | `MainDrawerContent` | `ui/compose/KdeConnectApp.kt` | Cabecera local, lista de dispositivos, emparejar, ajustes, acerca de |
 
@@ -1853,7 +1825,6 @@ Además, aunque no son recursos XML de layout, existen dos vistas de plataforma 
 | `SettingsRoute` | `ui/compose/screen/settings/SettingsRoute.kt` | Pantalla de ajustes generales y sus diálogos |
 | `AboutRoute` | `ui/compose/screen/about/AboutRoute.kt` | Contenedor de "Acerca de" |
 | `AboutScreen` | `ui/compose/screen/about/AboutScreen.kt` | Tarjeta de app, acciones y autores |
-| `AboutKDEScreen` | `ui/compose/screen/aboutkde/AboutKDEScreen.kt` | Información de KDE con tarjetas HTML y Konqi |
 | `LicensesScreen` | `ui/compose/screen/licenses/LicensesScreen.kt` | Texto de licencias cargado desde `raw/license` |
 | `EasterEggScreen` | `ui/compose/screen/easteregg/EasterEggScreen.kt` | Huevo de Pascua con acelerómetro, iconos y fondos |
 | `TrustedNetworksScreen` | `ui/compose/screen/trustednetworks/TrustedNetworksScreen.kt` | Gestión de redes WiFi de confianza |
@@ -1879,7 +1850,7 @@ Además, aunque no son recursos XML de layout, existen dos vistas de plataforma 
 | `RunCommandScreen` / `RunCommandAppBar` / `OutputCard` | `plugins/runcommand/RunCommandScreen.kt` | Pantalla de comandos remotos, salida y acciones |
 | `DrawingPad` | `plugins/digitizer/DrawingPad.kt` | Lienzo de digitizer con rejilla y eventos de herramienta |
 | `KeyCaptureField` | `plugins/mousepad/KeyCaptureField.kt` | Captura invisible de teclado para mousepad |
-| `KeyEventHelper` | `plugins/mousepad/KeyEventHelper.kt` | Traducción de eventos de teclas a paquetes KDE Connect |
+| `KeyEventHelper` | `plugins/mousepad/KeyEventHelper.kt` | Traducción de eventos de teclas a paquetes Override Connect |
 | `PresenterScreen` (privado) | `plugins/presenter/PresenterActivity.kt` | UI de presentador (botones, temporizador, zoom, puntero) |
 | `ComposeSendScreen` (privado) | `plugins/mousepad/ComposeSendActivity.kt` | Redacción de texto para enviar al host |
 | `DeviceDisconnectedOverlay` | `ui/compose/components/DeviceDisconnectedOverlay.kt` | Superposición bloqueante cuando el dispositivo no está accesible |
@@ -1907,7 +1878,6 @@ Además, aunque no son recursos XML de layout, existen dos vistas de plataforma 
 | `PresenterActivity` | `plugins/presenter/PresenterActivity.kt` | Control de presentación: diapositivas, pantalla completa, temporizador, zoom y puntero |
 | `TrustedNetworksActivity` | `ui/TrustedNetworksActivity.kt` | Contenedor de `TrustedNetworksScreen` |
 | `CustomDevicesActivity` | `ui/CustomDevicesActivity.kt` | Contenedor de `CustomDevicesRoute` |
-| `AboutKDEActivity` | `ui/about/AboutKDEActivity.kt` | Contenedor de `AboutKDEScreen` con barra propia |
 | `LicensesActivity` | `ui/about/LicensesActivity.kt` | Contenedor de `LicensesScreen` con acciones de scroll |
 | `EasterEggActivity` | `ui/about/EasterEggActivity.kt` | Contenedor de `EasterEggScreen` en orientación sin sensor |
 | `QuitActivity` (debug) | `src/debug/java/org/kde/kdeconnect/QuitActivity.kt` | **Sin UI**: detiene el servicio, cierra la tarea y mata el proceso |

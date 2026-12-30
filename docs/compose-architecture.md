@@ -1,6 +1,6 @@
-# Arquitectura Compose — KDE Connect Android
+# Arquitectura Compose — Override Connect Android
 
-Documento técnico de la arquitectura actual de la UI basada en **Jetpack Compose** de KDE Connect Android. Todas las afirmaciones se basan en la inspección directa del código fuente del repositorio (`src/main/java` y `src/main/res`). Las rutas de los enlaces son relativas a esta carpeta `docs/`.
+Documento técnico de la arquitectura actual de la UI basada en **Jetpack Compose** de Override Connect Android. Todas las afirmaciones se basan en la inspección directa del código fuente del repositorio (`src/main/java` y `src/main/res`). Las rutas de los enlaces son relativas a esta carpeta `docs/`.
 
 > **Alcance**: pantallas Compose, navegación, estado, tema, actividades independientes, acceso a singletons/plugins y frontera de migración XML. No sustituye la documentación de plugins del proyecto; el inventario funcional de plugins se puede ampliar en `plugins/`.
 
@@ -8,7 +8,7 @@ Documento técnico de la arquitectura actual de la UI basada en **Jetpack Compos
 
 ## 1. Visión general
 
-- La aplicación es un **módulo Gradle único** (`kdeconnect-android`) de tipo aplicación Android.
+- La aplicación es un **módulo Gradle único** (`override-connect`) de tipo aplicación Android.
 - La UI de pantallas está implementada con **Jetpack Compose + Material 3**. No quedan `Fragment`, `ViewBinding`, `AndroidView` ni layouts XML de pantallas.
 - La aplicación es un **singleton de proceso** (`KdeConnect : Application`) que mantiene el mapa de dispositivos y plugins activos; la UI accede a él mediante un **service locator manual** (`KdeConnect.getInstance()`, `PluginFactory`, `DefaultPreferences.get(...)`, `BackgroundService`). No hay Hilt, Koin ni Dagger.
 - La actividad principal es un contenedor Compose con un `NavDisplay` de AndroidX Navigation 3 y 4 destinos tipados (`MainDestination`). Las utilidades de plugins, pantallas de configuración independientes, share targets, deep links y widgets se mantienen como **activities separadas**, también con UI Compose en su mayoría.
@@ -40,7 +40,7 @@ flowchart TD
 
 | Aspecto | Valor actual | Fuente |
 |---|---|---|
-| Módulo Gradle | Raíz `kdeconnect-android`, sin `include(...)` de submódulos | [settings.gradle.kts](../settings.gradle.kts) |
+| Módulo Gradle | Raíz `override-connect`, sin `include(...)` de submódulos | [settings.gradle.kts](../settings.gradle.kts) |
 | Namespace / applicationId | `org.kde.kdeconnect_tp` | [build.gradle.kts](../build.gradle.kts) |
 | SDK | `compileSdk = 37`, `targetSdk = 37`, `minSdk = 23` | [build.gradle.kts](../build.gradle.kts) |
 | Versión | `versionCode = 13708`, `versionName = "1.37.8"` | [build.gradle.kts](../build.gradle.kts) |
@@ -67,7 +67,7 @@ El proyecto tiene una sola fuente de código en `src/main/java/org/kde/kdeconnec
 | `org.kde.kdeconnect.ui` | Actividades principales, destinos Navigation 3, `MainViewModel`, tema/configuración y utilidades de UI | [MainActivity.kt](../src/main/java/org/kde/kdeconnect/ui/MainActivity.kt), [MainRoutes.kt](../src/main/java/org/kde/kdeconnect/ui/MainRoutes.kt), [MainViewModel.kt](../src/main/java/org/kde/kdeconnect/ui/MainViewModel.kt), [ThemeUtil.kt](../src/main/java/org/kde/kdeconnect/ui/ThemeUtil.kt) |
 | `org.kde.kdeconnect.ui.compose` | Infraestructura Compose: tema, app raíz, top bar, menús, botones, campos, preferencias, componentes y pantallas | [KdeTheme.kt](../src/main/java/org/kde/kdeconnect/ui/compose/KdeTheme.kt), [KdeConnectApp.kt](../src/main/java/org/kde/kdeconnect/ui/compose/KdeConnectApp.kt), [screen/](../src/main/java/org/kde/kdeconnect/ui/compose/screen) |
 | `org.kde.kdeconnect.plugins.*` | Lógica de plugins y sus pantallas/actividades específicas | [PluginFactory.kt](../src/main/java/org/kde/kdeconnect/plugins/PluginFactory.kt), [Plugin.kt](../src/main/java/org/kde/kdeconnect/plugins/Plugin.kt), [MprisActivity.kt](../src/main/java/org/kde/kdeconnect/plugins/mpris/MprisActivity.kt), [MousePadActivity.kt](../src/main/java/org/kde/kdeconnect/plugins/mousepad/MousePadActivity.kt) |
-| `org.kde.kdeconnect.ui.about` | Datos estáticos "Acerca de" y actividades about/licencias/easter egg | [AboutData.kt](../src/main/java/org/kde/kdeconnect/ui/about/AboutData.kt), [AboutKDEActivity.kt](../src/main/java/org/kde/kdeconnect/ui/about/AboutKDEActivity.kt) |
+| `org.kde.kdeconnect.ui.about` | Datos estáticos "Acerca de" y actividades about/licencias/easter egg | [AboutData.kt](../src/main/java/org/kde/kdeconnect/ui/about/AboutData.kt), [ApplicationAboutData.kt](../src/main/java/org/kde/kdeconnect/ui/about/ApplicationAboutData.kt), [LicensesActivity.kt](../src/main/java/org/kde/kdeconnect/ui/about/LicensesActivity.kt), [EasterEggActivity.kt](../src/main/java/org/kde/kdeconnect/ui/about/EasterEggActivity.kt) |
 
 ### 2.2 Árbol de la capa Compose
 
@@ -90,7 +90,6 @@ ui/
 │       ├── device/                 # DeviceRoute, DeviceViewModel, DevicePairingScreen, DeviceErrorScreen, PluginsScreen
 │       ├── settings/               # SettingsRoute
 │       ├── about/                  # AboutRoute, AboutScreen
-│       ├── aboutkde/               # AboutKDEScreen
 │       ├── customdevices/          # CustomDevicesScreen + ViewModel
 │       ├── trustednetworks/        # TrustedNetworksScreen
 │       ├── pluginsettings/         # PluginSettingsRoute + pantallas por plugin
@@ -141,7 +140,7 @@ Consecuencias:
 - Activa **edge-to-edge** antes de `super.onCreate`.
 - `setComposeContent` envuelve automáticamente el contenido en `KdeTheme(this)`.
 - Usan `setComposeContent`: `MainActivity`, `PluginSettingsActivity`, `ShareActivity`, `MprisActivity`, `MousePadActivity`, `BigscreenActivity`, `DigitizerActivity`, `FindMyPhoneActivity`, `TrustedNetworksActivity`, `RunCommandWidgetConfigActivity`, `RunCommandUrlActivity` (en su pantalla de error) y `SendKeystrokesToHostActivity`.
-- En cambio, varias actividades extienden `ComposeActivity` pero llaman directamente a `setContent` y envuelven manualmente con `KdeTheme` (`AboutKDEActivity`, `LicensesActivity`, `EasterEggActivity`, `CustomDevicesActivity`, `ComposeSendActivity`, `PresenterActivity`, `RunCommandActivity`). Es una inconsistencia de patrón a tener en cuenta al añadir pantallas (sección 10).
+- En cambio, varias actividades extienden `ComposeActivity` pero llaman directamente a `setContent` y envuelven manualmente con `KdeTheme` (`LicensesActivity`, `EasterEggActivity`, `CustomDevicesActivity`, `ComposeSendActivity`, `PresenterActivity`, `RunCommandActivity`). Es una inconsistencia de patrón a tener en cuenta al añadir pantallas (sección 10).
 - `SendFileActivity` y `ClipboardFloatingActivity` extienden `ComponentActivity` y no son pantallas Compose.
 
 ### 3.2 `MainActivity`
@@ -233,7 +232,7 @@ El `NavDisplay` de `KdeConnectApp` declara las entradas con `entryProvider<NavKe
 | `OverviewDestination` | `PairingRoute(onDeviceClick, onOpenDrawer, permissionsVersion)` | — | Lista dispositivos y estado de emparejamiento; es el destino inicial por defecto y aquel al que se vuelve al limpiar la pila. |
 | `DeviceDestination(deviceId)` | `DeviceRoute(deviceId = destination.deviceId, onOpenDrawer, onNavigateToOverview)` | `deviceId: String` (propiedad tipada) | Si el dispositivo no existe, `LaunchedEffect(deviceId)` llama a `onNavigateToOverview()`. |
 | `SettingsDestination` | `SettingsRoute(onOpenDrawer)` | — | Ajustes generales. |
-| `AboutDestination` | `AboutRoute(onOpenDrawer)` | — | Pantalla "Acerca de"; a su vez lanza activities separadas para About KDE, licencias y easter egg. |
+| `AboutDestination` | `AboutRoute(onOpenDrawer)` | — | Pantalla "Acerca de"; a su vez lanza activities separadas para licencias y easter egg. |
 
 `NavDisplay` usa su `onBack` por defecto, que hace pop del último elemento de la `NavBackStack`; `NavigationBackHandler` desactiva el botón atrás cuando la pila está en la raíz. El estado se restaura con `rememberNavBackStack`/`rememberSerializable`, y los decoradores `rememberSaveableStateHolderNavEntryDecorator` y `rememberViewModelStoreNavEntryDecorator` conservan estado guardable y ViewModels por entrada.
 
@@ -560,7 +559,7 @@ Usos representativos:
 - `MprisNowPlayingScreen`: `LaunchedEffect(targetPlayer)` notifica el cambio de reproductor; `LaunchedEffect(targetPlayerName, refreshState)` actualiza el tick de posición cada segundo; `LaunchedEffect(refreshKey, displayPlayer.volume)` sincroniza el slider.
 - `SystemVolumeScreen`: `LaunchedEffect(unusedRefresh, dragging, sink.volume)` sincroniza el slider.
 - `RunCommandScreen`: `LaunchedEffect(commandRunning)` muestra el botón de stop tras 1s y `LaunchedEffect(outputList.size)` auto-scrollea la salida.
-- `EasterEggScreen`: `LaunchedEffect(backgroundColor)` ajusta el estilo de barras con `enableEdgeToEdge`.
+- `EasterEggScreen`: `LaunchedEffect(Unit)` ajusta el estilo de barras con `enableEdgeToEdge` y `SystemBarStyle.dark`.
 - `ComposeSendActivity`: `LaunchedEffect(Unit) { focusRequester.requestFocus() }`.
 
 #### `LifecycleEventEffect`
@@ -667,7 +666,7 @@ Características:
   - `safeDrawingBottomPadding()` en [Window.kt](../src/main/java/org/kde/kdeconnect/extensions/Window.kt), usada en `PairingScreen`, `ShareScreen`, `PluginsScreen` y `AboutScreen`.
   - `Modifier.safeDrawingPadding()` en `ComposeSendActivity`, `PresenterActivity` y `RunCommandScreen`.
   - `WindowInsets.ime.getBottom(LocalDensity.current)` en `MousePadActivity` para detectar el teclado.
-- `EasterEggScreen` llama dinámicamente a `ComponentActivity.enableEdgeToEdge(statusBarStyle = ..., navigationBarStyle = ...)` con `SystemBarStyle.dark/light` según el color de fondo.
+- `EasterEggScreen` configura `ComponentActivity.enableEdgeToEdge(statusBarStyle = ..., navigationBarStyle = ...)` con `SystemBarStyle.dark` para su fondo oscuro.
 - `DigitizerActivity` usa `WindowCompat`/`WindowInsetsControllerCompat` para ocultar y mostrar barras en modo pantalla completa.
 - `MousePadActivity` usa `decorView.systemUiVisibility` (API antigua) para modo inmersivo.
 - `FindMyPhoneActivity` usa flags de ventana (`setShowWhenLocked`, `setTurnScreenOn`, `FLAG_KEEP_SCREEN_ON`) para mostrarse sobre bloqueo.
@@ -729,7 +728,6 @@ Todas las que son pantallas de usuario usan Compose; las excepciones sin UI Comp
 | [PluginSettingsActivity.kt](../src/main/java/org/kde/kdeconnect/ui/PluginSettingsActivity.kt) | `ComposeActivity` | `PluginSettingsRoute` | Requiere `EXTRA_DEVICE_ID` (lanza `RuntimeException` si falta); `EXTRA_PLUGIN_KEY` opcional; `createIntent(context, deviceId, pluginKey)`; `onFinish = finish()` | Lanzada desde `DeviceRoute`, ajustes de plugins, IME remoto y actividades de plugin; padre `MainActivity` |
 | [CustomDevicesActivity.kt](../src/main/java/org/kde/kdeconnect/ui/CustomDevicesActivity.kt) | `ComposeActivity` | `CustomDevicesRoute` (envuelto en `KdeTheme` manual) | Lista de hosts en `${packageName}_preferences` (clave `device_list_preference`, separador `,`); `getCustomDeviceList(context)`; `ViewModel` + `SavedStateHandle` | Lanzada desde settings/pairing; comparte formato de preferencias con el ViewModel |
 | [TrustedNetworksActivity.kt](../src/main/java/org/kde/kdeconnect/ui/TrustedNetworksActivity.kt) | `ComposeActivity` | `TrustedNetworksScreen` | Edita `TrustedNetworkHelper` (`trustedNetworks`, `allNetworksAllowed`); solicita permiso de ubicación | Lanzada desde settings/pairing |
-| [AboutKDEActivity.kt](../src/main/java/org/kde/kdeconnect/ui/about/AboutKDEActivity.kt) | `ComposeActivity` | `AboutKDEScreen` (envuelto en `KdeTheme` manual) | `Scaffold` + `TopAppBar` propio | Enlazada desde `AboutRoute` |
 | [LicensesActivity.kt](../src/main/java/org/kde/kdeconnect/ui/about/LicensesActivity.kt) | `ComposeActivity` | `LicensesScreen` (envuelto en `KdeTheme` manual) | Carga `R.raw.license`; eventos `ScrollToTop`/`ScrollToBottom` mediante `MutableSharedFlow` | Enlazada desde `AboutRoute` |
 | [EasterEggActivity.kt](../src/main/java/org/kde/kdeconnect/ui/about/EasterEggActivity.kt) | `ComposeActivity` | `EasterEggScreen` (envuelto en `KdeTheme` manual) | Bloquea orientación (`SCREEN_ORIENTATION_NOSENSOR`); acelerómetro; gesto long-press | Enlazada desde `AboutRoute`; comportamiento de ventana propio |
 | [ShareActivity.kt](../src/main/java/org/kde/kdeconnect/plugins/share/ShareActivity.kt) | `ComposeActivity` | `ShareScreen` | `ACTION_SEND` / `ACTION_SEND_MULTIPLE`; `EXTRA_DEVICE_ID` o `EXTRA_SHORTCUT_ID`; si no hay dispositivo muestra lista; guarda URLs no alcanzables en `DefaultPreferences` | Share target externo y chooser target |
@@ -954,7 +952,7 @@ No quedan layouts de pantallas, menús XML, preferencias XML (`res/xml/*_prefere
 
 ## 10. Hallazgos y observaciones de la implementación
 
-1. **Dos formas de aplicar el tema**: la mayoría de actividades usan `ComposeActivity.setComposeContent`, pero `AboutKDEActivity`, `LicensesActivity`, `EasterEggActivity`, `CustomDevicesActivity`, `ComposeSendActivity`, `PresenterActivity` y `RunCommandActivity` usan `setContent` y envuelven `KdeTheme` manualmente (en `RunCommandScreen` es el propio composable el que lo hace). Es funcional, pero conviene unificar en `setComposeContent` para evitar olvidos al crear pantallas nuevas.
+1. **Dos formas de aplicar el tema**: la mayoría de actividades usan `ComposeActivity.setComposeContent`, pero `LicensesActivity`, `EasterEggActivity`, `CustomDevicesActivity`, `ComposeSendActivity`, `PresenterActivity` y `RunCommandActivity` usan `setContent` y envuelven `KdeTheme` manualmente (en `RunCommandScreen` es el propio composable el que lo hace). Es funcional, pero conviene unificar en `setComposeContent` para evitar olvidos al crear pantallas nuevas.
 2. **Estado fuera de ViewModel en varias pantallas**: `SettingsRoute`, `PluginSettingsRoute`, `TrustedNetworksScreen`, las pantallas de ajustes de plugins y varias actividades (`ShareActivity`, `SendKeystrokesToHostActivity`) mantienen estado y listeners en la Activity/composable. Los ViewModels se reservan para las cuatro pantallas con estado más complejo. Es una decisión pragmática, no un patrón UDF estricto.
 3. **Selección de dispositivo y botón atrás**: como se indicó en 4.4, `navigateDevice` persiste la selección y el botón atrás del sistema no la limpia; solo `navigateOverview` (botón "Pair new device" / drawer) o un intent de rechazo/forceOverview la borran.
 4. **`PluginSettingsActivity` y `STATE_OPEN_PLUGIN_KEY`**: la Activity lee `savedInstanceState?.getString(STATE_OPEN_PLUGIN_KEY)` para decidir si puede restaurar `initialPluginKey`, pero en el código actual no se encontró escritura explícita de esa clave (`PluginSettingsRoute` usa `rememberSaveable` para `selectedPluginKey`). Conviene revisar si es una ruta de restauración heredada o si debe guardarse explícitamente.

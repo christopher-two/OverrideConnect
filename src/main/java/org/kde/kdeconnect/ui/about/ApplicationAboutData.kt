@@ -13,13 +13,13 @@ import org.kde.kdeconnect_tp.R
 * Add authors and credits here
  */
 val applicationAboutData = AboutData(
-        name = R.string.kde_connect,
+        name = R.string.app_name,
         icon = R.drawable.icon,
         versionName = BuildConfig.VERSION_NAME,
-        bugURL = "https://bugs.kde.org/enter_bug.cgi?product=kdeconnect&amp;component=android-application",
-        websiteURL = "https://kdeconnect.kde.org/",
-        sourceCodeURL = "https://invent.kde.org/network/kdeconnect-android/",
-        donateURL = "https://kde.org/community/donations/?app=kdeconnect-android&source=in-app",
+        bugURL = "https://github.com/christopher-two/kdeconnect-android-expressive/issues",
+        websiteURL = null,
+        sourceCodeURL = "https://github.com/christopher-two/kdeconnect-android-expressive",
+        donateURL = null,
         authorsFooterText = R.string.everyone_else,
         authors = listOf(
             // Have you made some contributions and think your name should be here? Open a MR to add yourself to the list :)

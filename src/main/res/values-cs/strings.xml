@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="kde_connect">KDE Connect</string>
+  <string name="app_name">Override Connect</string>
   <string name="manifest_label_share">Poslat na zařízení</string>
   <string name="foreground_notification_no_devices">Žádná připojená zařízení</string>
   <string name="foreground_notification_devices">Připojen k: %s</string>
@@ -51,12 +51,12 @@
   <string name="open_input_settings">Otevřít nastavení klávesnice</string>
   <string name="no_permissions">Pro zpřístupnění oznámení potřebujete oprávnění</string>
   <string name="no_permission_mprisreceiver">Abyste byli schopni ovládat vaše přehrávače médií, musíte udělit přístup k oznámením</string>
-  <string name="no_permissions_remotekeyboard_ime">Chcete-li přijímat stisky kláves, musíte aktivovat funkci vzdálené klávesnice KDE Connect jako způsob zadávání v systému Android</string>
+  <string name="no_permissions_remotekeyboard_ime">Chcete-li přijímat stisky kláves, musíte aktivovat funkci vzdálené klávesnice Override Connect jako způsob zadávání v systému Android</string>
   <string name="no_permissions_remotekeyboard_accessibility">Chcete-li přijímat stisky kláves, musíte udělit oprávnění pro usnadnění přístupu</string>
   <string name="send_ping">Poslat ping</string>
   <string name="open_mpris_controls">Ovládání multimédií</string>
   <string name="remotekeyboard_editing_only_title">Ovládat vzdálené klávesy při editaci</string>
-  <string name="remotekeyboard_not_connected">Není k dispozici žádné vzdálené připojení klávesnice. Nastavte nějaké pomocí kdeconnect</string>
+  <string name="remotekeyboard_not_connected">Není k dispozici žádné vzdálené připojení klávesnice. Nastavte nějaké pomocí Override Connect</string>
   <string name="remotekeyboard_connected">Vzdálené připojení klávesnice je aktivní</string>
   <string name="remotekeyboard_multiple_connections">Je k dispozici více než jedno připojení klávesnice. Vyberte zařízení pro jeho nastavení</string>
   <string name="open_mousepad">Vzdálený vstup</string>
@@ -222,7 +222,7 @@
   </string-array>
   <string name="mpris_notifications_explanation">Oprávnění k upozorněním je potřeba pro zobrazení vzdálených médií v upozorněních</string>
   <string name="mpris_notification_settings_title">Obrazit oznámení pro ovládání médií</string>
-  <string name="mpris_notification_settings_summary">Umožnit ovládání přehrávače médií bez otevření KDE Connect</string>
+  <string name="mpris_notification_settings_summary">Umožnit ovládání přehrávače médií bez otevření Override Connect</string>
   <string name="share_to">Sdílet s…</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
   <string name="unreachable_device_url_share_text">URL sdílená s nedostupným zařízením budou zaslána jakmile se stane dostupným.\n\n</string>
@@ -262,7 +262,7 @@
   <string name="sftp_action_mode_menu_delete">Smazat</string>
   <string name="sftp_no_storage_locations_configured">Nebyla nastavena umístění úložiště</string>
   <string name="sftp_saf_permission_explanation">Pro vzdálený přístup k souborům musíte nastavit umístění úložišť</string>
-  <string name="sftp_manage_storage_permission_explanation">Pro umožnění vzdáleného přístupu k souborům na tomto zařízení musíte povolit aplikaci KDE Connect spravovat úložiště.</string>
+  <string name="sftp_manage_storage_permission_explanation">Pro umožnění vzdáleného přístupu k souborům na tomto zařízení musíte povolit aplikaci Override Connect spravovat úložiště.</string>
   <string name="sftp_missing_permission_error">Chybí oprávnění: přístup k souborovému systému</string>
   <string name="sftp_could_not_determine_ip">Nepodařilo se zjistit místní IP adresu</string>
   <string name="no_players_connected">Přehrávač nenalezen</string>
@@ -278,8 +278,8 @@
     <item>Vlevo dole</item>
     <item>Vpravo dole</item>
   </string-array>
-  <string name="pairing_title">Zařízení KDE Connect</string>
-  <string name="pairing_description">Zde by se měla zobrazit další zařízení, na kterých běží KDE Connect ve stejné síti.</string>
+  <string name="pairing_title">Zařízení Override Connect</string>
+  <string name="pairing_description">Zde by se měla zobrazit další zařízení, na kterých běží Override Connect ve stejné síti.</string>
   <string name="device_rename_title">Přejmenovat zařízení</string>
   <string name="device_rename_confirm">Přejmenovat</string>
   <string name="refresh">Obnovit</string>
@@ -321,7 +321,7 @@
   <string name="presenter_zoom_out">Oddálit</string>
   <string name="add_command">Přidat příkaz</string>
   <string name="addcommand_explanation">Nejsou registrovány žádné příkazy</string>
-  <string name="addcommand_explanation2">Nové příkazy můžete přidat v nastavení systému KDE Connect</string>
+  <string name="addcommand_explanation2">Nové příkazy můžete přidat v nastavení systému Override Connect</string>
   <string name="add_command_description">V pracovním prostředí můžete přidat příkazy</string>
   <string name="pref_plugin_mprisreceiver">Ovládání přehrávače médií</string>
   <string name="pref_plugin_mprisreceiver_desc">Ovládejte přehrávače médií na vašem telefonu z jiného zařízení</string>
@@ -355,7 +355,7 @@
   <string name="all">Vše</string>
   <string name="devices">Zařízení</string>
   <string name="settings_rename">Název zařízení</string>
-  <string name="settings_export_logs">Exportovat záznamy KDE Connect</string>
+  <string name="settings_export_logs">Exportovat záznamy Override Connect</string>
   <string name="settings_export_logs_text">Vygenerovat soubor s informacemi o spuštění, které mohou pomoci ladit problémy.</string>
   <string name="settings_more_settings_title">Více nastavení</string>
   <string name="settings_more_settings_text">Nastavení \"pro každé zařízení\" lze najít v \'Nastavení modulu\' v zařízení.</string>
@@ -370,7 +370,7 @@
   <string name="notification_channel_receivenotification">Oznámení z ostatních zařízení</string>
   <string name="findmyphone_preference_title_flashlight">Broblesknout svítilnu</string>
   <string name="no_app_for_opening">Pro otevření tohoto souboru nebyla nalezena vhodná aplikace</string>
-  <string name="remote_keyboard_service">Vzdálená klávesnice pro KDE Connect</string>
+  <string name="remote_keyboard_service">Vzdálená klávesnice pro Override Connect</string>
   <string name="presenter_pointer">Ukazatel</string>
   <string name="trusted_networks">Důvěryhodné sítě</string>
   <string name="trusted_networks_desc">Omezit automatické hledání na známé sítě</string>
@@ -378,8 +378,8 @@
   <string name="empty_trusted_networks_list_text">Nepřidali jste žádné důvěryhodné sítě</string>
   <string name="allow_all_networks_text">Povolit všechny</string>
   <string name="location_permission_needed_title">Získán přístup</string>
-  <string name="bluetooth_permission_needed_desc">KDE Connect vyžaduje oprávnění na připojení nedalekých zařízení, aby bylo možné párovat zařízení pomocí Bluetooth, které je dostupné v KDE Connect.</string>
-  <string name="location_permission_needed_desc">KDE Connect vyžaduje oprávnění o poloze na pozadí aby poznal WiFi, ke které jste připojeni i když je aplikace samotná na pozadí. To je kvůli tomu, že názvy sítí WiFi okolo vás by mohly být použity pro nalezení vaší polohy i když to není to, co KDE Connect dělá.</string>
+  <string name="bluetooth_permission_needed_desc">Override Connect vyžaduje oprávnění na připojení nedalekých zařízení, aby bylo možné párovat zařízení pomocí Bluetooth, které je dostupné v Override Connect.</string>
+  <string name="location_permission_needed_desc">Override Connect vyžaduje oprávnění o poloze na pozadí aby poznal WiFi, ke které jste připojeni i když je aplikace samotná na pozadí. To je kvůli tomu, že názvy sítí WiFi okolo vás by mohly být použity pro nalezení vaší polohy i když to není to, co Override Connect dělá.</string>
   <string name="mpris_open_url">Pokračovat v přehrávání zde</string>
   <string name="cant_open_url">Nelze otevřít URL pro pokračování v přehrávání</string>
   <string name="bigscreen_home">Domů</string>
@@ -426,9 +426,6 @@
   <string name="authors">Autoři</string>
   <string name="easter_egg">Skrytý vtípek</string>
   <string name="version">Verze %s</string>
-  <string name="about_kde">O prostředí KDE</string>
-  <string name="kde_be_free">KDE - Buďte svobodní!</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Pro psaní ťukněte sem</string>
   <string name="clear_compose">Vymazat</string>
   <string name="send_compose">Odeslat</string>
@@ -436,10 +433,6 @@
   <string name="open_compose_send">Napsat text</string>
   <string name="double_tap_to_drag">Přetáhnout dvojitým ťuknutím</string>
   <string name="hold_to_drag">Přetáhnout podržením</string>
-  <string name="about_kde_about">&lt;h1&gt;O KDE&lt;/h1&gt; &lt;p&gt;KDE je celosvětová komunita softwarových inženýrů, výtvarníků, překladatelů a jiných přispěvatelů, kteří se odevzdali vývoji &lt;a href=https://www.gnu.org/philosophy/free-sw.html&gt;Svobodného Softwaru&lt;/a&gt;. KDE vytvořilo pracovní prostředí Plasma, stovky aplikací a spousty knihoven, jenž je podporují. &lt;/p&gt; &lt;p&gt;KDE je společné úsilí, kde žádná společnost neřídí jeho směr nebo produkty. Namísto toho spolupracujeme na společném cíli jímž je vytvoření nejlepšího Free Softwaru. Každý je vítán aby &lt;a href=https://community.kde.org/Get_Involved&gt;se zapojil a přispíval&lt;/a&gt; do KDE, včetně vás. Více informací o komunitě KDE a softwaru, na kterém pracujeme najdete na &lt;/a&gt;$3&lt;a href=https://www.kde.org/&gt;https://www.kde.org/&lt;/a&gt;.</string>
-  <string name="about_kde_report_bugs_or_wishes">&lt;h1&gt;Hlaste chyby a návrhy&lt;/h1&gt; &lt;p&gt;Software je možno neustále vylepšovat a tým KDE je k tomu připraven. Avšak vy, uživatel, nám musíte sdělit, když něco nefunguje tak, jak by se očekávalo nebo by mělo být uděláno lépe.&lt;/p&gt; &lt;p&gt;KDE má systém sledování chyb. Chcete-li tedy nahlásit chybu, navštivte &lt;a href=https://bugs.kde.org/&gt;https://bugs.kde.org/&lt;/a&gt; nebo použijte dialog \"Nahlásit chybu...\".&lt;/p&gt; Máte-li náměty na vylepšení, budeme rádi, pošlete-li nám svoje přání. Ujistěte se však, že jste označili chybové hlášení jako \"Přání\".</string>
-  <string name="about_kde_join_kde">&lt;h1&gt;Přidejte se ke KDE&lt;/h1&gt; &lt;p&gt;K tomu, abyste se stali členem týmu KDE, není zapotřebí být vývojářem softwaru. Můžete se připojit k překladatelským týmům, které překládají programy. Můžete vytvářet grafiku, motivy, zvuky a lepší dokumentaci. Vy se rozhodněte!&lt;/p&gt; &lt;p&gt;Navštivte &lt;a href=https://community.kde.org/Get_Involved&gt;https://community.kde.org/Get_Involved&lt;/a&gt; kde naleznete informace o některých projektech, kterých se můžete zúčastnit.&lt;/p&gt; Potřebujete-li více informací nebo dokumentace, pak návštěva na &lt;a href=https://techbase.kde.org/&gt;https://techbase.kde.org/&lt;/a&gt; vám poskytne, co potřebujete.&lt;/p&gt;České stránky o KDE se nacházejí na adrese &lt;a href=\"http://czechia.kde.org/\"&gt;http://czechia.kde.org/&lt;/a&gt; . Přidejte se k nám!</string>
-  <string name="about_kde_support_kde">&lt;h1&gt;Podpořte KDE&lt;/h1&gt; &lt;p&gt;KDE je a vždy bude dostupné zdarma, ale jeho tvorba zdarma není.&lt;/p&gt; &lt;p&gt;Proto jsme vytvořili Asociaci KDE, neziskovou organizaci založenou v Tuebingenu, Německo. Asociace KDE reprezentuje komunitu KDE v právních a finančních záležitostech. Podívejte se na &lt;a href=https://ev.kde.org/&gt;https://ev.kde.org/&lt;/a&gt; informace o KDE e.V.&lt;/p&gt; &lt;p&gt;KDE staví na různých způsobech pomoci, včetně finanční. Peníze používáme na proplacení výdajů našich členů a dalších př přispívání. Další finance jsou použity na právnickou podporu, a organizaci konferencí a setkání.&lt;/p&gt; &lt;p&gt;Chtěli bychom vás poprosit o podporu v naší snaze pomocí finančního daru některým ze způsobů popsaných na &lt;a href=https://www.kde.org/community/donations/&gt;https://www.kde.org/community/donations/&lt;/a&gt;.&lt;/p&gt; Předem děkujeme za váš příspěvek a podporu.</string>
   <string name="maintainer_and_developer">Správce a vývojář</string>
   <string name="developer">Vývojář</string>
   <string name="apple_support">Podpora macOS. Práce na podpoře iOS</string>
@@ -451,7 +444,7 @@
   <string name="holger_kaelberer_task">Vzdálené modul klávesnice a opravy chyb</string>
   <string name="saikrishna_arcot_task">Podpora použití klávesnice na vzdáleném vstupním modulu, opravy chyb a obecná zlepšení</string>
   <string name="shellwen_chen_task">Vylepšení zabezpečení SFTP, zlepšení udržovatelnosti projektu, opravy chyb a obecná vylepšení</string>
-  <string name="everyone_else">Každý kdo přispěl do KDE Connect během let</string>
+  <string name="everyone_else">Každý kdo přispěl do Override Connect během let</string>
   <string name="send_clipboard">Poslat schránku</string>
   <string name="tap_to_execute">Pro spuštění ťukněte sem</string>
   <string name="plugin_stats">Statistiky modulů</string>

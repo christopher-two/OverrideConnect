@@ -244,7 +244,7 @@ private fun MainDrawerContent(
             Spacer(modifier = Modifier.width(12.dp))
             Column {
                 Text(
-                    text = stringResource(R.string.kde_connect),
+                    text = stringResource(R.string.app_name),
                     style = MaterialTheme.typography.titleLarge,
                 )
                 Text(

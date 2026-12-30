@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="kde_connect">KDE Connect</string>
+  <string name="app_name">Override Connect</string>
   <string name="manifest_label_share">მოწყობილობაზე გაგზავნა</string>
   <string name="foreground_notification_no_devices">არც ერთ მოწყობილობასთან მიერთებული არ ბრძანდებით</string>
   <string name="foreground_notification_devices">მიერთებულია %s-თან</string>
@@ -178,7 +178,7 @@
     <item>ქვედა მარცხენა</item>
     <item>ქვედა მარჯვენა</item>
   </string-array>
-  <string name="pairing_title">KDE Connect -ის მოწყობილობები</string>
+  <string name="pairing_title">Override Connect -ის მოწყობილობები</string>
   <string name="device_rename_title">მოწყობილობის სახელის გადარქმევა</string>
   <string name="device_rename_confirm">გადარქმევა</string>
   <string name="refresh">განახლება</string>
@@ -230,7 +230,7 @@
   <string name="all">ყველა</string>
   <string name="devices">მოწყობილობები</string>
   <string name="settings_rename">მოწყობილობის სახელი</string>
-  <string name="settings_export_logs">KDE Connect-ის ჟურნალის გატანა</string>
+  <string name="settings_export_logs">Override Connect-ის ჟურნალის გატანა</string>
   <string name="settings_more_settings_title">მეტი პარამეტრი</string>
   <string name="extra_options">დამატებითი პარამეტრები</string>
   <string name="privacy_options">კონფიდენციალობის პარამეტრები</string>
@@ -286,9 +286,6 @@
   <string name="authors">ავტორები</string>
   <string name="easter_egg">სააღდგომო კვერცხი</string>
   <string name="version">ვერისა %s</string>
-  <string name="about_kde">KDE-ს შესახებ</string>
-  <string name="kde_be_free">KDE - იყავი თავისუფალი!</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">ასაკრეფად აქ დაატყაპუნეთ</string>
   <string name="clear_compose">გაწმენდა</string>
   <string name="send_compose">გაგზავნა</string>

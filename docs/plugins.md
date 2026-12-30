@@ -1,6 +1,6 @@
 # Arquitectura de plugins
 
-Documentación técnica del sistema de plugins de KDE Connect Android tras la migración de la UI a Jetpack Compose. Se basa en el código actual de `src/main/java/org/kde/kdeconnect` (todos los plugins están escritos en Kotlin).
+Documentación técnica del sistema de plugins de Override Connect Android tras la migración de la UI a Jetpack Compose. Se basa en el código actual de `src/main/java/org/kde/kdeconnect` (todos los plugins están escritos en Kotlin).
 
 Puntos clave del modelo actual:
 

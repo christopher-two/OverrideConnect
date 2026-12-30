@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="kde_connect">KDE Connect</string>
+  <string name="app_name">Override Connect</string>
   <string name="manifest_label_share">Küldés eszközre</string>
   <string name="foreground_notification_no_devices">Nincs csatlakozva egy eszközhöz sem</string>
   <string name="foreground_notification_devices">Csatlakozva ehhez: %s</string>
@@ -41,7 +41,7 @@
   <string name="send_ping">Ping küldése</string>
   <string name="open_mpris_controls">Multimédiavezérlés</string>
   <string name="remotekeyboard_editing_only_title">Távoli billentyűk kezelése csak szerkesztéskor</string>
-  <string name="remotekeyboard_not_connected">Nincs aktív távoli billentyűzetkapcsolat, létesítsen egyet a kdeconnectben</string>
+  <string name="remotekeyboard_not_connected">Nincs aktív távoli billentyűzetkapcsolat, létesítsen egyet a Override Connectben</string>
   <string name="remotekeyboard_connected">Távoli billentyűzetkapcsolat aktív</string>
   <string name="remotekeyboard_multiple_connections">Több, mint egy távoli billentyűzetkapcsolat van, válassza ki a beállítandó eszközt</string>
   <string name="open_mousepad">Távirányítás</string>
@@ -166,7 +166,7 @@
     <item>2 perc</item>
   </string-array>
   <string name="mpris_notification_settings_title">Médiavezérlő értesítéseinek megjelenítése</string>
-  <string name="mpris_notification_settings_summary">Lehetővé teszi a médialejátszók vezérlését a KDE Connect megnyitása nélkül</string>
+  <string name="mpris_notification_settings_summary">Lehetővé teszi a médialejátszók vezérlését a Override Connect megnyitása nélkül</string>
   <string name="protocol_version_newer">Ez az eszköz egy újabb protokollverziót használ</string>
   <string name="plugin_settings_with_name">%s beállításai</string>
   <string name="invalid_device_name">Érvénytelen eszköznév</string>
@@ -207,8 +207,8 @@
     <item>Bottom left</item>
     <item>Bottom right</item>
   </string-array>
-  <string name="pairing_title">KDE Connect eszközök</string>
-  <string name="pairing_description">Itt kell megjelennie az Ön hálózatában lévő többi, KDE Connectet futtató eszköznek.</string>
+  <string name="pairing_title">Override Connect eszközök</string>
+  <string name="pairing_description">Itt kell megjelennie az Ön hálózatában lévő többi, Override Connectet futtató eszköznek.</string>
   <string name="device_rename_title">Eszköz átnevezése</string>
   <string name="device_rename_confirm">Átnevezés</string>
   <string name="refresh">Frissítés</string>
@@ -239,7 +239,7 @@
   <string name="presenter_exit">Kilépés bemutató módból</string>
   <string name="add_command">Parancs hozzáadása</string>
   <string name="addcommand_explanation">Nincsenek regisztrálva parancsok</string>
-  <string name="addcommand_explanation2">A KDE Connect rendszerbeállításokban adhat hozzá új parancsokat</string>
+  <string name="addcommand_explanation2">A Override Connect rendszerbeállításokban adhat hozzá új parancsokat</string>
   <string name="add_command_description">A számítógépén adhat hozzá új parancsokat</string>
   <string name="pref_plugin_mprisreceiver">Médialejátszó vezérlés</string>
   <string name="pref_plugin_mprisreceiver_desc">A telefon médialejátszóinak vezérlése egy másik eszközről</string>
@@ -274,7 +274,7 @@
   <string name="block_images">Képek blokkolása az értesítésekben</string>
   <string name="notification_channel_receivenotification">Értesítések más eszközökről</string>
   <string name="no_app_for_opening">Nem található alkalmazás a fájl megnyitásához</string>
-  <string name="remote_keyboard_service">KDE Connect távoli billentyűzet</string>
+  <string name="remote_keyboard_service">Override Connect távoli billentyűzet</string>
   <string name="presenter_pointer">Mutató</string>
   <string name="trusted_networks">Megbízható hálózatok</string>
   <string name="trusted_networks_desc">Automatikus felfedezés korlátozása az ismert hálózatokra</string>
@@ -325,16 +325,10 @@
   <string name="authors">Szerzők</string>
   <string name="easter_egg">Easter Egg</string>
   <string name="version">Verzió: %s</string>
-  <string name="about_kde">A KDE névjegye</string>
-  <string name="kde_be_free">KDE - Légy szabad!</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Koppintson a gépeléshez</string>
   <string name="clear_compose">Törlés</string>
   <string name="send_compose">Küldés</string>
   <string name="open_compose_send">Szöveg írása</string>
-  <string name="about_kde_about">&lt;h1&gt;Névjegy&lt;/h1&gt; &lt;p&gt;A KDE fejlesztését és karbantartását egy nemzetközi közösség végzi, melynek tagjai mélyen elkötelezettek &lt;a href=https://www.gnu.org/philosophy/free-sw.html&gt;szabad szoftverek&lt;/a&gt; iránt. A KDE készíti a Plasma asztali környezetet, alkalmazások százait és az azokat támogató programkönyvtárakat.&lt;/p&gt; &lt;p&gt;Nem egyetlen csoport, vállalat vagy szervezet határozza meg a KDE fejlődési irányát, akár Ön is &lt;a href=https://community.kde.org/Get_Involved &gt;bekapcsolódhat a fejlesztésbe&lt;/a&gt;!&lt;/p&gt; Ha többet szeretne megtudni a KDE közösségről és az általunk készített szoftverekről, látogassa meg a &lt;a href=https://www.kde.org/&gt;https://www.kde.org/&lt;/a&gt; honlapot.</string>
-  <string name="about_kde_report_bugs_or_wishes">"&lt;h1&gt;Hibabejelentés és kérések&lt;/h1&gt; &lt;p&gt;Fejlesztőink folyamatosan próbálják tökéletesíteni a KDE-t, könnyebbé tenni annak kezelését. Ebben a folyamatban hatalmas segítséget jelent, ha Ön, a felhasználó is jelzi, ha valami nem úgy működik, ahogy szeretné.&lt;/p&gt; &lt;p&gt;A KDE rendelkezik egy internetes hibabejelentő rendszerrel. Hiba vagy továbbfejlesztési kívánság bejelentéséhez kérjük látogasson el a &lt;a href=https://bugs.kde.org/&gt;https://bugs.kde.org/&lt;/a&gt;  címre, vagy használja a „Hibabejelentés” menüpontot a névjegy képernyőn.&lt;/p&gt; A hibabejelentő rendszerben nem csak hibákat, hanem továbbfejlesztési ötleteket és javaslatokat is rögzíteni lehet (ebben az esetben kérjük, hogy a bejelentés típusát „Wishlist”-nek - kívánságnak - állítsa be)."</string>
-  <string name="about_kde_support_kde">&lt;h1&gt;A KDE támogatása&lt;/h1&gt; &lt;p&gt;A KDE ingyenesen használható, elkészítése azonban nincs ingyen.&lt;/p&gt; &lt;p&gt;Ezért a KDE projekt vezetői létrehoztak egy KDE e.V. nevű nonprofit szervezetet Németországban. A KDE e.V. képviseli a KDE projektet jogi és pénzügyi kérdésekben. Részletes információ itt található: &lt;a href=https://ev.kde.org/&gt;https://ev.kde.org/&lt;/a&gt;&lt;/p&gt; &lt;p&gt;A KDE projektnek szüksége van pénzügyi támogatásra a megfelelő működéshez. A pénz elsősorban új tagok toborzásához és a forráskód kezeléséhez szükséges eszközökhöz kell. A további támogatásokat jogi támogatásra, konferenciák és találkozók szervezésére használjuk fel. Ha módjában áll, kérjük járuljon hozzá a projekt finanszírozásához az alább felsorolt módok egyikével: &lt;a href=https://www.kde.org/community/donations/&gt;https://www.kde.org/community/donations/&lt;/a&gt;.&lt;/p&gt; Előre is köszönjük a támogatását!</string>
   <string name="maintainer_and_developer">Karbantartó és fejlesztő</string>
   <string name="developer">Fejlesztő</string>
   <string name="apple_support">macOS támogatás, munka az iOS támogatáson</string>
@@ -345,7 +339,7 @@
   <string name="maxim_leshchenko_task">Fejlesztések a felhasználói felületen, és a névjegy oldal</string>
   <string name="holger_kaelberer_task">Távoli billentyűzet bővítmény és hibajavítások</string>
   <string name="saikrishna_arcot_task">Támogatás a billentyűzet használatához a távoli bement bővítményben, hibajavítások és általános fejlesztések</string>
-  <string name="everyone_else">Mindenki más, aki hozzájárult a KDE Connect fejlesztéséhez az évek alatt</string>
+  <string name="everyone_else">Mindenki más, aki hozzájárult a Override Connect fejlesztéséhez az évek alatt</string>
   <string name="send_clipboard">Vágólap küldése</string>
   <string name="tap_to_execute">Koppintson a végrehajtáshoz</string>
 </resources>

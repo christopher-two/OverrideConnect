@@ -161,7 +161,7 @@ class BluetoothLinkProvider(private val context: Context) : BaseLinkProvider() {
 
         override fun run() {
             val socket = try {
-                bluetoothAdapter!!.listenUsingRfcommWithServiceRecord("KDE Connect", SERVICE_UUID)
+                bluetoothAdapter!!.listenUsingRfcommWithServiceRecord("Override Connect", SERVICE_UUID)
             } catch (e: IOException) {
                 Log.e("KDEConnect", "Exception", e)
                 return
@@ -326,7 +326,7 @@ class BluetoothLinkProvider(private val context: Context) : BaseLinkProvider() {
                     continue
                 }
                 if (!canRunKdeConnect(device)) {
-                    Log.i("ClientRunnable", "Skipping device that can't run KDE Connect: $device")
+                    Log.i("ClientRunnable", "Skipping device that can't run Override Connect: $device")
                     continue
                 }
                 Log.i("ClientRunnable", "Calling fetchUuidsWithSdp for device: $device")
@@ -416,7 +416,7 @@ class BluetoothLinkProvider(private val context: Context) : BaseLinkProvider() {
                 Log.i("BTLinkProvider/Client", "Connecting to ServiceRecord Socket")
                 socket.connect()
             } catch (e: IOException) {
-                Log.e("BTLinkProvider/Client", "Could not connect to KDE Connect service on ${device?.address}", e)
+                Log.e("BTLinkProvider/Client", "Could not connect to Override Connect service on ${device?.address}", e)
                 socket?.closeSafe()
                 return
             } catch (e: SecurityException) {

@@ -53,7 +53,7 @@ class FindMyPhoneActivity : ComposeActivity() {
             Scaffold(
                 topBar = {
                     KdeTopAppBar(
-                        title = stringResource(R.string.kde_connect),
+                        title = stringResource(R.string.app_name),
                         navIcon = Icons.AutoMirrored.Filled.ArrowBack,
                         navIconDescription = stringResource(R.string.navigate_up),
                         navIconOnClick = { finish() },
