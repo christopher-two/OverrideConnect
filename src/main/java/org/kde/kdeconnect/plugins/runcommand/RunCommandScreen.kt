@@ -64,6 +64,7 @@ import org.kde.kdeconnect.ui.compose.KdeTopAppBar
 import org.kde.kdeconnect.ui.compose.components.DeviceDisconnectedOverlay
 import org.kde.kdeconnect_tp.R
 import kotlin.time.Duration.Companion.seconds
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 @Composable
 fun RunCommandScreen(
@@ -116,7 +117,7 @@ fun RunCommandScreen(
                         showDialog = true
                     }) {
                         Icon(
-                            painterResource(R.drawable.ic_action_image_edit_24dp),
+                            AppIcons.Edit,
                             stringResource(R.string.add_command)
                         )
                     }
@@ -308,7 +309,7 @@ private fun OutputCard(
                         IconButton(onClick = { plugin.sendStop() }) {
                             CircularProgressIndicator()
                             Icon(
-                                painterResource(R.drawable.ic_stop),
+                                AppIcons.Stop,
                                 stringResource(R.string.runcommand_stop)
                             )
                         }

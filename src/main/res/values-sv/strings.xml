@@ -122,7 +122,6 @@
   <string name="category_remembered_devices">Ihågkomna apparater</string>
   <string name="device_menu_plugins">Inställningar av insticksprogram</string>
   <string name="device_menu_unpair">Ta bort parkoppling</string>
-  <string name="pair_new_device">Para ihop ny apparat</string>
   <string name="cancel_pairing">Avbryt parkoppling</string>
   <string name="unknown_device">Okänd apparat</string>
   <string name="unknown_sender">Okänd avsändare</string>
@@ -276,7 +275,6 @@
   <string name="findmyphone_title_tv">Hitta min tv</string>
   <string name="findmyphone_description">Ringer till apparaten så att du kan hitta den</string>
   <string name="findmyphone_found">Hittade den</string>
-  <string name="open">Öppna</string>
   <string name="close">Stäng</string>
   <string name="plugins_need_permission">Vissa insticksprogram kräver rättigheter för att fungera (rör för mer information):</string>
   <string name="permission_explanation">Insticksprogrammet behöver rättigheter för att fungera</string>

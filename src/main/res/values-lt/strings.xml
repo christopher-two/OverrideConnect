@@ -95,7 +95,6 @@
   <string name="category_remembered_devices">Įsiminti įrenginiai</string>
   <string name="device_menu_plugins">Papildinio nuostatos</string>
   <string name="device_menu_unpair">Panaikinti suporavimą</string>
-  <string name="pair_new_device">Suporuoti naują įrenginį</string>
   <string name="unknown_device">Nežinomas įrenginys</string>
   <string name="error_not_reachable">Įrenginys nepasiekiamas</string>
   <string name="error_timed_out">Pasibaigė skirtas laikas</string>
@@ -240,7 +239,6 @@
   <string name="findmyphone_title_tv">Rasti televizorių</string>
   <string name="findmyphone_description">Skambina į šį įrenginį, kad galėtumėte jį rasti</string>
   <string name="findmyphone_found">Radau</string>
-  <string name="open">Atverti</string>
   <string name="close">Užverti</string>
   <string name="plugins_need_permission">Kai kurie papildiniai tam, kad veiktų, reikalauja leidimų (bakstelėkite išsamesnei informacijai):</string>
   <string name="permission_explanation">Šis papildinys tam, kad veiktų, reikalauja leidimų</string>

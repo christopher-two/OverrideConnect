@@ -99,7 +99,6 @@
   <string name="category_remembered_devices">Yadda saxlanılan cihazlar</string>
   <string name="device_menu_plugins">Plaqin ayarları</string>
   <string name="device_menu_unpair">Ayırmaq</string>
-  <string name="pair_new_device">Yeni cihaz qoşmaq</string>
   <string name="cancel_pairing">Qoşulmanı ləğv edin</string>
   <string name="unknown_device">Naməlum Cihaz</string>
   <string name="error_not_reachable">Cihaz əlçatmazdır</string>
@@ -231,7 +230,6 @@
   <string name="findmyphone_title_tv">TV-ni tapmaq</string>
   <string name="findmyphone_description">Cihaz zəng çalır, beləliklə onu tapırsınız</string>
   <string name="findmyphone_found">Onu tapmaq</string>
-  <string name="open">Açmaq</string>
   <string name="close">Bağlamaq</string>
   <string name="plugins_need_permission">Bəzi qoşmaların işləməsi üçün icazələr lazımdır (daha çox məlumat üçün toxunun):</string>
   <string name="permission_explanation">Bu qoşmanın işləməsi üçün icazələr lazımdır</string>

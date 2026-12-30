@@ -20,10 +20,6 @@ import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -31,7 +27,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -49,8 +44,9 @@ import org.kde.kdeconnect.helpers.TrustedNetworkHelper
 import org.kde.kdeconnect.ui.CustomDevicesActivity
 import org.kde.kdeconnect.ui.TrustedNetworksActivity
 import org.kde.kdeconnect.ui.compose.KdeTopAppBar
-import org.kde.kdeconnect.ui.compose.KdeOverflowMenu
-import org.kde.kdeconnect.ui.compose.KdeDropdownMenuItem
+import org.kde.kdeconnect.ui.compose.components.KdeFabMenu
+import org.kde.kdeconnect.ui.compose.components.KdeFabMenuItem
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 import org.kde.kdeconnect_tp.R
 
 private const val PAIRING_PREFS_NAME = "permission_prefs"
@@ -98,7 +94,6 @@ private fun updateConnectivityState(context: Context, viewModel: PairingViewMode
 @Composable
 fun PairingRoute(
     onDeviceClick: (Device) -> Unit,
-    onOpenDrawer: () -> Unit,
     permissionsVersion: Int = 0,
     viewModel: PairingViewModel = viewModel(),
 ) {
@@ -216,39 +211,34 @@ fun PairingRoute(
         appSettingsLauncher.launch(intent)
     }
 
+    val fabMenuItems = listOf(
+        KdeFabMenuItem(
+            label = stringResource(R.string.refresh),
+            icon = AppIcons.Refresh,
+            onClick = { viewModel.onRefresh() },
+        ),
+        KdeFabMenuItem(
+            label = stringResource(R.string.custom_device_list),
+            icon = AppIcons.AddCircleOutline,
+            onClick = {
+                context.startActivity(Intent(context, CustomDevicesActivity::class.java))
+            },
+        ),
+        KdeFabMenuItem(
+            label = stringResource(R.string.trusted_networks),
+            icon = AppIcons.Wifi,
+            onClick = {
+                trustedNetworksLauncher.launch(
+                    Intent(context, TrustedNetworksActivity::class.java)
+                )
+            },
+        ),
+    )
+
     Scaffold(
         topBar = {
             KdeTopAppBar(
                 title = stringResource(R.string.pairing_title),
-                navIcon = Icons.Default.Menu,
-                navIconDescription = stringResource(R.string.open),
-                navIconOnClick = onOpenDrawer,
-                actions = {
-                    IconButton(onClick = { viewModel.onRefresh() }) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_action_refresh_24dp),
-                            contentDescription = stringResource(R.string.refresh)
-                        )
-                    }
-                    KdeOverflowMenu { dismiss ->
-                        KdeDropdownMenuItem(
-                            text = stringResource(R.string.custom_device_list),
-                            onClick = {
-                                dismiss()
-                                context.startActivity(Intent(context, CustomDevicesActivity::class.java))
-                            }
-                        )
-                        KdeDropdownMenuItem(
-                            text = stringResource(R.string.trusted_networks),
-                            onClick = {
-                                dismiss()
-                                trustedNetworksLauncher.launch(
-                                    Intent(context, TrustedNetworksActivity::class.java)
-                                )
-                            }
-                        )
-                    }
-                }
             )
         }
     ) { padding ->
@@ -305,6 +295,7 @@ fun PairingRoute(
                 },
                 onRefresh = { viewModel.onRefresh() }
             )
+            KdeFabMenu(items = fabMenuItems)
         }
     }
 }

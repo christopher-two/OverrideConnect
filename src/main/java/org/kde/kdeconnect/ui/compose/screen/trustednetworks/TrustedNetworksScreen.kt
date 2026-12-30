@@ -18,8 +18,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
@@ -43,6 +41,7 @@ import org.kde.kdeconnect.helpers.TrustedNetworkHelper
 import org.kde.kdeconnect.ui.compose.KdeTopAppBar
 import org.kde.kdeconnect.ui.compose.preferences.SwitchPreferenceRow
 import org.kde.kdeconnect_tp.R
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 @Composable
 fun TrustedNetworksScreen(onNavigateUp: () -> Unit) {
@@ -73,7 +72,7 @@ fun TrustedNetworksScreen(onNavigateUp: () -> Unit) {
         topBar = {
             KdeTopAppBar(
                 title = stringResource(R.string.trusted_networks),
-                navIcon = Icons.AutoMirrored.Filled.ArrowBack,
+                navIcon = AppIcons.ArrowBack,
                 navIconDescription = stringResource(R.string.navigate_up),
                 navIconOnClick = onNavigateUp,
             )

@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Build
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
@@ -25,6 +23,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 @Composable
 fun KdeTextButton(
@@ -90,6 +89,6 @@ fun IconButtonPreview() {
         ButtonDefaults.buttonColors(Color.Gray, Color.DarkGray),
         "Button Text",
         null,
-        Icons.Default.Build,
+        AppIcons.Build,
     )
 }

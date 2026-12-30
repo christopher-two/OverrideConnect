@@ -25,6 +25,7 @@ import org.kde.kdeconnect.ui.compose.KdeTheme
 import org.kde.kdeconnect.ui.compose.screen.licenses.LicensesEvent
 import org.kde.kdeconnect.ui.compose.screen.licenses.LicensesScreen
 import org.kde.kdeconnect_tp.R
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 class LicensesActivity : ComposeActivity() {
 
@@ -78,7 +79,7 @@ private fun LicensesTopBar(
         navigationIcon = {
             IconButton(onClick = onNavigateBack) {
                 Icon(
-                    painter = painterResource(id = R.drawable.ic_arrow_back_black_24dp),
+                    imageVector = AppIcons.ArrowBack,
                     contentDescription = "Back"
                 )
             }
@@ -86,13 +87,13 @@ private fun LicensesTopBar(
         actions = {
             IconButton(onClick = onScrollToTop) {
                 Icon(
-                    painter = painterResource(id = R.drawable.ic_arrow_upward_black_24dp),
+                    imageVector = AppIcons.ArrowUpward,
                     contentDescription = "Scroll to top"
                 )
             }
             IconButton(onClick = onScrollToBottom) {
                 Icon(
-                    painter = painterResource(id = R.drawable.ic_arrow_downward_black_24dp),
+                    imageVector = AppIcons.ArrowDownward,
                     contentDescription = "Scroll to bottom"
                 )
             }

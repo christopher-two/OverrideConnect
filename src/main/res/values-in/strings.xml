@@ -97,7 +97,6 @@
   <string name="category_remembered_devices">Perangkat teringat</string>
   <string name="device_menu_plugins">Pengesetan plugin</string>
   <string name="device_menu_unpair">Leraikan</string>
-  <string name="pair_new_device">Sandingkan peranti baru</string>
   <string name="unknown_device">Perangkat tidak diketahui</string>
   <string name="error_not_reachable">Peranti tidak dapat dicapai</string>
   <string name="error_timed_out">Waktu habis</string>
@@ -220,7 +219,6 @@
   <string name="findmyphone_title_tv">Temukan TV saya</string>
   <string name="findmyphone_description">Deringkan peranti ini sehingga Anda dapat menemukannya</string>
   <string name="findmyphone_found">Ketemu</string>
-  <string name="open">Buka</string>
   <string name="close">Tutup</string>
   <string name="plugins_need_permission">Beberapa plugin perlu perizinan untuk kerja (ketuk untuk info selebihnya):</string>
   <string name="permission_explanation">Plugin ini perlu perizinan untuk kerja</string>

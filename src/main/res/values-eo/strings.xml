@@ -101,7 +101,6 @@
   <string name="category_remembered_devices">Memoritaj aparatoj</string>
   <string name="device_menu_plugins">Kromagordoj</string>
   <string name="device_menu_unpair">Malparigi</string>
-  <string name="pair_new_device">Parigi novan aparaton</string>
   <string name="cancel_pairing">Nuligi parigon</string>
   <string name="unknown_device">Nekonata aparato</string>
   <string name="error_not_reachable">Aparato ne atingebla</string>
@@ -241,7 +240,6 @@
   <string name="findmyphone_title_tv">Trovi mian televidilon</string>
   <string name="findmyphone_description">Sonorigas ĉi tiun aparaton por ke vi povu trovi ĝin</string>
   <string name="findmyphone_found">Trovis ĝin</string>
-  <string name="open">Malfermi</string>
   <string name="close">Fermi</string>
   <string name="plugins_need_permission">Iuj Kromaĵoj bezonas permesojn por funkcii (frapu por pliaj informoj):</string>
   <string name="permission_explanation">Ĉi tiu kromaĵo bezonas permesojn por funkcii</string>

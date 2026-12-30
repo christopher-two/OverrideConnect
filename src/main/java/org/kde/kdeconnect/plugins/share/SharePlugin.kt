@@ -33,6 +33,7 @@ import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
 import org.kde.kdeconnect.ui.MainActivity
 import org.kde.kdeconnect_tp.R
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 /**
  * A Plugin for sharing and receiving files and uris.
@@ -138,7 +139,7 @@ class SharePlugin : Plugin() {
         return listOf(
             PluginUiButton(
                 context.getString(R.string.send_files),
-                R.drawable.share_plugin_action_24dp
+                AppIcons.Share
             ) { parentActivity: Activity ->
                 val intent = Intent(parentActivity, SendFileActivity::class.java).apply {
                     putExtra(SendFileActivity.EXTRA_DEVICE_ID, device.deviceId)

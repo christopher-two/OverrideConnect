@@ -14,6 +14,7 @@ import org.kde.kdeconnect.helpers.DeviceHelper
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.PluginFactory
 import org.kde.kdeconnect_tp.R
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 @PluginFactory.LoadablePlugin
 class DigitizerPlugin : Plugin() {
@@ -29,7 +30,7 @@ class DigitizerPlugin : Plugin() {
     override fun getUiButtons(): List<PluginUiButton> = listOf(
         PluginUiButton(
             context.getString(R.string.use_digitizer),
-            R.drawable.ic_draw_24dp
+            AppIcons.Draw
         ) { parentActivity ->
             val intent = Intent(parentActivity, DigitizerActivity::class.java).apply {
                 putExtra(DigitizerActivity.EXTRA_DEVICE_ID, device.deviceId)

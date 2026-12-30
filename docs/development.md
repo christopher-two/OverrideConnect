@@ -72,7 +72,8 @@ Las versiones se declaran en `gradle/libs.versions.toml` y se consumen con `libs
 | Dependencia | Versión | Uso / notas |
 |---|---|---|
 | `androidx.compose.material3:material3` | **1.4.0** | Tema Material3, `Scaffold`, `AlertDialog`, preferencias, etc. |
-| `androidx.compose.material:material-icons-core` | **1.7.8** | Iconos Material core (no se usa `material-icons-extended`) |
+| `com.composables:icons-material-icons-cmp` | **2.2.1** | Iconos Material para Compose Multiplatform (misma librería que Jukskani) |
+| `com.composables:icons-material-icons-filled-cmp` | **2.2.1** | Variante Filled de los iconos Material; se usa a través de `AppIcons` |
 | `androidx.compose.ui:ui-tooling-preview` | **1.12.1** | Soporte de `@Preview` |
 | `androidx.compose.ui:ui-tooling` | **1.12.1** | Solo `debugImplementation` |
 | `androidx.activity:activity-compose` | **1.13.0** | `ComponentActivity`, `setContent`, `enableEdgeToEdge`, `rememberLauncherForActivityResult` |
@@ -409,7 +410,7 @@ No hay más archivos en `src/main/res/layout/` ni `src/main/res/menu/` ni `src/m
 
    `setComposeContent` ya aplica edge-to-edge y `KdeTheme`. Si se usa `setContent` directamente (como en algunas actividades existentes), hay que envolver el contenido en `KdeTheme(this)` y respetar los insets.
 5. Registrar la actividad en `src/main/AndroidManifest.xml` si es una actividad nueva.
-6. Añadir los textos a `src/main/res/values/strings.xml` y los iconos vectoriales en `res/drawable/`.
+6. Añadir los textos a `src/main/res/values/strings.xml` y los iconos a `AppIcons` usando `MaterialIcons.Filled` de la librería `com.composables:icons-material-icons-*`; reservar `res/drawable/` para iconos de plataforma (launcher, notificaciones, widget, shortcuts, accesibilidad) y el logo de marca.
 
 Ejemplo mínimo de pantalla:
 
@@ -461,7 +462,7 @@ Los destinos principales viven en `src/main/java/org/kde/kdeconnect/ui/MainRoute
 
    ```kotlin
    entry<FooDestination> { destination ->
-       FooRoute(fooId = destination.fooId, onOpenDrawer = openDrawer)
+       FooRoute(fooId = destination.fooId)
    }
    ```
 
@@ -469,7 +470,7 @@ Los destinos principales viven en `src/main/java/org/kde/kdeconnect/ui/MainRoute
 
 3. Navegar con los helpers de `MainRoutes.kt` sobre la `NavBackStack` (`backStack.navigateFoo(id)`, `backStack.navigateDevice(deviceId)`, etc.). Los helpers evitan duplicar el destino si ya está arriba y, salvo `navigateOverview()` (que hace `clear()` + `add(OverviewDestination)`), truncan hasta `OverviewDestination` si está en la pila mediante `popToOverviewIfPresent()` antes de añadir el nuevo destino. Para deep links, intents o notificaciones, `MainActivity` resuelve un `MainDestination` con `resolveIntentDestination(...)`, lo guarda en `pendingDestination` si la pila aún no está disponible y lo inserta con `stack.pushSingleTop(destination)` (single-top sin truncar la pila); mantener ese patrón si el destino debe abrirse desde notificación/intent.
 
-4. Si el destino es de nivel raíz (drawer), añadir el `NavigationDrawerItem` correspondiente en `MainDrawerContent`, que recibe `currentDestination: MainDestination?`, y comprobar el tipo (`currentDestination is FooDestination`, o comparar `deviceId` si el destino lleva datos). Si la ruta debe exponer estado por entry, `rememberSaveableStateHolderNavEntryDecorator()` conserva el estado `rememberSaveable` y `rememberViewModelStoreNavEntryDecorator()` scopea los `ViewModel` de `viewModel()` a cada entry.
+4. Si el destino es de nivel raíz, añadir su `NavigationBarItem` en `KdeBottomNavigationBar` (`ui/compose/KdeBottomNavigationBar.kt`), que recibe `currentDestination: MainDestination?`, y comprobar el tipo (`currentDestination is FooDestination`, o comparar `deviceId` si el destino lleva datos). Las acciones contextuales de la pantalla se exponen con `KdeFabMenu`/`KdeFabMenuItem` (`ui/compose/components/KdeFabMenu.kt`). Si la ruta debe exponer estado por entry, `rememberSaveableStateHolderNavEntryDecorator()` conserva el estado `rememberSaveable` y `rememberViewModelStoreNavEntryDecorator()` scopea los `ViewModel` de `viewModel()` a cada entry.
 
 ### 5.5 Añadir una pantalla de ajustes de plugin
 

@@ -16,8 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -62,6 +60,7 @@ import org.kde.kdeconnect.ui.compose.KdeOverflowMenu
 import org.kde.kdeconnect.ui.compose.KdeTopAppBar
 import org.kde.kdeconnect.ui.compose.preferences.PreferenceRow
 import org.kde.kdeconnect_tp.R
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 @Composable
 fun PluginSettingsRoute(
@@ -176,7 +175,7 @@ private fun PluginSettingsListScreen(
         topBar = {
             KdeTopAppBar(
                 title = stringResource(R.string.device_menu_plugins),
-                navIcon = Icons.AutoMirrored.Filled.ArrowBack,
+                navIcon = AppIcons.ArrowBack,
                 navIconDescription = stringResource(R.string.navigate_up),
                 navIconOnClick = onBack,
                 actions = {
@@ -239,7 +238,7 @@ private fun PluginSettingsDetailScreen(
         topBar = {
             KdeTopAppBar(
                 title = stringResource(R.string.plugin_settings_with_name, title),
-                navIcon = Icons.AutoMirrored.Filled.ArrowBack,
+                navIcon = AppIcons.ArrowBack,
                 navIconDescription = stringResource(R.string.navigate_up),
                 navIconOnClick = onBack,
                 actions = {

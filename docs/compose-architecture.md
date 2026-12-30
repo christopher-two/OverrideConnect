@@ -75,9 +75,9 @@ El proyecto tiene una sola fuente de código en `src/main/java/org/kde/kdeconnec
 ui/
 ├── MainActivity.kt                 # Activity principal + intents/permisos
 ├── MainRoutes.kt                   # Destinos Navigation 3 y helpers de NavBackStack
-├── MainViewModel.kt                # Estado del drawer + selección persistida
+├── MainViewModel.kt                # Estado local y selección persistida
 ├── compose/
-│   ├── KdeConnectApp.kt            # NavDisplay + drawer adaptable
+│   ├── KdeConnectApp.kt            # NavDisplay + bottom navigation + FAB menu
 │   ├── KdeTheme.kt                 # Tema Material 3 + colores dinámicos + barras
 │   ├── KdeTopAppBar.kt             # TopAppBar compartida
 │   ├── Buttons.kt / TextFields.kt / Menus.kt
@@ -169,19 +169,18 @@ Consecuencias:
 
 - Crea la pila con `rememberNavBackStack(initialDestination)` y usa un `DisposableEffect(backStack)` para exponerla a `MainActivity` (`onBackStackAvailable(backStack)`) y limpiarla con `onDispose { onBackStackAvailable(null) }`. La pila arranca directamente con `initialDestination`, sin grafo declarativo ni navegación inicial diferida; su restauración la gestionan `rememberNavBackStack`/`rememberSerializable`.
 - Calcula el destino actual con `val currentDestination = backStack.lastOrNull() as? MainDestination`.
-- Recoge `viewModel.uiState` con `collectAsStateWithLifecycle()`.
 - Declara los destinos con `NavDisplay(backStack = backStack, modifier = Modifier.fillMaxSize(), entryDecorators = [...], entryProvider = entryProvider<NavKey> { ... })`:
   - `rememberSaveableStateHolderNavEntryDecorator<NavKey>()` conserva el estado guardable de cada entrada.
   - `rememberViewModelStoreNavEntryDecorator<NavKey>()` crea y libera un `ViewModelStore` por entrada, por lo que los ViewModels de destino quedan scopeados al entry.
   - `entry<OverviewDestination> { PairingRoute(...) }`, `entry<DeviceDestination> { destination -> DeviceRoute(deviceId = destination.deviceId, ...) }`, `entry<SettingsDestination> { SettingsRoute(...) }` y `entry<AboutDestination> { AboutRoute(...) }`.
 - `NavDisplay` usa su `onBack` por defecto (pop del último elemento de la `NavBackStack`); `NavigationBackHandler` desactiva el botón atrás cuando la pila está en la raíz.
 - Usa `LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onStart() }` para refrescar conexiones, nombre local y lista de dispositivos al entrar en `STARTED`.
-- Calcula `isWideLayout = LocalConfiguration.current.screenWidthDp >= 820`:
-  - **Ancho** (`>= 820dp`): `Row` con un panel fijo `Surface(width = 300.dp)` y el contenido a la derecha. El botón de menú no abre drawer (`openDrawer` es no-op).
-  - **Estrecho**: `ModalNavigationDrawer` con `ModalDrawerSheet`.
-- `MainDrawerContent` recibe `currentDestination: MainDestination?` y muestra icono/nombre del dispositivo local, lista de dispositivos (de `uiState.devices`), "Pair new device" (`OverviewDestination`), Settings y About; marca la selección comparando el tipo de destino (y `deviceId` en `DeviceDestination`).
+- La navegación principal usa un `Scaffold` con `contentWindowInsets = WindowInsets(0, 0, 0, 0)` y `bottomBar` animado (`AnimatedVisibility` + `expandVertically`/`shrinkVertically`) con `KdeBottomNavigationBar`: tres pestañas (`R.string.devices`, `R.string.settings`, `R.string.about`) con iconos de `AppIcons` (`MaterialIcons.Filled` de `com.composables:icons-material-icons-*`). La bottom bar se muestra en `OverviewDestination`, `SettingsDestination` y `AboutDestination`, y se oculta en `DeviceDestination`.
+- El contenido del `Scaffold` aplica `padding(innerPadding)` y `consumeWindowInsets(innerPadding)` alrededor del `NavDisplay`.
+- Las acciones contextuales viven en `KdeFabMenu` (`ui/compose/components/KdeFabMenu.kt`): un FAB redondeado que despliega items tipo pill con scrim, animación de entrada/salida y cierre con `BackHandler`. Se usa en `PairingRoute` (refrescar, añadir dispositivos por IP, redes confiables) y en `DeviceRoute` (entradas de plugins, ajustes de plugins, información de cifrado, desvincular, cancelar emparejamiento).
+- Las pantallas de primer nivel usan `KdeTopAppBar` sin icono de navegación; `DeviceRoute` usa flecha atrás para volver a `OverviewDestination`. `KdeTopAppBar` acepta `navIconOnClick: (() -> Unit)? = null` para hacer opcional el icono.
 
-El estado de selección del drawer se guarda en `MainViewModel` (ver secciones 4.4 y 5.2).
+El estado de selección del dispositivo se guarda en `MainViewModel` (ver secciones 4.4 y 5.2).
 
 ---
 
@@ -229,10 +228,10 @@ El `NavDisplay` de `KdeConnectApp` declara las entradas con `entryProvider<NavKe
 
 | Destino (`MainDestination`) | Pantalla / composable | Argumentos | Notas |
 |---|---|---|---|
-| `OverviewDestination` | `PairingRoute(onDeviceClick, onOpenDrawer, permissionsVersion)` | — | Lista dispositivos y estado de emparejamiento; es el destino inicial por defecto y aquel al que se vuelve al limpiar la pila. |
-| `DeviceDestination(deviceId)` | `DeviceRoute(deviceId = destination.deviceId, onOpenDrawer, onNavigateToOverview)` | `deviceId: String` (propiedad tipada) | Si el dispositivo no existe, `LaunchedEffect(deviceId)` llama a `onNavigateToOverview()`. |
-| `SettingsDestination` | `SettingsRoute(onOpenDrawer)` | — | Ajustes generales. |
-| `AboutDestination` | `AboutRoute(onOpenDrawer)` | — | Pantalla "Acerca de"; a su vez lanza activities separadas para licencias y easter egg. |
+| `OverviewDestination` | `PairingRoute(onDeviceClick, permissionsVersion)` | — | Lista dispositivos y estado de emparejamiento; es el destino inicial por defecto y aquel al que se vuelve al limpiar la pila. |
+| `DeviceDestination(deviceId)` | `DeviceRoute(deviceId = destination.deviceId, onNavigateToOverview)` | `deviceId: String` (propiedad tipada) | Si el dispositivo no existe, `LaunchedEffect(deviceId)` llama a `onNavigateToOverview()`. Oculta la bottom bar y muestra flecha atrás. |
+| `SettingsDestination` | `SettingsRoute()` | — | Ajustes generales. |
+| `AboutDestination` | `AboutRoute()` | — | Pantalla "Acerca de"; a su vez lanza activities separadas para licencias y easter egg. |
 
 `NavDisplay` usa su `onBack` por defecto, que hace pop del último elemento de la `NavBackStack`; `NavigationBackHandler` desactiva el botón atrás cuando la pila está en la raíz. El estado se restaura con `rememberNavBackStack`/`rememberSerializable`, y los decoradores `rememberSaveableStateHolderNavEntryDecorator` y `rememberViewModelStoreNavEntryDecorator` conservan estado guardable y ViewModels por entrada.
 
@@ -247,7 +246,7 @@ Acciones de navegación en `KdeConnectApp`:
 | `navigateSettings` | No cambia | `backStack.navigateSettings()` (single-top; `popToOverviewIfPresent()`; `add(SettingsDestination)`) |
 | `navigateAbout` | No cambia | `backStack.navigateAbout()` (single-top; `popToOverviewIfPresent()`; `add(AboutDestination)`) |
 
-Todas cierran el drawer (`drawerState.close()`) en layouts estrechos.
+La bottom navigation usa los mismos helpers de `NavBackStack`; al cambiar de pestaña se actualiza la selección visual y se cierra cualquier FAB menu abierto por cambio de entrada.
 
 ### 4.3 Intents, notificaciones y deep links
 
@@ -915,7 +914,7 @@ No quedan layouts de pantallas, menús XML, preferencias XML (`res/xml/*_prefere
    - Evitar capturar `Activity` en callbacks de larga duración; usar `applicationContext`/`LocalContext` con cuidado.
 5. **Strings y recursos**:
    - Textos visibles con `stringResource(R.string...)` (o `context.getString` cuando el API lo requiera), no literales salvo previews/tests.
-   - Iconos con `painterResource`/`ImageVector`; para iconos nuevos añadir vector drawable, no layout XML.
+   - Iconos Compose con `AppIcons` (`org.kde.kdeconnect.ui.compose.icons.AppIcons`), respaldado por `MaterialIcons.Filled` de `com.composables:icons-material-icons-cmp` + `icons-material-icons-filled-cmp` (misma librería que Jukskani). No añadir iconos vectoriales nuevos en `res/drawable` salvo recursos requeridos por plataforma (launcher, notificaciones, widget, shortcuts, overlay de accesibilidad) o el logo de marca de Override.
 6. **Permisos y launchers**:
    - Usar `rememberLauncherForActivityResult` dentro de composables; centralizar diálogos de permisos de plugins en `PluginDialogHost`/`PluginDialogSpec`.
    - Si un permiso cambia el estado de plugins, llamar a `KdeConnect.getInstance().reloadAllDevicePlugins()` o al refresco correspondiente.
@@ -944,7 +943,7 @@ No quedan layouts de pantallas, menús XML, preferencias XML (`res/xml/*_prefere
 3. Si es destino: añadir el tipo `@Serializable` que implemente `MainDestination`/`NavKey` en `MainRoutes.kt`, registrarlo con `entry<...>` en el `entryProvider<NavKey>` de `KdeConnectApp` y añadir su helper en `MainRoutes.kt`; si requiere `deviceId`, modelarlo como propiedad tipada, validar que el dispositivo exista y navegar a `OverviewDestination` si no.
 4. Si es Activity: extender `ComposeActivity`, declararla en `AndroidManifest.xml` con el `parentActivityName`/launchMode/exported correctos, y usar `setComposeContent`.
 5. Para plugins: anotar con `@LoadablePlugin`, mantener `supportedPacketTypes`/`outgoingPacketTypes`, implementar `getUiButtons()`/`getUiMenuEntries()` o registrar la pantalla en `PluginSettingsContent` de `PluginSettingsRoute.kt`, y usar `plugin.preferences` con el `settingsScope` adecuado.
-6. Añadir textos a `strings.xml` y drawables vectoriales; no crear layouts XML.
+6. Añadir textos a `strings.xml` y usar `AppIcons`/`MaterialIcons.Filled` para iconos nuevos; no crear layouts XML ni drawables de iconos nuevos salvo recursos de plataforma.
 7. Añadir previews con `@KdeThemePreviews`/`KdeTheme` donde aplique.
 8. Probar ciclo de vida: rotación, salida de pantalla, recreación y limpieza de listeners.
 
@@ -954,7 +953,7 @@ No quedan layouts de pantallas, menús XML, preferencias XML (`res/xml/*_prefere
 
 1. **Dos formas de aplicar el tema**: la mayoría de actividades usan `ComposeActivity.setComposeContent`, pero `LicensesActivity`, `EasterEggActivity`, `CustomDevicesActivity`, `ComposeSendActivity`, `PresenterActivity` y `RunCommandActivity` usan `setContent` y envuelven `KdeTheme` manualmente (en `RunCommandScreen` es el propio composable el que lo hace). Es funcional, pero conviene unificar en `setComposeContent` para evitar olvidos al crear pantallas nuevas.
 2. **Estado fuera de ViewModel en varias pantallas**: `SettingsRoute`, `PluginSettingsRoute`, `TrustedNetworksScreen`, las pantallas de ajustes de plugins y varias actividades (`ShareActivity`, `SendKeystrokesToHostActivity`) mantienen estado y listeners en la Activity/composable. Los ViewModels se reservan para las cuatro pantallas con estado más complejo. Es una decisión pragmática, no un patrón UDF estricto.
-3. **Selección de dispositivo y botón atrás**: como se indicó en 4.4, `navigateDevice` persiste la selección y el botón atrás del sistema no la limpia; solo `navigateOverview` (botón "Pair new device" / drawer) o un intent de rechazo/forceOverview la borran.
+3. **Selección de dispositivo y botón atrás**: como se indicó en 4.4, `navigateDevice` persiste la selección y el botón atrás del sistema no la limpia; solo `navigateOverview` (pestaña Dispositivos / bottom bar) o un intent de rechazo/forceOverview la borran.
 4. **`PluginSettingsActivity` y `STATE_OPEN_PLUGIN_KEY`**: la Activity lee `savedInstanceState?.getString(STATE_OPEN_PLUGIN_KEY)` para decidir si puede restaurar `initialPluginKey`, pero en el código actual no se encontró escritura explícita de esa clave (`PluginSettingsRoute` usa `rememberSaveable` para `selectedPluginKey`). Conviene revisar si es una ruta de restauración heredada o si debe guardarse explícitamente.
 5. **Callbacks indexados por clave**: `KdeConnect.addDeviceListChangedCallback` usa un `ConcurrentHashMap` con clave; dos pantallas que registren la misma clave se pisan entre sí. Mantener claves únicas por pantalla y eliminarlas en `onDispose`/`onStop` es crítico.
 6. **Estado de plugins no reactivo**: `Device.pairStatus`, mapas de plugins, `MprisPlugin`, `SystemVolumePlugin` y `RunCommandPlugin` combinan campos mutables con callbacks; las pantallas Compose resuelven la recomposición con contadores `refreshState` y `Handler`. Cualquier plugin nuevo con UI debería preferir `StateFlow` o exponer un callback claro y eliminar el listener en `onDispose`.

@@ -14,8 +14,6 @@ import androidx.activity.addCallback
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -46,6 +44,7 @@ import org.kde.kdeconnect.ui.compose.preferences.rememberBooleanPreference
 import org.kde.kdeconnect.ui.compose.preferences.rememberStringPreference
 import org.kde.kdeconnect_tp.R
 import kotlin.math.roundToInt
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 class DigitizerActivity : ComposeActivity() {
 
@@ -140,13 +139,13 @@ class DigitizerActivity : ComposeActivity() {
                         KdeTopAppBar(
                             title = stringResource(R.string.pref_plugin_digitizer),
                             subTitle = deviceName,
-                            navIcon = Icons.AutoMirrored.Filled.ArrowBack,
+                            navIcon = AppIcons.ArrowBack,
                             navIconDescription = stringResource(R.string.navigate_up),
                             navIconOnClick = { onBackPressedDispatcher.onBackPressed() },
                             actions = {
                                 IconButton(onClick = { enableFullscreen() }) {
                                     Icon(
-                                        painter = painterResource(R.drawable.ic_open_in_full_24dp),
+                                        imageVector = AppIcons.OpenInFull,
                                         contentDescription = stringResource(R.string.enable_fullscreen),
                                     )
                                 }
@@ -160,7 +159,7 @@ class DigitizerActivity : ComposeActivity() {
                                     )
                                 }) {
                                     Icon(
-                                        painter = painterResource(R.drawable.ic_settings_24dp),
+                                        imageVector = AppIcons.Settings,
                                         contentDescription = stringResource(R.string.device_menu_plugins),
                                     )
                                 }
@@ -218,7 +217,7 @@ class DigitizerActivity : ComposeActivity() {
                                 },
                         ) {
                             Icon(
-                                painter = painterResource(R.drawable.ic_finger_24dp),
+                                imageVector = AppIcons.TouchApp,
                                 contentDescription = stringResource(R.string.digitizer_draw_button),
                             )
                         }

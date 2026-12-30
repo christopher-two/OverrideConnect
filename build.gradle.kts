@@ -263,7 +263,8 @@ dependencies {
 
     // Compose
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.material.icons)
+    implementation(libs.material.icons.cmp)
+    implementation(libs.material.icons.filled)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

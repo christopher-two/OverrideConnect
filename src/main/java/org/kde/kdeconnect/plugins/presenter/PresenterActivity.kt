@@ -31,12 +31,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -77,6 +71,7 @@ import org.kde.kdeconnect.ui.compose.KdeTopAppBar
 import org.kde.kdeconnect.ui.compose.components.DeviceDisconnectedOverlay
 import org.kde.kdeconnect_tp.R
 import kotlin.time.Duration.Companion.milliseconds
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 private const val VOLUME_UP = 1
 private const val VOLUME_DOWN = -1
@@ -241,7 +236,7 @@ class PresenterActivity : ComposeActivity(), SensorEventListener, OnSharedPrefer
                                 .fillMaxSize()
                                 .weight(1f),
                             contentDescription = getString(R.string.mpris_previous),
-                            icon = Icons.AutoMirrored.Filled.ArrowBack,
+                            icon = AppIcons.ArrowBack,
                         )
                         KdeButton(
                             onClick = {
@@ -252,7 +247,7 @@ class PresenterActivity : ComposeActivity(), SensorEventListener, OnSharedPrefer
                             modifier = Modifier
                                 .fillMaxSize()
                                 .weight(1f),
-                            icon = Icons.AutoMirrored.Filled.ArrowForward,
+                            icon = AppIcons.ArrowForward,
                         )
                     }
                     if (sensorManager != null) KdeButton(
@@ -347,19 +342,19 @@ class PresenterActivity : ComposeActivity(), SensorEventListener, OnSharedPrefer
             )
             IconButton(onClick = { running = !running }) {
                 if (running) {
-                    Icon(painterResource(R.drawable.ic_pause_black), stringResource(R.string.mpris_pause))
+                    Icon(AppIcons.Pause, stringResource(R.string.mpris_pause))
                 } else {
-                    Icon(Icons.Default.PlayArrow, stringResource(R.string.mpris_play))
+                    Icon(AppIcons.PlayArrow, stringResource(R.string.mpris_play))
                 }
             }
             IconButton(onClick = {
                 running = false
                 elapsedMillis = 0
             }) {
-                Icon(Icons.Default.Refresh, stringResource(R.string.presenter_reset_timer))
+                Icon(AppIcons.Refresh, stringResource(R.string.presenter_reset_timer))
             }
             IconButton(onClick = onClose) {
-                Icon(Icons.Default.Close, stringResource(R.string.close))
+                Icon(AppIcons.Close, stringResource(R.string.close))
             }
         }
     }
@@ -383,7 +378,7 @@ class PresenterActivity : ComposeActivity(), SensorEventListener, OnSharedPrefer
                     style = MaterialTheme.typography.titleMedium,
                 )
                 IconButton(onClick = onClose) {
-                    Icon(Icons.Default.Close, stringResource(R.string.close))
+                    Icon(AppIcons.Close, stringResource(R.string.close))
                 }
             }
             Row(

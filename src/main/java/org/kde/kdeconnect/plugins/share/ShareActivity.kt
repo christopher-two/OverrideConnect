@@ -13,8 +13,6 @@ import android.widget.Toast
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
@@ -40,6 +38,7 @@ import org.kde.kdeconnect.ui.compose.model.device.DeviceUiModel
 import org.kde.kdeconnect.ui.compose.screen.share.ShareScreen
 import org.kde.kdeconnect_tp.R
 import org.kde.kdeconnect.helpers.DefaultPreferences
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 class ShareActivity : ComposeActivity() {
 
@@ -123,13 +122,13 @@ class ShareActivity : ComposeActivity() {
                 topBar = {
                     KdeTopAppBar(
                         title = stringResource(R.string.share_to),
-                        navIcon = Icons.AutoMirrored.Filled.ArrowBack,
+                        navIcon = AppIcons.ArrowBack,
                         navIconDescription = stringResource(R.string.navigate_up),
                         navIconOnClick = { onBackPressedDispatcher.onBackPressed() },
                         actions = {
                             IconButton(onClick = { refreshDevicesAction() }) {
                                 Icon(
-                                    painter = painterResource(R.drawable.ic_action_refresh_24dp),
+                                    imageVector = AppIcons.Refresh,
                                     contentDescription = stringResource(R.string.refresh),
                                 )
                             }

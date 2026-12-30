@@ -14,8 +14,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Send
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -36,6 +34,7 @@ import org.kde.kdeconnect.ui.compose.KdeTheme
 import org.kde.kdeconnect.ui.compose.KdeTopAppBar
 import org.kde.kdeconnect_tp.R
 import org.kde.kdeconnect.helpers.DefaultPreferences
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 private const val INPUT_CACHE_KEY = "compose_send_input_cache"
 
@@ -119,7 +118,7 @@ class ComposeSendActivity : ComposeActivity() {
                         modifier = Modifier.padding(all = 16.dp).align(Alignment.BottomEnd),
                         enabled = userInput.value.isNotEmpty(),
                         text = stringResource(R.string.send_compose),
-                        iconLeft = Icons.Default.Send,
+                        iconLeft = AppIcons.Send,
                     )
                 }
             }

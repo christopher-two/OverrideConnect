@@ -30,8 +30,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -70,6 +68,7 @@ import org.kde.kdeconnect.ui.compose.components.DeviceDisconnectedOverlay
 import org.kde.kdeconnect_tp.R
 import kotlin.math.abs
 import kotlin.math.pow
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 class MousePadActivity :
     ComposeActivity(),
@@ -226,7 +225,7 @@ class MousePadActivity :
                     KdeTopAppBar(
                         title = stringResource(R.string.pref_plugin_mousepad),
                         subTitle = deviceName,
-                        navIcon = Icons.AutoMirrored.Filled.ArrowBack,
+                        navIcon = AppIcons.ArrowBack,
                         navIconDescription = stringResource(R.string.navigate_up),
                         navIconOnClick = {
                             hideKeyboard()
@@ -241,7 +240,7 @@ class MousePadActivity :
                                 }
                             }) {
                                 Icon(
-                                    painter = painterResource(R.drawable.ic_action_keyboard_24dp),
+                                    imageVector = AppIcons.Keyboard,
                                     contentDescription = stringResource(R.string.show_keyboard),
                                 )
                             }
@@ -253,7 +252,7 @@ class MousePadActivity :
                                 }
                             }) {
                                 Icon(
-                                    painter = painterResource(R.drawable.ic_edit_note_24dp),
+                                    imageVector = AppIcons.EditNote,
                                     contentDescription = stringResource(R.string.open_compose_send),
                                 )
                             }
@@ -267,7 +266,7 @@ class MousePadActivity :
                                 )
                             }) {
                                 Icon(
-                                    painter = painterResource(R.drawable.ic_settings_24dp),
+                                    imageVector = AppIcons.Settings,
                                     contentDescription = stringResource(R.string.device_menu_plugins),
                                 )
                             }
@@ -333,7 +332,7 @@ class MousePadActivity :
                                     .fillMaxHeight(),
                             ) {
                                 Icon(
-                                    painter = painterResource(R.drawable.left_click_48dp),
+                                    imageVector = AppIcons.Mouse,
                                     contentDescription = stringResource(R.string.left_click),
                                 )
                             }
@@ -353,7 +352,7 @@ class MousePadActivity :
                                     .fillMaxHeight(),
                             ) {
                                 Icon(
-                                    painter = painterResource(R.drawable.right_click_48dp),
+                                    imageVector = AppIcons.AdsClick,
                                     contentDescription = stringResource(R.string.right_click),
                                 )
                             }

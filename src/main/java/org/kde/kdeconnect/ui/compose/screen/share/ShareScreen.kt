@@ -6,7 +6,6 @@
 
 package org.kde.kdeconnect.ui.compose.screen.share
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
@@ -25,18 +24,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.material3.Icon
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.kde.kdeconnect.extensions.safeDrawingBottomPadding
 import org.kde.kdeconnect.ui.compose.KdeTheme
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 import org.kde.kdeconnect.ui.compose.components.KdeCard
 import org.kde.kdeconnect.ui.compose.components.KdeThemePreviews
 import org.kde.kdeconnect.ui.compose.components.SectionHeader
@@ -121,17 +119,15 @@ private fun ShareScreenCardContent(device: DeviceUiModel) {
             .padding(all = 32.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (device.icon > 0) {
-            Image(
-                imageVector = ImageVector.vectorResource(id = device.icon),
-                contentDescription = null,
-                colorFilter = ColorFilter.tint(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                modifier = Modifier
-                    .padding(start = 12.dp)
-                    .size(32.dp)
-                    .wrapContentHeight()
-            )
-        }
+        Icon(
+            imageVector = device.icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier
+                .padding(start = 12.dp)
+                .size(32.dp)
+                .wrapContentHeight(),
+        )
         Column(
             modifier = Modifier
                 .padding(start = 8.dp)
@@ -166,7 +162,7 @@ private fun ShareScreenPreview() {
             devices = listOf(
                 DeviceUiModel(
                     id = "_2504584b_6aa2_3cd6_bd1b_5e958aa6cd23_",
-                    icon = R.drawable.ic_device_laptop_32dp,
+                    icon = AppIcons.Laptop,
                     name = "Device 1",
                     summaryRes = 0,
                     isReachable = true,
@@ -174,7 +170,7 @@ private fun ShareScreenPreview() {
                 ),
                 DeviceUiModel(
                     id = "_2504584b_6aa2_3cd6_bd1b_5e958aa6cd24_",
-                    icon = R.drawable.ic_device_phone_32dp,
+                    icon = AppIcons.PhoneAndroid,
                     name = "Device 2",
                     summaryRes = 0,
                     isReachable = true,

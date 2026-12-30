@@ -19,8 +19,8 @@ kotlinxSerializationJson = "1.13.0"
 lifecycle = "2.11.1"
 navigation3 = "1.1.7"
 logger = "1.0.3"
-composeMaterialIcons = "1.7.8"
 composeMaterial3 = "1.4.0"
+materialIconsComposables = "2.2.1"
 media = "1.8.0"
 minaCore = "2.2.10"
 mockk = "1.14.13"
@@ -38,7 +38,8 @@ android-desugarJdkLibsNio = { module = "com.android.tools:desugar_jdk_libs_nio",
 android-smsmms = { module = "org.kde.invent.sredman:android-smsmms", version.ref = "androidSmsmms" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
 androidx-compose-material3 = { module = "androidx.compose.material3:material3", version.ref = "composeMaterial3" }
-androidx-compose-material-icons = { module = "androidx.compose.material:material-icons-core", version.ref = "composeMaterialIcons" }
+material-icons-cmp = { module = "com.composables:icons-material-icons-cmp", version.ref = "materialIconsComposables" }
+material-icons-filled = { module = "com.composables:icons-material-icons-filled-cmp", version.ref = "materialIconsComposables" }
 androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview", version.ref = "uiToolingPreview" }
 androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling", version.ref = "uiToolingPreview" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }

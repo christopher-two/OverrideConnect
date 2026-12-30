@@ -36,8 +36,10 @@ No se trata solo de cambiar el tema o los iconos: la experiencia completa se est
 |---|---|
 | 🧩 **UI 100% Compose** | Pantallas, ajustes, plugins, diálogos y preferencias construidos con Jetpack Compose y Material 3. |
 | 🎨 **Material 3 Expressive** | Tema claro, oscuro, negro y colores dinámicos; superficies redondeadas, tipografía jerárquica y transiciones con intención. |
-| 🔄 **Movimiento y navegación** | AndroidX Navigation 3 con transiciones verticales suaves entre pantallas y un drawer modal/adaptativo. |
-| 📱 **Layouts adaptativos** | Experiencia pensada para teléfono, tablet y pantallas grandes, con panel lateral fijo en anchos amplios. |
+| 🔄 **Movimiento y navegación** | AndroidX Navigation 3 con transiciones verticales suaves, **bottom navigation** (Dispositivos, Preferencias y Acerca de) y **FAB menu** contextual para acciones. |
+| 🎛️ **Acciones rápidas** | Menú flotante tipo Material 3 Expressive inspirado en DanoninoApp: FAB que despliega acciones con scrim, iconos y etiquetas. |
+| 🎨 **Iconografía unificada** | Todos los iconos Compose usan `com.composables:icons-material-icons-*` (la misma librería de iconos que Jukskani) a través de `AppIcons`. |
+| 📱 **Layouts adaptativos** | Experiencia pensada para teléfono, tablet y pantallas grandes; la bottom bar se oculta en pantallas de detalle y el FAB se adapta al contenido. |
 | 🏷️ **Identidad Override Connect** | Nuevo nombre visible, iconos de lanzador/notificación, banner, widget y pantalla Acerca de con el logo de Override. |
 | 🔌 **Compatibilidad KDE Connect** | Se conservan el protocolo, la arquitectura de plugins y los identificadores internos necesarios para no romper actualizaciones ni conexiones. |
 
@@ -59,9 +61,9 @@ No se trata solo de cambiar el tema o los iconos: la experiencia completa se est
 
 ## 📱 Vista previa
 
-| Panel de dispositivo | Navegación lateral | Ajustes de plugins |
+| Panel de dispositivo | Entrada remota | Ajustes de plugins |
 |:---:|:---:|:---:|
-| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png" width="220" alt="Pantalla de dispositivo" /> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png" width="220" alt="Drawer de navegación" /> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_en-US.png" width="220" alt="Ajustes de plugins" /> |
+| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png" width="220" alt="Pantalla de dispositivo" /> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png" width="220" alt="Entrada remota" /> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png" width="220" alt="Ajustes de plugins" /> |
 
 ## 🧱 Stack y arquitectura
 

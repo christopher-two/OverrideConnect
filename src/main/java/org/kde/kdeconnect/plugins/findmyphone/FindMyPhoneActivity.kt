@@ -11,8 +11,6 @@ import android.view.WindowManager
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -26,6 +24,7 @@ import org.kde.kdeconnect.KdeConnect
 import org.kde.kdeconnect.base.ComposeActivity
 import org.kde.kdeconnect.ui.compose.KdeTopAppBar
 import org.kde.kdeconnect_tp.R
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 class FindMyPhoneActivity : ComposeActivity() {
     private lateinit var deviceId: String
@@ -54,7 +53,7 @@ class FindMyPhoneActivity : ComposeActivity() {
                 topBar = {
                     KdeTopAppBar(
                         title = stringResource(R.string.app_name),
-                        navIcon = Icons.AutoMirrored.Filled.ArrowBack,
+                        navIcon = AppIcons.ArrowBack,
                         navIconDescription = stringResource(R.string.navigate_up),
                         navIconOnClick = { finish() },
                     )

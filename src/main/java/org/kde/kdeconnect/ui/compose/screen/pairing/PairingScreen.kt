@@ -6,7 +6,6 @@
 
 package org.kde.kdeconnect.ui.compose.screen.pairing
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,6 +23,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshState
@@ -32,12 +32,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -49,6 +46,7 @@ import org.kde.kdeconnect.ui.compose.components.KdeBodySmallText
 import org.kde.kdeconnect.ui.compose.components.KdeCard
 import org.kde.kdeconnect.ui.compose.components.KdeThemePreviews
 import org.kde.kdeconnect.ui.compose.components.SectionHeader
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 import org.kde.kdeconnect.ui.compose.model.device.DeviceUiModel
 import org.kde.kdeconnect_tp.R
 
@@ -181,7 +179,7 @@ private fun PairingExplanations(
         if (!uiState.hasLocalNetworkPermission) {
             PairingExplanationRow(
                 text = stringResource(id = R.string.pairing_missing_local_network_permission),
-                icon = R.drawable.ic_warning,
+                icon = AppIcons.Warning,
                 onClick = onLocalNetworkPermissionClick
             )
         }
@@ -189,7 +187,7 @@ private fun PairingExplanations(
         if (!uiState.hasNotificationsPermission) {
             PairingExplanationRow(
                 text = stringResource(R.string.no_notifications),
-                icon = R.drawable.ic_warning,
+                icon = AppIcons.Warning,
                 onClick = onNotificationSettingsClick
             )
         }
@@ -210,13 +208,13 @@ private fun PairingExplanations(
             } else {
                 PairingExplanationRow(
                     text = stringResource(R.string.on_non_trusted_message),
-                    icon = R.drawable.ic_warning
+                    icon = AppIcons.Warning
                 )
             }
         } else {
             PairingExplanationRow(
                 text = stringResource(R.string.no_wifi),
-                icon = R.drawable.ic_wifi,
+                icon = AppIcons.Wifi,
                 onClick = onWifiSettingsClick
             )
         }
@@ -226,7 +224,7 @@ private fun PairingExplanations(
 @Composable
 fun PairingExplanationRow(
     text: String,
-    icon: Int? = null,
+    icon: ImageVector? = null,
     onClick: (() -> Unit)? = null
 ) {
     Row(
@@ -237,10 +235,10 @@ fun PairingExplanationRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (icon != null) {
-            Image(
-                painter = painterResource(id = icon),
+            Icon(
+                imageVector = icon,
                 contentDescription = null,
-                colorFilter = ColorFilter.tint(color = MaterialTheme.colorScheme.onSurfaceVariant)
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.width(8.dp))
         }
@@ -255,7 +253,7 @@ fun PairingExplanationRow(
 fun DuplicateNamesWarning() {
     PairingExplanationRow(
         text = stringResource(id = R.string.pairing_duplicate_names),
-        icon = R.drawable.ic_warning,
+        icon = AppIcons.Warning,
     )
 }
 
@@ -291,17 +289,15 @@ private fun PairingScreenCardContent(device: DeviceUiModel) {
             .padding(all = 32.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (device.icon > 0) {
-            Image(
-                imageVector = ImageVector.vectorResource(id = device.icon),
-                contentDescription = null,
-                colorFilter = ColorFilter.tint(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                modifier = Modifier
-                    .padding(start = 12.dp)
-                    .size(32.dp)
-                    .wrapContentHeight()
-            )
-        }
+        Icon(
+            imageVector = device.icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier
+                .padding(start = 12.dp)
+                .size(32.dp)
+                .wrapContentHeight(),
+        )
         Column(
             modifier = Modifier.padding(start = 8.dp)
         ) {
@@ -341,14 +337,14 @@ private fun PreviewCompose() {
                 available = listOf(
                     DeviceUiModel(
                         id = "_2504584b_6aa2_3cd6_bd1b_5e958aa6cd23_",
-                        icon = R.drawable.ic_device_laptop_32dp,
+                        icon = AppIcons.Laptop,
                         name = "Device 1",
                         summaryRes = 0,
                         isReachable = true,
                         isPaired = false
                     ), DeviceUiModel(
                         id = "_2504584b_6aa2_3cd6_bd1b_5e958aa6cd24_",
-                        icon = R.drawable.ic_device_desktop_32dp,
+                        icon = AppIcons.DesktopWindows,
                         name = "Device 2",
                         summaryRes = R.string.protocol_version_newer,
                         isReachable = true,

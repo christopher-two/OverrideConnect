@@ -123,7 +123,6 @@
   <string name="category_remembered_devices">Périphériques mémorisés</string>
   <string name="device_menu_plugins">Paramètres des modules externes</string>
   <string name="device_menu_unpair">Dissocier</string>
-  <string name="pair_new_device">Associer un nouveau périphérique</string>
   <string name="cancel_pairing">Annuler la demande d\'association</string>
   <string name="unknown_device">Périphérique inconnu</string>
   <string name="unknown_sender">Émetteur inconnu</string>
@@ -279,7 +278,6 @@
   <string name="findmyphone_title_tv">Trouver ma télévision</string>
   <string name="findmyphone_description">Fait sonner le périphérique pour vous aider à le retrouver</string>
   <string name="findmyphone_found">Trouvé</string>
-  <string name="open">Ouvrir</string>
   <string name="close">Fermer</string>
   <string name="plugins_need_permission">Certains modules externes nécessitent des permissions pour fonctionner (tapez pour plus d\'informations) :</string>
   <string name="permission_explanation">Ce module externe nécessite des permissions pour fonctionner</string>

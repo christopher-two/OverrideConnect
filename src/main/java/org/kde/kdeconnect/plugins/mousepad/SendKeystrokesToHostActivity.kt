@@ -16,8 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -28,7 +26,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -40,8 +37,10 @@ import org.kde.kdeconnect.helpers.SafeTextChecker
 import org.kde.kdeconnect.ui.compose.KdeTopAppBar
 import org.kde.kdeconnect.ui.compose.components.KdeCard
 import org.kde.kdeconnect.ui.compose.components.SectionHeader
+import org.kde.kdeconnect.ui.compose.extensions.device.icon
 import org.kde.kdeconnect_tp.R
 import org.kde.kdeconnect.helpers.DefaultPreferences
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 class SendKeystrokesToHostActivity : ComposeActivity() {
 
@@ -57,7 +56,7 @@ class SendKeystrokesToHostActivity : ComposeActivity() {
                 topBar = {
                     KdeTopAppBar(
                         title = stringResource(R.string.pref_plugin_mousepad_send_keystrokes),
-                        navIcon = Icons.AutoMirrored.Filled.ArrowBack,
+                        navIcon = AppIcons.ArrowBack,
                         navIconDescription = stringResource(R.string.navigate_up),
                         navIconOnClick = { onBackPressedDispatcher.onBackPressed() },
                     )
@@ -107,7 +106,7 @@ class SendKeystrokesToHostActivity : ComposeActivity() {
                                             verticalAlignment = Alignment.CenterVertically,
                                         ) {
                                             Icon(
-                                                painter = painterResource(device.iconDrawable),
+                                                imageVector = device.deviceType.icon,
                                                 contentDescription = null,
                                             )
                                             Text(

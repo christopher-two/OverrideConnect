@@ -49,7 +49,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -67,6 +66,7 @@ import org.kde.kdeconnect_tp.R
 import kotlin.math.roundToInt
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 private fun remainingToProgress(remaining: Duration): String = "-" + durationToProgress(remaining)
 
@@ -218,10 +218,10 @@ fun MprisNowPlayingScreen(
                     .padding(8.dp),
             )
         } else {
-            Image(
-                painter = painterResource(R.drawable.ic_album_art_placeholder),
+            Icon(
+                imageVector = AppIcons.MusicNote,
                 contentDescription = null,
-                contentScale = ContentScale.Fit,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 120.dp, max = 280.dp)
@@ -253,7 +253,7 @@ fun MprisNowPlayingScreen(
                         overflow = TextOverflow.Ellipsis,
                     )
                     Icon(
-                        painter = painterResource(R.drawable.ic_arrow_drop_down_24px),
+                        imageVector = AppIcons.ArrowDropDown,
                         contentDescription = null,
                     )
                 }
@@ -293,9 +293,9 @@ fun MprisNowPlayingScreen(
         ) {
             if (displayPlayer.isLoopStatusAllowed) {
                 val loopIcon = when (displayPlayer.loopStatus) {
-                    "Track" -> R.drawable.ic_loop_track_black
-                    "Playlist" -> R.drawable.ic_loop_playlist_black
-                    else -> R.drawable.ic_loop_none_black
+                    "Track" -> AppIcons.RepeatOne
+                    "Playlist" -> AppIcons.RepeatOn
+                    else -> AppIcons.Repeat
                 }
                 IconButton(onClick = {
                     val p = targetPlayer ?: return@IconButton
@@ -306,7 +306,7 @@ fun MprisNowPlayingScreen(
                     }
                 }) {
                     Icon(
-                        painter = painterResource(loopIcon),
+                        imageVector = loopIcon,
                         contentDescription = stringResource(R.string.mpris_loop),
                     )
                 }
@@ -316,9 +316,7 @@ fun MprisNowPlayingScreen(
                 enabled = if (displayPlayer.isPlaying) displayPlayer.isPauseAllowed else displayPlayer.isPlayAllowed,
             ) {
                 Icon(
-                    painter = painterResource(
-                        if (displayPlayer.isPlaying) R.drawable.ic_pause_black else R.drawable.ic_play_black
-                    ),
+                    imageVector = if (displayPlayer.isPlaying) AppIcons.Pause else AppIcons.PlayArrow,
                     contentDescription = stringResource(
                         if (displayPlayer.isPlaying) R.string.mpris_pause else R.string.mpris_play
                     ),
@@ -327,9 +325,7 @@ fun MprisNowPlayingScreen(
             if (displayPlayer.isShuffleAllowed) {
                 IconButton(onClick = { targetPlayer?.sendSetShuffle(!displayPlayer.shuffle) }) {
                     Icon(
-                        painter = painterResource(
-                            if (displayPlayer.shuffle) R.drawable.ic_shuffle_on_black else R.drawable.ic_shuffle_off_black
-                        ),
+                        imageVector = if (displayPlayer.shuffle) AppIcons.ShuffleOn else AppIcons.Shuffle,
                         contentDescription = stringResource(R.string.mpris_shuffle),
                     )
                 }
@@ -349,7 +345,7 @@ fun MprisNowPlayingScreen(
                     modifier = Modifier.weight(1f),
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_previous_black),
+                        imageVector = AppIcons.SkipPrevious,
                         contentDescription = stringResource(R.string.mpris_previous),
                     )
                 }
@@ -360,7 +356,7 @@ fun MprisNowPlayingScreen(
                     modifier = Modifier.weight(1f),
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_rewind_black),
+                        imageVector = AppIcons.FastRewind,
                         contentDescription = stringResource(R.string.mpris_rew),
                     )
                 }
@@ -371,7 +367,7 @@ fun MprisNowPlayingScreen(
                     modifier = Modifier.weight(1f),
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_stop),
+                        imageVector = AppIcons.Stop,
                         contentDescription = stringResource(R.string.mpris_stop),
                     )
                 }
@@ -382,7 +378,7 @@ fun MprisNowPlayingScreen(
                     modifier = Modifier.weight(1f),
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_fast_forward_black),
+                        imageVector = AppIcons.FastForward,
                         contentDescription = stringResource(R.string.mpris_ff),
                     )
                 }
@@ -394,7 +390,7 @@ fun MprisNowPlayingScreen(
                     modifier = Modifier.weight(1f),
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_next_black),
+                        imageVector = AppIcons.SkipNext,
                         contentDescription = stringResource(R.string.mpris_next),
                     )
                 }
@@ -459,7 +455,7 @@ fun MprisNowPlayingScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_volume),
+                    imageVector = AppIcons.VolumeUp,
                     contentDescription = stringResource(R.string.mpris_volume),
                     modifier = Modifier
                         .width(30.dp)

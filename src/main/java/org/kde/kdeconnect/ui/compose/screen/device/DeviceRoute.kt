@@ -15,8 +15,6 @@ import android.view.accessibility.AccessibilityManager
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -47,10 +45,11 @@ import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.battery.BatteryPlugin
 import org.kde.kdeconnect.plugins.connectivityreport.ConnectivityReportPlugin
 import org.kde.kdeconnect.ui.PluginSettingsActivity
-import org.kde.kdeconnect.ui.compose.KdeDropdownMenuItem
-import org.kde.kdeconnect.ui.compose.KdeOverflowMenu
 import org.kde.kdeconnect.ui.compose.KdeTopAppBar
+import org.kde.kdeconnect.ui.compose.components.KdeFabMenu
+import org.kde.kdeconnect.ui.compose.components.KdeFabMenuItem
 import org.kde.kdeconnect.ui.compose.components.PluginDialogHost
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 import org.kde.kdeconnect_tp.R
 
 private data class PermissionDialogTarget(
@@ -61,7 +60,6 @@ private data class PermissionDialogTarget(
 @Composable
 fun DeviceRoute(
     deviceId: String,
-    onOpenDrawer: () -> Unit,
     onNavigateToOverview: () -> Unit,
     viewModel: DeviceViewModel = viewModel(),
 ) {
@@ -208,72 +206,74 @@ fun DeviceRoute(
         }
     }
 
+    val fabMenuItems = mutableListOf<KdeFabMenuItem>()
+    if (isReachable) {
+        device.loadedPlugins.values
+            .flatMap { plugin -> plugin.getUiMenuEntries() }
+            .forEach { entry ->
+                fabMenuItems.add(
+                    KdeFabMenuItem(
+                        label = entry.name,
+                        icon = AppIcons.PlayArrow,
+                        onClick = { activity?.let { entry.onClick(it) } },
+                    )
+                )
+            }
+    }
+    if (device.isPaired || isReachable) {
+        fabMenuItems.add(
+            KdeFabMenuItem(
+                label = stringResource(R.string.device_menu_plugins),
+                icon = AppIcons.Settings,
+                onClick = {
+                    context.startActivity(
+                        PluginSettingsActivity.createIntent(context, deviceId)
+                    )
+                },
+            )
+        )
+    }
+    if (isReachable) {
+        fabMenuItems.add(
+            KdeFabMenuItem(
+                label = stringResource(R.string.encryption_info_title),
+                icon = AppIcons.Lock,
+                onClick = { showEncryptionDialog = true },
+            )
+        )
+    }
+    if (device.isPaired) {
+        fabMenuItems.add(
+            KdeFabMenuItem(
+                label = stringResource(R.string.device_menu_unpair),
+                icon = AppIcons.Delete,
+                onClick = {
+                    device.unpair()
+                    onNavigateToOverview()
+                },
+            )
+        )
+    }
+    if (pairStatus == PairingHandler.PairState.Requested) {
+        fabMenuItems.add(
+            KdeFabMenuItem(
+                label = stringResource(R.string.cancel_pairing),
+                icon = AppIcons.Close,
+                onClick = {
+                    device.cancelPairing()
+                    requestRefresh()
+                },
+            )
+        )
+    }
+
     Scaffold(
         topBar = {
             KdeTopAppBar(
                 title = deviceName,
                 subTitle = subtitle,
-                navIcon = Icons.Default.Menu,
-                navIconDescription = stringResource(R.string.open),
-                navIconOnClick = onOpenDrawer,
-                actions = {
-                    val menuEntries: Collection<Plugin.PluginUiMenuEntry> = if (isReachable) {
-                        device.loadedPlugins.values.flatMap { plugin -> plugin.getUiMenuEntries() }
-                    } else {
-                        emptyList()
-                    }
-                    KdeOverflowMenu { dismiss ->
-                        menuEntries.forEach { entry ->
-                            KdeDropdownMenuItem(
-                                text = entry.name,
-                                onClick = {
-                                    dismiss()
-                                    activity?.let { entry.onClick(it) }
-                                }
-                            )
-                        }
-                        if (device.isPaired || isReachable) {
-                            KdeDropdownMenuItem(
-                                text = stringResource(R.string.device_menu_plugins),
-                                onClick = {
-                                    dismiss()
-                                    context.startActivity(
-                                        PluginSettingsActivity.createIntent(context, deviceId)
-                                    )
-                                }
-                            )
-                        }
-                        if (isReachable) {
-                            KdeDropdownMenuItem(
-                                text = stringResource(R.string.encryption_info_title),
-                                onClick = {
-                                    dismiss()
-                                    showEncryptionDialog = true
-                                }
-                            )
-                        }
-                        if (device.isPaired) {
-                            KdeDropdownMenuItem(
-                                text = stringResource(R.string.device_menu_unpair),
-                                onClick = {
-                                    dismiss()
-                                    device.unpair()
-                                    onNavigateToOverview()
-                                }
-                            )
-                        }
-                        if (pairStatus == PairingHandler.PairState.Requested) {
-                            KdeDropdownMenuItem(
-                                text = stringResource(R.string.cancel_pairing),
-                                onClick = {
-                                    dismiss()
-                                    device.cancelPairing()
-                                    requestRefresh()
-                                }
-                            )
-                        }
-                    }
-                }
+                navIconDescription = stringResource(R.string.navigate_up),
+                navIconOnClick = onNavigateToOverview,
             )
         }
     ) { padding ->
@@ -346,6 +346,7 @@ fun DeviceRoute(
                     }
                 }
             }
+            KdeFabMenu(items = fabMenuItems)
         }
     }
 

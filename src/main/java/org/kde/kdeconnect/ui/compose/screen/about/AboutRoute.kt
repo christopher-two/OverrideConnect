@@ -9,8 +9,6 @@ import android.content.Intent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -24,7 +22,7 @@ import org.kde.kdeconnect.ui.compose.KdeTopAppBar
 import org.kde.kdeconnect_tp.R
 
 @Composable
-fun AboutRoute(onOpenDrawer: () -> Unit) {
+fun AboutRoute() {
     val context = LocalContext.current
     val aboutData = applicationAboutData
 
@@ -36,9 +34,6 @@ fun AboutRoute(onOpenDrawer: () -> Unit) {
         topBar = {
             KdeTopAppBar(
                 title = stringResource(R.string.about),
-                navIcon = Icons.Default.Menu,
-                navIconDescription = stringResource(R.string.open),
-                navIconOnClick = onOpenDrawer,
             )
         }
     ) { padding ->

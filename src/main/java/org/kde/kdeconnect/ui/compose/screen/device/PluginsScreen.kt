@@ -26,7 +26,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -161,7 +160,7 @@ private fun PluginButton(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
         ) {
             Icon(
-                painter = painterResource(id = button.iconRes),
+                imageVector = button.icon,
                 modifier = Modifier.padding(top = 12.dp),
                 contentDescription = null
             )

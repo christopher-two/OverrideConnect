@@ -122,7 +122,6 @@
   <string name="category_remembered_devices">Zapamiętane urządzenia</string>
   <string name="device_menu_plugins">Ustawienia wtyczek</string>
   <string name="device_menu_unpair">Odparuj</string>
-  <string name="pair_new_device">Sparuj nowe urządzenie</string>
   <string name="cancel_pairing">Przerwij parowanie</string>
   <string name="unknown_device">Nieznane urządzenie</string>
   <string name="unknown_sender">Nieznany nadawca</string>
@@ -292,7 +291,6 @@
   <string name="findmyphone_title_tv">Poszukiwania tego telewizora</string>
   <string name="findmyphone_description">Dzwoni z innego urządzenia na to urządzenie</string>
   <string name="findmyphone_found">Znaleziony</string>
-  <string name="open">Otwórz</string>
   <string name="close">Zamknij</string>
   <string name="plugins_need_permission">Niektóre wtyczki wymagają uprawnień do swojego działania (stuknij, aby dowiedzieć się więcej)</string>
   <string name="permission_explanation">Ta wtyczka wymaga uprawnień do działania</string>

@@ -27,8 +27,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedTextField
@@ -71,7 +69,7 @@ import org.kde.kdeconnect_tp.R
 import org.kde.kdeconnect.helpers.DefaultPreferences
 
 @Composable
-fun SettingsRoute(onOpenDrawer: () -> Unit) {
+fun SettingsRoute() {
     val context = LocalContext.current
     val preferences = remember(context) {
         DefaultPreferences.get(context)
@@ -163,9 +161,6 @@ fun SettingsRoute(onOpenDrawer: () -> Unit) {
         topBar = {
             KdeTopAppBar(
                 title = stringResource(R.string.settings),
-                navIcon = Icons.Default.Menu,
-                navIconDescription = stringResource(R.string.open),
-                navIconOnClick = onOpenDrawer,
             )
         }
     ) { padding ->

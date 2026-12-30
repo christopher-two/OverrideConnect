@@ -26,6 +26,7 @@ import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
 import org.kde.kdeconnect_tp.R
 import java.util.concurrent.CopyOnWriteArrayList
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 @Serializable
 private class RemoteCommand(val name: String, val command: String)
@@ -81,7 +82,7 @@ class RunCommandPlugin : Plugin() {
 
 
     override fun getUiButtons(): List<PluginUiButton> {
-        return listOf(PluginUiButton(context.getString(R.string.pref_plugin_runcommand), R.drawable.run_command_plugin_icon_24dp) { parentActivity ->
+        return listOf(PluginUiButton(context.getString(R.string.pref_plugin_runcommand), AppIcons.Terminal) { parentActivity ->
             val intent = Intent(parentActivity, RunCommandActivity::class.java).apply {
                 putExtra(RunCommandActivity.EXTRA_DEVICE_ID, device.deviceId)
             }

@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -27,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.kde.kdeconnect_tp.R
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 // The values below copy the look of the XML (AppCompat + Material Components) overflow menu so that Compose and XML activities look the same.
 // See abc_popup_menu_item_layout.xml and Widget.AppCompat.PopupMenu.Overflow.
@@ -42,7 +41,7 @@ fun KdeOverflowMenu(content: @Composable ColumnScope.(dismiss: () -> Unit) -> Un
     var expanded by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { expanded = true }) {
-            Icon(Icons.Default.MoreVert, stringResource(R.string.overflow_menu))
+            Icon(AppIcons.MoreVert, stringResource(R.string.overflow_menu))
         }
         DropdownMenu(
             expanded = expanded,

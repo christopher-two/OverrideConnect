@@ -104,7 +104,6 @@
   <string name="category_remembered_devices">Munuð tæki</string>
   <string name="device_menu_plugins">Stillingar á forritsviðbót</string>
   <string name="device_menu_unpair">Afpara</string>
-  <string name="pair_new_device">Para nýtt tæki</string>
   <string name="cancel_pairing">Hætta við pörun</string>
   <string name="unknown_device">Óþekkt tæki</string>
   <string name="error_not_reachable">Tæki er ekki aðgengilegt</string>
@@ -243,7 +242,6 @@
   <string name="findmyphone_title_tv">Finna sjónvarpið mitt</string>
   <string name="findmyphone_description">Hringir í þetta tæki svo þú getir fundið það</string>
   <string name="findmyphone_found">Fann það</string>
-  <string name="open">Opna</string>
   <string name="close">Loka</string>
   <string name="plugins_need_permission">Sumar viðbætur þurfa viðbótarheimildir til að virka (ýttu til að sjá frekari upplýsingar):</string>
   <string name="permission_explanation">Þessi viðbót þarf sérstakar heimildir til að virka</string>

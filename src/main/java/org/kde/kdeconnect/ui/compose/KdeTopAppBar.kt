@@ -8,8 +8,6 @@ package org.kde.kdeconnect.ui.compose
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -20,20 +18,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import org.kde.kdeconnect_tp.R
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun KdeTopAppBar(
     title: String = stringResource(R.string.app_name),
     subTitle: String? = null,
-    navIcon: ImageVector = Icons.AutoMirrored.Filled.ArrowBack,
+    navIcon: ImageVector = AppIcons.ArrowBack,
     navIconDescription: String = "",
-    navIconOnClick: () -> Unit, // = { onBackPressedDispatcher.onBackPressed() }
+    navIconOnClick: (() -> Unit)? = null,
     actions: @Composable (RowScope.() -> Unit) = {},
 ) {
     TopAppBar(
         navigationIcon = {
-            IconButton(onClick = navIconOnClick, content = { Icon(navIcon, navIconDescription) })
+            if (navIconOnClick != null) {
+                IconButton(
+                    onClick = navIconOnClick,
+                    content = { Icon(navIcon, navIconDescription) },
+                )
+            }
         },
         title = {
             if (subTitle == null) {

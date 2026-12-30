@@ -15,7 +15,6 @@ import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import androidx.annotation.AnyThread
-import androidx.annotation.DrawableRes
 import androidx.annotation.VisibleForTesting
 import androidx.annotation.WorkerThread
 import androidx.core.app.NotificationCompat
@@ -161,13 +160,6 @@ class Device private constructor(
 
     val name: String
         get() = deviceInfo.name
-
-    val icon: Drawable
-        get() = deviceInfo.type.getIcon(context)
-
-    val iconDrawable: Int
-        @DrawableRes
-        get() = deviceInfo.type.toDrawableId()
 
     val deviceType: DeviceType
         get() = deviceInfo.type

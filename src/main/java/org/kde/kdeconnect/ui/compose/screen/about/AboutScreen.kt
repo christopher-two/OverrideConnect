@@ -10,7 +10,6 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.os.SystemClock
 import android.widget.Toast
-import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -43,6 +42,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -55,6 +55,7 @@ import org.kde.kdeconnect.ui.about.AboutPerson
 import org.kde.kdeconnect.ui.about.applicationAboutData
 import org.kde.kdeconnect.ui.compose.KdeTheme
 import org.kde.kdeconnect.ui.compose.components.KdeThemePreviews
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 import org.kde.kdeconnect_tp.R
 
 @Composable
@@ -183,7 +184,7 @@ private fun ActionButtons(
             list.add {
                 ActionIconTextButton(
                     textRes = R.string.report_bug,
-                    iconRes = R.drawable.ic_baseline_bug_report_24,
+                    icon = AppIcons.BugReport,
                     onClick = onReportBugClicked
                 )
             }
@@ -192,7 +193,7 @@ private fun ActionButtons(
             list.add {
                 ActionIconTextButton(
                     textRes = R.string.donate,
-                    iconRes = R.drawable.ic_baseline_attach_money_24,
+                    icon = AppIcons.AttachMoney,
                     onClick = onDonateClicked
                 )
             }
@@ -201,7 +202,7 @@ private fun ActionButtons(
             list.add {
                 ActionIconTextButton(
                     textRes = R.string.source_code,
-                    iconRes = R.drawable.ic_baseline_code_24,
+                    icon = AppIcons.Code,
                     onClick = onSourceCodeClicked
                 )
             }
@@ -210,7 +211,7 @@ private fun ActionButtons(
         list.add {
             ActionIconTextButton(
                 textRes = R.string.licenses,
-                iconRes = R.drawable.ic_baseline_gavel_24,
+                icon = AppIcons.Gavel,
                 onClick = onLicensesClicked
             )
         }
@@ -218,7 +219,7 @@ private fun ActionButtons(
             list.add {
                 ActionIconTextButton(
                     textRes = R.string.website,
-                    iconRes = R.drawable.ic_baseline_web_24,
+                    icon = AppIcons.Language,
                     onClick = onWebsiteClicked
                 )
             }
@@ -245,7 +246,7 @@ private fun ActionButtons(
 @Composable
 private fun ActionIconTextButton(
     @StringRes textRes: Int,
-    @DrawableRes iconRes: Int,
+    icon: ImageVector,
     onClick: () -> Unit
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -265,7 +266,7 @@ private fun ActionIconTextButton(
         verticalArrangement = Arrangement.Center
     ) {
         Icon(
-            painter = painterResource(id = iconRes),
+            imageVector = icon,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.size(24.dp)

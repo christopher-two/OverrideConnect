@@ -21,6 +21,7 @@ import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
 import org.kde.kdeconnect.plugins.clipboard.ClipboardListener.ClipboardObserver
 import org.kde.kdeconnect_tp.R
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 @LoadablePlugin
 class ClipboardPlugin : Plugin() {
@@ -111,7 +112,7 @@ class ClipboardPlugin : Plugin() {
 
     override fun getUiButtons(): List<PluginUiButton> {
         return if (!canSyncAutomatically(context)) {
-            listOf(PluginUiButton(context.getString(R.string.send_clipboard), R.drawable.ic_baseline_content_paste_24) { _: Activity? ->
+            listOf(PluginUiButton(context.getString(R.string.send_clipboard), AppIcons.ContentPaste) { _: Activity? ->
                 userInitiatedSendClipboard()
             })
         } else {

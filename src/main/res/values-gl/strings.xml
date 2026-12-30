@@ -102,7 +102,6 @@
   <string name="category_remembered_devices">Dispositivos coñecidos</string>
   <string name="device_menu_plugins">Configuración dos complementos</string>
   <string name="device_menu_unpair">Desemparellarse</string>
-  <string name="pair_new_device">Emparellar cun novo dispositivo</string>
   <string name="cancel_pairing">Cancelar o emparellamento</string>
   <string name="unknown_device">Dispositivo descoñecido</string>
   <string name="error_not_reachable">O dispositivo está inaccesíbel.</string>
@@ -245,7 +244,6 @@
   <string name="findmyphone_title_tv">Atopar o meu televisor</string>
   <string name="findmyphone_description">Reproduce un ton de chamada no dispositivo para que poida atopalo.</string>
   <string name="findmyphone_found">Atopeino</string>
-  <string name="open">Abrir</string>
   <string name="close">Pechar</string>
   <string name="plugins_need_permission">Algúns complementos necesitan permisos para funcionar (toque para máis información):</string>
   <string name="permission_explanation">Este complemento necesita permisos para funcionar.</string>

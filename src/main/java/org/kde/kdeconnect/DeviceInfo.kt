@@ -8,8 +8,6 @@ package org.kde.kdeconnect
 
 import android.content.Context
 import android.util.Base64
-import androidx.annotation.DrawableRes
-import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import org.kde.kdeconnect.helpers.DeviceHelper
 import org.kde.kdeconnect.helpers.TrustedDevices
@@ -129,19 +127,6 @@ enum class DeviceType {
             TV -> "tv"
             LAPTOP -> "laptop"
             else -> "desktop"
-        }
-
-    fun getIcon(context: Context) =
-        ContextCompat.getDrawable(context, toDrawableId())!!
-
-    @DrawableRes
-    fun toDrawableId() =
-        when (this) {
-            PHONE -> R.drawable.ic_device_phone_32dp
-            TABLET -> R.drawable.ic_device_tablet_32dp
-            TV -> R.drawable.ic_device_tv_32dp
-            LAPTOP -> R.drawable.ic_device_laptop_32dp
-            else -> R.drawable.ic_device_desktop_32dp
         }
 
     fun toShortcutDrawableId() =

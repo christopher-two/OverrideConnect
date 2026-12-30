@@ -11,9 +11,9 @@ import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.annotation.CallSuper
-import androidx.annotation.DrawableRes
 import androidx.annotation.EmptySuper
 import androidx.annotation.StringRes
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.core.content.ContextCompat
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.NetworkPacket
@@ -47,7 +47,7 @@ abstract class Plugin {
         }
     }
 
-    data class PluginUiButton(val name: String, @get:DrawableRes val iconRes: Int, val onClick: (parentActivity: Activity) -> Unit)
+    data class PluginUiButton(val name: String, val icon: ImageVector, val onClick: (parentActivity: Activity) -> Unit)
     data class PluginUiMenuEntry(val name: String, val onClick: (parentActivity: Activity) -> Unit)
 
     /**

@@ -123,7 +123,6 @@
   <string name="category_remembered_devices">Dispositius recordats</string>
   <string name="device_menu_plugins">Arranjament dels connectors</string>
   <string name="device_menu_unpair">Desaparella</string>
-  <string name="pair_new_device">Aparella amb un dispositiu nou</string>
   <string name="cancel_pairing">Cancel·la l\'aparellament</string>
   <string name="unknown_device">Dispositiu desconegut</string>
   <string name="unknown_sender">Remitent desconegut</string>
@@ -279,7 +278,6 @@
   <string name="findmyphone_title_tv">Troba el meu televisor</string>
   <string name="findmyphone_description">Fa sonar aquest dispositiu perquè el pugueu trobar</string>
   <string name="findmyphone_found">S\'ha trobat</string>
-  <string name="open">Obre</string>
   <string name="close">Tanca</string>
   <string name="plugins_need_permission">Alguns connectors necessiten permisos per a funcionar (toqueu per a més informació):</string>
   <string name="permission_explanation">Aquest connector necessita permisos per a funcionar</string>

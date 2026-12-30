@@ -109,7 +109,6 @@
   <string name="category_remembered_devices">Dispozitive memorizate</string>
   <string name="device_menu_plugins">Configurare extensii</string>
   <string name="device_menu_unpair">Dezasociază</string>
-  <string name="pair_new_device">Asociază dispozitiv nou</string>
   <string name="cancel_pairing">Abandonează asocierea</string>
   <string name="unknown_device">Dispozitiv necunoscut</string>
   <string name="error_not_reachable">Dispozitivul nu e accesibil</string>
@@ -269,7 +268,6 @@
   <string name="findmyphone_title_tv">Găsește-mi televizorul</string>
   <string name="findmyphone_description">Sună acest dispozitiv ca să-l puteți găsi</string>
   <string name="findmyphone_found">L-am găsit</string>
-  <string name="open">Deschide</string>
   <string name="close">Închide</string>
   <string name="plugins_need_permission">Unele extensii necesită permisiuni pentru a funcționa (atingeți pentru informații suplimentare):</string>
   <string name="permission_explanation">Această extensie are nevoie de permisiuni ca să lucreze</string>

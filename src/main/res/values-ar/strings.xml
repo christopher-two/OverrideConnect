@@ -123,7 +123,6 @@
   <string name="category_remembered_devices">الأجهزة المتذكَّرة</string>
   <string name="device_menu_plugins">إعدادات الملحقات</string>
   <string name="device_menu_unpair">ألغِ الاقتران</string>
-  <string name="pair_new_device">اقرن جهازًا جديدًا</string>
   <string name="cancel_pairing">ألغ الاقتران</string>
   <string name="unknown_device">جهاز مجهول</string>
   <string name="unknown_sender">مُرسل مجهول</string>
@@ -311,7 +310,6 @@
   <string name="findmyphone_title_tv">جِد تلفازي</string>
   <string name="findmyphone_description">يرّن هذا الجهاز لتجده</string>
   <string name="findmyphone_found">عثرت عليه</string>
-  <string name="open">افتح</string>
   <string name="close">أغلق</string>
   <string name="plugins_need_permission">تحتاج بعض المُلحَقَات إلى أذون للعمل (انقر للحصول على مزيد من المعلومات):</string>
   <string name="permission_explanation">تحتاج هذه الملحقة إلى أذون للعمل</string>

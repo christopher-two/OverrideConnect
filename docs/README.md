@@ -15,6 +15,8 @@ Esta carpeta reúne la documentación técnica del proyecto tras la migración c
 ## Estado de la migración
 
 - **UI de pantallas**: 100% Jetpack Compose (`@Composable`).
+- **Navegación**: AndroidX Navigation 3 con bottom navigation (`Dispositivos`, `Preferencias`, `Acerca de`) y FAB menu contextual para acciones; sin navigation drawer.
+- **Iconografía**: todos los iconos Compose provienen de `com.composables:icons-material-icons-*` a través de `AppIcons` (`MaterialIcons.Filled`), la misma librería de iconos usada en Jukskani.
 - **Sin** `Fragment`, `DialogFragment`, `PreferenceFragmentCompat`, `ViewBinding`, `setContentView(...)` ni layouts XML de pantallas.
 - **Sin** `AndroidView` ni `View` personalizadas en las pantallas de la app: el teclado remoto y el digitizer también son Compose puro (`KeyCaptureField`, `DrawingPad`). La única vista de sistema fuera de pantalla es el `ImageView` superpuesto que usa `KdeConnectAccessibilityService` como cursor de accesibilidad (`TYPE_ACCESSIBILITY_OVERLAY`).
 - **Dependencias eliminadas**: AppCompat, Material Components XML, Preference, RecyclerView, SwipeRefreshLayout, GridLayout, ConstraintLayout Compose sin uso y ViewBinding.

@@ -6,9 +6,11 @@
 
 package org.kde.kdeconnect.ui.compose.model.device
 
+import androidx.compose.ui.graphics.vector.ImageVector
+
 data class DeviceUiModel(
     val id: String,
-    val icon: Int,
+    val icon: ImageVector,
     val name: String,
     val summaryRes: Int,
     val isReachable: Boolean,

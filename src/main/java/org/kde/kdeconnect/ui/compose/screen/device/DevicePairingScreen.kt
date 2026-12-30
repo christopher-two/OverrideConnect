@@ -30,6 +30,7 @@ import org.kde.kdeconnect.ui.compose.components.KdeBodyMediumText
 import org.kde.kdeconnect.ui.compose.components.KdeThemePreviews
 import org.kde.kdeconnect.ui.compose.components.KdeTitleMediumText
 import org.kde.kdeconnect_tp.R
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 @Composable
 fun DevicePairingScreen(
@@ -85,7 +86,7 @@ private fun DevicePairingScreenContent(
                 modifier = Modifier.padding(bottom = 8.dp)
             ) {
                 Icon(
-                    painter = painterResource(id = R.drawable.ic_key),
+                    imageVector = AppIcons.Key,
                     contentDescription = null,
                     modifier = Modifier.padding(end = 5.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant

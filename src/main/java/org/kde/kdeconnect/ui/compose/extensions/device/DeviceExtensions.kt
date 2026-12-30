@@ -6,13 +6,25 @@
 
 package org.kde.kdeconnect.ui.compose.extensions.device
 
+import androidx.compose.ui.graphics.vector.ImageVector
 import org.kde.kdeconnect.Device
+import org.kde.kdeconnect.DeviceType
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 import org.kde.kdeconnect.ui.compose.model.device.DeviceUiModel
 import org.kde.kdeconnect_tp.R
 
+val DeviceType.icon: ImageVector
+    get() = when (this) {
+        DeviceType.PHONE -> AppIcons.PhoneAndroid
+        DeviceType.TABLET -> AppIcons.Tablet
+        DeviceType.TV -> AppIcons.Tv
+        DeviceType.LAPTOP -> AppIcons.Laptop
+        DeviceType.DESKTOP -> AppIcons.DesktopWindows
+    }
+
 fun Device.toUiModel() = DeviceUiModel(
     id = deviceId,
-    icon = iconDrawable,
+    icon = deviceType.icon,
     name = name,
     summaryRes = if (compareProtocolVersion() > 0) R.string.protocol_version_newer else 0,
     isReachable = isReachable,

@@ -14,6 +14,7 @@ import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
 import org.kde.kdeconnect.plugins.mousepad.KeyEventHelper
 import org.kde.kdeconnect_tp.R
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 
 @LoadablePlugin
@@ -38,7 +39,7 @@ class PresenterPlugin : Plugin() {
     override fun getUiButtons(): List<PluginUiButton> = listOf(
         PluginUiButton(
             context.getString(R.string.pref_plugin_presenter),
-            R.drawable.ic_presenter_24dp
+            AppIcons.Slideshow
         ) { parentActivity ->
             val intent = Intent(parentActivity, PresenterActivity::class.java).apply {
                 putExtra(PresenterActivity.EXTRA_DEVICE_ID, device.deviceId)

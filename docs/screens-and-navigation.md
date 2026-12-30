@@ -17,7 +17,7 @@ La aplicación tiene un único `NavDisplay` (AndroidX Navigation 3) dentro de `K
 - `SettingsDestination` → `SettingsRoute` (ajustes generales).
 - `AboutDestination` → `AboutRoute` (información de la aplicación).
 
-El drawer lateral (`MainDrawerContent`) es la navegación principal entre estos cuatro destinos y entre dispositivos. En pantallas estrechas (`screenWidthDp < 820`) se usa `ModalNavigationDrawer`; en pantallas anchas (`screenWidthDp >= 820`) se muestra un panel fijo de `300.dp` a la izquierda y el `NavDisplay` a la derecha. En ese caso `onOpenDrawer` no hace nada (`if (!isWideLayout)`).
+La navegación principal entre los destinos de primer nivel usa una **bottom navigation** (`KdeBottomNavigationBar`): pestañas **Dispositivos** (`OverviewDestination`), **Preferencias** (`SettingsDestination`) y **Acerca de** (`AboutDestination`). La barra se muestra en esos tres destinos y se oculta en `DeviceDestination`, que usa una flecha atrás en la top bar. Las acciones contextuales se agrupan en un **FAB menu** (`KdeFabMenu`) con scrim, animación y items tipo pill, inspirado en Material 3 Expressive/DanoninoApp.
 
 El resto de pantallas y flujos de plugins se abren como **actividades independientes** (`PluginSettingsActivity`, `MprisActivity`, `MousePadActivity`, etc.) o mediante intents a la actividad correspondiente.
 
@@ -116,14 +116,13 @@ Responsabilidades:
 
 - Crea la pila con `val backStack = rememberNavBackStack(initialDestination)`. La pila se restaura vía `rememberNavBackStack`/`rememberSerializable`; no hay un destino inicial técnico ni efectos de navegación adicionales para aplicar el destino inicial.
 - Expone/limpia la pila con `DisposableEffect(backStack)`: llama a `onBackStackAvailable(backStack)` y, en `onDispose`, a `onBackStackAvailable(null)`.
-- Observa `viewModel.uiState` con `collectAsStateWithLifecycle()`.
 - Obtiene el destino actual con `val currentDestination = backStack.lastOrNull() as? MainDestination`.
 - Usa `LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onStart() }`.
-- Provee los callbacks de navegación del drawer manipulando la `NavBackStack` con los helpers de `MainRoutes.kt`:
-  - `navigateOverview`: `viewModel.saveSelectedDevice(null)`, cierra drawer y ejecuta `backStack.navigateOverview()` (`clear()` + `add(OverviewDestination)`).
-  - `navigateDevice(deviceId)`: `viewModel.saveSelectedDevice(deviceId)`, cierra drawer y ejecuta `backStack.navigateDevice(deviceId)` (`popToOverviewIfPresent()` + `add(DeviceDestination(deviceId))`, salvo single-top si ya está arriba).
-  - `navigateSettings`: cierra drawer y ejecuta `backStack.navigateSettings()`.
-  - `navigateAbout`: cierra drawer y ejecuta `backStack.navigateAbout()`.
+- Provee los callbacks de navegación manipulando la `NavBackStack` con los helpers de `MainRoutes.kt`:
+  - `navigateOverview`: `viewModel.saveSelectedDevice(null)` y `backStack.navigateOverview()` (`clear()` + `add(OverviewDestination)`).
+  - `navigateDevice(deviceId)`: `viewModel.saveSelectedDevice(deviceId)` y `backStack.navigateDevice(deviceId)` (`popToOverviewIfPresent()` + `add(DeviceDestination(deviceId))`, salvo single-top si ya está arriba).
+  - `navigateSettings`: `backStack.navigateSettings()`.
+  - `navigateAbout`: `backStack.navigateAbout()`.
 - Declara `NavDisplay` dentro de `appContent` con `backStack`, `Modifier.fillMaxSize()`, decoradores de entry y `entryProvider<NavKey>`:
 
   ```kotlin
@@ -150,28 +149,19 @@ Responsabilidades:
   - `rememberViewModelStoreNavEntryDecorator()` (de `lifecycle-viewmodel-navigation3`) hace que los `ViewModel` obtenidos con `viewModel()` queden scopeados a cada entry: `PairingViewModel` al entry de `OverviewDestination`, `DeviceViewModel` al de `DeviceDestination`, etc.
   - `NavDisplay` usa su `onBack` por defecto (hace `pop` del último elemento de la `NavBackStack`) y su `NavigationBackHandler` se desactiva cuando la pila está en la raíz, por lo que Atrás sale de la actividad.
   - Las transiciones personalizadas (`transitionSpec`, `popTransitionSpec`, `predictivePopTransitionSpec`) usan `verticalScreenTransition()`: la pantalla entrante entra desde abajo hacia arriba (`slideInVertically`, `initialOffsetY = { fullHeight }`) y la saliente sale desde su posición hacia abajo (`slideOutVertically`, `targetOffsetY = { fullHeight }`), con `tween(300)`.
-- `PairingRoute` recibe `onDeviceClick = { device -> navigateDevice(device.deviceId) }`, `onOpenDrawer = openDrawer`, `permissionsVersion`.
-- `DeviceRoute` recibe `deviceId = destination.deviceId`, `onOpenDrawer = openDrawer`, `onNavigateToOverview = navigateOverview`.
-- `SettingsRoute` y `AboutRoute` reciben `onOpenDrawer = openDrawer`.
-- El drawer adaptativo y `MainDrawerContent` reciben `currentDestination: MainDestination?`. En pantallas anchas (`isWideLayout`) se muestra el panel fijo de `300.dp` y el `NavDisplay` a la derecha; en estrechas, `ModalNavigationDrawer`.
-
-#### `MainDrawerContent`
-
-Composable privado en `KdeConnectApp.kt`. Recibe `currentDestination: MainDestination?` y compara por tipo de destino. Contenido:
-
-- Cabecera con icono del dispositivo local (`uiState.localDeviceIconRes` si es distinto de `0`), título `R.string.app_name` y nombre del dispositivo local (`uiState.localDeviceName`, máximo 1 línea con ellipsis).
-- Sección `R.string.devices` con un `NavigationDrawerItem` por cada `MainDeviceItem` de `uiState.devices`; icono `device.iconRes`, etiqueta `device.name`, seleccionado si `currentDestination is DeviceDestination && currentDestination.deviceId == device.id`, `onClick = onDeviceClick(device.id)`.
-- Item `R.string.pair_new_device` (icono `ic_action_content_add_circle_outline_32dp`), seleccionado si `currentDestination is OverviewDestination`, `onClick = onOverviewClick`.
-- Divisor.
-- Item `R.string.settings` (icono `ic_settings_24dp`), seleccionado si `currentDestination is SettingsDestination`.
-- Item `R.string.about` (icono `ic_baseline_info_24`), seleccionado si `currentDestination is AboutDestination`.
+- `PairingRoute` recibe `onDeviceClick = { device -> navigateDevice(device.deviceId) }` y `permissionsVersion`.
+- `DeviceRoute` recibe `deviceId = destination.deviceId` y `onNavigateToOverview = navigateOverview`.
+- `SettingsRoute` y `AboutRoute` no reciben callbacks de drawer.
+- `KdeConnectApp` envuelve el `NavDisplay` en un `Scaffold` con `contentWindowInsets = WindowInsets(0, 0, 0, 0)` y `bottomBar` animado (`AnimatedVisibility` con `expandVertically`/`shrinkVertically`) que muestra `KdeBottomNavigationBar` en `OverviewDestination`, `SettingsDestination` y `AboutDestination`; en `DeviceDestination` la bottom bar se oculta. El contenido aplica `padding(innerPadding)` y `consumeWindowInsets(innerPadding)`.
+- `KdeBottomNavigationBar` (`ui/compose/KdeBottomBar.kt`) usa `NavigationBar`/`NavigationBarItem` con `AppIcons.PhoneAndroid`, `AppIcons.Settings` y `AppIcons.Info` y labels `R.string.devices`, `R.string.settings` y `R.string.about`.
+- Las acciones contextuales se muestran con `KdeFabMenu`/`KdeFabMenuItem` (`ui/compose/components/KdeFabMenu.kt`), no con un menú de desbordamiento en la top bar.
 
 `MainViewModel` (`ui/MainViewModel.kt`) mantiene:
 
-- `MainUiState(localDeviceName: String = "", localDeviceIconRes: Int = 0, devices: List<MainDeviceItem> = emptyList())`.
-- `MainDeviceItem(id: String, name: String, iconRes: Int)`.
+- `MainUiState(localDeviceName: String = "", localDeviceIcon: ImageVector? = null, devices: List<MainDeviceItem> = emptyList())`.
+- `MainDeviceItem(id: String, name: String, icon: ImageVector)`.
 - `uiState: StateFlow<MainUiState>`.
-- El nombre/icono local se inicializan con `DeviceHelper.getDeviceName(application)` y `DeviceHelper.deviceType.toDrawableId()`.
+- El nombre/icono local se inicializan con `DeviceHelper.getDeviceName(application)` y `DeviceHelper.deviceType.icon` (extensión de UI basada en `AppIcons`).
 - Escucha cambios en `DefaultPreferences` (clave `DeviceHelper.KEY_DEVICE_NAME_PREFERENCE` o `null`) y actualiza el nombre + `BackgroundService.ForceRefreshConnections(app)`.
 - Registra un callback de lista de dispositivos `KdeConnect.DeviceListChangedCallback` con clave `"MainViewModel"` y refresca en el hilo principal.
 - `refreshDevices()` filtra `KdeConnect.getInstance().devices.values` por `it.isReachable && it.isPaired`, ordena por `name.lowercase()` y crea `MainDeviceItem`.
@@ -187,9 +177,9 @@ La pila es una `NavBackStack<NavKey>` de AndroidX Navigation 3. `KdeConnectApp` 
 |---|---|---|
 | Arranque normal sin extras ni selección previa | `[OverviewDestination]` | `MainActivity` resuelve `initialDestination = OverviewDestination`; `KdeConnectApp` lo pasa directamente a `rememberNavBackStack(initialDestination)`. |
 | Arranque con `EXTRA_DEVICE_ID`/`FLAG_FORCE_OVERVIEW`/selección previa | `[OverviewDestination]` o `[DeviceDestination(id)]` | `MainActivity` pasa el `MainDestination` resuelto como `initialDestination`; `rememberNavBackStack` crea la pila con ese único elemento. Si el destino inicial no es `OverviewDestination`, **Atrás** sale de la actividad. `resolveIntentDestination` solo devuelve `OverviewDestination` o `DeviceDestination(targetDeviceId)`. |
-| Drawer: seleccionar un dispositivo | `[OverviewDestination, DeviceDestination(id)]` (si `OverviewDestination` estaba en la pila) | `navigateDevice(deviceId)` evita duplicar si `DeviceDestination(deviceId)` ya está arriba; si no, `popToOverviewIfPresent()` trunca hasta `OverviewDestination` y añade `DeviceDestination(deviceId)`. Si la pila no contiene `OverviewDestination` (por ejemplo, arranque directo en un dispositivo), se apila el nuevo destino sobre la pila actual. |
-| Drawer: Ajustes o Acerca de | `[OverviewDestination, SettingsDestination]` / `[OverviewDestination, AboutDestination]` | `navigateSettings()`/`navigateAbout()` hacen single-top si el destino ya está arriba; si no, `popToOverviewIfPresent()` y añaden el destino, sustituyendo el destino de primer nivel anterior cuando `OverviewDestination` está presente. |
-| Drawer: Emparejar nuevo dispositivo | `[OverviewDestination]` | `navigateOverview()` hace `clear()` + `add(OverviewDestination)` y se limpia la selección guardada (`viewModel.saveSelectedDevice(null)`). |
+| Bottom bar / lista de dispositivos: seleccionar un dispositivo | `[OverviewDestination, DeviceDestination(id)]` (si `OverviewDestination` estaba en la pila) | `navigateDevice(deviceId)` evita duplicar si `DeviceDestination(deviceId)` ya está arriba; si no, `popToOverviewIfPresent()` trunca hasta `OverviewDestination` y añade `DeviceDestination(deviceId)`. Si la pila no contiene `OverviewDestination` (por ejemplo, arranque directo en un dispositivo), se apila el nuevo destino sobre la pila actual. |
+| Bottom bar: Ajustes o Acerca de | `[OverviewDestination, SettingsDestination]` / `[OverviewDestination, AboutDestination]` | `navigateSettings()`/`navigateAbout()` hacen single-top si el destino ya está arriba; si no, `popToOverviewIfPresent()` y añaden el destino, sustituyendo el destino de primer nivel anterior cuando `OverviewDestination` está presente. |
+| Bottom bar: Dispositivos | `[OverviewDestination]` | `navigateOverview()` hace `clear()` + `add(OverviewDestination)` y se limpia la selección guardada (`viewModel.saveSelectedDevice(null)`). |
 | `DeviceRoute` con dispositivo inexistente, desemparejado (`unpair()`) o rechazo de emparejamiento | `[OverviewDestination]` | Llama a `onNavigateToOverview`, que ejecuta `navigateOverview()` (`clear()` + `add(OverviewDestination)`). |
 | `MainActivity.onNewIntent` con destino resuelto | Puede apilar destino sobre la pila actual | `navigateSingleTop(destination)` ejecuta `stack.pushSingleTop(destination)`, que añade el destino solo si no es ya el último elemento y **no trunca** la pila. Si la pila aún no está disponible, guarda `pendingDestination` y lo aplica con `pushSingleTop` en `onBackStackAvailable`. |
 | Configuración recreada (`savedInstanceState != null`) | Se restaura la pila guardada por Navigation 3 | `MainActivity` pasa `initialDestination = OverviewDestination`, pero `rememberNavBackStack`/`rememberSerializable` restauran la `NavBackStack` guardada en `SavedState`. |
@@ -333,7 +323,6 @@ Archivos:
 @Composable
 fun PairingRoute(
     onDeviceClick: (Device) -> Unit,
-    onOpenDrawer: () -> Unit,
     permissionsVersion: Int = 0,
     viewModel: PairingViewModel = viewModel(),
 )
@@ -372,11 +361,11 @@ Permisos y launchers Compose:
 
 Barra superior y acciones:
 
-- `KdeTopAppBar` con título `R.string.pairing_title`, icono `Icons.Default.Menu` (`navIconDescription = R.string.open`) que llama a `onOpenDrawer`.
-- Acción de refrescar: `IconButton` con `ic_action_refresh_24dp`, `onClick = viewModel.onRefresh()`.
-- Menú de desbordamiento `KdeOverflowMenu` con:
-  - `R.string.custom_device_list` → `context.startActivity(Intent(context, CustomDevicesActivity::class.java))`.
-  - `R.string.trusted_networks` → lanza `TrustedNetworksActivity` con `trustedNetworksLauncher`.
+- `KdeTopAppBar` con título `R.string.pairing_title` y sin icono de navegación (pantalla de primer nivel).
+- Las acciones viven en `KdeFabMenu` (`KdeFabMenuItem` con iconos `AppIcons`):
+  - `R.string.refresh` (`AppIcons.Refresh`) → `viewModel.onRefresh()`.
+  - `R.string.custom_device_list` (`AppIcons.AddCircleOutline`) → `context.startActivity(Intent(context, CustomDevicesActivity::class.java))`.
+  - `R.string.trusted_networks` (`AppIcons.Wifi`) → lanza `TrustedNetworksActivity` con `trustedNetworksLauncher`.
 
 Contenido:
 
@@ -471,7 +460,6 @@ Archivos:
 @Composable
 fun DeviceRoute(
     deviceId: String,
-    onOpenDrawer: () -> Unit,
     onNavigateToOverview: () -> Unit,
     viewModel: DeviceViewModel = viewModel(),
 )
@@ -497,16 +485,16 @@ Estado y ciclo de vida:
   - Si ambos existen: `"$batteryStatus  •  $connectivityStatus"`; si solo uno, ese texto; si ninguno, `null`.
 - `refreshDevicesAction`: `BackgroundService.ForceRefreshConnections(context)`, `viewModel.setRefreshing(true)`, lanza coroutine y tras `1500 ms` `viewModel.setRefreshing(false)`.
 
-Barra superior (`KdeTopAppBar`):
+Barra superior (`KdeTopAppBar`) y FAB menu:
 
 - `title = deviceName`, `subTitle = subtitle`.
-- Icono `Icons.Default.Menu` → `onOpenDrawer`.
-- Menú de desbordamiento (`KdeOverflowMenu`):
-  1. Si `isReachable`: entradas de `device.loadedPlugins.values.flatMap { it.getUiMenuEntries() }`; cada una llama `entry.onClick(activity)`.
-  2. Si `device.isPaired || isReachable`: `R.string.device_menu_plugins` → abre `PluginSettingsActivity.createIntent(context, deviceId)`.
-  3. Si `isReachable`: `R.string.encryption_info_title` → muestra diálogo de cifrado.
-  4. Si `device.isPaired`: `R.string.device_menu_unpair` → `device.unpair()` y `onNavigateToOverview()`.
-  5. Si `pairStatus == PairingHandler.PairState.Requested`: `R.string.cancel_pairing` → `device.cancelPairing()` y `requestRefresh()`.
+- Icono de navegación flecha atrás (`AppIcons.ArrowBack`) → `onNavigateToOverview()`; la bottom bar se oculta en este destino.
+- Las acciones viven en `KdeFabMenu` (`KdeFabMenuItem` con iconos `AppIcons`):
+  1. Si `isReachable`: entradas de `device.loadedPlugins.values.flatMap { it.getUiMenuEntries() }` (`AppIcons.PlayArrow`); cada una llama `entry.onClick(activity)`.
+  2. Si `device.isPaired || isReachable`: `R.string.device_menu_plugins` (`AppIcons.Settings`) → abre `PluginSettingsActivity.createIntent(context, deviceId)`.
+  3. Si `isReachable`: `R.string.encryption_info_title` (`AppIcons.Lock`) → muestra diálogo de cifrado.
+  4. Si `device.isPaired`: `R.string.device_menu_unpair` (`AppIcons.Delete`) → `device.unpair()` y `onNavigateToOverview()`.
+  5. Si `pairStatus == PairingHandler.PairState.Requested`: `R.string.cancel_pairing` (`AppIcons.Close`) → `device.cancelPairing()` y `requestRefresh()`.
 
 Cuerpo según `pairStatus`:
 
@@ -614,7 +602,7 @@ Archivo: `ui/compose/screen/settings/SettingsRoute.kt`
 
 ```kotlin
 @Composable
-fun SettingsRoute(onOpenDrawer: () -> Unit)
+fun SettingsRoute()
 ```
 
 No usa ViewModel. Estado local con `remember { mutableStateOf(...) }`:
@@ -636,7 +624,7 @@ Launchers:
 - `bluetoothPermissionsLauncher` (`RequestMultiplePermissions`): si API >= S y `BLUETOOTH_CONNECT` y `BLUETOOTH_SCAN` son `true`, guarda `KEY_BLUETOOTH_ENABLED = true` y llama a `BackendRefreshHelper.refresh(context)` (que ejecuta `ForceRefreshConnections`).
 - `exportLogsLauncher` (`CreateFileResultContract`): al recibir URI abre `contentResolver.openOutputStream(uri)`, en `Dispatchers.IO` ejecuta `Runtime.getRuntime().exec(arrayOf("logcat", "-d"))`, escribe una cabecera `"Override Connect ${BuildConfig.VERSION_NAME}\n"` y `"Android ${Build.VERSION.RELEASE} (${Build.MANUFACTURER} ${Build.MODEL})\n"` y copia la salida de logcat.
 
-UI (`Scaffold` + `KdeTopAppBar` con título `R.string.settings`, icono menú → `onOpenDrawer`, `LazyColumn`):
+UI (`Scaffold` + `KdeTopAppBar` con título `R.string.settings` sin icono de navegación, `LazyColumn`):
 
 - Categoría `R.string.settings`.
 - Renombrar (`R.string.settings_rename`, resumen `deviceName`) → `showRenameDialog`.
@@ -669,12 +657,12 @@ Archivo: `ui/compose/screen/about/AboutRoute.kt`
 
 ```kotlin
 @Composable
-fun AboutRoute(onOpenDrawer: () -> Unit)
+fun AboutRoute()
 ```
 
 - Obtiene `applicationAboutData` (`ui/about/ApplicationAboutData.kt`).
 - `openUrl(url)` si no es `null`: `context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))`.
-- `Scaffold` con `KdeTopAppBar` título `R.string.about`, icono menú → `onOpenDrawer`.
+- `Scaffold` con `KdeTopAppBar` título `R.string.about` sin icono de navegación.
 - `AboutScreen` recibe:
   - `onEasterEggTriggered` → abre `EasterEggActivity`.
   - `onReportBugClicked` → `openUrl(aboutData.bugURL)`.
@@ -1595,7 +1583,7 @@ Archivo: `plugins/mousepad/ComposeSendActivity.kt` (`ComposeActivity`, `exported
 - `ComposeSendScreen`:
   - `FocusRequester` con `LaunchedEffect(Unit) { focusRequester.requestFocus() }`.
   - `Scaffold` con `safeDrawingPadding()`, `KdeTopAppBar` título `compose_send_title`, Atrás → `onBackPressedDispatcher.onBackPressed()`, acción `KdeTextButton` `clear_compose` → limpia texto.
-  - `Box`: `KdeTextField` en `BottomStart` (label `click_here_to_type`, `focusRequester`, padding horizontal `16.dp`, inferior `80.dp`); `KdeTextButton` en `BottomEnd` con texto `send_compose`, icono `Icons.Default.Send`, habilitado si el texto no está vacío, `onClick = sendComposed()`.
+  - `Box`: `KdeTextField` en `BottomStart` (label `click_here_to_type`, `focusRequester`, padding horizontal `16.dp`, inferior `80.dp`); `KdeTextButton` en `BottomEnd` con texto `send_compose`, icono `AppIcons.Send`, habilitado si el texto no está vacío, `onClick = sendComposed()`.
 
 ### 5.12 `ClipboardFloatingActivity`
 
@@ -1634,7 +1622,7 @@ Archivo: `ui/about/LicensesActivity.kt` (`ComposeActivity`, `label=licenses`, pa
 - `onCreate`: `setContent { KdeTheme(this) { Scaffold(topBar = { LicensesTopBar(...) }) { padding -> LicensesScreen(eventFlow = scrollEvents, contentPadding = padding) } } }`.
 - `LicensesTopBar` (`TopAppBar` de Material3, título `R.string.licenses`):
   - Navegación atrás → `onBackPressedDispatcher.onBackPressed()`.
-  - Acciones: flecha arriba (`ic_arrow_upward_black_24dp`, descripción `"Scroll to top"`) emite `LicensesEvent.ScrollToTop` en `lifecycleScope`; flecha abajo (`ic_arrow_downward_black_24dp`, descripción `"Scroll to bottom"`) emite `LicensesEvent.ScrollToBottom`.
+  - Acciones: flecha arriba (`AppIcons.ArrowUpward`, descripción `"Scroll to top"`) emite `LicensesEvent.ScrollToTop` en `lifecycleScope`; flecha abajo (`AppIcons.ArrowDownward`, descripción `"Scroll to bottom"`) emite `LicensesEvent.ScrollToBottom`.
 - Sin ViewModel.
 
 ### 5.16 `EasterEggActivity`
@@ -1677,7 +1665,7 @@ Archivo: `src/debug/java/org/kde/kdeconnect/QuitActivity.kt`; declarada solo en 
 
 ### 6.2 Ver dispositivo y plugins
 
-1. Desde el drawer (`MainDrawerContent`) o desde `PairingRoute` se navega a `DeviceDestination(deviceId)`.
+1. Desde la lista de dispositivos de `PairingRoute` se navega a `DeviceDestination(deviceId)`.
 2. `DeviceRoute` muestra en la barra superior el nombre del dispositivo y, si está emparejado y accesible, un subtítulo con batería y conectividad.
 3. Menú de desbordamiento:
    - Entradas de `Plugin.getUiMenuEntries()` de plugins cargados (solo accesibles): p. ej. `PingPlugin` (enviar ping), `FindRemoteDevicePlugin` (hacer sonar), `ClipboardPlugin` (envío manual si la sincronización automática no está disponible).
@@ -1699,9 +1687,9 @@ Archivo: `src/debug/java/org/kde/kdeconnect/QuitActivity.kt`; declarada solo en 
 
 ### 6.3 Ajustes generales
 
-1. Drawer → `SettingsDestination` (`[OverviewDestination, SettingsDestination]`).
+1. Bottom bar → `SettingsDestination` (`[OverviewDestination, SettingsDestination]`).
 2. `SettingsRoute`:
-   - Editar nombre del dispositivo en diálogo; se persiste con `DeviceHelper.setDeviceName` y `MainViewModel` actualiza la cabecera del drawer al escuchar la preferencia.
+   - Editar nombre del dispositivo en diálogo; se persiste con `DeviceHelper.setDeviceName` y `MainViewModel` actualiza su estado al escuchar la preferencia.
    - Cambiar tema (`ThemeUtil.KEY_APP_THEME`); `KdeTheme` reacciona en caliente.
    - Notificación persistente: en API 26+ abre los ajustes de notificación del sistema; antes usa interruptor y actualiza el servicio.
    - Abrir `TrustedNetworksActivity` (al volver refresca conexiones) y `CustomDevicesActivity` (al volver actualiza contador).
@@ -1807,8 +1795,9 @@ Además, aunque no son recursos XML de layout, existen dos vistas de plataforma 
 | Destino | `DeviceDestination(deviceId: String)` (`data class`) | `ui/compose/screen/device/DeviceRoute.kt` | Estado del dispositivo, emparejamiento, plugins y acciones del dispositivo |
 | Destino | `SettingsDestination` (`data object`) | `ui/compose/screen/settings/SettingsRoute.kt` | Ajustes generales de la app |
 | Destino | `AboutDestination` (`data object`) | `ui/compose/screen/about/AboutRoute.kt` | Información de la aplicación, autores y accesos a licencias/easter egg |
-| Shell | `KdeConnectApp` | `ui/compose/KdeConnectApp.kt` | `NavDisplay`, `NavBackStack`, drawer modal/adaptativo y ciclo de vida |
-| Drawer | `MainDrawerContent` | `ui/compose/KdeConnectApp.kt` | Cabecera local, lista de dispositivos, emparejar, ajustes, acerca de |
+| Shell | `KdeConnectApp` | `ui/compose/KdeConnectApp.kt` | `NavDisplay`, `NavBackStack`, bottom navigation + FAB menu y ciclo de vida |
+| Bottom bar | `KdeBottomNavigationBar` | `ui/compose/KdeBottomBar.kt` | Navegación entre Dispositivos, Preferencias y Acerca de |
+| FAB menu | `KdeFabMenu` / `KdeFabMenuItem` | `ui/compose/components/KdeFabMenu.kt` | Acciones contextuales con scrim, animación y botones pill |
 
 ### 8.2 Pantallas Compose y componentes de pantalla
 

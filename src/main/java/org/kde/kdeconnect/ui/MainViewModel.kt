@@ -10,7 +10,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.os.Handler
 import android.os.Looper
-import androidx.annotation.DrawableRes
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,16 +21,17 @@ import org.kde.kdeconnect.BackgroundService
 import org.kde.kdeconnect.KdeConnect
 import org.kde.kdeconnect.helpers.DeviceHelper
 import org.kde.kdeconnect.helpers.DefaultPreferences
+import org.kde.kdeconnect.ui.compose.extensions.device.icon
 
 data class MainDeviceItem(
     val id: String,
     val name: String,
-    @DrawableRes val iconRes: Int,
+    val icon: ImageVector,
 )
 
 data class MainUiState(
     val localDeviceName: String = "",
-    @DrawableRes val localDeviceIconRes: Int = 0,
+    val localDeviceIcon: ImageVector? = null,
     val devices: List<MainDeviceItem> = emptyList(),
 )
 
@@ -45,7 +46,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _uiState = MutableStateFlow(
         MainUiState(
             localDeviceName = DeviceHelper.getDeviceName(application),
-            localDeviceIconRes = DeviceHelper.deviceType.toDrawableId(),
+            localDeviceIcon = DeviceHelper.deviceType.icon,
         )
     )
     val uiState: StateFlow<MainUiState> = _uiState.asStateFlow()
@@ -77,7 +78,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 MainDeviceItem(
                     id = device.deviceId,
                     name = device.name,
-                    iconRes = device.iconDrawable,
+                    icon = device.deviceType.icon,
                 )
             }
         _uiState.update { it.copy(devices = devices) }

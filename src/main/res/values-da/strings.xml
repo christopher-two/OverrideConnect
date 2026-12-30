@@ -62,7 +62,6 @@
   <string name="category_remembered_devices">Huskede enheder</string>
   <string name="device_menu_plugins">Plugin-indstillinger</string>
   <string name="device_menu_unpair">Fjern parring</string>
-  <string name="pair_new_device">Par med ny enhed</string>
   <string name="unknown_device">Ukendt enhed</string>
   <string name="error_not_reachable">Enheden kan ikke nås</string>
   <string name="error_timed_out">Tidsudløb</string>
@@ -125,7 +124,6 @@
   <string name="findmyphone_title">Find min telefon</string>
   <string name="findmyphone_title_tablet">Find min tablet</string>
   <string name="findmyphone_description">Ringer til denne enhed, så du kan finde den.</string>
-  <string name="open">Åbn</string>
   <string name="close">Luk</string>
   <string name="plugins_need_permission">Nogle plugins kræver tilladelser for at virke (tap for mere info):</string>
   <string name="permission_explanation">Dette plugin kræver tilladelser for at virke</string>

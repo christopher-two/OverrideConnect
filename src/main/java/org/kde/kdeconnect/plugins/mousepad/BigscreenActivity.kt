@@ -25,8 +25,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -41,7 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -51,6 +49,7 @@ import org.kde.kdeconnect.ui.compose.KdeTopAppBar
 import org.kde.kdeconnect.ui.compose.components.DeviceDisconnectedOverlay
 import org.kde.kdeconnect.ui.compose.preferences.rememberBooleanPreference
 import org.kde.kdeconnect_tp.R
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 class BigscreenActivity : ComposeActivity() {
 
@@ -98,7 +97,7 @@ class BigscreenActivity : ComposeActivity() {
                     KdeTopAppBar(
                         title = stringResource(R.string.pref_plugin_bigscreen),
                         subTitle = deviceName,
-                        navIcon = Icons.AutoMirrored.Filled.ArrowBack,
+                        navIcon = AppIcons.ArrowBack,
                         navIconDescription = stringResource(R.string.navigate_up),
                         navIconOnClick = { finish() },
                         actions = {
@@ -109,7 +108,7 @@ class BigscreenActivity : ComposeActivity() {
                                 context.startActivity(intent)
                             }) {
                                 Icon(
-                                    painter = painterResource(R.drawable.touchpad_plugin_action_24dp),
+                                    imageVector = AppIcons.TouchApp,
                                     contentDescription = stringResource(R.string.show_mouse_and_keyboard),
                                 )
                             }
@@ -129,18 +128,18 @@ class BigscreenActivity : ComposeActivity() {
                     ) {
                         RemoteRow {
                             RemoteButton(
-                                iconRes = R.drawable.ic_home_black_24dp,
+                                icon = AppIcons.Home,
                                 contentDescription = stringResource(R.string.bigscreen_home),
                                 visible = showHome,
                                 onClick = { plugin.sendHome() },
                             )
                             RemoteButton(
-                                iconRes = R.drawable.outline_arrow_drop_up_24,
+                                icon = AppIcons.ArrowDropUp,
                                 contentDescription = stringResource(R.string.bigscreen_up),
                                 onClick = { plugin.sendUp() },
                             )
                             RemoteButton(
-                                iconRes = R.drawable.ic_close,
+                                icon = AppIcons.Close,
                                 contentDescription = stringResource(R.string.bigscreen_close),
                                 visible = showClose,
                                 onClick = { plugin.sendClose() },
@@ -148,35 +147,35 @@ class BigscreenActivity : ComposeActivity() {
                         }
                         RemoteRow {
                             RemoteButton(
-                                iconRes = R.drawable.outline_arrow_left_24,
+                                icon = AppIcons.ArrowBack,
                                 contentDescription = stringResource(R.string.bigscreen_left),
                                 onClick = { plugin.sendLeft() },
                             )
                             RemoteButton(
-                                iconRes = R.drawable.ic_keyboard_return_black_24dp,
+                                icon = AppIcons.KeyboardReturn,
                                 contentDescription = stringResource(R.string.bigscreen_select),
                                 onClick = { plugin.sendSelect() },
                             )
                             RemoteButton(
-                                iconRes = R.drawable.outline_arrow_right_24,
+                                icon = AppIcons.ArrowForward,
                                 contentDescription = stringResource(R.string.bigscreen_right),
                                 onClick = { plugin.sendRight() },
                             )
                         }
                         RemoteRow {
                             RemoteButton(
-                                iconRes = R.drawable.ic_arrow_back_black_24dp,
+                                icon = AppIcons.ArrowBack,
                                 contentDescription = stringResource(R.string.bigscreen_back),
                                 visible = showBack,
                                 onClick = { plugin.sendBack() },
                             )
                             RemoteButton(
-                                iconRes = R.drawable.outline_arrow_drop_down_24,
+                                icon = AppIcons.ArrowDropDown,
                                 contentDescription = stringResource(R.string.bigscreen_down),
                                 onClick = { plugin.sendDown() },
                             )
                             RemoteButton(
-                                iconRes = R.drawable.ic_mic_black,
+                                icon = AppIcons.Mic,
                                 contentDescription = stringResource(R.string.bigscreen_mic),
                                 visible = speechAvailable,
                                 onClick = {
@@ -246,7 +245,7 @@ private fun ColumnScope.RemoteRow(content: @Composable RowScope.() -> Unit) {
 
 @Composable
 private fun RowScope.RemoteButton(
-    iconRes: Int,
+    icon: ImageVector,
     contentDescription: String,
     onClick: () -> Unit,
     visible: Boolean = true,
@@ -263,7 +262,7 @@ private fun RowScope.RemoteButton(
             .fillMaxHeight(),
     ) {
         Icon(
-            painter = painterResource(iconRes),
+            imageVector = icon,
             contentDescription = contentDescription,
             modifier = Modifier.size(40.dp),
         )

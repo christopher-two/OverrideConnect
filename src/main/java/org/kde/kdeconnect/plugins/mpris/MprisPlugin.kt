@@ -34,6 +34,7 @@ import org.kde.kdeconnect.plugins.mpris.AlbumArtCache.registerPlugin
 import org.kde.kdeconnect_tp.R
 import java.net.MalformedURLException
 import java.util.concurrent.ConcurrentHashMap
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 @LoadablePlugin
 class MprisPlugin : Plugin() {
@@ -219,7 +220,7 @@ class MprisPlugin : Plugin() {
     override fun getUiButtons(): List<PluginUiButton> = listOf(
         PluginUiButton(
             context.getString(R.string.open_mpris_controls),
-            R.drawable.mpris_plugin_action_24dp
+            AppIcons.MusicNote
         ) { parentActivity ->
             val intent = Intent(parentActivity, MprisActivity::class.java).apply {
                 putExtra(MprisActivity.EXTRA_DEVICE_ID, device.deviceId)

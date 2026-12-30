@@ -121,7 +121,6 @@
   <string name="device_rename_confirm">Renomina</string>
   <string name="refresh">Refresca</string>
   <string name="pref_plugin_telepathy">Invia SMS</string>
-  <string name="open">Aperi</string>
   <string name="close">Claude</string>
   <string name="presenter_fullscreen">Schermo plen</string>
   <string name="notification_channel_media_control">Controlo de multimedia</string>

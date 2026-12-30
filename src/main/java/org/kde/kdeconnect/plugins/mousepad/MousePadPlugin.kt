@@ -14,6 +14,7 @@ import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
 import org.kde.kdeconnect_tp.R
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 @LoadablePlugin
 class MousePadPlugin : Plugin() {
@@ -31,7 +32,7 @@ class MousePadPlugin : Plugin() {
     override fun getUiButtons(): List<PluginUiButton> {
         val mouseAndKeyboardInput = PluginUiButton(
             context.getString(R.string.open_mousepad),
-            R.drawable.touchpad_plugin_action_24dp
+            AppIcons.TouchApp
         ) { parentActivity ->
             val intent = Intent(parentActivity, MousePadActivity::class.java).apply {
                 putExtra(MousePadActivity.EXTRA_DEVICE_ID, device.deviceId)
@@ -41,7 +42,7 @@ class MousePadPlugin : Plugin() {
         return if (device.deviceType == DeviceType.TV) {
             val tvInput = PluginUiButton(
                 context.getString(R.string.open_mousepad_tv),
-                R.drawable.tv_remote_24px
+                AppIcons.SettingsRemote
             ) { parentActivity ->
                 val intent = Intent(parentActivity, BigscreenActivity::class.java).apply {
                     putExtra(BigscreenActivity.EXTRA_DEVICE_ID, device.deviceId)

@@ -11,14 +11,16 @@ Ruta base del código: `src/main/java/org/kde/kdeconnect/`.
 | Componente | Archivo | Visibilidad | Propósito |
 |---|---|---|---|
 | `KdeTheme` | `ui/compose/KdeTheme.kt` | Público | Tema Material3 con modo claro/oscuro/negro, colores dinámicos y barras del sistema |
-| `KdeTopAppBar` | `ui/compose/KdeTopAppBar.kt` | Público | Barra superior Material3 con botón de navegación, título/subtítulo y acciones |
+| `KdeTopAppBar` | `ui/compose/KdeTopAppBar.kt` | Público | Barra superior Material3 con botón de navegación opcional (`navIconOnClick: (() -> Unit)? = null`), título/subtítulo y acciones |
 | `KdeOverflowMenu` | `ui/compose/Menus.kt` | Público | Botón de tres puntos con menú desplegable para la barra superior |
 | `KdeDropdownMenuItem` | `ui/compose/Menus.kt` | Público | Elemento de menú desplegable con medidas compatibles con el menú XML histórico |
 | `KdeTextButton` | `ui/compose/Buttons.kt` | Público | Botón de texto Material3 con padding e icono opcional a la izquierda |
 | `KdeButton` | `ui/compose/Buttons.kt` | Público | Botón Material3 redondeado (24 dp) con icono y/o texto |
 | `KdeTextField` | `ui/compose/TextFields.kt` | Público | Campo de texto con contorno y etiqueta, respaldado por estado guardable |
-| `KdeConnectApp` | `ui/compose/KdeConnectApp.kt` | Público | Shell de la aplicación: `NavDisplay` de Navigation 3, destinos tipados, drawer modal/adaptativo y ciclo de vida |
-| `MainDrawerContent` | `ui/compose/KdeConnectApp.kt` | Privado | Contenido interno del drawer (cabecera, dispositivos, navegación) |
+| `KdeConnectApp` | `ui/compose/KdeConnectApp.kt` | Público | Shell de la aplicación: `NavDisplay` de Navigation 3, bottom navigation animada, destinos tipados y ciclo de vida |
+| `KdeBottomNavigationBar` | `ui/compose/KdeBottomBar.kt` | Público | Bottom navigation Material3 con pestañas Dispositivos, Preferencias y Acerca de |
+| `KdeFabMenu` / `KdeFabMenuItem` | `ui/compose/components/KdeFabMenu.kt` | Público | FAB menu estilo Material 3 Expressive inspirado en DanoninoApp: scrim, items pill con icono y etiqueta, `BackHandler` |
+| `AppIcons` | `ui/compose/icons/AppIcons.kt` | Público | Catálogo central de iconos basado en `MaterialIcons.Filled` de `com.composables:icons-material-icons-*` |
 | `KdeCard` | `ui/compose/components/Cards.kt` | Público | Tarjeta Material3 clicable de ancho completo |
 | `KdeText` | `ui/compose/components/Texts.kt` | Privado | Base interna de textos con estilo, color, alineación, líneas y clic |
 | `KdeBodySmallText` | `ui/compose/components/Texts.kt` | Público | Texto `bodySmall` con opciones comunes |
@@ -124,7 +126,7 @@ Archivo: `ui/compose/KdeTopAppBar.kt`
 fun KdeTopAppBar(
     title: String = stringResource(R.string.app_name),
     subTitle: String? = null,
-    navIcon: ImageVector = Icons.AutoMirrored.Filled.ArrowBack,
+    navIcon: ImageVector = AppIcons.ArrowBack,
     navIconDescription: String = "",
     navIconOnClick: () -> Unit,
     actions: @Composable (RowScope.() -> Unit) = {},
@@ -176,7 +178,7 @@ fun KdeDropdownMenuItem(text: String, onClick: () -> Unit)
 
 **Propósito y comportamiento**
 
-- `KdeOverflowMenu` dibuja un `IconButton` con `Icons.Default.MoreVert` y descripción
+- `KdeOverflowMenu` dibuja un `IconButton` con `AppIcons.MoreVert` y descripción
   accesible `stringResource(R.string.overflow_menu)`. Al pulsarlo abre un `DropdownMenu`
   de Material3 y pasa a su `content` una lambda `dismiss` que cierra el menú
   (`expanded = false`). El estado `expanded` es local con `remember`.
@@ -242,7 +244,7 @@ fun KdeButton(
   - Permite inyectar `colors` (por ejemplo `ButtonDefaults.filledTonalButtonColors()`).
 - El archivo incluye `@Preview fun IconButtonPreview()` (público) que muestra `KdeButton`
   con colores personalizados (`ButtonDefaults.buttonColors(Color.Gray, Color.DarkGray)`)
-  e icono `Icons.Default.Build`.
+  e icono `AppIcons.Build`.
 
 **Ejemplos**
 
@@ -258,14 +260,14 @@ KdeTextButton(
     modifier = Modifier.align(Alignment.BottomEnd),
     enabled = userInput.value.isNotEmpty(),
     text = stringResource(R.string.send_compose),
-    iconLeft = Icons.Default.Send,
+    iconLeft = AppIcons.Send,
 )
 
 KdeButton(
     onClick = { plugin.sendPrevious() },
     modifier = Modifier.fillMaxSize().weight(1f),
     contentDescription = getString(R.string.mpris_previous),
-    icon = Icons.AutoMirrored.Filled.ArrowBack,
+    icon = AppIcons.ArrowBack,
 )
 ```
 
@@ -309,9 +311,14 @@ KdeTextField(
 
 ---
 
-### 1.6 `KdeConnectApp` (shell, navegación y drawer)
+### 1.6 `KdeConnectApp`, `KdeBottomNavigationBar` y `KdeFabMenu` (shell, navegación y acciones)
 
-Archivo: `ui/compose/KdeConnectApp.kt`
+Archivos:
+
+- `ui/compose/KdeConnectApp.kt`
+- `ui/compose/KdeBottomBar.kt`
+- `ui/compose/components/KdeFabMenu.kt`
+- `ui/compose/icons/AppIcons.kt`
 
 ```kotlin
 @Composable
@@ -323,74 +330,55 @@ fun KdeConnectApp(
 )
 
 @Composable
-private fun MainDrawerContent(
-    uiState: MainUiState,
+fun KdeBottomNavigationBar(
     currentDestination: MainDestination?,
     onOverviewClick: () -> Unit,
-    onDeviceClick: (String) -> Unit,
     onSettingsClick: () -> Unit,
     onAboutClick: () -> Unit,
 )
+
+data class KdeFabMenuItem(
+    val label: String,
+    val icon: ImageVector,
+    val onClick: () -> Unit,
+    val containerColor: Color? = null,
+    val contentColor: Color? = null,
+)
+
+@Composable
+fun BoxScope.KdeFabMenu(
+    items: List<KdeFabMenuItem>,
+    modifier: Modifier = Modifier,
+)
 ```
 
-**Propósito y comportamiento**
+**Propósito y comportamiento de `KdeConnectApp`**
 
-- Es el componente de shell de la aplicación Compose.
-- Crea la pila de navegación con `rememberNavBackStack(initialDestination)`; la pila
-  inicial se pasa directamente y la restauración de estado la realizan
-  `rememberNavBackStack`/`rememberSerializable` (sin grafo declarativo ni navegación
-  inicial diferida).
-- Expone la pila al exterior con `DisposableEffect(backStack)`: llama a
-  `onBackStackAvailable(backStack)` y en `onDispose` lo reinvoca con `null`.
-- Calcula `currentDestination = backStack.lastOrNull() as? MainDestination`.
-- Declara el `NavDisplay` con `backStack`, `Modifier.fillMaxSize()`,
-  `entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator<NavKey>(), rememberViewModelStoreNavEntryDecorator<NavKey>())`
-  y `entryProvider = entryProvider<NavKey> { ... }`:
-  - `entry<OverviewDestination>` → `PairingRoute(...)`.
-  - `entry<DeviceDestination>` → `DeviceRoute(deviceId = destination.deviceId, ...)`.
-  - `entry<SettingsDestination>` → `SettingsRoute(...)`.
-  - `entry<AboutDestination>` → `AboutRoute(...)`.
-- Los decoradores conservan el estado guardable por entrada y crean un `ViewModelStore`
-  por entrada (los ViewModels de destino quedan scopeados por entry). `NavDisplay` usa su
-  `onBack` por defecto (pop del último elemento de la `NavBackStack`);
-  `NavigationBackHandler` desactiva el botón atrás en la raíz.
-- Las transiciones (`transitionSpec`, `popTransitionSpec`, `predictivePopTransitionSpec`)
-  usan `verticalScreenTransition()`: entrada desde abajo hacia arriba con
-  `slideInVertically(initialOffsetY = { fullHeight })` y salida hacia abajo con
-  `slideOutVertically(targetOffsetY = { fullHeight })`, ambas con `tween(300)`.
-- Recolecta el estado con `viewModel.uiState.collectAsStateWithLifecycle()`; el destino
-  actual se deriva de `backStack.lastOrNull() as? MainDestination` y el `deviceId` es una
-  propiedad tipada de `DeviceDestination`.
-- Ciclo de vida: `LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onStart() }`.
-- Layout adaptativo por ancho: `LocalConfiguration.current.screenWidthDp >= 820`
-  (`isWideLayout`).
-  - **Ancho (≥ 820 dp)**: `Row` con un `Surface(tonalElevation = 1.dp)` de 300 dp de ancho
-    a la izquierda con el contenido del drawer, y el contenido de la app en un `Box` con
-    `weight(1f)`. En este modo `openDrawer` no hace nada.
-  - **Estrecho**: `ModalNavigationDrawer` con `rememberDrawerState(DrawerValue.Closed)` y
-    `ModalDrawerSheet` como contenedor del drawer.
-- Navegación del drawer: `navigateOverview`, `navigateDevice`, `navigateSettings`,
-  `navigateAbout`; todas cierran el drawer (con `coroutineScope.launch { drawerState.close() }`)
-  y delegan en los helpers de `NavBackStack<NavKey>` de `MainRoutes.kt`:
-  `navigateOverview` hace `clear()` + `add(OverviewDestination)`; los demás son single-top,
-  llaman a `popToOverviewIfPresent()` y añaden el destino. `navigateDevice` guarda el
-  dispositivo seleccionado con `viewModel.saveSelectedDevice(deviceId)` y
-  `navigateOverview` lo limpia con `null`.
-- `MainDrawerContent` (privado) recibe `currentDestination: MainDestination?` y pinta:
-  - Cabecera con icono del dispositivo local (`uiState.localDeviceIconRes`, 48 dp),
-    "Override Connect" (`titleLarge`) y nombre del dispositivo local (`bodyMedium`,
-    `onSurfaceVariant`, una línea con elipsis).
-  - `HorizontalDivider`, sección "Dispositivos" (`titleSmall`, color `primary`) y un
-    `NavigationDrawerItem` por dispositivo con icono y selección según tipo de destino
-    (`currentDestination is DeviceDestination && currentDestination.deviceId == device.id`).
-  - Entrada "Emparejar nuevo dispositivo" (`R.string.pair_new_device`) que navega a
-    `OverviewDestination` (`selected = currentDestination is OverviewDestination`).
-  - Divisor y entradas "Ajustes" (`R.string.settings`, `is SettingsDestination`) y
-    "Acerca de" (`R.string.about`, `is AboutDestination`).
-  - `Column` con scroll vertical (`verticalScroll(rememberScrollState())`).
-- No aplica edge-to-edge por sí mismo; las pantallas usan `Scaffold` y padding de insets.
+- Crea la pila con `rememberNavBackStack(initialDestination)` y la expone a `MainActivity` mediante `DisposableEffect(backStack)`.
+- Deriva `currentDestination = backStack.lastOrNull() as? MainDestination` y calcula `showBottomBar = currentDestination is OverviewDestination || currentDestination is SettingsDestination || currentDestination is AboutDestination`; la bottom bar se oculta en `DeviceDestination`.
+- Usa `Scaffold(modifier = Modifier.fillMaxSize(), contentWindowInsets = WindowInsets(0, 0, 0, 0), bottomBar = { AnimatedVisibility(...) { KdeBottomNavigationBar(...) } })` con `expandVertically`/`shrinkVertically`. El contenido aplica `Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)`.
+- Declara `NavDisplay` con `entryDecorators` (`rememberSaveableStateHolderNavEntryDecorator`, `rememberViewModelStoreNavEntryDecorator`), `entryProvider<NavKey>` y transiciones verticales (`verticalScreenTransition()`, `slideInVertically`/`slideOutVertically`, `tween(300)`).
+- Registra `LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onStart() }`.
+- Callbacks de navegación: `navigateOverview` limpia la selección guardada y ejecuta `backStack.navigateOverview()`; `navigateDevice(deviceId)` guarda la selección y ejecuta `backStack.navigateDevice(deviceId)`; `navigateSettings` y `navigateAbout` delegan en sus helpers de `MainRoutes.kt`.
+- No existe navigation drawer ni layout adaptativo con panel lateral: la navegación principal es la bottom bar y las acciones contextuales se agrupan en `KdeFabMenu`.
 
----
+**`KdeBottomNavigationBar`**
+
+- `NavigationBar` con tres `NavigationBarItem`:
+  - **Dispositivos** (`R.string.devices`, `AppIcons.PhoneAndroid`), seleccionado en `OverviewDestination` o `DeviceDestination`.
+  - **Preferencias** (`R.string.settings`, `AppIcons.Settings`), seleccionado en `SettingsDestination`.
+  - **Acerca de** (`R.string.about`, `AppIcons.Info`), seleccionado en `AboutDestination`.
+- Los iconos son `ImageVector` de `AppIcons`; los labels se resuelven con `stringResource`.
+
+**`KdeFabMenu`**
+
+- Inspirado en el patrón de DanoninoApp: un `FloatingActionButton` redondeado (radio 18 dp) con icono `AppIcons.Add` que rota 45° al expandirse y muestra un scrim (`colorScheme.scrim` al 32 %) que cierra el menú al pulsarse.
+- Los items se presentan en una `Column` alineada al final con `AnimatedVisibility` (`fadeIn`/`slideInVertically` y `fadeOut`/`slideOutVertically`), cada uno como `Surface` pill (`RoundedCornerShape(18.dp)`, `secondaryContainer`/`onSecondaryContainer` por defecto, elevación tonal y sombra) con `Row` de icono + etiqueta (`labelLarge`, `FontWeight.Medium`).
+- `BackHandler(enabled = expanded)` cierra el menú con atrás; al pulsar un item se colapsa y ejecuta su `onClick`.
+- Si `items` está vacío no se dibuja nada.
+- Se usa en:
+  - `PairingRoute`: actualizar, añadir dispositivos por IP, redes confiables.
+  - `DeviceRoute`: entradas `getUiMenuEntries()` de plugins y ajustes de plugins, información de cifrado, desvincular y cancelar emparejamiento.
 
 ## 2. Componentes (`ui/compose/components/`)
 
@@ -1306,14 +1294,19 @@ fun EmptyPlaceholder()
 ### Material3
 
 - Toda la UI se basa en `androidx.compose.material3`: `MaterialTheme`, `Scaffold`,
-  `TopAppBar`, `Card`, `OutlinedCard`, `Button`, `TextButton`, `OutlinedButton`,
-  `IconButton`, `FloatingActionButton`, `OutlinedTextField`, `AlertDialog`, `Switch`,
-  `Checkbox`, `RadioButton`, `Slider`, `DropdownMenu`, `NavigationDrawerItem`,
-  `ModalNavigationDrawer`, `ModalDrawerSheet`, `HorizontalDivider`.
+  `TopAppBar`, `NavigationBar`, `NavigationBarItem`, `Card`, `OutlinedCard`, `Button`,
+  `TextButton`, `OutlinedButton`, `IconButton`, `FloatingActionButton`, `OutlinedTextField`,
+  `AlertDialog`, `Switch`, `Checkbox`, `RadioButton`, `Slider`, `DropdownMenu`,
+  `HorizontalDivider`. La estética y el FAB menu están inspirados en Material 3 Expressive
+  (patrón similar a DanoninoApp).
 - `KdeTopAppBar` requiere `@OptIn(ExperimentalMaterial3Api::class)`.
 - `combinedClickable` en varias pantallas requiere `@OptIn(ExperimentalFoundationApi::class)`.
-- Se usan iconos de `androidx.compose.material.icons` (`Icons.Default`, `Icons.AutoMirrored`)
-  y recursos vectoriales propios con `painterResource`.
+- Todos los iconos Compose se obtienen de `AppIcons` (`ui/compose/icons/AppIcons.kt`), que
+  expone `ImageVector` de `MaterialIcons.Filled` de la librería
+  `com.composables:icons-material-icons-cmp` + `com.composables:icons-material-icons-filled-cmp`
+  (la misma librería de iconos usada en Jukskani). No se usa `androidx.compose.material.icons`.
+  Solo permanecen como drawables los recursos exigidos por la plataforma (launcher,
+  notificaciones, widget, shortcuts, overlay de accesibilidad) y el logo de marca de Override.
 
 ### Colores y tema
 
@@ -1338,8 +1331,8 @@ fun EmptyPlaceholder()
 ### Accesibilidad
 
 - Iconos decorativos usan `contentDescription = null` (por ejemplo `KdeCard`/`KdeTextButton`,
-  `DeviceDisconnectedOverlay`, iconos de drawer y controles de transporte en algunos
-  casos).
+  `DeviceDisconnectedOverlay`, iconos de bottom bar/FAB menu y controles de transporte en
+  algunos casos).
 - Los iconos accionables usan descripciones de recursos de cadena:
   `R.string.overflow_menu` en `KdeOverflowMenu`, `R.string.navigate_up` en
   `KdeTopAppBar`, y descripciones específicas en MPRIS, volumen, RunCommand y Presenter.
@@ -1362,8 +1355,9 @@ fun EmptyPlaceholder()
   mediante `Modifier.safeDrawingPadding()` en el `Scaffold`.
 - `DeviceDisconnectedOverlay` se coloca dentro del `Scaffold` con `Modifier.padding(it)`
   para respetar barras y evitar cubrir la zona de sistema.
-- `KdeConnectApp` usa `LocalConfiguration.current.screenWidthDp` para decidir entre
-  drawer permanente de 300 dp y `ModalNavigationDrawer`.
+- `KdeConnectApp` usa un `Scaffold` con `bottomBar` animado y `consumeWindowInsets(padding)`
+  para que las pantallas respeten la bottom navigation y los insets del sistema; el FAB menu
+  se coloca dentro del contenido de cada pantalla con padding de 16 dp.
 
 ### Recursos de cadena
 
