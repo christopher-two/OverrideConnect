@@ -22,7 +22,6 @@
   <string name="clipboard_preference_summary_skip_sensitive">不自動同步密碼或是其他標記為敏感的內容</string>
   <string name="pref_plugin_mousepad">遠端輸入</string>
   <string name="pref_plugin_mousepad_desc_nontv">使用手機或平板電腦作為觸控板和鍵盤</string>
-  <string name="pref_plugin_mousepad_desc_tv">使用手機或平板電腦作為電視遙控器</string>
   <string name="pref_plugin_presenter">簡報遙控</string>
   <string name="pref_plugin_presenter_desc">使用您的裝置來切換簡報中的投影片</string>
   <string name="pref_plugin_remotekeyboard_ime">鍵盤接收器（透過 Android 鍵盤）</string>
@@ -46,7 +45,6 @@
   <string name="pref_plugin_inputdevicesreceiver_desc">與遠端裝置分享滑鼠與鍵盤</string>
   <string name="device_list_empty">沒有裝置</string>
   <string name="ok">確認</string>
-  <string name="sad_ok">好吧 :(</string>
   <string name="cancel">取消</string>
   <string name="open_settings">開啟設定</string>
   <string name="open_accessibility_settings">開啟輔助使用設定</string>
@@ -65,7 +63,6 @@
   <string name="open_mousepad_tv">電視遙控器</string>
   <string name="mousepad_info">在手機螢幕上移動手指即可移動滑鼠游標。點擊一次，然後使用兩根/三根手指操作右側和中間按鈕。使用 2 根手指捲動頁面。長按進行拖放。可從右上角選單的外掛程式設定中啟用陀螺儀滑鼠功能以更靈活的操控滑鼠游標</string>
   <string name="mousepad_info_double_tap">在手機螢幕上移動手指即可移動滑鼠游標。點擊一次，然後使用兩根/三根手指操作右側和中間按鈕。使用 2 根手指捲動頁面。點兩下以進行拖放。可從右上角選單的外掛程式設定中啟用陀螺儀滑鼠功能以更靈活的操控滑鼠游標</string>
-  <string name="mousepad_info_no_gestures">在螢幕上移動手指就可以移動滑鼠游標，手指輕點就代表點擊一下。</string>
   <string name="mousepad_keyboard_input_not_supported">配對裝置不支援鍵盤輸入</string>
   <string name="mousepad_single_tap_settings_title">設定單指輕點的動作</string>
   <string name="mousepad_double_tap_settings_title">設定兩指輕點的動作</string>
@@ -118,7 +115,6 @@
   <string name="mouse_receiver_plugin_name">滑鼠接收器</string>
   <string name="mouse_receiver_no_permissions">若要遠端接收觸控輸入，您必須給予輔助功能權限</string>
   <string name="mouse_keyboard_receiver_service_description">接收遠端滑鼠移動與鍵盤輸入</string>
-  <string name="view_status_title">狀態</string>
   <string name="battery_status_format">電池：%d%%</string>
   <string name="battery_status_low_format">電池：%d%% 低電量</string>
   <string name="battery_status_charging_format">電池：%d%% 充電中</string>
@@ -132,7 +128,6 @@
   <string name="unknown_device">不明的裝置</string>
   <string name="unknown_sender">不明的傳送者</string>
   <string name="error_not_reachable">裝置無法存取</string>
-  <string name="error_already_paired">裝置已經配對</string>
   <string name="error_timed_out">逾時</string>
   <string name="error_clocks_not_match">裝置時鐘不同步</string>
   <string name="error_canceled_by_user">使用者中斷</string>
@@ -170,7 +165,6 @@
   <string name="tap_to_open">點擊以開啟</string>
   <string name="received_file_text">點擊以開啟「%1s」</string>
   <string name="cannot_create_file">無法建立 %s 檔案</string>
-  <string name="tap_to_answer">點擊即可回應</string>
   <string name="left_click">傳送左鍵點擊</string>
   <string name="right_click">傳送右鍵點擊</string>
   <string name="middle_click">傳送中鍵點擊</string>
@@ -219,7 +213,6 @@
   <string name="custom_device_list">透過 IP 新增裝置</string>
   <string name="custom_device_deleted">自訂裝置已刪除</string>
   <string name="custom_device_list_help">如果未自動偵測到您的裝置，您可以點擊下方按鈕來新增其 IP 位址或主機名稱</string>
-  <string name="custom_device_fab_hint">新增裝置</string>
   <string name="undo">復原</string>
   <string name="share_notification_preference">通知方式</string>
   <string name="share_notification_preference_summary">接收檔案時振動並播放聲音</string>
@@ -255,16 +248,12 @@
   <string name="digitizer_preference_title_hide_draw_button">隱藏繪圖按鈕</string>
   <string name="digitizer_preference_summary_hide_draw_button">完全隱藏繪圖按鈕以停用手指繪圖。適用於支援畫筆輸入的裝置。</string>
   <string name="digitizer_preference_title_draw_button_side">「使用手指繪圖」按鈕位址</string>
-  <string name="digitizer_preference_title_enable_exit_fullscreen_gesture">啟用全螢幕離開手勢</string>
-  <string name="digitizer_preference_summary_enable_exit_fullscreen_gesture">啟用此選項時，用滑鼠在繪圖版上輕點後按住來停用全螢幕模式。</string>
   <string-array name="digitizer_preference_entries_draw_button_side">
     <item>左上</item>
     <item>右上</item>
     <item>左下</item>
     <item>右下</item>
   </string-array>
-  <string name="block_notification_contents">阻擋通知內容</string>
-  <string name="block_notification_images">阻擋通知圖片</string>
   <string name="pairing_title">KDE Connect 裝置</string>
   <string name="pairing_description">在同一網路中執行 KDE Con​​nect 的其他裝置應該會出現在此。</string>
   <string name="device_rename_title">重新命名裝置</string>
@@ -277,7 +266,6 @@
   <string name="no_file_browser">沒有安裝檔案瀏覽器。</string>
   <string name="pref_plugin_telepathy">傳送簡訊</string>
   <string name="pref_plugin_telepathy_desc">傳送文字訊息到您的電腦桌面</string>
-  <string name="pref_plugin_telepathy_mms">傳送 MMS</string>
   <string name="findmyphone_title">尋找我的手機</string>
   <string name="findmyphone_title_tablet">尋找我的平板</string>
   <string name="findmyphone_title_tv">尋找我的電視</string>
@@ -287,7 +275,6 @@
   <string name="close">關閉</string>
   <string name="plugins_need_permission">部份的外掛程式需要權限才能運作（點擊以取得更多資訊）</string>
   <string name="permission_explanation">這外掛程式需要權限以運作</string>
-  <string name="all_permissions_granted">已給予所有權限 🎉</string>
   <string name="optional_permission_explanation">您必須給予額外權限才能啟用所有功能</string>
   <string name="plugins_need_optional_permission">某些外掛程式由於缺乏權限而功能被停用（點擊以了解更多）：</string>
   <string name="share_optional_permission_explanation">要接收檔案您必須允許存取儲存裝置</string>
@@ -300,7 +287,6 @@
   <string name="select_ringtone">選擇一個鈴聲</string>
   <string name="telephony_pref_blocked_title">封鎖的號碼</string>
   <string name="telephony_pref_blocked_dialog_desc">不顯示這些號碼的來電。請每行指定一個電話號碼</string>
-  <string name="mpris_coverart_description">目前媒體的專輯封面</string>
   <string name="presenter_fullscreen">全螢幕</string>
   <string name="presenter_exit">離開簡報模式</string>
   <string name="presenter_change_zoom">變更縮放</string>
@@ -309,7 +295,6 @@
   <string name="presenter_zoom">縮放</string>
   <string name="presenter_zoom_in">放大</string>
   <string name="presenter_zoom_out">縮小</string>
-  <string name="presenter_lock_tip">您能鎖定裝置並使用音量鍵前往上 / 下一張投影片</string>
   <string name="add_command">增加一行命令</string>
   <string name="addcommand_explanation">沒有註冊的命令</string>
   <string name="addcommand_explanation2">您可以在 KDE Con​​nect 系統設定中新增命令</string>
@@ -346,7 +331,6 @@
   <string name="all">全部</string>
   <string name="devices">裝置</string>
   <string name="settings_rename">裝置名稱</string>
-  <string name="settings_dark_mode">暗色主題</string>
   <string name="settings_export_logs">匯出 KDE Connect 紀錄</string>
   <string name="settings_export_logs_text">產生包含執行資訊的檔案來幫助發現問題。</string>
   <string name="settings_more_settings_title">更多設定</string>
@@ -384,12 +368,8 @@
   <string name="bigscreen_back">返回</string>
   <string name="bigscreen_mic">麥克風</string>
   <string name="pref_plugin_bigscreen">電視遙控器</string>
-  <string name="pref_plugin_bigscreen_desc">使用您的裝置作為 Plasma Bigscreen 的遙控器</string>
   <string name="bigscreen_optional_permission_explanation">為了與電腦共享手機麥克風端的音效輸入，需要您允許本軟體存取手機的音訊輸入權限</string>
   <string name="bigscreen_speech_extra_prompt">聲控功能</string>
-  <string name="message_reply_label">回覆</string>
-  <string name="mark_as_read_label">標示為已讀</string>
-  <string name="user_display_name">您</string>
   <string name="set_group_message_as_mms_title">傳送群組 MMS</string>
   <string name="set_long_text_as_mms_title">用 MMS 傳送較長簡訊</string>
   <string name="convert_to_mms_after_title">轉換為 MMS</string>
@@ -420,12 +400,10 @@
   <string name="website">網站</string>
   <string name="about">關於</string>
   <string name="authors">作者群</string>
-  <string name="thanks_to">感謝</string>
   <string name="easter_egg">Easter Egg</string>
   <string name="version">版本 %s</string>
   <string name="about_kde">關於 KDE</string>
   <string name="kde_be_free">KDE ─ 擁抱自由！</string>
-  <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
   <string name="click_here_to_type">輕點這裡來打字</string>
   <string name="clear_compose">清除</string>

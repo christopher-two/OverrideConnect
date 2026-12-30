@@ -22,7 +22,6 @@
   <string name="clipboard_preference_summary_skip_sensitive">Parolaları veya hassas olarak imlenmiş diğer içerikleri kendiliğinden eşzamanlamayın</string>
   <string name="pref_plugin_mousepad">Uzaktan giriş</string>
   <string name="pref_plugin_mousepad_desc_nontv">Telefonunuzu veya tabletinizi, dokunmatik yüzey veya klavye olarak kullanın</string>
-  <string name="pref_plugin_mousepad_desc_tv">Telefonunuzu veya tabletinizi, televizyon kumandası olarak kullanın</string>
   <string name="pref_plugin_presenter">Sunum uzaktan kumandası</string>
   <string name="pref_plugin_presenter_desc">Sunumdaki slaytları değiştirmek için aygıtınızı kullanın</string>
   <string name="pref_plugin_remotekeyboard_ime">Klavye alıcısı (Android klavyesi ile)</string>
@@ -46,7 +45,6 @@
   <string name="pref_plugin_inputdevicesreceiver_desc">Fareyi ve klavyeyi uzak aygıtlarla paylaş</string>
   <string name="device_list_empty">Aygıt yok</string>
   <string name="ok">Tamam</string>
-  <string name="sad_ok">Tamam :(</string>
   <string name="cancel">İptal</string>
   <string name="open_settings">Ayarları aç</string>
   <string name="open_accessibility_settings">Erişilebilirlik ayarlarını aç</string>
@@ -65,7 +63,6 @@
   <string name="open_mousepad_tv">TV kumandası</string>
   <string name="mousepad_info">İmleç denetimi için parmağınızı ekranda hareket ettirin. Tıklamak için hafifçe vurun, sağ ve orta düğmeler için iki/üç parmağınızı kullanın. Sarmak için 2 parmağınızı kullanın. Bırakıp sürüklemek için uzun basın. Cayro fare işlevi, eklenti tercihlerinden etkinleştirilebilir</string>
   <string name="mousepad_info_double_tap">İmleç denetimi için parmağınızı ekranda hareket ettirin. Tıklamak için hafifçe vurun, sağ ve orta düğmeler için iki/üç parmağınızı kullanın. Sarmak için 2 parmağınızı kullanın. Bırakıp sürüklemek için iki kez basın. Cayro fare işlevi, eklenti tercihlerinden etkinleştirilebilir</string>
-  <string name="mousepad_info_no_gestures">Fare imlecini hareket ettirmek için ekranda parmağınızı hareket ettirin, tıklamak için dokunun.</string>
   <string name="mousepad_keyboard_input_not_supported">Klavye girişi, eşlenen aygıt tarafından desteklenmiyor</string>
   <string name="mousepad_single_tap_settings_title">Tek parmak dokunma eylemini ayarla</string>
   <string name="mousepad_double_tap_settings_title">İki parmak dokunma eylemini ayarla</string>
@@ -118,7 +115,6 @@
   <string name="mouse_receiver_plugin_name">Fare alıcısı</string>
   <string name="mouse_receiver_no_permissions">Dokunma girdilerini uzaktan almak için erişilebilirlik izinlerini sağlamanız gerekir.</string>
   <string name="mouse_keyboard_receiver_service_description">Uzak fare hareketlerini ve klavye girişlerini al</string>
-  <string name="view_status_title">Durum</string>
   <string name="battery_status_format">Pil: %%%d</string>
   <string name="battery_status_low_format">Pil: %%%d Düşük pil</string>
   <string name="battery_status_charging_format">Pil: %%%d Şarj oluyor</string>
@@ -132,7 +128,6 @@
   <string name="unknown_device">Bİlinmeyen aygıt</string>
   <string name="unknown_sender">Bİlinmeyen gönderici</string>
   <string name="error_not_reachable">Aygıt ulaşılabilir değil</string>
-  <string name="error_already_paired">Aygıt zaten eşleşmiş</string>
   <string name="error_timed_out">Zaman aşımı</string>
   <string name="error_clocks_not_match">Aygıt saatleri eşzamanlı değil</string>
   <string name="error_canceled_by_user">Kullanıcı tarafından iptal edildi</string>
@@ -178,7 +173,6 @@
   <string name="tap_to_open">Açmak için dokunun</string>
   <string name="received_file_text">“%1s” açmak için dokunun</string>
   <string name="cannot_create_file">Dosya oluşturulamıyor %s</string>
-  <string name="tap_to_answer">Cevap için dokunun</string>
   <string name="left_click">Sol Tık Gönder</string>
   <string name="right_click">Sağ Tık Gönder</string>
   <string name="middle_click">Orta Tık Gönder</string>
@@ -227,7 +221,6 @@
   <string name="custom_device_list">IP’ye göre aygıtları ekle</string>
   <string name="custom_device_deleted">Özel aygıt silindi</string>
   <string name="custom_device_list_help">Aygıtınız kendiliğinden algılanmazsa aşağıdaki düğmeye tıklayarak IP adresini veya ana bilgisayar adını ekleyebilirsiniz</string>
-  <string name="custom_device_fab_hint">Aygıt ekle</string>
   <string name="undo">Geri al</string>
   <string name="share_notification_preference">Sesli bildirimler</string>
   <string name="share_notification_preference_summary">Bir dosya alırken, ses çıkar ve titret</string>
@@ -263,16 +256,12 @@
   <string name="digitizer_preference_title_hide_draw_button">Çizim düğmesini gizle</string>
   <string name="digitizer_preference_summary_hide_draw_button">Çizim düğmesini tümüyle gizleyerek parmakla çizim yapmayı tümüyle olanaksız kılar. Bunu yalnızca aygıtınız kalemle girişi destekliyorsa etkinleştirin.</string>
   <string name="digitizer_preference_title_draw_button_side">“Parmakla çizim yap” düğmesinin yanı</string>
-  <string name="digitizer_preference_title_enable_exit_fullscreen_gesture">Tam ekrandan çıkış hareketini etkinleştir</string>
-  <string name="digitizer_preference_summary_enable_exit_fullscreen_gesture">Etkinleştirilmişse çizim alanına parmağınızla basıp basılı tutmak tam ekran kipinden çıkar.</string>
   <string-array name="digitizer_preference_entries_draw_button_side">
     <item>Sol üst</item>
     <item>Sağ üst</item>
     <item>Sol alt</item>
     <item>Sağ alt</item>
   </string-array>
-  <string name="block_notification_contents">Bildirim içeriğini engelle</string>
-  <string name="block_notification_images">Bildirim görsellerini engelle</string>
   <string name="pairing_title">KDE Connect Aygıtları</string>
   <string name="pairing_description">KDE Connect’te çalışan, aynı ağdaki diğer aygıtlar burada gözükmelidir.</string>
   <string name="device_rename_title">Aygıtı yeniden adlandır</string>
@@ -285,7 +274,6 @@
   <string name="no_file_browser">Kurulu bir dosya tarayıcı yok.</string>
   <string name="pref_plugin_telepathy">SMS Gönder</string>
   <string name="pref_plugin_telepathy_desc">Masaüstünden metin iletisi gönder</string>
-  <string name="pref_plugin_telepathy_mms">MMS Gönder</string>
   <string name="findmyphone_title">Telefonumu bul</string>
   <string name="findmyphone_title_tablet">Tabletimi bul</string>
   <string name="findmyphone_title_tv">TV’mi bul</string>
@@ -295,7 +283,6 @@
   <string name="close">Kapat</string>
   <string name="plugins_need_permission">Bazı Eklentiler çalışmak için izne gereksinim duyar (daha fazla bilgi için dokunun):</string>
   <string name="permission_explanation">Bu eklenti, çalışmak için izne gereksinim duyuyor</string>
-  <string name="all_permissions_granted">Tüm izinler verildi 🎉</string>
   <string name="optional_permission_explanation">Tüm işlevleri etkinleştirmek için daha fazla yetkiye gereksiniminiz var</string>
   <string name="plugins_need_optional_permission">Bazı eklentilerin özellikleri, izin yetersizliğinden kapalı gelmektedir (daha fazla bilgi için dokunun):</string>
   <string name="share_optional_permission_explanation">Dosyalar almak için depolama erişimini etkinleştirmelisiniz</string>
@@ -308,7 +295,6 @@
   <string name="select_ringtone">Bir zil sesi seç</string>
   <string name="telephony_pref_blocked_title">Engellenen numaralar</string>
   <string name="telephony_pref_blocked_dialog_desc">Bu numaralardan gelen aramaları göstermeyin. Lütfen satır başına bir numara belirtin.</string>
-  <string name="mpris_coverart_description">Geçerli ortamın kapak resmi</string>
   <string name="presenter_fullscreen">Tam ekran</string>
   <string name="presenter_exit">Sunumdan çık</string>
   <string name="presenter_change_zoom">Yakınlaştırmayı değiştir</string>
@@ -317,7 +303,6 @@
   <string name="presenter_zoom">Yakınlaştırma</string>
   <string name="presenter_zoom_in">Yakınlaştır</string>
   <string name="presenter_zoom_out">Uzaklaştır</string>
-  <string name="presenter_lock_tip">Bir önceki/bir sonraki slayta geçmek için aygıtınızı kilitleyebilir ve ses düzeyi düğmelerini kullanabilirsiniz</string>
   <string name="add_command">Komut ekle</string>
   <string name="addcommand_explanation">Kayıtlı komut yok</string>
   <string name="addcommand_explanation2">KDE Connect Sistem Ayarlarında yeni komutlar ekleyebilirsiniz</string>
@@ -354,7 +339,6 @@
   <string name="all">Tümü</string>
   <string name="devices">Aygıtlar</string>
   <string name="settings_rename">Aygıt adı</string>
-  <string name="settings_dark_mode">Karanlık tema</string>
   <string name="settings_export_logs">KDE Connect Günlüklerini Dışa Aktar</string>
   <string name="settings_export_logs_text">Sorun tanılama konusunda yandımcı olabilecek yürütme bilgisini içeren bir dosya üretin.</string>
   <string name="settings_more_settings_title">Daha fazla ayar</string>
@@ -392,12 +376,8 @@
   <string name="bigscreen_back">Geri</string>
   <string name="bigscreen_mic">Mikrofon</string>
   <string name="pref_plugin_bigscreen">TV kumandası</string>
-  <string name="pref_plugin_bigscreen_desc">Aygıtınızı Plasma Büyükekran için uzaktan kumanda olarak kullanın</string>
   <string name="bigscreen_optional_permission_explanation">Telefonunuzdan mikrofon girişini paylaşmak için telefonun ses girişine erişim izni vermeniz gerekir</string>
   <string name="bigscreen_speech_extra_prompt">Konuşma</string>
-  <string name="message_reply_label">YANITLA</string>
-  <string name="mark_as_read_label">OKUNDU OLARAK İMLE</string>
-  <string name="user_display_name">Siz</string>
   <string name="set_group_message_as_mms_title">Grup MMS gönder</string>
   <string name="set_long_text_as_mms_title">Uzun metni MMS olarak gönder</string>
   <string name="convert_to_mms_after_title">MMS’e dönüştür</string>
@@ -428,12 +408,10 @@
   <string name="website">Web Sitesi</string>
   <string name="about">Hakkında</string>
   <string name="authors">Yazarlar</string>
-  <string name="thanks_to">Teşekkürler</string>
   <string name="easter_egg">Sürpriz Yumurta</string>
   <string name="version">Sürüm %s</string>
   <string name="about_kde">KDE Hakkında</string>
   <string name="kde_be_free">KDE — Özgür olun!</string>
-  <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Yazmak için buraya dokunun</string>
   <string name="clear_compose">Temiz</string>

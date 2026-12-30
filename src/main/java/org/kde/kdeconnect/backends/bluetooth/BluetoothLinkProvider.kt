@@ -21,7 +21,6 @@ import android.os.Parcelable
 import android.util.Base64
 import android.util.Log
 import androidx.core.content.edit
-import androidx.preference.PreferenceManager
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.DeviceInfo
 import org.kde.kdeconnect.NetworkPacket
@@ -34,13 +33,14 @@ import org.kde.kdeconnect.helpers.ThreadHelper
 import org.kde.kdeconnect.helpers.TrustedDevices
 import org.kde.kdeconnect.helpers.readLineBounded
 import org.kde.kdeconnect.helpers.security.SslHelper
-import org.kde.kdeconnect.ui.SettingsFragment
+import org.kde.kdeconnect.ui.SettingsKeys
 import java.io.Closeable
 import java.io.IOException
 import java.security.cert.CertificateException
 import java.security.cert.X509Certificate
 import java.util.UUID
 import kotlin.text.Charsets.UTF_8
+import org.kde.kdeconnect.helpers.DefaultPreferences
 
 class BluetoothLinkProvider(private val context: Context) : BaseLinkProvider() {
     private val visibleDevices: MutableMap<String, BluetoothLink> = HashMap()
@@ -79,8 +79,8 @@ class BluetoothLinkProvider(private val context: Context) : BaseLinkProvider() {
             return // Already started
         }
 
-        val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-        if (!preferences.getBoolean(SettingsFragment.KEY_BLUETOOTH_ENABLED, false)) {
+        val preferences = DefaultPreferences.get(context)
+        if (!preferences.getBoolean(SettingsKeys.KEY_BLUETOOTH_ENABLED, false)) {
             return
         }
         if (bluetoothAdapter == null || !bluetoothAdapter.isEnabled) {
@@ -168,8 +168,8 @@ class BluetoothLinkProvider(private val context: Context) : BaseLinkProvider() {
             } catch (e: SecurityException) {
                 Log.e("KDEConnect", "Security Exception for CONNECT", e)
 
-                PreferenceManager.getDefaultSharedPreferences(context).edit {
-                    putBoolean(SettingsFragment.KEY_BLUETOOTH_ENABLED, false)
+                DefaultPreferences.get(context).edit {
+                    putBoolean(SettingsKeys.KEY_BLUETOOTH_ENABLED, false)
                 }
 
                 return

@@ -22,7 +22,6 @@
   <string name="clipboard_preference_summary_skip_sensitive">Ikkje synkroniser passord og anna innhald merkt som sensitivt</string>
   <string name="pref_plugin_mousepad">Fjernstyring</string>
   <string name="pref_plugin_mousepad_desc_nontv">Bruk telefonen eller nettbrettet som styreplate og tastatur</string>
-  <string name="pref_plugin_mousepad_desc_tv">Bruk telefonen eller nettbrettet som TV-fjernkontroll</string>
   <string name="pref_plugin_presenter">Fjernkontroll av presentasjon</string>
   <string name="pref_plugin_presenter_desc">Bruk eininga til å byta lysbilete i presentasjonar</string>
   <string name="pref_plugin_remotekeyboard_ime">Tastatatur-mottakar (via Android-tastatur)</string>
@@ -46,7 +45,6 @@
   <string name="pref_plugin_inputdevicesreceiver_desc">Del mus og tastatur med ekstern eining</string>
   <string name="device_list_empty">Ingen einingar</string>
   <string name="ok">OK</string>
-  <string name="sad_ok">OK :(</string>
   <string name="cancel">Avbryt</string>
   <string name="open_settings">Opna innstillingar</string>
   <string name="open_accessibility_settings">Opna tilgjengeinnstillingane</string>
@@ -63,7 +61,6 @@
   <string name="open_mousepad_tv">TV-fjernkontroll</string>
   <string name="mousepad_info">Dra ein finger over skjermen for å flytta peikaren på datamaskina. Trykk for å klikka, og bruk to eller tre fingrar for høvesvis høgre- og midtknappen. Bruk to fingrar for å rulla. Trykk lenge for å dra og sleppa. Funksjonalitet for gyromus kan du slå på i programtillegg-innstillingane.</string>
   <string name="mousepad_info_double_tap">Dra ein finger over skjermen for å flytta peikaren på datamaskina. Trykk for å klikka, og bruk to eller tre fingrar for høvesvis høgre- og midtknappen. Bruk to fingrar for å rulla. Trykk to gongar raskt for å dra og sleppa. Funksjonalitet for gyromus kan du slå på i programtillegg-innstillingane.</string>
-  <string name="mousepad_info_no_gestures">Flytt fingeren over skjermen for å flytta musepeikaren, og trykk for å klikka med musa.</string>
   <string name="mousepad_keyboard_input_not_supported">Tekst frå tastaturet er ikkje støtta av den para eininga</string>
   <string name="mousepad_single_tap_settings_title">Vel handling for éinfingertrykk</string>
   <string name="mousepad_double_tap_settings_title">Vel handling for tofingertrykk</string>
@@ -115,7 +112,6 @@
   <string name="mouse_receiver_plugin_description">Ta imot eksterne muserørsler</string>
   <string name="mouse_receiver_plugin_name">Muserørsle-mottakar</string>
   <string name="mouse_receiver_no_permissions">For å kunna ta imot trykk-data, må du gje tilgjenge­løyva</string>
-  <string name="view_status_title">Status</string>
   <string name="battery_status_format">Batteri: %d %%</string>
   <string name="battery_status_low_format">Batteri: %d %% – lågt batterinivå</string>
   <string name="battery_status_charging_format">Batteri: %d %% – ladar</string>
@@ -129,7 +125,6 @@
   <string name="unknown_device">Ukjend eining</string>
   <string name="unknown_sender">Ukjend avsendar</string>
   <string name="error_not_reachable">Får ikkje kontakt med eininga</string>
-  <string name="error_already_paired">Eininga er alt para</string>
   <string name="error_timed_out">Tidsavbrot</string>
   <string name="error_clocks_not_match">Einingsklokkene er ikkje synkroniserte</string>
   <string name="error_canceled_by_user">Avbroten av brukar</string>
@@ -175,7 +170,6 @@
   <string name="tap_to_open">Trykk for å opna</string>
   <string name="received_file_text">Trykk for å opna «%1s»</string>
   <string name="cannot_create_file">Klarte ikkje oppretta fila %s</string>
-  <string name="tap_to_answer">Trykk for å svara</string>
   <string name="left_click">Send venstreklikk</string>
   <string name="right_click">Send høgreklikk</string>
   <string name="middle_click">Send midtklikk</string>
@@ -224,7 +218,6 @@
   <string name="custom_device_list">Legg til eining basert på IP</string>
   <string name="custom_device_deleted">Tilpassa eining er sletta</string>
   <string name="custom_device_list_help">Viss eininga ikkje vert funnen automatisk, kan du leggja til IP-adressa eller vertsnamnet til eininga ved å trykka på knappen nedanfor</string>
-  <string name="custom_device_fab_hint">Legg til eining</string>
   <string name="undo">Angra</string>
   <string name="share_notification_preference">Lydvarsling</string>
   <string name="share_notification_preference_summary">Vibrer og spel ein lyd ved mottak av filer</string>
@@ -259,16 +252,12 @@
   <string name="digitizer_preference_title_hide_draw_button">Gøym teikneknapp</string>
   <string name="digitizer_preference_summary_hide_draw_button">Gøymer heilt teikne­knappen, slik at teikning med fingeren ikkje vert mogleg. Berre slå på dette dersom eininga støttar digitalpenn.</string>
   <string name="digitizer_preference_title_draw_button_side">Side av «Teikn med finger»-knapp</string>
-  <string name="digitizer_preference_title_enable_exit_fullscreen_gesture">Slå på fingerrørsle for fullskjerms­avslutting</string>
-  <string name="digitizer_preference_summary_enable_exit_fullscreen_gesture">Viss det er kryssa av her, kan du avslutta fullskjerms­modus ved å trykkja og halda fast fingeren på teikneområdet.</string>
   <string-array name="digitizer_preference_entries_draw_button_side">
     <item>Oppe til venstre</item>
     <item>Oppe til høgre</item>
     <item>Nede til venstre</item>
     <item>Nede til høgre</item>
   </string-array>
-  <string name="block_notification_contents">Blokker varslingsinnhald</string>
-  <string name="block_notification_images">Blokker varslingsbilete</string>
   <string name="pairing_title">KDE Connect-einingar</string>
   <string name="pairing_description">Andre einingar i nettverket som køyrer KDE Connect, vil dukka opp her.</string>
   <string name="device_rename_title">Endra namn på eining</string>
@@ -280,7 +269,6 @@
   <string name="no_file_browser">Ingen filhandsamarar er installerte.</string>
   <string name="pref_plugin_telepathy">Send SMS</string>
   <string name="pref_plugin_telepathy_desc">Send tekstmeldingar frå datamaskina</string>
-  <string name="pref_plugin_telepathy_mms">Send MMS</string>
   <string name="findmyphone_title">Finn telefonen min</string>
   <string name="findmyphone_title_tablet">Finn nettbrettet mitt</string>
   <string name="findmyphone_title_tv">Finn TV-en min</string>
@@ -290,7 +278,6 @@
   <string name="close">Lukk</string>
   <string name="plugins_need_permission">Nokre av tillegga treng utvida løyva for å fungera (trykk på dei for meir informasjon):</string>
   <string name="permission_explanation">Dette tillegget treng utvida løyve for å fungera</string>
-  <string name="all_permissions_granted">Alle tilgangsløyva er gjevne 🎉</string>
   <string name="optional_permission_explanation">Du må gje utvida løyve for at alle funksjonane skal fungera</string>
   <string name="plugins_need_optional_permission">På grunn av manglande løyve vil desse funksjonane ikkje verka (trykk på dei for meir informasjon):</string>
   <string name="share_optional_permission_explanation">For å kunna ta imot filer må du gje tilgangsløyve til lagringsområdet</string>
@@ -302,10 +289,8 @@
   <string name="contacts_per_device_confirmation">Telefonkontaktane dine vert kopiert over til denne eininga, slik at dei kan brukast av KDE Connect SMS-appen og andre appar.</string>
   <string name="select_ringtone">Vel ringjetone</string>
   <string name="telephony_pref_blocked_title">Blokkerte nummer</string>
-  <string name="mpris_coverart_description">Omslagsbilete til gjeldande mediefil</string>
   <string name="presenter_fullscreen">Fullskjerm</string>
   <string name="presenter_exit">Avslutt presentasjon</string>
-  <string name="presenter_lock_tip">Du kan låsa eininga og bruka lydstyrke-knappane som førre/neste-knappar</string>
   <string name="add_command">Legg til kommando</string>
   <string name="addcommand_explanation">Ingen kommandoar er registrerte</string>
   <string name="addcommand_explanation2">Du kan leggja til nye kommandoar i systeminnstillingane til KDE Connect</string>
@@ -340,7 +325,6 @@
   <string name="all">Alle</string>
   <string name="devices">Einingar</string>
   <string name="settings_rename">Einingsnamn</string>
-  <string name="settings_dark_mode">Mørkt tema</string>
   <string name="settings_export_logs">Eksporter KDE Connect-loggar</string>
   <string name="settings_export_logs_text">Generer ei fil med køyre­informasjon som kan brukast til å feilsøkja problem.</string>
   <string name="settings_more_settings_title">Fleire innstillingar</string>
@@ -378,12 +362,8 @@
   <string name="bigscreen_back">Tilbake</string>
   <string name="bigscreen_mic">Mikrofon</string>
   <string name="pref_plugin_bigscreen">TV-fjernkontroll</string>
-  <string name="pref_plugin_bigscreen_desc">Bruk eininga som fjernkontroll for Plasma Bigscreen</string>
   <string name="bigscreen_optional_permission_explanation">For å kunna dela mikrofon­lyd frå telefonen må du gje appen mikrofontilgang</string>
   <string name="bigscreen_speech_extra_prompt">Tale</string>
-  <string name="message_reply_label">SVAR</string>
-  <string name="mark_as_read_label">MERK SOM LESEN</string>
-  <string name="user_display_name">Du</string>
   <string name="set_group_message_as_mms_title">Send gruppe-MMS</string>
   <string name="set_long_text_as_mms_title">Send lang tekst som MMS</string>
   <string name="convert_to_mms_after_title">Gjer om til MMS</string>
@@ -414,12 +394,10 @@
   <string name="website">Heimeside</string>
   <string name="about">Om</string>
   <string name="authors">Opphavspersonar</string>
-  <string name="thanks_to">Takk til</string>
   <string name="easter_egg">Påskeegg</string>
   <string name="version">Versjon %s</string>
   <string name="about_kde">Om KDE</string>
   <string name="kde_be_free">KDE – ver fri!</string>
-  <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Trykk her for å skriva</string>
   <string name="clear_compose">Tøm</string>

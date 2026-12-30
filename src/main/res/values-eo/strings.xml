@@ -35,7 +35,6 @@
   <string name="pref_plugin_sharereceiver_desc">Kunhavigi dosierojn kaj URL-ojn inter aparatoj</string>
   <string name="device_list_empty">Neniuj aparatoj</string>
   <string name="ok">Bone</string>
-  <string name="sad_ok">AGNOSK :(</string>
   <string name="cancel">Nuligi</string>
   <string name="open_settings">Malfermi agordojn</string>
   <string name="no_permissions">Vi devas doni permeson aliri sciigojn</string>
@@ -48,7 +47,6 @@
   <string name="remotekeyboard_multiple_connections">Estas pli ol unu fora klavara konekto, elektu la aparaton por agordi</string>
   <string name="open_mousepad">Fora enigo</string>
   <string name="mousepad_info">Movu fingron sur la ekrano por movi la muskursonon. Frapu por klako, kaj uzu du/tri fingrojn por dekstraj kaj mezaj butonoj. Uzu 2 fingrojn por rulumi. Uzu longan premon por treni kaj faligi. Gyro-musfunkcio povas esti ebligita de aldonaĵaj preferoj</string>
-  <string name="mousepad_info_no_gestures">Movu fingron sur la ekranon por movi la muskursonon, frapetu por klako.</string>
   <string name="mousepad_keyboard_input_not_supported">Klavara enigo ne subtenata de la parigita aparato</string>
   <string name="mousepad_single_tap_settings_title">Agordi unufingran frapet-agon</string>
   <string name="mousepad_double_tap_settings_title">Agordi dufingran frapet-agon</string>
@@ -95,7 +93,6 @@
   <string name="pref_plugin_mousepad_send_keystrokes">Sendi kiel klavopremojn</string>
   <string name="mouse_receiver_plugin_description">Ricevi foran musan movon</string>
   <string name="mouse_receiver_plugin_name">Musa ricevilo</string>
-  <string name="view_status_title">Statuso</string>
   <string name="battery_status_format">Baterio: %d%%</string>
   <string name="battery_status_low_format">Baterio: %d%% Malalta Baterio</string>
   <string name="battery_status_charging_format">Baterio: %d%% ŝarĝo</string>
@@ -108,7 +105,6 @@
   <string name="cancel_pairing">Nuligi parigon</string>
   <string name="unknown_device">Nekonata aparato</string>
   <string name="error_not_reachable">Aparato ne atingebla</string>
-  <string name="error_already_paired">Aparato jam parigita</string>
   <string name="error_timed_out">Tempo elĉerpita</string>
   <string name="error_clocks_not_match">Aparataj horloĝoj estas malsinkronaj</string>
   <string name="error_canceled_by_user">Nuligite de uzanto</string>
@@ -154,7 +150,6 @@
   <string name="tap_to_open">Frapetu por malfermi</string>
   <string name="received_file_text">Frapeti por malfermi \'%1s\'</string>
   <string name="cannot_create_file">Ne eblas krei dosieron %s</string>
-  <string name="tap_to_answer">Frapeti por respondi</string>
   <string name="left_click">Sendi Maldekstran Klakon</string>
   <string name="right_click">Sendi Dekstran Klakon</string>
   <string name="middle_click">Sendi Mezan Klakon</string>
@@ -196,7 +191,6 @@
   <string name="custom_devices_settings_summary">%d aparatoj aldoniĝis permane</string>
   <string name="custom_device_list">Aldoni aparatojn per IP</string>
   <string name="custom_device_deleted">Propra aparato forigita</string>
-  <string name="custom_device_fab_hint">Aldoni aparaton</string>
   <string name="undo">Malfari</string>
   <string name="share_notification_preference">Bruaj sciigoj</string>
   <string name="share_notification_preference_summary">Vibri kaj ludi sonon kiam vi ricevas dosieron</string>
@@ -231,8 +225,6 @@
     <item>Bottom left</item>
     <item>Bottom right</item>
   </string-array>
-  <string name="block_notification_contents">Bloki sciigan enhavon</string>
-  <string name="block_notification_images">Bloki sciigajn bildojn</string>
   <string name="pairing_title">KDE Konekti Aparatojn</string>
   <string name="pairing_description">Aliaj aparatoj rulantaj KDE Connect en via sama reto devus aperi ĉi tie.</string>
   <string name="device_rename_title">Alinomi la aparaton</string>
@@ -244,7 +236,6 @@
   <string name="no_file_browser">Ne estas instalitaj dosieraj retumiloj.</string>
   <string name="pref_plugin_telepathy">Sendi SMS</string>
   <string name="pref_plugin_telepathy_desc">Sendi tekstmesaĝojn de via labortablo</string>
-  <string name="pref_plugin_telepathy_mms">Sendi MMS</string>
   <string name="findmyphone_title">Trovi mian telefonon</string>
   <string name="findmyphone_title_tablet">Trovi mian tableton</string>
   <string name="findmyphone_title_tv">Trovi mian televidilon</string>
@@ -254,7 +245,6 @@
   <string name="close">Fermi</string>
   <string name="plugins_need_permission">Iuj Kromaĵoj bezonas permesojn por funkcii (frapu por pliaj informoj):</string>
   <string name="permission_explanation">Ĉi tiu kromaĵo bezonas permesojn por funkcii</string>
-  <string name="all_permissions_granted">Ĉiuj permesoj donitaj 🎉</string>
   <string name="optional_permission_explanation">Vi devas doni kromajn permesojn por ebligi ĉiujn funkciojn</string>
   <string name="plugins_need_optional_permission">Iuj kromprogramoj havas funkciojn malŝaltitaj pro manko de permeso (frapu por pliaj informoj):</string>
   <string name="share_optional_permission_explanation">Por ricevi dosierojn vi devas permesi konservan aliron</string>
@@ -266,10 +256,8 @@
   <string name="contacts_per_device_confirmation">Viaj telefonaj kontaktoj estos kopiitaj al ĉi tiu aparato, do ili povas esti uzataj de la KDE Connect SMS-aplikaĵo kaj aliaj aplikaĵoj.</string>
   <string name="select_ringtone">Elekti sonoron</string>
   <string name="telephony_pref_blocked_title">Blokitaj nombroj</string>
-  <string name="mpris_coverart_description">Kovrilo de aktuala aŭdvidaĵo</string>
   <string name="presenter_fullscreen">Plenekrane</string>
   <string name="presenter_exit">Eliri prezenton</string>
-  <string name="presenter_lock_tip">Vi povas ŝlosi vian aparaton kaj uzi la laŭtec-klavojn por iri al la antaŭa/sekva lumbildo</string>
   <string name="add_command">Aldoni komandon</string>
   <string name="addcommand_explanation">Ne estas komandoj registritaj</string>
   <string name="addcommand_explanation2">Vi povas aldoni novajn komandojn en la KDE Connect System Settings</string>
@@ -303,7 +291,6 @@
   <string name="all">Ĉiuj</string>
   <string name="devices">Aparatoj</string>
   <string name="settings_rename">Aparatnomo</string>
-  <string name="settings_dark_mode">Malhela etoso</string>
   <string name="settings_more_settings_title">Pli da agordoj</string>
   <string name="settings_more_settings_text">Per-aparataj agordoj troveblas sub \'Kromaĵo-agordoj\' de ene de aparato.</string>
   <string name="setting_persistent_notification">Montri konstantan sciigon</string>
@@ -335,12 +322,8 @@
   <string name="bigscreen_right">Dekstra</string>
   <string name="bigscreen_down">Malsupren</string>
   <string name="bigscreen_mic">Mikrofono</string>
-  <string name="pref_plugin_bigscreen_desc">Uzu vian aparaton kiel fora por Plasma Bigscreen</string>
   <string name="bigscreen_optional_permission_explanation">Por dividi mikrofonan enigon de via telefono, vi devas doni aliron al la sonenigo de la telefono</string>
   <string name="bigscreen_speech_extra_prompt">Parolado</string>
-  <string name="message_reply_label">RESPONDO</string>
-  <string name="mark_as_read_label">MARKI KIEL LEGITA</string>
-  <string name="user_display_name">Vi</string>
   <string name="set_group_message_as_mms_title">Sendi grupajn MMS</string>
   <string name="set_long_text_as_mms_title">Sendi longan tekston kiel MMS</string>
   <string name="convert_to_mms_after_title">Konverti al MMS</string>
@@ -371,12 +354,10 @@
   <string name="website">Retejo</string>
   <string name="about">Pri</string>
   <string name="authors">Aŭtoroj</string>
-  <string name="thanks_to">Dankon al</string>
   <string name="easter_egg">Paska Ovo</string>
   <string name="version">Versio %s</string>
   <string name="about_kde">Pri KDE</string>
   <string name="kde_be_free">KDE - Estu Libera!</string>
-  <string name="kde">KDE</string>
   <string name="konqi">Konĉja</string>
   <string name="click_here_to_type">Frapetu ĉi tie por tajpi</string>
   <string name="clear_compose">Viŝi</string>

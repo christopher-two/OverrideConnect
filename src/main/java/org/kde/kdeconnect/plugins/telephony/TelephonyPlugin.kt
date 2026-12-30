@@ -21,7 +21,6 @@ import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.helpers.ContactsHelper
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
-import org.kde.kdeconnect.ui.PluginSettingsFragment
 import org.kde.kdeconnect_tp.R
 import java.util.Timer
 import java.util.TimerTask
@@ -193,9 +192,6 @@ class TelephonyPlugin : Plugin() {
 
     override val settingsScope = SettingsScope.APP_WIDE
 
-    override fun getSettingsFragment(activity: Activity): PluginSettingsFragment {
-        return PluginSettingsFragment.newInstance(pluginKey, device.deviceId, R.xml.telephonyplugin_preferences)
-    }
 
     companion object {
         /**

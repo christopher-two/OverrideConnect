@@ -19,13 +19,11 @@ import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodInfo
 import android.view.inputmethod.InputMethodManager
 import androidx.core.content.getSystemService
-import androidx.fragment.app.DialogFragment
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.plugins.Plugin
+import org.kde.kdeconnect.plugins.PluginDialogSpec
 import org.kde.kdeconnect.plugins.PluginFactory
 import org.kde.kdeconnect.plugins.remotekeyboard.RemoteKeyboardPlugin
-import org.kde.kdeconnect.ui.PluginSettingsFragment
-import org.kde.kdeconnect.ui.StartActivityAlertDialogFragment
 import org.kde.kdeconnect_tp.R
 import java.util.concurrent.locks.ReentrantLock
 
@@ -79,9 +77,6 @@ class RemoteKeyboardIMEPlugin : Plugin(), SharedPreferences.OnSharedPreferenceCh
 
     override val settingsScope = SettingsScope.APP_WIDE
 
-    override fun getSettingsFragment(activity: Activity): PluginSettingsFragment {
-        return PluginSettingsFragment.newInstance(pluginKey, device.deviceId, R.xml.remotekeyboardplugin_preferences)
-    }
 
     override val supportedPacketTypes: Array<String> = arrayOf(PACKET_TYPE_MOUSEPAD_REQUEST)
 
@@ -283,15 +278,15 @@ class RemoteKeyboardIMEPlugin : Plugin(), SharedPreferences.OnSharedPreferenceCh
         }
     }
 
-    override val permissionExplanationDialog: DialogFragment
-        get() = StartActivityAlertDialogFragment.Builder()
-            .setTitle(R.string.pref_plugin_remotekeyboard_desc)
-            .setMessage(R.string.no_permissions_remotekeyboard_ime)
-            .setPositiveButton(R.string.open_input_settings)
-            .setNegativeButton(R.string.cancel)
-            .setIntentAction(Settings.ACTION_INPUT_METHOD_SETTINGS)
-            .setReloadPluginsOnResult(true)
-            .create()
+    override val permissionExplanationDialog: PluginDialogSpec
+        get() = PluginDialogSpec(
+            titleRes = R.string.pref_plugin_remotekeyboard_desc,
+            messageRes = R.string.no_permissions_remotekeyboard_ime,
+            positiveButtonRes = R.string.open_input_settings,
+            negativeButtonRes = R.string.cancel,
+            intentAction = Settings.ACTION_INPUT_METHOD_SETTINGS,
+            reloadPluginsOnResult = true,
+        )
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
         if (key == context.getString(R.string.remotekeyboard_editing_only)) {

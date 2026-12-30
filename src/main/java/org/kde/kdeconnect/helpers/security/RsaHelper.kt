@@ -11,7 +11,6 @@ import android.security.keystore.KeyProperties
 import android.util.Base64
 import android.util.Log
 import androidx.core.content.edit
-import androidx.preference.PreferenceManager
 import java.security.KeyFactory
 import java.security.KeyPair
 import java.security.KeyPairGenerator
@@ -20,10 +19,11 @@ import java.security.PublicKey
 import java.security.spec.ECGenParameterSpec
 import java.security.spec.PKCS8EncodedKeySpec
 import java.security.spec.X509EncodedKeySpec
+import org.kde.kdeconnect.helpers.DefaultPreferences
 
 object RsaHelper {
     fun initialiseRsaKeys(context: Context) {
-        val settings = PreferenceManager.getDefaultSharedPreferences(context)
+        val settings = DefaultPreferences.get(context)
 
         if (!settings.contains("publicKey") || !settings.contains("privateKey")) {
             val keyPair: KeyPair
@@ -55,13 +55,13 @@ object RsaHelper {
     private fun algorithmFromSettings(pref: SharedPreferences) = pref.getString("keyAlgorithm", KeyProperties.KEY_ALGORITHM_RSA)!!
 
     fun getPublicKey(context: Context): PublicKey {
-        val settings = PreferenceManager.getDefaultSharedPreferences(context)
+        val settings = DefaultPreferences.get(context)
         val publicKeyBytes = Base64.decode(settings.getString("publicKey", ""), 0)
         return KeyFactory.getInstance(algorithmFromSettings(settings)).generatePublic(X509EncodedKeySpec(publicKeyBytes))
     }
 
     fun getPrivateKey(context: Context): PrivateKey {
-        val settings = PreferenceManager.getDefaultSharedPreferences(context)
+        val settings = DefaultPreferences.get(context)
         val privateKeyBytes = Base64.decode(settings.getString("privateKey", ""), 0)
         return KeyFactory.getInstance(algorithmFromSettings(settings)).generatePrivate(PKCS8EncodedKeySpec(privateKeyBytes))
     }

@@ -9,12 +9,11 @@ import android.accessibilityservice.AccessibilityService
 import android.os.Build
 import android.provider.Settings
 import androidx.annotation.RequiresApi
-import androidx.fragment.app.DialogFragment
 import org.kde.kdeconnect.KdeConnectAccessibilityService
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.plugins.Plugin
+import org.kde.kdeconnect.plugins.PluginDialogSpec
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
-import org.kde.kdeconnect.ui.StartActivityAlertDialogFragment
 import org.kde.kdeconnect_tp.R
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -27,15 +26,15 @@ class MouseReceiverPlugin : Plugin() {
         return KdeConnectAccessibilityService.instance != null
     }
 
-    override val permissionExplanationDialog: DialogFragment
-        get() = StartActivityAlertDialogFragment.Builder()
-            .setTitle(R.string.mouse_receiver_plugin_description)
-            .setMessage(R.string.mouse_receiver_no_permissions)
-            .setPositiveButton(R.string.open_accessibility_settings)
-            .setNegativeButton(R.string.cancel)
-            .setIntentAction(Settings.ACTION_ACCESSIBILITY_SETTINGS)
-            .setReloadPluginsOnResult(true)
-            .create()
+    override val permissionExplanationDialog: PluginDialogSpec
+        get() = PluginDialogSpec(
+            titleRes = R.string.mouse_receiver_plugin_description,
+            messageRes = R.string.mouse_receiver_no_permissions,
+            positiveButtonRes = R.string.open_accessibility_settings,
+            negativeButtonRes = R.string.cancel,
+            intentAction = Settings.ACTION_ACCESSIBILITY_SETTINGS,
+            reloadPluginsOnResult = true,
+        )
 
     override fun onPacketReceived(np: NetworkPacket): Boolean {
         if (getMousePadPacketType(np) != MousePadPacketType.Mouse) {

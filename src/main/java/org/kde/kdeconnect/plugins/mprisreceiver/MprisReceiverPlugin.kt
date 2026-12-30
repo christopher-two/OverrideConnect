@@ -13,14 +13,13 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import androidx.core.content.getSystemService
-import androidx.fragment.app.DialogFragment
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.helpers.AppsHelper.appNameLookup
 import org.kde.kdeconnect.helpers.ThreadHelper
 import org.kde.kdeconnect.plugins.Plugin
+import org.kde.kdeconnect.plugins.PluginDialogSpec
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
 import org.kde.kdeconnect.plugins.notifications.NotificationReceiver
-import org.kde.kdeconnect.ui.StartActivityAlertDialogFragment
 import org.kde.kdeconnect_tp.R
 import java.util.concurrent.ConcurrentHashMap
 
@@ -205,15 +204,15 @@ class MprisReceiverPlugin : Plugin() {
         return NotificationReceiver.hasReadNotificationsPermission(context)
     }
 
-    override val permissionExplanationDialog: DialogFragment
-        get() = StartActivityAlertDialogFragment.Builder()
-            .setTitle(R.string.pref_plugin_mpris)
-            .setMessage(R.string.no_permission_mprisreceiver)
-            .setPositiveButton(R.string.open_settings)
-            .setNegativeButton(R.string.cancel)
-            .setIntentAction("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS")
-            .setReloadPluginsOnResult(true)
-            .create()
+    override val permissionExplanationDialog: PluginDialogSpec
+        get() = PluginDialogSpec(
+            titleRes = R.string.pref_plugin_mpris,
+            messageRes = R.string.no_permission_mprisreceiver,
+            positiveButtonRes = R.string.open_settings,
+            negativeButtonRes = R.string.cancel,
+            intentAction = "android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS",
+            reloadPluginsOnResult = true,
+        )
 
     companion object {
         private const val PACKET_TYPE_MPRIS = "kdeconnect.mpris"

@@ -6,10 +6,6 @@
 
 package org.kde.kdeconnect.plugins.mousepad
 
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
-import kotlinx.coroutines.launch
 import android.content.Intent
 import android.content.SharedPreferences
 import android.hardware.Sensor
@@ -19,33 +15,69 @@ import android.hardware.SensorManager
 import android.os.Bundle
 import android.view.GestureDetector
 import android.view.HapticFeedbackConstants
-import android.view.Menu
-import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
-import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.input.pointer.pointerInteropFilter
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
-import androidx.core.view.OnApplyWindowInsetsListener
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.kde.kdeconnect.KdeConnect
-import org.kde.kdeconnect.base.BaseActivity
+import org.kde.kdeconnect.base.ComposeActivity
 import org.kde.kdeconnect.ui.PluginSettingsActivity
-import org.kde.kdeconnect.ui.compose.components.addDeviceDisconnectedOverlay
+import org.kde.kdeconnect.ui.compose.KdeDropdownMenuItem
+import org.kde.kdeconnect.ui.compose.KdeOverflowMenu
+import org.kde.kdeconnect.ui.compose.KdeTopAppBar
+import org.kde.kdeconnect.ui.compose.components.DeviceDisconnectedOverlay
 import org.kde.kdeconnect_tp.R
-import org.kde.kdeconnect_tp.databinding.ActivityMousepadBinding
 import kotlin.math.abs
 import kotlin.math.pow
 
 class MousePadActivity :
-    BaseActivity<ActivityMousepadBinding>(),
+    ComposeActivity(),
     GestureDetector.OnGestureListener,
     GestureDetector.OnDoubleTapListener,
     MousePadGestureDetector.OnGestureListener,
     SensorEventListener,
-    SharedPreferences.OnSharedPreferenceChangeListener,
-    OnApplyWindowInsetsListener {
+    SharedPreferences.OnSharedPreferenceChangeListener {
 
     private lateinit var plugin: MousePadPlugin
 
@@ -68,6 +100,11 @@ class MousePadActivity :
     private var accumulatedDistanceY: Double = 0.0
     private var pendingShowKeyboard: Boolean = false
     private var keyboardShown: Boolean = false
+    private var focusRequester: FocusRequester? = null
+    private var softwareKeyboardController: androidx.compose.ui.platform.SoftwareKeyboardController? = null
+
+    private var mouseButtonsEnabled by mutableStateOf(true)
+    private var infoTextRes by mutableIntStateOf(R.string.mousepad_info)
 
     private lateinit var mDetector: GestureDetector
     private var mSensorManager: SensorManager? = null
@@ -76,13 +113,7 @@ class MousePadActivity :
 
     private val mouseDelta = PointerAccelerationProfile.MouseDelta() // to be reused on every touch move event
 
-    private lateinit var keyListenerView: KeyListenerView
-
     private var prefsApplied: Boolean = false
-
-    override val binding: ActivityMousepadBinding by lazy {
-        ActivityMousepadBinding.inflate(layoutInflater)
-    }
 
     private enum class ClickType {
         LEFT,
@@ -134,21 +165,8 @@ class MousePadActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setSupportActionBar(binding.toolbarLayout.toolbar)
-        requireNotNull(supportActionBar).setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.setDisplayShowHomeEnabled(true)
-        binding.mouseClickLeft.setOnClickListener { sendLeftClick() }
-        binding.mouseClickMiddle.setOnClickListener { sendMiddleClick() }
-        binding.mouseClickRight.setOnClickListener { sendRightClick() }
-
         plugin = KdeConnect.getInstance().getDevicePlugin<MousePadPlugin>(intent.getStringExtra(EXTRA_DEVICE_ID))
             ?: return finish()
-        binding.root.addDeviceDisconnectedOverlay(plugin.device)
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                plugin.device.nameFlow.collect { supportActionBar?.subtitle = it }
-            }
-        }
 
         window.decorView.isHapticFeedbackEnabled = true
 
@@ -156,10 +174,6 @@ class MousePadActivity :
         mMousePadGestureDetector = MousePadGestureDetector(this)
         mDetector.setOnDoubleTapListener(this)
         mSensorManager = getSystemService<SensorManager>()
-
-        keyListenerView = binding.keyListener
-        keyListenerView.setDeviceId(plugin.device.deviceId)
-        ViewCompat.setOnApplyWindowInsetsListener(keyListenerView, this)
 
         plugin.preferences.registerOnSharedPreferenceChangeListener(this)
 
@@ -169,16 +183,185 @@ class MousePadActivity :
         // but since ydpi is usually almost equal to xdpi, only xdpi is used for the multiplier.
         displayDpiMultiplier = STANDARD_DPI / resources.displayMetrics.xdpi
 
+        @Suppress("DEPRECATION")
         val decorView = window.decorView
+        @Suppress("DEPRECATION")
         decorView.setOnSystemUiVisibilityChangeListener { visibility ->
             if ((visibility and View.SYSTEM_UI_FLAG_FULLSCREEN) == 0) {
                 var fullscreenType = 0
-
                 fullscreenType = fullscreenType or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                 fullscreenType = fullscreenType or View.SYSTEM_UI_FLAG_FULLSCREEN
                 fullscreenType = fullscreenType or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                decorView.systemUiVisibility = fullscreenType
+            }
+        }
 
-                window.decorView.systemUiVisibility = fullscreenType
+        setComposeContent {
+            val deviceName by plugin.device.nameFlow.collectAsStateWithLifecycle()
+            val isReachable by plugin.device.isReachableFlow.collectAsStateWithLifecycle()
+            val imeBottom = WindowInsets.ime.getBottom(LocalDensity.current)
+            val context = androidx.compose.ui.platform.LocalContext.current
+            val focusRequester = remember { FocusRequester() }
+            val keyboardController = LocalSoftwareKeyboardController.current
+
+            DisposableEffect(focusRequester, keyboardController) {
+                this@MousePadActivity.focusRequester = focusRequester
+                this@MousePadActivity.softwareKeyboardController = keyboardController
+                onDispose {
+                    if (this@MousePadActivity.focusRequester === focusRequester) {
+                        this@MousePadActivity.focusRequester = null
+                    }
+                    if (this@MousePadActivity.softwareKeyboardController === keyboardController) {
+                        this@MousePadActivity.softwareKeyboardController = null
+                    }
+                }
+            }
+
+            LaunchedEffect(imeBottom) {
+                keyboardShown = imeBottom > 0
+            }
+
+            Scaffold(
+                topBar = {
+                    KdeTopAppBar(
+                        title = stringResource(R.string.pref_plugin_mousepad),
+                        subTitle = deviceName,
+                        navIcon = Icons.AutoMirrored.Filled.ArrowBack,
+                        navIconDescription = stringResource(R.string.navigate_up),
+                        navIconOnClick = {
+                            hideKeyboard()
+                            onBackPressedDispatcher.onBackPressed()
+                        },
+                        actions = {
+                            IconButton(onClick = {
+                                if (plugin.isKeyboardEnabled) {
+                                    toggleKeyboard()
+                                } else {
+                                    Toast.makeText(context, R.string.mousepad_keyboard_input_not_supported, Toast.LENGTH_SHORT).show()
+                                }
+                            }) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_action_keyboard_24dp),
+                                    contentDescription = stringResource(R.string.show_keyboard),
+                                )
+                            }
+                            IconButton(onClick = {
+                                if (plugin.isKeyboardEnabled) {
+                                    showCompose()
+                                } else {
+                                    Toast.makeText(context, R.string.mousepad_keyboard_input_not_supported, Toast.LENGTH_SHORT).show()
+                                }
+                            }) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_edit_note_24dp),
+                                    contentDescription = stringResource(R.string.open_compose_send),
+                                )
+                            }
+                            IconButton(onClick = {
+                                startActivity(
+                                    PluginSettingsActivity.createIntent(
+                                        context,
+                                        plugin.device.deviceId,
+                                        MousePadPlugin::class.java.simpleName,
+                                    )
+                                )
+                            }) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_settings_24dp),
+                                    contentDescription = stringResource(R.string.device_menu_plugins),
+                                )
+                            }
+                            if (!mouseButtonsEnabled) {
+                                KdeOverflowMenu { dismiss ->
+                                    KdeDropdownMenuItem(
+                                        text = stringResource(R.string.right_click),
+                                        onClick = {
+                                            dismiss()
+                                            sendRightClick()
+                                        },
+                                    )
+                                    KdeDropdownMenuItem(
+                                        text = stringResource(R.string.middle_click),
+                                        onClick = {
+                                            dismiss()
+                                            sendMiddleClick()
+                                        },
+                                    )
+                                }
+                            }
+                        },
+                    )
+                }
+            ) { padding ->
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding)
+                        .pointerInteropFilter { event -> handleTouchEvent(event) }
+                ) {
+                    Text(
+                        text = stringResource(infoTextRes),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .padding(12.dp),
+                    )
+
+                    KeyCaptureField(
+                        deviceId = plugin.device.deviceId,
+                        focusRequester = focusRequester,
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .size(1.dp),
+                    )
+
+                    if (mouseButtonsEnabled) {
+                        Row(
+                            modifier = Modifier
+                                .align(Alignment.BottomCenter)
+                                .fillMaxWidth()
+                                .height(70.dp),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Button(
+                                onClick = { sendLeftClick() },
+                                contentPadding = PaddingValues(0.dp),
+                                modifier = Modifier
+                                    .weight(3f)
+                                    .fillMaxHeight(),
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.left_click_48dp),
+                                    contentDescription = stringResource(R.string.left_click),
+                                )
+                            }
+                            FilledTonalButton(
+                                onClick = { sendMiddleClick() },
+                                contentPadding = PaddingValues(0.dp),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
+                                    .semantics { contentDescription = context.getString(R.string.middle_click) },
+                            ) {}
+                            Button(
+                                onClick = { sendRightClick() },
+                                contentPadding = PaddingValues(0.dp),
+                                modifier = Modifier
+                                    .weight(3f)
+                                    .fillMaxHeight(),
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.right_click_48dp),
+                                    contentDescription = stringResource(R.string.right_click),
+                                )
+                            }
+                        }
+                    }
+
+                    DeviceDisconnectedOverlay(isReachable = isReachable)
+                }
             }
         }
     }
@@ -192,8 +375,6 @@ class MousePadActivity :
             }
             gyroEnabled = true
         }
-
-        invalidateOptionsMenu()
 
         super.onResume()
     }
@@ -226,64 +407,17 @@ class MousePadActivity :
         if (::plugin.isInitialized) {
             plugin.preferences.unregisterOnSharedPreferenceChangeListener(this)
         }
+        focusRequester = null
+        softwareKeyboardController = null
         super.onDestroy()
     }
 
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        if (!::plugin.isInitialized) {
-            return false
-        }
-
-        menuInflater.inflate(R.menu.menu_mousepad, menu)
-
-        val mouseButtonsEnabled = plugin.preferences.getBoolean(getString(R.string.mousepad_mouse_buttons_enabled_pref), true)
-
-        menu.findItem(R.id.menu_right_click).isVisible = !mouseButtonsEnabled
-        menu.findItem(R.id.menu_middle_click).isVisible = !mouseButtonsEnabled
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return when (item.itemId) {
-            R.id.menu_right_click -> {
-                sendRightClick()
-                true
-            }
-            R.id.menu_middle_click -> {
-                sendMiddleClick()
-                true
-            }
-            R.id.menu_open_mousepad_settings -> {
-                val intent = PluginSettingsActivity.createIntent(this, plugin.device.deviceId, MousePadPlugin::class.java.simpleName)
-                startActivity(intent)
-                true
-            }
-            R.id.menu_show_keyboard -> {
-                if (plugin.isKeyboardEnabled) {
-                    toggleKeyboard()
-                } else {
-                    Toast.makeText(this, R.string.mousepad_keyboard_input_not_supported, Toast.LENGTH_SHORT).show()
-                }
-                true
-            }
-            R.id.menu_open_compose_send -> {
-                if (plugin.isKeyboardEnabled) {
-                    showCompose()
-                } else {
-                    Toast.makeText(this, R.string.mousepad_keyboard_input_not_supported, Toast.LENGTH_SHORT).show()
-                }
-                true
-            }
-            else -> super.onOptionsItemSelected(item)
-        }
-    }
-
-    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
-        when (ev.actionMasked) {
+    private fun handleTouchEvent(event: MotionEvent): Boolean {
+        when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> fingerDown = true
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> fingerDown = false
         }
-        return super.dispatchTouchEvent(ev)
+        return onTouchEvent(event)
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
@@ -304,12 +438,12 @@ class MousePadActivity :
             }
         }
 
-
         when (actionType) {
             MotionEvent.ACTION_DOWN -> {
                 mPrevX = event.x
                 mPrevY = event.y
             }
+
             MotionEvent.ACTION_MOVE -> {
                 val mCurrentX = event.x
                 val mCurrentY = event.y
@@ -336,6 +470,7 @@ class MousePadActivity :
                 mPrevX = mCurrentX
                 mPrevY = mCurrentY
             }
+
             MotionEvent.ACTION_UP -> {
                 if (doubleTapDragEnabled && maybeDragging) {
                     maybeDragging = false
@@ -470,13 +605,7 @@ class MousePadActivity :
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
         prefsApplied = false
-    }
-
-    override fun onApplyWindowInsets(v: View, insets: WindowInsetsCompat): WindowInsetsCompat {
-        val imeInsets = insets.getInsets(WindowInsetsCompat.Type.ime())
-        keyboardShown = imeInsets.bottom != 0 || imeInsets.top != 0 ||
-            imeInsets.left != 0 || imeInsets.right != 0
-        return ViewCompat.onApplyWindowInsets(v, insets)
+        runOnUiThread { applyPrefs() }
     }
 
     private fun sendLeftClick() {
@@ -509,18 +638,12 @@ class MousePadActivity :
     }
 
     private fun hideKeyboard() {
-        val imm = getSystemService<InputMethodManager>()
-        if (::keyListenerView.isInitialized) {
-            imm?.hideSoftInputFromWindow(keyListenerView.windowToken, 0)
-        }
+        softwareKeyboardController?.hide()
     }
 
     private fun showKeyboard() {
-        val imm = getSystemService<InputMethodManager>()
-        if (::keyListenerView.isInitialized) {
-            keyListenerView.requestFocus()
-            imm?.showSoftInput(keyListenerView, 0)
-        }
+        focusRequester?.requestFocus()
+        softwareKeyboardController?.show()
     }
 
     private fun showCompose() {
@@ -575,17 +698,23 @@ class MousePadActivity :
         doubleTapAction = ClickType.fromString(doubleTapSetting)
         tripleTapAction = ClickType.fromString(tripleTapSetting)
 
-        when (sensitivitySetting) {
-            "slowest" -> mCurrentSensitivity = 0.2f
-            "aboveSlowest" -> mCurrentSensitivity = 0.5f
-            "default" -> mCurrentSensitivity = 1.0f
-            "aboveDefault" -> mCurrentSensitivity = 1.5f
-            "fastest" -> mCurrentSensitivity = 2.0f
-            else -> {
-                mCurrentSensitivity = 1.0f
-                return
-            }
+        mCurrentSensitivity = when (sensitivitySetting) {
+            "slowest" -> 0.2f
+            "aboveSlowest" -> 0.5f
+            "default" -> 1.0f
+            "aboveDefault" -> 1.5f
+            "fastest" -> 2.0f
+            else -> 1.0f
         }
+
+        doubleTapDragEnabled = p.getBoolean(getString(R.string.mousepad_doubletap_drag_enabled_pref), true)
+        infoTextRes = if (doubleTapDragEnabled) {
+            R.string.mousepad_info_double_tap
+        } else {
+            R.string.mousepad_info
+        }
+        mouseButtonsEnabled = p.getBoolean(getString(R.string.mousepad_mouse_buttons_enabled_pref), true)
+
         if (p.getBoolean("pref_mousepad_show_keyboard", true)) {
             if (hasWindowFocus()) {
                 showKeyboard()
@@ -597,29 +726,11 @@ class MousePadActivity :
             hideKeyboard()
         }
 
-        if (p.getBoolean(getString(R.string.mousepad_mouse_buttons_enabled_pref), true)) {
-            binding.mouseButtons.visibility = View.VISIBLE
-        } else {
-            binding.mouseButtons.visibility = View.GONE
-        }
-
-        doubleTapDragEnabled = p.getBoolean(getString(R.string.mousepad_doubletap_drag_enabled_pref), true)
-        binding.mousepadInfo.setText(
-            if (doubleTapDragEnabled) R.string.mousepad_info_double_tap
-            else R.string.mousepad_info
-        )
-
         prefsApplied = true
     }
 
     private fun isGyroSensorAvailable(): Boolean {
         return mSensorManager?.getDefaultSensor(Sensor.TYPE_GYROSCOPE) != null
-    }
-
-    override fun onSupportNavigateUp(): Boolean {
-        hideKeyboard()
-        onBackPressedDispatcher.onBackPressed()
-        return true
     }
 
     companion object {

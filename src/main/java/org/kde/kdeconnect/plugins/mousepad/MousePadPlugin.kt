@@ -13,7 +13,6 @@ import org.kde.kdeconnect.DeviceType
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
-import org.kde.kdeconnect.ui.PluginSettingsFragment
 import org.kde.kdeconnect_tp.R
 
 @LoadablePlugin
@@ -69,13 +68,6 @@ class MousePadPlugin : Plugin() {
 
     override val settingsScope = SettingsScope.APP_WIDE
 
-    override fun getSettingsFragment(activity: Activity): PluginSettingsFragment {
-        return if (device.deviceType == DeviceType.TV) {
-            PluginSettingsFragment.newInstance(pluginKey, device.deviceId, R.xml.mousepadplugin_preferences, R.xml.mousepadplugin_preferences_tv)
-        } else {
-            PluginSettingsFragment.newInstance(pluginKey, device.deviceId, R.xml.mousepadplugin_preferences)
-        }
-    }
 
     fun sendMouseDelta(dx: Float, dy: Float) {
         if (!device.isReachable) return // Called continuously while moving, don't spam failures
@@ -136,51 +128,51 @@ class MousePadPlugin : Plugin() {
 
     fun sendLeft() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyListenerView.SpecialKeysMap.get(KeyEvent.KEYCODE_DPAD_LEFT)
+        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_DPAD_LEFT)
         sendPacket(np)
     }
 
     fun sendRight() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyListenerView.SpecialKeysMap.get(KeyEvent.KEYCODE_DPAD_RIGHT)
+        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_DPAD_RIGHT)
         sendPacket(np)
     }
 
     fun sendUp() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyListenerView.SpecialKeysMap.get(KeyEvent.KEYCODE_DPAD_UP)
+        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_DPAD_UP)
         sendPacket(np)
     }
 
     fun sendDown() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyListenerView.SpecialKeysMap.get(KeyEvent.KEYCODE_DPAD_DOWN)
+        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_DPAD_DOWN)
         sendPacket(np)
     }
 
     fun sendSelect() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyListenerView.SpecialKeysMap.get(KeyEvent.KEYCODE_ENTER)
+        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_ENTER)
         sendPacket(np)
     }
 
     fun sendHome() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
         np["super"] = true // HACK to make it work on devices that don't support super as a special key
-        np["specialKey"] = KeyListenerView.SpecialKeysMap.get(KeyEvent.KEYCODE_META_LEFT)
+        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_META_LEFT)
         device.sendPacket(np)
     }
 
     fun sendBack() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyListenerView.SpecialKeysMap.get(KeyEvent.KEYCODE_ESCAPE)
+        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_ESCAPE)
         device.sendPacket(np)
     }
 
     fun sendClose() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
         np["alt"] = true
-        np["specialKey"] = KeyListenerView.SpecialKeysMap.get(KeyEvent.KEYCODE_F4)
+        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_F4)
         device.sendPacket(np)
     }
 

@@ -24,7 +24,6 @@ import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.helpers.JsonHelper.json
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
-import org.kde.kdeconnect.ui.PluginSettingsFragment
 import org.kde.kdeconnect_tp.R
 import java.util.concurrent.CopyOnWriteArrayList
 
@@ -80,9 +79,6 @@ class RunCommandPlugin : Plugin() {
 
     override val settingsScope = SettingsScope.APP_WIDE
 
-    override fun getSettingsFragment(activity: Activity): PluginSettingsFragment {
-        return PluginSettingsFragment.newInstance(pluginKey, device.deviceId, R.xml.runcommand_preferences)
-    }
 
     override fun getUiButtons(): List<PluginUiButton> {
         return listOf(PluginUiButton(context.getString(R.string.pref_plugin_runcommand), R.drawable.run_command_plugin_icon_24dp) { parentActivity ->

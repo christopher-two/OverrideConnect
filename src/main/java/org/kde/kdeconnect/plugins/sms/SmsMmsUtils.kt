@@ -24,7 +24,6 @@ import android.text.TextUtils
 import android.util.Base64
 import android.util.Log
 import androidx.core.content.getSystemService
-import androidx.preference.PreferenceManager
 import com.android.mms.dom.smil.parser.SmilXmlSerializer
 import com.google.android.mms.ContentType
 import com.google.android.mms.InvalidHeaderValueException
@@ -57,6 +56,7 @@ import java.io.InputStream
 import java.util.Random
 import kotlin.concurrent.thread
 import kotlin.math.abs
+import org.kde.kdeconnect.helpers.DefaultPreferences
 
 object SmsMmsUtils {
     private const val SENDING_MESSAGE = "Sending message"
@@ -122,7 +122,7 @@ object SmsMmsUtils {
      * I don't really know the exact reason why they implemented it as int instead of long
      */
     fun sendMessage(context: Context, textMessage: String?, attachedFiles: List<SMSHelper.Attachment>, addressList: MutableList<SMSHelper.Address>, subID: Int) {
-        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        val prefs = DefaultPreferences.get(context)
 
         val sendingPhoneNumber = getSendingPhoneNumber(context, subID)
         if (sendingPhoneNumber != null) {

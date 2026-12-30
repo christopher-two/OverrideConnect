@@ -10,7 +10,6 @@ import android.content.Context
 import android.util.Base64
 import android.util.Log
 import androidx.core.content.edit
-import androidx.preference.PreferenceManager
 import org.bouncycastle.asn1.x500.X500Name
 import org.bouncycastle.asn1.x500.X500NameBuilder
 import org.bouncycastle.asn1.x500.style.BCStyle
@@ -45,6 +44,7 @@ import javax.net.ssl.SSLSocket
 import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
+import org.kde.kdeconnect.helpers.DefaultPreferences
 
 object SslHelper {
     lateinit var certificate: Certificate //my device's certificate
@@ -71,7 +71,7 @@ object SslHelper {
         val deviceId = getDeviceId(context)
 
         var needsToGenerateCertificate = false
-        val settings = PreferenceManager.getDefaultSharedPreferences(context)
+        val settings = DefaultPreferences.get(context)
 
         if (settings.contains("certificate")) {
             val currDate = Date()

@@ -22,7 +22,6 @@
   <string name="clipboard_preference_summary_skip_sensitive">Automaticky nesynchronizovať heslá ani iný obsah označený ako citlivý</string>
   <string name="pref_plugin_mousepad">Vzdialený vstup</string>
   <string name="pref_plugin_mousepad_desc_nontv">Použije váš telefón alebo tablet ako touchpad a klávesnicu</string>
-  <string name="pref_plugin_mousepad_desc_tv">Použije váš telefón alebo tablet ako touchpad a klávesnicu</string>
   <string name="pref_plugin_presenter">Diaľkové ovládanie obrazovky Bigscreen</string>
   <string name="pref_plugin_presenter_desc">Použije vaše zariadenie na zmenu snímok prezentácie</string>
   <string name="pref_plugin_remotekeyboard_ime">Prijímač klávesnice (cez klávesnicu Androidu)</string>
@@ -46,7 +45,6 @@
   <string name="pref_plugin_inputdevicesreceiver_desc">Vyvolanie preddefinovaných príkazov na vzdialenom zariadení</string>
   <string name="device_list_empty">Žiadne zariadenia</string>
   <string name="ok">OK</string>
-  <string name="sad_ok">OK :(</string>
   <string name="cancel">Zrušiť</string>
   <string name="open_settings">Otvoriť nastavenia</string>
   <string name="open_accessibility_settings">Otvoriť nastavenia prístupnosti</string>
@@ -65,7 +63,6 @@
   <string name="open_mousepad_tv">TV diaľkový ovládač</string>
   <string name="mousepad_info">Posúvajte prst na obrazovke pre pohyb kurzorom. Ťuknutím kliknete a použitím dvoch/troch prstov stlačíte pravé a stredné tlačidlo. Použitím dvoch prstov rolujete. Použite dlhého stlačenia vykonáte ťahanie a spustenie.</string>
   <string name="mousepad_info_double_tap">Posúvajte prst na obrazovke pre pohyb kurzorom. Ťuknutím kliknete a použitím dvoch/troch prstov stlačíte pravé a stredné tlačidlo. Použitím dvoch prstov rolujete. Dvojitým ťuknutím vykonáte ťahanie a pustenie. Funkciu gyroskopickej myši môžete povoliť v nastaveniach modulu</string>
-  <string name="mousepad_info_no_gestures">Pohybujte prstom po obrazovke na presun kurzora myši, ťuknite na kliknutie.</string>
   <string name="mousepad_keyboard_input_not_supported">Tento plugin nie je podporovaný zariadením</string>
   <string name="mousepad_single_tap_settings_title">Nastaviť akciu po ťuknutí dvoma prstami</string>
   <string name="mousepad_double_tap_settings_title">Nastaviť akciu po ťuknutí dvoma prstami</string>
@@ -118,7 +115,6 @@
   <string name="mouse_receiver_plugin_name">Prijímač myši</string>
   <string name="mouse_receiver_no_permissions">Na prijímanie dotykových vstupov na diaľku musíte udeliť oprávnenia Prístupnosti</string>
   <string name="mouse_keyboard_receiver_service_description">Prijímanie pohybu vzdialenej myši a vstupu z klávesnice</string>
-  <string name="view_status_title">Stav</string>
   <string name="battery_status_format">Batéria: %d%%</string>
   <string name="battery_status_low_format">Batéria: %d%% Nízka úroveň batérie</string>
   <string name="battery_status_charging_format">Batéria: %d%% nabíja sa</string>
@@ -132,7 +128,6 @@
   <string name="unknown_device">Neznáme zariadenie</string>
   <string name="unknown_sender">Neznámy odosielateľ</string>
   <string name="error_not_reachable">Zariadenie nie je dosiahnuteľné</string>
-  <string name="error_already_paired">Zariadenie je už spárované</string>
   <string name="error_timed_out">Čas vypršal</string>
   <string name="error_clocks_not_match">Hodiny zariadení nie sú synchronizované</string>
   <string name="error_canceled_by_user">Zrušené používateľom</string>
@@ -194,7 +189,6 @@
   <string name="tap_to_open">Ťuknutím otvoríte</string>
   <string name="received_file_text">Ťuknutím otvoríte súbor \"%1s\"</string>
   <string name="cannot_create_file">Nedá sa vytvoriť súbor %s</string>
-  <string name="tap_to_answer">Ťuknutím odpoviete</string>
   <string name="left_click">Odoslať kliknutie pravým tlačidlom</string>
   <string name="right_click">Odoslať kliknutie pravým tlačidlom</string>
   <string name="middle_click">Odoslať kliknutie stredným tlačidlom</string>
@@ -243,7 +237,6 @@
   <string name="custom_device_list">Pridať zariadenia podľa adries IP</string>
   <string name="custom_device_deleted">Vlastné zariadenie odstránené</string>
   <string name="custom_device_list_help">Ak vaše zariadenie nie je automaticky zistené, môžete pridať jeho adresu IP alebo názov hostiteľa kliknutím na plávajúce tlačidlo</string>
-  <string name="custom_device_fab_hint">Pridať zariadenie</string>
   <string name="undo">Vrátiť späť</string>
   <string name="share_notification_preference">Hlučné upozornenia</string>
   <string name="share_notification_preference_summary">Vibrovať a prehrať zvuk pri prijatí súboru</string>
@@ -279,16 +272,12 @@
   <string name="digitizer_preference_title_hide_draw_button">Skryť tlačidlo kreslenia</string>
   <string name="digitizer_preference_summary_hide_draw_button">Úplne skryje tlačidlo kreslenia, čím znemožní kreslenie prstom. Povoľte toto iba ak vaše zariadenie podporuje vstup perom.</string>
   <string name="digitizer_preference_title_draw_button_side">Strana tlačidla „Kresliť prstom“</string>
-  <string name="digitizer_preference_title_enable_exit_fullscreen_gesture">Povoliť gesto na ukončenie celej obrazovky</string>
-  <string name="digitizer_preference_summary_enable_exit_fullscreen_gesture">Ak je povolené, ťuknutie a podržanie prsta na kresliace ploché vypne režim celej obrazovky.</string>
   <string-array name="digitizer_preference_entries_draw_button_side">
     <item>Vľavo hore</item>
     <item>Vpravo hore</item>
     <item>Vľavo dole</item>
     <item>Vpravo dole</item>
   </string-array>
-  <string name="block_notification_contents">Blokovať obrázky v upozorneniach</string>
-  <string name="block_notification_images">Blokovať obrázky v upozorneniach</string>
   <string name="pairing_title">Zariadenia aplikácie KDE Connect</string>
   <string name="pairing_description">Tu by sa mali objaviť iné zariadenie so spustenou aplikáciou KDE Connect v rovnakej sieti.</string>
   <string name="device_rename_title">Premenovanie zariadenia</string>
@@ -301,7 +290,6 @@
   <string name="no_file_browser">Nie sú nainštalované žiadne prehliadače.</string>
   <string name="pref_plugin_telepathy">Odoslať SMS</string>
   <string name="pref_plugin_telepathy_desc">Odosielanie textových správ z vášho počítača</string>
-  <string name="pref_plugin_telepathy_mms">Odoslať MMS</string>
   <string name="findmyphone_title">Nájsť môj telefón</string>
   <string name="findmyphone_title_tablet">Nájsť môj tablet</string>
   <string name="findmyphone_title_tv">Nájsť môj televízor</string>
@@ -311,7 +299,6 @@
   <string name="close">Zavrieť</string>
   <string name="plugins_need_permission">Niektoré zásuvné moduly vyžadujú oprávnenia, aby mohli fungovať (ťuknutím získate viac informácií):</string>
   <string name="permission_explanation">Tento zásuvný modul vyžaduje oprávnenie, aby mohol fungovať</string>
-  <string name="all_permissions_granted">Všetky oprávnenia udelené 🎉</string>
   <string name="optional_permission_explanation">Musíte udeliť oprávnenia navyše, aby boli povolené všetky funkcie</string>
   <string name="plugins_need_optional_permission">Niektoré zásuvné moduly majú zakázané funkcie, pretože im chýbajú oprávnenia (ťuknutím získate viac informácií):</string>
   <string name="share_optional_permission_explanation">Ak chcete prijímať zdieľané súbory, musíte zvoliť cieľový adresár</string>
@@ -324,7 +311,6 @@
   <string name="select_ringtone">Vybrať zvonenie</string>
   <string name="telephony_pref_blocked_title">Blokované čísla</string>
   <string name="telephony_pref_blocked_dialog_desc">Z týchto čísel sa nebudú zobrazovať hovory. Prosím, zadajte jedno číslo na riadok</string>
-  <string name="mpris_coverart_description">Obrázok obalu aktuálneho média</string>
   <string name="presenter_fullscreen">Na celú obrazovku</string>
   <string name="presenter_exit">Ukončiť prezentáciu</string>
   <string name="presenter_change_zoom">Zmeniť priblíženie</string>
@@ -333,7 +319,6 @@
   <string name="presenter_zoom">Priblíženie</string>
   <string name="presenter_zoom_in">Priblížiť</string>
   <string name="presenter_zoom_out">Oddialiť</string>
-  <string name="presenter_lock_tip">Môžete uzamknúť vaše zariadenie a použiť klávesy hlasitosti na prechod na predchádzajúci a nasledujúci snímok</string>
   <string name="add_command">Pridať príkaz</string>
   <string name="addcommand_explanation">Nie sú registrované žiadne príkazy</string>
   <string name="addcommand_explanation2">Môžete pridať nové príkazy v systémových nastaveniach aplikácie KDE Connect</string>
@@ -370,7 +355,6 @@
   <string name="all">Všetko</string>
   <string name="devices">Zariadenia</string>
   <string name="settings_rename">Názov zariadenia</string>
-  <string name="settings_dark_mode">Tmavý motív</string>
   <string name="settings_export_logs">Nastavenia KDE Connect</string>
   <string name="settings_export_logs_text">Vygenerovať súbor s informáciami o vykonaní, ktorý môže pomôcť pri riešení problémov.</string>
   <string name="settings_more_settings_title">Viac nastavení</string>
@@ -408,12 +392,8 @@
   <string name="bigscreen_back">Späť</string>
   <string name="bigscreen_mic">Mikrofón</string>
   <string name="pref_plugin_bigscreen">TV diaľkový ovládač</string>
-  <string name="pref_plugin_bigscreen_desc">Použije vaše zariadenie ako diaľkové ovládanie obrazovky Plasma Bigscreen</string>
   <string name="bigscreen_optional_permission_explanation">Na zdieľanie mikrofónového vstupu z vášho telefónu musíte dať prístup k zvukovému vstupu telefónu</string>
   <string name="bigscreen_speech_extra_prompt">Reč</string>
-  <string name="message_reply_label">Odpovedať</string>
-  <string name="mark_as_read_label">Označiť ako prečítané</string>
-  <string name="user_display_name">Vy</string>
   <string name="set_group_message_as_mms_title">Odoslať skupinovú MMS</string>
   <string name="set_long_text_as_mms_title">Poslať dlhý text ako MMS</string>
   <string name="convert_to_mms_after_title">Konvertovať na MMS</string>
@@ -444,12 +424,10 @@
   <string name="website">Webová stránka</string>
   <string name="about">O aplikácii</string>
   <string name="authors">Tvorcovia</string>
-  <string name="thanks_to">Poďakovanie</string>
   <string name="easter_egg">Veľkonočné vajíčko</string>
   <string name="version">Verzia %s</string>
   <string name="about_kde">O prostredí KDE</string>
   <string name="kde_be_free">KDE - Buďte voľní!</string>
-  <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Ťuknutím otvoríte</string>
   <string name="clear_compose">Vyčistiť</string>

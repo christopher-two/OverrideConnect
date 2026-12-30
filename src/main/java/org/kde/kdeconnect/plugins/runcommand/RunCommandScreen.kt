@@ -358,7 +358,7 @@ fun RunCommandAppBar(
         title = stringResource(R.string.pref_plugin_runcommand),
         subTitle = subTitle,
         navIconOnClick = { onBackPressedDispatcher.onBackPressed() },
-        navIconDescription = stringResource(androidx.appcompat.R.string.abc_action_bar_up_description),
+        navIconDescription = stringResource(R.string.navigate_up),
         actions = {
             if (showClearOutput) {
                 KdeOverflowMenu { dismiss ->

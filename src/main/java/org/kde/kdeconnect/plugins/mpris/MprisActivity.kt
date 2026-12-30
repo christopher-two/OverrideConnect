@@ -7,37 +7,73 @@ package org.kde.kdeconnect.plugins.mpris
 
 import android.os.Bundle
 import android.view.KeyEvent
-import android.view.Menu
-import android.view.MenuItem
-import androidx.annotation.StringRes
-import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentActivity
-import com.google.android.material.tabs.TabLayoutMediator
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
+import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.kde.kdeconnect.KdeConnect
-import org.kde.kdeconnect.base.BaseActivity
-import org.kde.kdeconnect.extensions.viewBinding
-import org.kde.kdeconnect.plugins.systemvolume.SystemVolumeFragment
+import org.kde.kdeconnect.base.ComposeActivity
+import org.kde.kdeconnect.helpers.DEFAULT_MAX_VOLUME
+import org.kde.kdeconnect.helpers.DEFAULT_VOLUME_STEP
+import org.kde.kdeconnect.helpers.calculateNewVolume
+import org.kde.kdeconnect.plugins.systemvolume.SystemVolumePlugin
+import org.kde.kdeconnect.plugins.systemvolume.SystemVolumeScreen
+import org.kde.kdeconnect.plugins.systemvolume.getDefaultSink
 import org.kde.kdeconnect.ui.PluginSettingsActivity
-import org.kde.kdeconnect.ui.compose.components.addDeviceDisconnectedOverlay
+import org.kde.kdeconnect.ui.compose.KdeDropdownMenuItem
+import org.kde.kdeconnect.ui.compose.KdeOverflowMenu
+import org.kde.kdeconnect.ui.compose.KdeTopAppBar
+import org.kde.kdeconnect.ui.compose.components.DeviceDisconnectedOverlay
 import org.kde.kdeconnect_tp.R
-import org.kde.kdeconnect_tp.databinding.ActivityMprisBinding
 
-class MprisActivity : BaseActivity<ActivityMprisBinding>() {
+class MprisActivity : ComposeActivity() {
 
-    override val binding: ActivityMprisBinding by viewBinding(ActivityMprisBinding::inflate)
-
-    private lateinit var mprisPagerAdapter: MprisPagerAdapter
     private lateinit var plugin: MprisPlugin
+    private var selectedTab by mutableIntStateOf(0)
+    private var currentPlayer by mutableStateOf<MprisPlugin.MprisPlayer?>(null)
+    private var systemVolumePlugin: SystemVolumePlugin? = null
+
+    private fun handleVolumeKey(up: Boolean) {
+        if (selectedTab == 0) {
+            val player = currentPlayer ?: return
+            val step = if (up) DEFAULT_VOLUME_STEP else -DEFAULT_VOLUME_STEP
+            val newVolume = calculateNewVolume(player.volume, DEFAULT_MAX_VOLUME, step)
+            if (player.volume != newVolume) {
+                player.sendSetVolume(newVolume)
+            }
+        } else {
+            val volumePlugin = systemVolumePlugin ?: return
+            val defaultSink = getDefaultSink(volumePlugin) ?: return
+            val newVolume = calculateNewVolume(defaultSink.volume, defaultSink.maxVolume, if (up) 5 else -5)
+            if (defaultSink.volume != newVolume) {
+                volumePlugin.sendVolume(defaultSink.name, newVolume)
+            }
+        }
+    }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         return when (keyCode) {
-            KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN -> {
-                val pagePosition = binding.mprisTabs.selectedTabPosition
-                if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
-                    mprisPagerAdapter.onVolumeUp(pagePosition)
-                } else {
-                    mprisPagerAdapter.onVolumeDown(pagePosition)
-                }
+            KeyEvent.KEYCODE_VOLUME_UP -> {
+                handleVolumeKey(true)
+                true
+            }
+
+            KeyEvent.KEYCODE_VOLUME_DOWN -> {
+                handleVolumeKey(false)
                 true
             }
 
@@ -57,82 +93,94 @@ class MprisActivity : BaseActivity<ActivityMprisBinding>() {
 
         plugin = KdeConnect.getInstance().getDevicePlugin<MprisPlugin>(intent.getStringExtra(EXTRA_DEVICE_ID))
             ?: return finish()
-        binding.root.addDeviceDisconnectedOverlay(plugin.device)
+        val initialPlayer = intent.getStringExtra(EXTRA_PLAYER) ?: ""
+        intent.removeExtra(EXTRA_PLAYER)
+        systemVolumePlugin = plugin.device.getPlugin<SystemVolumePlugin>()
 
-        mprisPagerAdapter = MprisPagerAdapter(this, plugin.device.deviceId)
-        binding.mprisPager.adapter = mprisPagerAdapter
+        setComposeContent {
+            val context = LocalContext.current
+            val deviceName by plugin.device.nameFlow.collectAsStateWithLifecycle()
+            val isReachable by plugin.device.isReachableFlow.collectAsStateWithLifecycle()
+            val currentTab = selectedTab
 
-        val tabLayoutMediator = TabLayoutMediator(
-            binding.mprisTabs, binding.mprisPager
-        ) { tab, position ->
-            tab.setText(
-                mprisPagerAdapter.getTitle(position)
-            )
-        }
-
-        tabLayoutMediator.attach()
-
-        setSupportActionBar(binding.toolbar)
-        supportActionBar!!.setDisplayHomeAsUpEnabled(true)
-    }
-
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menu.add(0, MENU_OPEN_SETTINGS, Menu.NONE, R.string.device_menu_plugins)
-        return super.onCreateOptionsMenu(menu)
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return if (item.itemId == MENU_OPEN_SETTINGS) {
-            startActivity(PluginSettingsActivity.createIntent(this, plugin.device.deviceId, MprisPlugin::class.java.simpleName))
-            true
-        } else {
-            super.onOptionsItemSelected(item)
-        }
-    }
-
-    internal class MprisPagerAdapter(fragmentActivity: FragmentActivity, private val deviceId: String) :
-        ExtendedFragmentAdapter(fragmentActivity) {
-        override fun createFragment(position: Int): Fragment = if (position == 1) {
-            SystemVolumeFragment.newInstance(deviceId)
-        } else {
-            MprisNowPlayingFragment.newInstance(deviceId)
-        }
-
-        override fun getItemCount(): Int = 2
-
-        @StringRes
-        fun getTitle(position: Int): Int = if (position == 1) {
-            R.string.devices
-        } else {
-            R.string.mpris_play
-        }
-
-        fun onVolumeUp(page: Int) {
-            val requestedFragment = getFragment(page) ?: return
-
-            if (requestedFragment is VolumeKeyListener) {
-                requestedFragment.onVolumeUp()
+            Scaffold(
+                topBar = {
+                    Column {
+                        KdeTopAppBar(
+                            title = stringResource(R.string.open_mpris_controls),
+                            subTitle = deviceName,
+                            navIcon = Icons.AutoMirrored.Filled.ArrowBack,
+                            navIconDescription = stringResource(R.string.navigate_up),
+                            navIconOnClick = { finish() },
+                            actions = {
+                                KdeOverflowMenu { dismiss ->
+                                    val target = currentPlayer
+                                    if (!target?.getHttpUrl().isNullOrEmpty()) {
+                                        KdeDropdownMenuItem(
+                                            text = stringResource(R.string.mpris_open_url),
+                                            onClick = {
+                                                dismiss()
+                                                openPlayerUrl(context, target)
+                                            },
+                                        )
+                                    }
+                                    KdeDropdownMenuItem(
+                                        text = stringResource(R.string.device_menu_plugins),
+                                        onClick = {
+                                            dismiss()
+                                            context.startActivity(
+                                                PluginSettingsActivity.createIntent(
+                                                    context,
+                                                    plugin.device.deviceId,
+                                                    MprisPlugin::class.java.simpleName,
+                                                )
+                                            )
+                                        },
+                                    )
+                                }
+                            },
+                        )
+                        TabRow(selectedTabIndex = currentTab) {
+                            Tab(
+                                selected = currentTab == 0,
+                                onClick = { selectedTab = 0 },
+                                text = { Text(stringResource(R.string.mpris_play)) },
+                            )
+                            Tab(
+                                selected = currentTab == 1,
+                                onClick = { selectedTab = 1 },
+                                text = { Text(stringResource(R.string.devices)) },
+                            )
+                        }
+                    }
+                }
+            ) { padding ->
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding)
+                ) {
+                    if (currentTab == 0) {
+                        MprisNowPlayingScreen(
+                            plugin = plugin,
+                            initialPlayerName = initialPlayer,
+                            onTargetPlayerChanged = { currentPlayer = it },
+                        )
+                    } else {
+                        systemVolumePlugin?.let { volumePlugin ->
+                            SystemVolumeScreen(plugin = volumePlugin)
+                        }
+                    }
+                    DeviceDisconnectedOverlay(isReachable = isReachable)
+                }
             }
         }
-
-        fun onVolumeDown(page: Int) {
-            val requestedFragment = getFragment(page) ?: return
-
-            if (requestedFragment is VolumeKeyListener) {
-                requestedFragment.onVolumeDown()
-            }
-        }
-    }
-
-    override fun onSupportNavigateUp(): Boolean {
-        super.onBackPressedDispatcher.onBackPressed()
-        return true
     }
 
     companion object {
         const val EXTRA_DEVICE_ID: String = "deviceId"
         const val EXTRA_PLAYER: String = "player"
-        const val MENU_OPEN_SETTINGS: Int = Menu.FIRST
-        const val MENU_OPEN_URL: Int = Menu.FIRST + 1
+        const val MENU_OPEN_SETTINGS: Int = 1
+        const val MENU_OPEN_URL: Int = 2
     }
 }

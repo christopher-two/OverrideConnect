@@ -12,15 +12,14 @@ import android.Manifest
 import android.util.Log
 import androidx.annotation.WorkerThread
 import androidx.core.content.edit
-import androidx.fragment.app.DialogFragment
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.helpers.ContactsHelper
 import org.kde.kdeconnect.helpers.ContactsHelper.VCardBuilder
 import org.kde.kdeconnect.helpers.ContactsHelper.uID
 import org.kde.kdeconnect.helpers.ThreadHelper
 import org.kde.kdeconnect.plugins.Plugin
+import org.kde.kdeconnect.plugins.PluginDialogSpec
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
-import org.kde.kdeconnect.ui.AlertDialogFragment
 import org.kde.kdeconnect_tp.R
 
 @LoadablePlugin
@@ -51,26 +50,21 @@ class ContactsPlugin : Plugin() {
 
     override val settingsScope = SettingsScope.PER_DEVICE
 
-    override val permissionExplanationDialog: DialogFragment
+    override val permissionExplanationDialog: PluginDialogSpec
         get() {
             if (!arePermissionsGranted(requiredPermissions)) {
                 return super.permissionExplanationDialog
             }
-            return AlertDialogFragment.Builder()
-                .setTitle(displayName)
-                .setMessage(R.string.contacts_per_device_confirmation)
-                .setPositiveButton(R.string.ok)
-                .setNegativeButton(R.string.cancel)
-                .create()
-                .apply {
-                    callback = object : AlertDialogFragment.Callback() {
-                        override fun onPositiveButtonClicked(): Boolean {
-                            preferences.edit { putBoolean("acceptedToTransferContacts", true) }
-                            device.launchBackgroundReloadPluginsFromSettings()
-                            return true
-                        }
-                    }
-                }
+            return PluginDialogSpec(
+                title = displayName,
+                messageRes = R.string.contacts_per_device_confirmation,
+                positiveButtonRes = R.string.ok,
+                negativeButtonRes = R.string.cancel,
+                onPositive = {
+                    preferences.edit { putBoolean("acceptedToTransferContacts", true) }
+                    device.launchBackgroundReloadPluginsFromSettings()
+                },
+            )
         }
 
     /**

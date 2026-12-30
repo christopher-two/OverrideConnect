@@ -47,7 +47,6 @@ android {
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
     buildFeatures {
-        viewBinding = true
         compose = true
         buildConfig = true
     }
@@ -266,23 +265,20 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons)
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
-    implementation(libs.androidx.constraintlayout.compose)
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.navigation3.ui)
+    implementation(libs.androidx.lifecycle.viewmodel.navigation3)
     implementation(libs.androidx.compose.ui.tooling.preview)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     implementation(libs.androidx.media)
-    implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.preference.ktx)
-    implementation(libs.androidx.recyclerview)
-    implementation(libs.androidx.swiperefreshlayout)
     implementation(libs.androidx.documentfile)
     implementation(libs.androidx.lifecycle.viewmodel.ktx) // For ViewModel
     implementation(libs.androidx.lifecycle.livedata.ktx) // For LiveData
     implementation(libs.androidx.lifecycle.process) // For ProcessLifecycleOwner
-    implementation(libs.androidx.gridlayout)
-    implementation(libs.google.android.material)
     implementation(libs.coil.core) //For loading and caching album art
     implementation(libs.coil.network.okhttp)
     implementation(libs.slf4j.api)

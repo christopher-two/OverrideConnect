@@ -26,7 +26,6 @@ import androidx.core.app.TaskStackBuilder
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import androidx.media.VolumeProviderCompat
-import androidx.preference.PreferenceManager
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.KdeConnect
 import org.kde.kdeconnect.helpers.NotificationHelper
@@ -36,6 +35,7 @@ import org.kde.kdeconnect.plugins.systemvolume.SystemVolumePlugin
 import org.kde.kdeconnect.plugins.systemvolume.SystemVolumeProvider
 import org.kde.kdeconnect.plugins.systemvolume.SystemVolumeProvider.ProviderStateListener
 import org.kde.kdeconnect_tp.R
+import org.kde.kdeconnect.helpers.DefaultPreferences
 
 /**
  * Controls the mpris media control notification
@@ -101,7 +101,7 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
         val wasEmpty = mprisDevices.isEmpty()
         mprisDevices.add(device)
         if (wasEmpty) {
-            val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+            val prefs = DefaultPreferences.get(context)
             prefs.registerOnSharedPreferenceChangeListener(this)
 
             NotificationReceiver.RunCommand(context) { service: NotificationReceiver ->
@@ -138,7 +138,7 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
         systemVolumeProvider.removeStateListener( this)
 
         if (mprisDevices.isEmpty()) {
-            val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+            val prefs = DefaultPreferences.get(context)
             prefs.unregisterOnSharedPreferenceChangeListener(this)
 
             NotificationReceiver.RunCommand(context) { service ->
@@ -224,7 +224,7 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
             }
         }
 
-        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        val prefs = DefaultPreferences.get(context)
         if (!prefs.getBoolean(context.getString(R.string.mpris_notification_key), true)) {
             // If the user disabled the media notification, do not show it
             closeMediaNotification()
@@ -511,7 +511,7 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
     }
 
     private fun configureRemotePlayback(mediaSession: MediaSessionCompat) {
-        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        val prefs = DefaultPreferences.get(context)
         val allowVolumeKeys = prefs.getBoolean(context.getString(R.string.pref_mpris_volume_control_key), true)
         mediaSession.setPlaybackToRemote(activeVolumeProvider?.takeIf { allowVolumeKeys } ?: fixedVolumeProvider)
     }

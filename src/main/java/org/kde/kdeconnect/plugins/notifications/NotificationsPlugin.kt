@@ -29,7 +29,6 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.getSystemService
 import androidx.core.graphics.createBitmap
-import androidx.fragment.app.DialogFragment
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.addJsonObject
@@ -38,9 +37,8 @@ import kotlinx.serialization.json.put
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.helpers.AppsHelper.appNameLookup
 import org.kde.kdeconnect.plugins.Plugin
+import org.kde.kdeconnect.plugins.PluginDialogSpec
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
-import org.kde.kdeconnect.ui.PluginSettingsFragment
-import org.kde.kdeconnect.ui.StartActivityAlertDialogFragment
 import org.kde.kdeconnect_tp.R
 import java.io.ByteArrayOutputStream
 import java.security.MessageDigest
@@ -73,9 +71,6 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
 
     override val hasSettings: Boolean = true
 
-    override fun getSettingsFragment(activity: Activity): PluginSettingsFragment {
-        return NotificationsSettingsFragment.newInstance(pluginKey, device.deviceId)
-    }
 
     override fun checkRequiredPermissions(): Boolean {
         return NotificationReceiver.hasReadNotificationsPermission(context)
@@ -548,15 +543,15 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
         return true
     }
 
-    override val permissionExplanationDialog: DialogFragment
-        get() = StartActivityAlertDialogFragment.Builder()
-            .setTitle(R.string.pref_plugin_notifications)
-            .setMessage(R.string.no_permissions)
-            .setPositiveButton(R.string.open_settings)
-            .setNegativeButton(R.string.cancel)
-            .setIntentAction("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS")
-            .setReloadPluginsOnResult(true)
-            .create()
+    override val permissionExplanationDialog: PluginDialogSpec
+        get() = PluginDialogSpec(
+            titleRes = R.string.pref_plugin_notifications,
+            messageRes = R.string.no_permissions,
+            positiveButtonRes = R.string.open_settings,
+            negativeButtonRes = R.string.cancel,
+            intentAction = "android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS",
+            reloadPluginsOnResult = true,
+        )
 
     override val supportedPacketTypes = arrayOf(
             PACKET_TYPE_NOTIFICATION_REQUEST,

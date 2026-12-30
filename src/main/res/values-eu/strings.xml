@@ -22,7 +22,6 @@
   <string name="clipboard_preference_summary_skip_sensitive">Ez sinkronizatu automatikoki pasahitzak edo babes berezikotzat markatutako beste edukirik</string>
   <string name="pref_plugin_mousepad">Urrutiko sarrera</string>
   <string name="pref_plugin_mousepad_desc_nontv">Erabili zure telefonoa edo tableta ukimen-sagu eta teklatu gisa</string>
-  <string name="pref_plugin_mousepad_desc_tv">Erabili zure telefonoa edo tableta TBren urruneko aginte gisa</string>
   <string name="pref_plugin_presenter">Aurkezpenetarako urruneko agintea</string>
   <string name="pref_plugin_presenter_desc">Erabili zure gailua aurkezpen bateko diapositibak aldatzeko</string>
   <string name="pref_plugin_remotekeyboard_ime">Teklatu-hartzailea (Android teklatuaren bidez)</string>
@@ -46,7 +45,6 @@
   <string name="pref_plugin_inputdevicesreceiver_desc">Partekatu sagua eta teklatua urrutiko gailuekin</string>
   <string name="device_list_empty">Gailurik ez</string>
   <string name="ok">Ados</string>
-  <string name="sad_ok">Ados :(</string>
   <string name="cancel">Utzi</string>
   <string name="open_settings">Ezarpenak ireki</string>
   <string name="open_accessibility_settings">Irisgarritasun-ezarpenak ireki</string>
@@ -64,7 +62,6 @@
   <string name="open_mousepad">Urruneko sarrera</string>
   <string name="open_mousepad_tv">TBko urrutiko agintea</string>
   <string name="mousepad_info">Mugitu hatz bat pantailan zehar saguaren erakuslea mugitzeko. Egin tak klik baterako, eta erabili bi/hiru hatz eskuin eta erdiko botoietarako. Erabili 2 hatz kiribiltzeko. Erabili sakatze luze bat arrastatu eta jaregiteko. Saguaren giroskopio funtzionalitatea pluginen hobespenetatik gaitu daiteke.</string>
-  <string name="mousepad_info_no_gestures">Mugitu hatz bat pantailan kurtsorea mugitzeko, egin tak klik egiteko.</string>
   <string name="mousepad_keyboard_input_not_supported">Parekatutako gailuak ez du teklatuko sarreraren euskarririk</string>
   <string name="mousepad_single_tap_settings_title">Ezarri hatz bakarrarekin tak egitearen ekintza</string>
   <string name="mousepad_double_tap_settings_title">Ezarri bi hatzez tak egitearen ekintza</string>
@@ -117,7 +114,6 @@
   <string name="mouse_receiver_plugin_name">Sagu jasotzailea</string>
   <string name="mouse_receiver_no_permissions">Urrutiko ukimen-sarrerak jasotzeko, irisgarritasun-baimenak eman behar dituzu</string>
   <string name="mouse_keyboard_receiver_service_description">Urrutiko sagu-mugimenduak eta teklatu-sarrera jaso</string>
-  <string name="view_status_title">Egoera</string>
   <string name="battery_status_format">Bateria: %%%d</string>
   <string name="battery_status_low_format">Bateria: %%%d bateria baxu</string>
   <string name="battery_status_charging_format">Bateria: %%%d kargatzen</string>
@@ -131,7 +127,6 @@
   <string name="unknown_device">Gailu ezezaguna</string>
   <string name="unknown_sender">Igorle ezezaguna</string>
   <string name="error_not_reachable">Gailua ez dago eskuragarri</string>
-  <string name="error_already_paired">Gailua dagoeneko parekatuta</string>
   <string name="error_timed_out">Denbora-muga agortu da</string>
   <string name="error_clocks_not_match">Gailuetako erlojuak ez daude sinkronizatuta</string>
   <string name="error_canceled_by_user">Erabiltzaileak utzita</string>
@@ -177,7 +172,6 @@
   <string name="tap_to_open">Tak egin irekitzeko</string>
   <string name="received_file_text">Tak egin \'%1s\' irekitzeko</string>
   <string name="cannot_create_file">Ezin da sortu %s fitxategia</string>
-  <string name="tap_to_answer">Tak egin erantzuteko</string>
   <string name="left_click">Bidali ezkerreko klik</string>
   <string name="right_click">Bidali eskumako klik</string>
   <string name="middle_click">Bidali erdiko klik</string>
@@ -226,7 +220,6 @@
   <string name="custom_device_list">Gehitu gailuak IP bidez</string>
   <string name="custom_device_deleted">Norberak finkatutako gailua ezabatu da</string>
   <string name="custom_device_list_help">Zure gailua automatikoki detektatzen ez bada, beko botoian klik eginez IP helbidea edo ostalari-izena gehitu dezakezu</string>
-  <string name="custom_device_fab_hint">Gehitu gailu bat</string>
   <string name="undo">Desegin</string>
   <string name="share_notification_preference">Jakinarazpen zaratatsuak</string>
   <string name="share_notification_preference_summary">Bibratu eta jo soinua fitxategia jasotzean</string>
@@ -261,16 +254,12 @@
   <string name="digitizer_preference_title_hide_draw_button">Ezkutatu marrazteko botoia</string>
   <string name="digitizer_preference_summary_hide_draw_button">Marrazteko botoia erabat ezkutatzen du, hatzekin marraztea ezinezkoa bihurtuz. Gaitu hau zure gailuak arkatz-digitalaren sarrera onartzen badu bakarrik.</string>
   <string name="digitizer_preference_title_draw_button_side">\"Marraztu hatzarekin\" botoiaren alboa</string>
-  <string name="digitizer_preference_title_enable_exit_fullscreen_gesture">Gaitu pantaila osotik irteteko keinua</string>
-  <string name="digitizer_preference_summary_enable_exit_fullscreen_gesture">Gaituta badago, hatzarekin marrazteko panelean tak egin eta eutsiz gero pantaila osoko modua ezgaituko du.</string>
   <string-array name="digitizer_preference_entries_draw_button_side">
     <item>Goian ezkerrean</item>
     <item>Goian eskuinean</item>
     <item>Behean ezkerrean</item>
     <item>Behean eskuinean</item>
   </string-array>
-  <string name="block_notification_contents">Oztopatu jakinarazpenen edukia</string>
-  <string name="block_notification_images">Oztopatu jakinarazpenen irudiak</string>
   <string name="pairing_title">KDE Connect gailuak</string>
   <string name="pairing_description">KDE Connect darabilten sareko beste gailuak hemen agertu beharko lirateke.</string>
   <string name="device_rename_title">Aldatu izena gailuari</string>
@@ -282,7 +271,6 @@
   <string name="no_file_browser">Ez dago fitxategi arakatzailerik instalatuta.</string>
   <string name="pref_plugin_telepathy">Bidali SMS</string>
   <string name="pref_plugin_telepathy_desc">Bidali testu-mezuak zure mahaigainetik</string>
-  <string name="pref_plugin_telepathy_mms">Bidali MMS</string>
   <string name="findmyphone_title">Bilatu nire telefonoa</string>
   <string name="findmyphone_title_tablet">Bilatu nire tableta</string>
   <string name="findmyphone_title_tv">Aurkitu nire TB</string>
@@ -292,7 +280,6 @@
   <string name="close">Itxi</string>
   <string name="plugins_need_permission">Plugin batzuek jarduteko baimenak behar dituzte (tak egin informazio gehiagorako):</string>
   <string name="permission_explanation">Plugin honek baimena behar du funtzionatzeko</string>
-  <string name="all_permissions_granted">Baimen guztiak eman dira 🎉</string>
   <string name="optional_permission_explanation">Baimen gehiago eman behar dituzu funtzio guztiak gaitzeko</string>
   <string name="plugins_need_optional_permission">Plugin batzuek desgaitutako eginbideak dituzte baimenak faltan dituztelako (tak egin informazio gehiagorako):</string>
   <string name="share_optional_permission_explanation">Fitxategiak jasotzeko biltegiratze sarbidea baimendu behar duzu</string>
@@ -304,10 +291,8 @@
   <string name="contacts_per_device_confirmation">Zure telefonoko kontaktuak gailu honetara kopiatuko dira, «KDE Connect SMS» aplikazioak eta beste aplikazio batzuek erabili ahal ditzaten.</string>
   <string name="select_ringtone">Hautatu dei-tonu bat</string>
   <string name="telephony_pref_blocked_title">Blokeatutako zenbakiak</string>
-  <string name="mpris_coverart_description">Uneko euskarriaren azaleko irudia</string>
   <string name="presenter_fullscreen">Pantaila-betea</string>
   <string name="presenter_exit">Irten aurkezpenetik</string>
-  <string name="presenter_lock_tip">Zure gailua giltzatu dezakezu eta bolumen teklak botoi gisa erabili aurreko/hurrengo diapositibara joateko</string>
   <string name="add_command">Gehitu komando bat</string>
   <string name="addcommand_explanation">Ez dago komandorik erregistraturik</string>
   <string name="addcommand_explanation2">Komando berriak gehitu ditzakezu KDE Connect sistemaren ezarpenetan</string>
@@ -342,7 +327,6 @@
   <string name="all">Guztiak</string>
   <string name="devices">Gailuak</string>
   <string name="settings_rename">Gailuaren izena</string>
-  <string name="settings_dark_mode">Gai iluna</string>
   <string name="settings_export_logs">Esportatu KDE Connect-en egunkariak</string>
   <string name="settings_export_logs_text">Sortu arazoak konpontzen lagun dezakeen exekuzio informazioa duen fitxategi bat.</string>
   <string name="settings_more_settings_title">Ezarpen gehiago</string>
@@ -380,12 +364,8 @@
   <string name="bigscreen_back">Atzera</string>
   <string name="bigscreen_mic">Mikrofonoa</string>
   <string name="pref_plugin_bigscreen">TBko urrutiko agintea</string>
-  <string name="pref_plugin_bigscreen_desc">Erabili zure gailua Plasma Bigscreen-en urrutiko aginte gisa</string>
   <string name="bigscreen_optional_permission_explanation">Zure telefonoko mikrofonoko sarrerakoa partekatzeko, telefonoko audio sarrerakora sarbidea eman behar diozu</string>
   <string name="bigscreen_speech_extra_prompt">Hizketa</string>
-  <string name="message_reply_label">ERANTZUN</string>
-  <string name="mark_as_read_label">MARKATU IRAKURRITAKO GISA</string>
-  <string name="user_display_name">Zu</string>
   <string name="set_group_message_as_mms_title">Bidali taldeko MMS</string>
   <string name="set_long_text_as_mms_title">Bidali testu luzea MMS gisa</string>
   <string name="convert_to_mms_after_title">Bihurtu MMS</string>
@@ -416,12 +396,10 @@
   <string name="website">Webgunea</string>
   <string name="about">Honi buruz</string>
   <string name="authors">Egileak</string>
-  <string name="thanks_to">Eskerrak ondokoei</string>
   <string name="easter_egg">Pazkoko arrautza</string>
   <string name="version">%s bertsioa</string>
   <string name="about_kde">KDEri buruz</string>
   <string name="kde_be_free">KDE - Izan aske!</string>
-  <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Tak egin hemen tekleatzeko</string>
   <string name="clear_compose">Garbitu</string>

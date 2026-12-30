@@ -20,14 +20,13 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityNodeInfo.FOCUS_INPUT
 import androidx.annotation.RequiresApi
 import androidx.core.content.getSystemService
-import androidx.fragment.app.DialogFragment
 import org.kde.kdeconnect.KdeConnectAccessibilityService
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.plugins.Plugin
+import org.kde.kdeconnect.plugins.PluginDialogSpec
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
 import org.kde.kdeconnect.plugins.remotekeyboardime.RemoteKeyboardIMEPlugin
 import org.kde.kdeconnect.plugins.remotekeyboardime.RemoteKeyboardService
-import org.kde.kdeconnect.ui.StartActivityAlertDialogFragment
 import org.kde.kdeconnect_tp.R
 
 
@@ -42,15 +41,15 @@ class RemoteKeyboardPlugin : Plugin() {
 
     override val minSdk: Int = Build.VERSION_CODES.O
 
-    override val permissionExplanationDialog: DialogFragment
-        get() = StartActivityAlertDialogFragment.Builder()
-            .setTitle(R.string.pref_plugin_remotekeyboard_desc)
-            .setMessage(R.string.no_permissions_remotekeyboard_accessibility)
-            .setPositiveButton(R.string.open_accessibility_settings)
-            .setNegativeButton(R.string.cancel)
-            .setIntentAction(Settings.ACTION_ACCESSIBILITY_SETTINGS)
-            .setReloadPluginsOnResult(true)
-            .create()
+    override val permissionExplanationDialog: PluginDialogSpec
+        get() = PluginDialogSpec(
+            titleRes = R.string.pref_plugin_remotekeyboard_desc,
+            messageRes = R.string.no_permissions_remotekeyboard_accessibility,
+            positiveButtonRes = R.string.open_accessibility_settings,
+            negativeButtonRes = R.string.cancel,
+            intentAction = Settings.ACTION_ACCESSIBILITY_SETTINGS,
+            reloadPluginsOnResult = true,
+        )
 
     companion object {
         const val PACKET_TYPE_MOUSEPAD_REQUEST: String = "kdeconnect.mousepad.request"

@@ -16,7 +16,6 @@ import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import androidx.core.content.FileProvider
 import androidx.core.content.getSystemService
-import androidx.preference.PreferenceManager
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.helpers.NotificationHelper
 import org.kde.kdeconnect_tp.BuildConfig
@@ -24,6 +23,7 @@ import org.kde.kdeconnect_tp.R
 import java.io.File
 import java.io.IOException
 import kotlin.random.Random
+import org.kde.kdeconnect.helpers.DefaultPreferences
 
 internal class ReceiveNotification(private val device: Device, private val jobId: Long) {
     private val notificationManager: NotificationManager = device.context.getSystemService<NotificationManager>()!!
@@ -87,7 +87,7 @@ internal class ReceiveNotification(private val device: Device, private val jobId
         // Since Android O, sound and vibration are controlled by the notification channel
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
             // Remove the setting when we only support SDK 26+
-            val prefs = PreferenceManager.getDefaultSharedPreferences(device.context)
+            val prefs = DefaultPreferences.get(device.context)
             if (prefs.getBoolean("share_notification_preference", true)) {
                 builder.setDefaults(Notification.DEFAULT_ALL)
             }

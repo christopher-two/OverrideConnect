@@ -43,7 +43,7 @@ open class KdeConnectAccessibilityService : AccessibilityService() {
 
     private lateinit var windowManager : WindowManager
 
-    private var cursorView : View? = null
+    private var cursorView : ImageView? = null
     private val cursorLayout = LayoutParams(
         LayoutParams.WRAP_CONTENT,
         LayoutParams.WRAP_CONTENT,
@@ -84,7 +84,9 @@ open class KdeConnectAccessibilityService : AccessibilityService() {
     }
 
     override fun onServiceConnected() {
-        cursorView = View.inflate(baseContext, R.layout.mouse_receiver_cursor, null).apply {
+        cursorView = ImageView(baseContext).apply {
+            setImageResource(R.drawable.mouse_pointer)
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             // https://developer.android.com/training/system-ui/navigation.html#behind
             systemUiVisibility = (View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                     or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
@@ -219,7 +221,7 @@ open class KdeConnectAccessibilityService : AccessibilityService() {
         swipeStoke = stroke
         val builder = GestureDescription.Builder()
         builder.addStroke(stroke)
-        (cursorView?.findViewById<View>(R.id.mouse_cursor) as? ImageView)?.setImageResource(R.drawable.mouse_pointer_clicked)
+        cursorView?.setImageResource(R.drawable.mouse_pointer_clicked)
         return dispatchGesture(builder.build(), null, null)
     }
 
@@ -245,7 +247,7 @@ open class KdeConnectAccessibilityService : AccessibilityService() {
         val builder = GestureDescription.Builder()
         builder.addStroke(finalStroke)
         swipeStoke = null
-        (cursorView?.findViewById<View>(R.id.mouse_cursor) as? ImageView)?.setImageResource(R.drawable.mouse_pointer)
+        cursorView?.setImageResource(R.drawable.mouse_pointer)
         return dispatchGesture(builder.build(), null, null)
     }
 

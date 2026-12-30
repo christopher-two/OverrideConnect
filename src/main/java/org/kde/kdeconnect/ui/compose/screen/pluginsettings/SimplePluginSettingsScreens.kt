@@ -1,0 +1,426 @@
+/*
+ * SPDX-FileCopyrightText: 2026 KDE Connect contributors
+ *
+ * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+ */
+package org.kde.kdeconnect.ui.compose.screen.pluginsettings
+
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.core.content.edit
+import org.kde.kdeconnect.DeviceType
+import org.kde.kdeconnect.plugins.Plugin
+import org.kde.kdeconnect.plugins.mousepad.MousePadPlugin
+import org.kde.kdeconnect.ui.compose.preferences.ListPreferenceRow
+import org.kde.kdeconnect.ui.compose.preferences.LongSummaryPreferenceCategory
+import org.kde.kdeconnect.ui.compose.preferences.PreferenceCategory
+import org.kde.kdeconnect.ui.compose.preferences.SliderPreferenceRow
+import org.kde.kdeconnect.ui.compose.preferences.SwitchPreferenceRow
+import org.kde.kdeconnect.ui.compose.preferences.rememberBooleanPreference
+import org.kde.kdeconnect.ui.compose.preferences.rememberIntPreference
+import org.kde.kdeconnect.ui.compose.preferences.rememberStringPreference
+import org.kde.kdeconnect_tp.R
+
+@Composable
+fun ClipboardPluginSettingsScreen(plugin: Plugin) {
+    val context = LocalContext.current
+    val prefs = plugin.preferences
+    val key = context.getString(R.string.clipboard_preference_key_skip_sensitive)
+    val checked = rememberBooleanPreference(prefs, key, false)
+
+    LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
+        item {
+            SwitchPreferenceRow(
+                title = stringResource(R.string.clipboard_preference_title_skip_sensitive),
+                summary = stringResource(R.string.clipboard_preference_summary_skip_sensitive),
+                checked = checked,
+                onCheckedChange = { prefs.edit { putBoolean(key, it) } },
+            )
+        }
+    }
+}
+
+@Composable
+fun PresenterPluginSettingsScreen(plugin: Plugin) {
+    val context = LocalContext.current
+    val prefs = plugin.preferences
+    val volumeKeysKey = context.getString(R.string.pref_presenter_enable_volume_keys)
+    val sensitivityKey = context.getString(R.string.pref_presenter_sensitivity)
+    val volumeKeys = rememberBooleanPreference(prefs, volumeKeysKey, true)
+    val sensitivity = rememberIntPreference(prefs, sensitivityKey, 50)
+
+    LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
+        item {
+            SwitchPreferenceRow(
+                title = stringResource(R.string.pref_presenter_enable_volume_keys_title),
+                summary = stringResource(R.string.pref_presenter_enable_volume_keys_summary),
+                checked = volumeKeys,
+                onCheckedChange = { prefs.edit { putBoolean(volumeKeysKey, it) } },
+            )
+            SliderPreferenceRow(
+                title = stringResource(R.string.pref_presenter_sensitivity_title),
+                value = sensitivity,
+                onValueChange = { prefs.edit { putInt(sensitivityKey, it) } },
+            )
+        }
+    }
+}
+
+@Composable
+fun RemoteKeyboardIMEPluginSettingsScreen(plugin: Plugin) {
+    val context = LocalContext.current
+    val prefs = plugin.preferences
+    val key = context.getString(R.string.remotekeyboard_editing_only)
+    val checked = rememberBooleanPreference(prefs, key, true)
+
+    LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
+        item {
+            SwitchPreferenceRow(
+                title = stringResource(R.string.remotekeyboard_editing_only_title),
+                checked = checked,
+                onCheckedChange = { prefs.edit { putBoolean(key, it) } },
+            )
+        }
+    }
+}
+
+@Composable
+fun DigitizerPluginSettingsScreen(plugin: Plugin) {
+    val context = LocalContext.current
+    val prefs = plugin.preferences
+    val hideKey = context.getString(R.string.digitizer_preference_key_hide_draw_button)
+    val sideKey = context.getString(R.string.digitizer_preference_key_draw_button_side)
+    val defaultSide = context.getString(R.string.digitizer_preference_value_default_draw_button_side)
+    val hide = rememberBooleanPreference(prefs, hideKey, false)
+    val side = rememberStringPreference(prefs, sideKey, defaultSide)
+    val entries = stringArrayResource(R.array.digitizer_preference_entries_draw_button_side).toList()
+    val values = stringArrayResource(R.array.digitizer_preference_values_draw_button_side).toList()
+
+    LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
+        item {
+            SwitchPreferenceRow(
+                title = stringResource(R.string.digitizer_preference_title_hide_draw_button),
+                summary = stringResource(R.string.digitizer_preference_summary_hide_draw_button),
+                checked = hide,
+                onCheckedChange = { prefs.edit { putBoolean(hideKey, it) } },
+            )
+            ListPreferenceRow(
+                title = stringResource(R.string.digitizer_preference_title_draw_button_side),
+                entries = entries,
+                values = values,
+                value = side,
+                onValueChange = { prefs.edit { putString(sideKey, it) } },
+            )
+        }
+    }
+}
+
+@Composable
+fun MousePadPluginSettingsScreen(plugin: MousePadPlugin) {
+    val context = LocalContext.current
+    val prefs = plugin.preferences
+
+    val singleTapKey = context.getString(R.string.mousepad_single_tap_key)
+    val doubleTapKey = context.getString(R.string.mousepad_double_tap_key)
+    val tripleTapKey = context.getString(R.string.mousepad_triple_tap_key)
+    val sensitivityKey = context.getString(R.string.mousepad_sensitivity_key)
+    val accelerationKey = context.getString(R.string.mousepad_acceleration_profile_key)
+    val scrollKey = context.getString(R.string.mousepad_scroll_direction)
+    val scrollSensitivityKey = context.getString(R.string.mousepad_scroll_sensitivity)
+    val gyroEnabledKey = context.getString(R.string.gyro_mouse_enabled)
+    val gyroSensitivityKey = context.getString(R.string.gyro_mouse_sensitivity)
+    val mouseButtonsKey = context.getString(R.string.mousepad_mouse_buttons_enabled_pref)
+    val doubleTapDragKey = context.getString(R.string.mousepad_doubletap_drag_enabled_pref)
+    val keystrokesEnabledKey = context.getString(R.string.pref_sendkeystrokes_enabled)
+    val safeTextKey = context.getString(R.string.pref_send_safe_text_immediately)
+    val showKeyboardKey = context.getString(R.string.pref_mousepad_show_keyboard)
+    val bigscreenBackKey = context.getString(R.string.pref_bigscreen_show_back)
+    val bigscreenHomeKey = context.getString(R.string.pref_bigscreen_show_home)
+    val bigscreenCloseKey = context.getString(R.string.pref_bigscreen_show_close)
+    val bigscreenHideInputKey = context.getString(R.string.pref_bigscreen_hide_mouse_input)
+
+    val singleTap = rememberStringPreference(prefs, singleTapKey, context.getString(R.string.mousepad_default_single))
+    val doubleTap = rememberStringPreference(prefs, doubleTapKey, context.getString(R.string.mousepad_default_double))
+    val tripleTap = rememberStringPreference(prefs, tripleTapKey, context.getString(R.string.mousepad_default_triple))
+    val sensitivity = rememberStringPreference(prefs, sensitivityKey, context.getString(R.string.mousepad_default_sensitivity))
+    val acceleration = rememberStringPreference(prefs, accelerationKey, context.getString(R.string.mousepad_default_acceleration_profile))
+    val scroll = rememberBooleanPreference(prefs, scrollKey, false)
+    val scrollSensitivity = rememberIntPreference(prefs, scrollSensitivityKey, 100)
+    val gyroEnabled = rememberBooleanPreference(prefs, gyroEnabledKey, false)
+    val gyroSensitivity = rememberIntPreference(prefs, gyroSensitivityKey, 100)
+    val mouseButtons = rememberBooleanPreference(prefs, mouseButtonsKey, true)
+    val doubleTapDrag = rememberBooleanPreference(prefs, doubleTapDragKey, true)
+    val keystrokesEnabled = rememberBooleanPreference(prefs, keystrokesEnabledKey, true)
+    val safeText = rememberBooleanPreference(prefs, safeTextKey, true)
+    val showKeyboard = rememberBooleanPreference(prefs, showKeyboardKey, false)
+    val bigscreenBack = rememberBooleanPreference(prefs, bigscreenBackKey, true)
+    val bigscreenHome = rememberBooleanPreference(prefs, bigscreenHomeKey, true)
+    val bigscreenClose = rememberBooleanPreference(prefs, bigscreenCloseKey, true)
+    val bigscreenHideInput = rememberBooleanPreference(prefs, bigscreenHideInputKey, false)
+
+    val tapEntries = stringArrayResource(R.array.mousepad_tap_entries).toList()
+    val tapValues = stringArrayResource(R.array.mousepad_tap_values).toList()
+    val sensitivityEntries = stringArrayResource(R.array.mousepad_sensitivity_entries).toList()
+    val sensitivityValues = stringArrayResource(R.array.mousepad_sensitivity_values).toList()
+    val accelerationEntries = stringArrayResource(R.array.mousepad_acceleration_profile_entries).toList()
+    val accelerationValues = stringArrayResource(R.array.mousepad_acceleration_profile_values).toList()
+
+    LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
+        item {
+            ListPreferenceRow(
+                title = stringResource(R.string.mousepad_single_tap_settings_title),
+                entries = tapEntries,
+                values = tapValues,
+                value = singleTap,
+                onValueChange = { prefs.edit { putString(singleTapKey, it) } },
+            )
+            ListPreferenceRow(
+                title = stringResource(R.string.mousepad_double_tap_settings_title),
+                entries = tapEntries,
+                values = tapValues,
+                value = doubleTap,
+                onValueChange = { prefs.edit { putString(doubleTapKey, it) } },
+            )
+            ListPreferenceRow(
+                title = stringResource(R.string.mousepad_triple_tap_settings_title),
+                entries = tapEntries,
+                values = tapValues,
+                value = tripleTap,
+                onValueChange = { prefs.edit { putString(tripleTapKey, it) } },
+            )
+            ListPreferenceRow(
+                title = stringResource(R.string.mousepad_sensitivity_settings_title),
+                entries = sensitivityEntries,
+                values = sensitivityValues,
+                value = sensitivity,
+                onValueChange = { prefs.edit { putString(sensitivityKey, it) } },
+            )
+            ListPreferenceRow(
+                title = stringResource(R.string.mousepad_acceleration_profile_settings_title),
+                entries = accelerationEntries,
+                values = accelerationValues,
+                value = acceleration,
+                onValueChange = { prefs.edit { putString(accelerationKey, it) } },
+            )
+            SwitchPreferenceRow(
+                title = stringResource(R.string.mousepad_scroll_direction_title),
+                checked = scroll,
+                onCheckedChange = { prefs.edit { putBoolean(scrollKey, it) } },
+            )
+            SliderPreferenceRow(
+                title = stringResource(R.string.mousepad_scroll_sensitivity_title),
+                value = scrollSensitivity,
+                onValueChange = { prefs.edit { putInt(scrollSensitivityKey, it) } },
+            )
+            SwitchPreferenceRow(
+                title = stringResource(R.string.gyro_mouse_enabled_title),
+                checked = gyroEnabled,
+                onCheckedChange = { prefs.edit { putBoolean(gyroEnabledKey, it) } },
+            )
+            SliderPreferenceRow(
+                title = stringResource(R.string.gyro_mouse_sensitivity_title),
+                value = gyroSensitivity,
+                onValueChange = { prefs.edit { putInt(gyroSensitivityKey, it) } },
+            )
+            SwitchPreferenceRow(
+                title = stringResource(R.string.mousepad_mouse_buttons_title),
+                checked = mouseButtons,
+                onCheckedChange = { prefs.edit { putBoolean(mouseButtonsKey, it) } },
+            )
+            SwitchPreferenceRow(
+                title = "Drag and drop behavior",
+                summary = stringResource(
+                    if (doubleTapDrag) R.string.double_tap_to_drag else R.string.hold_to_drag
+                ),
+                checked = doubleTapDrag,
+                onCheckedChange = { prefs.edit { putBoolean(doubleTapDragKey, it) } },
+            )
+
+            LongSummaryPreferenceCategory(
+                title = stringResource(R.string.sendkeystrokes_pref_category_title),
+                summary = stringResource(R.string.sendkeystrokes_pref_category_summary),
+            )
+            SwitchPreferenceRow(
+                title = stringResource(R.string.sendkeystrokes_pref_enabled),
+                summary = stringResource(R.string.sendkeystrokes_pref_enabled_summary),
+                checked = keystrokesEnabled,
+                onCheckedChange = { prefs.edit { putBoolean(keystrokesEnabledKey, it) } },
+            )
+            SwitchPreferenceRow(
+                title = stringResource(R.string.sendkeystrokes_safe_text_enabled),
+                summary = stringResource(R.string.sendkeystrokes_safe_text_enabled_summary),
+                checked = safeText,
+                onCheckedChange = { prefs.edit { putBoolean(safeTextKey, it) } },
+            )
+            SwitchPreferenceRow(
+                title = stringResource(R.string.mousepad_show_keyboard),
+                checked = showKeyboard,
+                onCheckedChange = { prefs.edit { putBoolean(showKeyboardKey, it) } },
+            )
+
+            if (plugin.device.deviceType == DeviceType.TV) {
+                PreferenceCategory(title = stringResource(R.string.pref_plugin_bigscreen))
+                SwitchPreferenceRow(
+                    title = stringResource(R.string.bigscreen_show_back_title),
+                    checked = bigscreenBack,
+                    onCheckedChange = { prefs.edit { putBoolean(bigscreenBackKey, it) } },
+                )
+                SwitchPreferenceRow(
+                    title = stringResource(R.string.bigscreen_show_home_title),
+                    checked = bigscreenHome,
+                    onCheckedChange = { prefs.edit { putBoolean(bigscreenHomeKey, it) } },
+                )
+                SwitchPreferenceRow(
+                    title = stringResource(R.string.bigscreen_show_close_title),
+                    checked = bigscreenClose,
+                    onCheckedChange = { prefs.edit { putBoolean(bigscreenCloseKey, it) } },
+                )
+                SwitchPreferenceRow(
+                    title = stringResource(R.string.bigscreen_hide_mouse_input),
+                    checked = bigscreenHideInput,
+                    onCheckedChange = { prefs.edit { putBoolean(bigscreenHideInputKey, it) } },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun MprisPluginSettingsScreen(plugin: Plugin) {
+    val context = LocalContext.current
+    val prefs = plugin.preferences
+
+    val timeKey = context.getString(R.string.mpris_time_key)
+    val notificationKey = context.getString(R.string.mpris_notification_key)
+    val keepWatchingKey = context.getString(R.string.mpris_keepwatching_key)
+    val volumeControlKey = context.getString(R.string.pref_mpris_volume_control_key)
+
+    val timeValue = rememberStringPreference(prefs, timeKey, context.getString(R.string.mpris_time_default))
+    val notification = rememberBooleanPreference(prefs, notificationKey, true)
+    val keepWatching = rememberBooleanPreference(prefs, keepWatchingKey, true)
+    val volumeControl = rememberBooleanPreference(prefs, volumeControlKey, true)
+
+    val timeEntries = stringArrayResource(R.array.mpris_time_entries).toList()
+    val timeValues = stringArrayResource(R.array.mpris_time_entries_values).toList()
+
+    LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
+        item {
+            ListPreferenceRow(
+                title = stringResource(R.string.mpris_time_settings_title),
+                summary = stringResource(R.string.mpris_time_settings_summary),
+                entries = timeEntries,
+                values = timeValues,
+                value = timeValue,
+                onValueChange = { prefs.edit { putString(timeKey, it) } },
+            )
+            SwitchPreferenceRow(
+                title = stringResource(R.string.mpris_notification_settings_title),
+                summary = stringResource(R.string.mpris_notification_settings_summary),
+                checked = notification,
+                onCheckedChange = { prefs.edit { putBoolean(notificationKey, it) } },
+            )
+            SwitchPreferenceRow(
+                title = stringResource(R.string.mpris_keepwatching_settings_title),
+                summary = stringResource(R.string.mpris_keepwatching_settings_summary),
+                checked = keepWatching,
+                onCheckedChange = { prefs.edit { putBoolean(keepWatchingKey, it) } },
+            )
+            SwitchPreferenceRow(
+                title = stringResource(R.string.pref_mpris_volume_control_title),
+                summary = stringResource(R.string.pref_mpris_volume_control_summary),
+                checked = volumeControl,
+                onCheckedChange = { prefs.edit { putBoolean(volumeControlKey, it) } },
+            )
+        }
+    }
+}
+
+@Composable
+fun RunCommandPluginSettingsScreen(plugin: Plugin) {
+    val context = LocalContext.current
+    val prefs = plugin.preferences
+    val key = context.getString(R.string.set_runcommand_name_as_title)
+    val nameAsTitle = rememberBooleanPreference(prefs, key, true)
+
+    LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
+        item {
+            LongSummaryPreferenceCategory(
+                title = stringResource(R.string.runcommand_category_device_controls_title),
+                summary = stringResource(R.string.runcommand_device_controls_summary),
+            )
+            SwitchPreferenceRow(
+                title = stringResource(R.string.runcommand_name_as_title_title),
+                summary = if (nameAsTitle) "Name -> title" else "Name -> subtitle",
+                checked = nameAsTitle,
+                onCheckedChange = { prefs.edit { putBoolean(key, it) } },
+            )
+        }
+    }
+}
+
+@Composable
+fun SmsPluginSettingsScreen(plugin: Plugin) {
+    val context = LocalContext.current
+    val prefs = plugin.preferences
+    val groupKey = context.getString(R.string.set_group_message_as_mms)
+    val longKey = context.getString(R.string.set_long_text_as_mms)
+    val convertKey = context.getString(R.string.convert_to_mms_after)
+    val group = rememberBooleanPreference(prefs, groupKey, true)
+    val longText = rememberBooleanPreference(prefs, longKey, false)
+    val convertAfter = rememberStringPreference(
+        prefs,
+        convertKey,
+        context.getString(R.string.convert_to_mms_after_default),
+    )
+    val entries = stringArrayResource(R.array.convert_to_mms_after_entries).toList()
+    val values = stringArrayResource(R.array.convert_to_mms_after_values).toList()
+
+    LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
+        item {
+            SwitchPreferenceRow(
+                title = stringResource(R.string.set_group_message_as_mms_title),
+                checked = group,
+                onCheckedChange = { prefs.edit { putBoolean(groupKey, it) } },
+            )
+            SwitchPreferenceRow(
+                title = stringResource(R.string.set_long_text_as_mms_title),
+                checked = longText,
+                onCheckedChange = { prefs.edit { putBoolean(longKey, it) } },
+            )
+            ListPreferenceRow(
+                title = stringResource(R.string.convert_to_mms_after_title),
+                entries = entries,
+                values = values,
+                value = convertAfter,
+                onValueChange = { prefs.edit { putString(convertKey, it) } },
+            )
+        }
+    }
+}
+
+@Composable
+fun TelephonyPluginSettingsScreen(plugin: Plugin) {
+    val context = LocalContext.current
+    val prefs = plugin.preferences
+    val key = "telephony_blocked_numbers"
+    val value = rememberStringPreference(prefs, key, "")
+
+    LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
+        item {
+            org.kde.kdeconnect.ui.compose.preferences.EditTextPreferenceRow(
+                title = stringResource(R.string.telephony_pref_blocked_title),
+                value = value,
+                dialogMessage = stringResource(R.string.telephony_pref_blocked_dialog_desc),
+                singleLine = false,
+                onValueChange = { prefs.edit { putString(key, it) } },
+            )
+        }
+    }
+}

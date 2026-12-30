@@ -14,17 +14,16 @@ import android.util.Log
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.content.getSystemService
-import androidx.preference.PreferenceManager
 
 class TrustedNetworkHelper(private val context: Context) {
 
     var trustedNetworks: List<String>
         get() {
-            val serializedNetworks = PreferenceManager.getDefaultSharedPreferences(context).getString(KEY_CUSTOM_TRUSTED_NETWORKS, "") ?: ""
+            val serializedNetworks = DefaultPreferences.get(context).getString(KEY_CUSTOM_TRUSTED_NETWORKS, "") ?: ""
             return serializedNetworks.split(NETWORK_SSID_DELIMITER).filter { it.isNotEmpty() }
         }
         set(value) {
-            PreferenceManager.getDefaultSharedPreferences(context).edit {
+            DefaultPreferences.get(context).edit {
                     putString(
                         KEY_CUSTOM_TRUSTED_NETWORKS,
                         value.joinToString(NETWORK_SSID_DELIMITER)
@@ -33,8 +32,8 @@ class TrustedNetworkHelper(private val context: Context) {
         }
 
     var allNetworksAllowed: Boolean
-        get() = !hasPermissions || PreferenceManager.getDefaultSharedPreferences(context).getBoolean(KEY_CUSTOM_TRUST_ALL_NETWORKS, true)
-        set(value) = PreferenceManager.getDefaultSharedPreferences(context).edit {
+        get() = !hasPermissions || DefaultPreferences.get(context).getBoolean(KEY_CUSTOM_TRUST_ALL_NETWORKS, true)
+        set(value) = DefaultPreferences.get(context).edit {
                 putBoolean(KEY_CUSTOM_TRUST_ALL_NETWORKS, value)
             }
 

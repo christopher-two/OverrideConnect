@@ -22,7 +22,6 @@
   <string name="clipboard_preference_summary_skip_sensitive">Ne pas synchroniser automatiquement les mots de passe ou tout autre contenu marqué comme informations sensibles</string>
   <string name="pref_plugin_mousepad">Contrôle distant</string>
   <string name="pref_plugin_mousepad_desc_nontv">Utilisez votre téléphone ou votre tablette comme un pavé tactile et clavier</string>
-  <string name="pref_plugin_mousepad_desc_tv">Utilisez votre téléphone ou votre tablette comme une télécommande de télévision</string>
   <string name="pref_plugin_presenter">Télécommande de présentation</string>
   <string name="pref_plugin_presenter_desc">Utilisez votre appareil pour changer les diapositives d\'une présentation</string>
   <string name="pref_plugin_remotekeyboard_ime">Récepteur clavier (Grâce à clavier Android)</string>
@@ -46,7 +45,6 @@
   <string name="pref_plugin_inputdevicesreceiver_desc">Partager la souris et le clavier avec le périphérique distant</string>
   <string name="device_list_empty">Pas de périphériques</string>
   <string name="ok">Ok</string>
-  <string name="sad_ok">Ok :(</string>
   <string name="cancel">Annuler</string>
   <string name="open_settings">Accéder aux paramètres</string>
   <string name="open_accessibility_settings">Ouvrir la configuration pour l\'accessibilité</string>
@@ -65,7 +63,6 @@
   <string name="open_mousepad_tv">Télécommande de téléviseur</string>
   <string name="mousepad_info">Faites glisser votre doigt sur l\'écran pour déplacer le pointeur de la souris. Tapotez pour cliquer et utilisez deux / trois doigts pour les clics droit et centre. Utilisez 2 doigts pour faire un défilement. Faites un appui prolongé pour réaliser un glisser-déposer. La fonctionnalité de gyroscope de souris peut être activée à partir des préférences de module externe.</string>
   <string name="mousepad_info_double_tap">Faites glisser votre doigt sur l\'écran pour déplacer le pointeur de la souris. Tapotez pour cliquer et utilisez deux / trois doigts pour les clics droit et central. Utilisez 2 doigts pour faire un défilement. Tapotez deux fois pour réaliser un glisser-déposer. La fonctionnalité de gyroscope de souris peut être activée à partir des préférences de module externe.</string>
-  <string name="mousepad_info_no_gestures">Faites glisser un doigt sur l\'écran pour déplacer le pointeur de souris. Tapotez sur l\'écran pour effectuer un clic.</string>
   <string name="mousepad_keyboard_input_not_supported">La saisie par le clavier n\'est pas pris en charge par le périphérique associé.</string>
   <string name="mousepad_single_tap_settings_title">Définir une action pour tapotage avec un doigt</string>
   <string name="mousepad_double_tap_settings_title">Action pour l\'appui à deux doigts</string>
@@ -118,7 +115,6 @@
   <string name="mouse_receiver_plugin_name">Récepteur de souris</string>
   <string name="mouse_receiver_no_permissions">Pour recevoir des entrées tactiles à distance, vous devez accorder des autorisations d\'accessibilité</string>
   <string name="mouse_keyboard_receiver_service_description">Recevoir les mouvements de la souris distante et des entrées de clavier</string>
-  <string name="view_status_title">État</string>
   <string name="battery_status_format">Batterie : %d %%</string>
   <string name="battery_status_low_format">Batterie : %d %% Batterie faible</string>
   <string name="battery_status_charging_format">Batterie : %d%% en charge</string>
@@ -132,7 +128,6 @@
   <string name="unknown_device">Périphérique inconnu</string>
   <string name="unknown_sender">Émetteur inconnu</string>
   <string name="error_not_reachable">Périphérique inaccessible</string>
-  <string name="error_already_paired">Périphérique déjà associé</string>
   <string name="error_timed_out">Délai expiré</string>
   <string name="error_clocks_not_match">Les horloges du périphérique ne sont pas synchronisées.</string>
   <string name="error_canceled_by_user">Annulé par l\'utilisateur</string>
@@ -178,7 +173,6 @@
   <string name="tap_to_open">Tapotez pour ouvrir</string>
   <string name="received_file_text">Appuyez pour ouvrir %1s</string>
   <string name="cannot_create_file">Impossible de créer le fichier %s</string>
-  <string name="tap_to_answer">Cliquer pour répondre</string>
   <string name="left_click">Envoyer un clic gauche</string>
   <string name="right_click">Envoyer un clic droit</string>
   <string name="middle_click">Envoyer un clic central</string>
@@ -227,7 +221,6 @@
   <string name="custom_device_list">Ajouter des périphériques par IP</string>
   <string name="custom_device_deleted">Périphérique personnalisé supprimé</string>
   <string name="custom_device_list_help">Si votre périphérique n\'est pas détecté automatiquement, vous pouvez ajouter son adresse IP ou son nom d\'hôte grâce à un clic sur le bouton ci-dessous</string>
-  <string name="custom_device_fab_hint">Ajouter un périphérique</string>
   <string name="undo">Annuler</string>
   <string name="share_notification_preference">Notifications sonores</string>
   <string name="share_notification_preference_summary">Vibrer et jouer un son quand un fichier est reçu</string>
@@ -263,16 +256,12 @@
   <string name="digitizer_preference_title_hide_draw_button">Masquer le bouton pour dessiner</string>
   <string name="digitizer_preference_summary_hide_draw_button">Masque complètement le bouton pour dessiner, rendant impossible le dessin avec un doigt. Ne l\'activez que si votre périphérique prend en charge l\'entrée avec stylet.</string>
   <string name="digitizer_preference_title_draw_button_side">Côté du bouton « Dessiner avec le doigt »</string>
-  <string name="digitizer_preference_title_enable_exit_fullscreen_gesture">Activer le geste de sortie du mode de plein écran</string>
-  <string name="digitizer_preference_summary_enable_exit_fullscreen_gesture">Si cette option est activée, l\'appui et le maintien sur le pavé tactile avec votre doigt désactivera le mode plein écran.</string>
   <string-array name="digitizer_preference_entries_draw_button_side">
     <item>En haut à gauche</item>
     <item>En haut à droite</item>
     <item>En bas à gauche</item>
     <item>En bas à droite</item>
   </string-array>
-  <string name="block_notification_contents">Bloquer les contenus de notifications</string>
-  <string name="block_notification_images">Bloquer les images de notifications</string>
   <string name="pairing_title">Périphériques KDEConnect</string>
   <string name="pairing_description">Les autres périphériques utilisant KDEConnect dans votre réseau apparaissent ici.</string>
   <string name="device_rename_title">Renommer le périphérique</string>
@@ -285,7 +274,6 @@
   <string name="no_file_browser">Aucun navigateur de fichiers installé.</string>
   <string name="pref_plugin_telepathy">Envoyer un SMS</string>
   <string name="pref_plugin_telepathy_desc">Envoyer des SMS depuis votre bureau</string>
-  <string name="pref_plugin_telepathy_mms">Envoyer un « MMS »</string>
   <string name="findmyphone_title">Trouver mon téléphone</string>
   <string name="findmyphone_title_tablet">Trouver ma tablette</string>
   <string name="findmyphone_title_tv">Trouver ma télévision</string>
@@ -295,7 +283,6 @@
   <string name="close">Fermer</string>
   <string name="plugins_need_permission">Certains modules externes nécessitent des permissions pour fonctionner (tapez pour plus d\'informations) :</string>
   <string name="permission_explanation">Ce module externe nécessite des permissions pour fonctionner</string>
-  <string name="all_permissions_granted">Tous les droits d\'accès ont été autorisés 🎉</string>
   <string name="optional_permission_explanation">Vous devez accorder des permissions supplémentaires pour activer toutes les fonctionnalités</string>
   <string name="plugins_need_optional_permission">Certaines fonctionnalités de modules externes sont désactivées faute de permissions suffisantes (tapez pour plus d\'informations) :</string>
   <string name="share_optional_permission_explanation">Pour la réception de fichiers, vous devez autoriser un accès en écriture.</string>
@@ -308,7 +295,6 @@
   <string name="select_ringtone">Sélectionnez une sonnerie</string>
   <string name="telephony_pref_blocked_title">Numéros bloqués</string>
   <string name="telephony_pref_blocked_dialog_desc">Ne pas afficher les appels provenant de ces numéros. Veuillez renseigner un numéro par ligne</string>
-  <string name="mpris_coverart_description">Illustration du média actuel</string>
   <string name="presenter_fullscreen">Plein écran</string>
   <string name="presenter_exit">Quitter la présentation</string>
   <string name="presenter_change_zoom">Modifier le zoom</string>
@@ -317,7 +303,6 @@
   <string name="presenter_zoom">Zoom</string>
   <string name="presenter_zoom_in">Zoom avant</string>
   <string name="presenter_zoom_out">Zoom arrière</string>
-  <string name="presenter_lock_tip">Vous pouvez verrouiller votre appareil et utiliser les touches de volume pour passer d\'une diapositive à l\'autre</string>
   <string name="add_command">Ajouter une commande</string>
   <string name="addcommand_explanation">Aucune commande enregistrée</string>
   <string name="addcommand_explanation2">Vous pouvez ajouter de nouvelles commandes dans la configuration système de KDEConnect</string>
@@ -354,7 +339,6 @@
   <string name="all">Tous</string>
   <string name="devices">Périphériques</string>
   <string name="settings_rename">Nom du périphérique</string>
-  <string name="settings_dark_mode">Thème sombre</string>
   <string name="settings_export_logs">Exporter les journaux de KDEConnect</string>
   <string name="settings_export_logs_text">Générez un fichier avec des informations d\'exécution pouvant aider à résoudre les problèmes.</string>
   <string name="settings_more_settings_title">Plus de paramètres</string>
@@ -392,12 +376,8 @@
   <string name="bigscreen_back">Précédent</string>
   <string name="bigscreen_mic">Mic</string>
   <string name="pref_plugin_bigscreen">Télécommande de téléviseur</string>
-  <string name="pref_plugin_bigscreen_desc">Utiliser votre périphérique comme télécommande pour Plasma Bigscreen</string>
   <string name="bigscreen_optional_permission_explanation">Pour partager l\'entrée microphone de votre téléphone, vous devez donner accès à l\'entrée audio du téléphone.</string>
   <string name="bigscreen_speech_extra_prompt">Discours</string>
-  <string name="message_reply_label">RÉPONDRE</string>
-  <string name="mark_as_read_label">MARQUER COMME LU</string>
-  <string name="user_display_name">Vous</string>
   <string name="set_group_message_as_mms_title">Envoyer un ensemble de « SMS »</string>
   <string name="set_long_text_as_mms_title">Envoyer un long message comme un « MMS »</string>
   <string name="convert_to_mms_after_title">Convertir en « MMS »</string>
@@ -428,12 +408,10 @@
   <string name="website">Site Internet</string>
   <string name="about">À propos</string>
   <string name="authors">Auteurs</string>
-  <string name="thanks_to">Remerciements à</string>
   <string name="easter_egg">Œuf de Pâques</string>
   <string name="version">Version %s</string>
   <string name="about_kde">À propos de KDE</string>
   <string name="kde_be_free">KDE - Soyez libre !</string>
-  <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Tapotez ici pour effectuer une saisie</string>
   <string name="clear_compose">Effacer</string>

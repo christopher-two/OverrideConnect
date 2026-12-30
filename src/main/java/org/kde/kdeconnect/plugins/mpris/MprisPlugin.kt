@@ -31,7 +31,6 @@ import org.kde.kdeconnect.plugins.mpris.AlbumArtCache.getAlbumArt
 import org.kde.kdeconnect.plugins.mpris.AlbumArtCache.initializeDiskCache
 import org.kde.kdeconnect.plugins.mpris.AlbumArtCache.payloadToDiskCache
 import org.kde.kdeconnect.plugins.mpris.AlbumArtCache.registerPlugin
-import org.kde.kdeconnect.ui.PluginSettingsFragment
 import org.kde.kdeconnect_tp.R
 import java.net.MalformedURLException
 import java.util.concurrent.ConcurrentHashMap
@@ -235,9 +234,6 @@ class MprisPlugin : Plugin() {
 
     override val settingsScope = SettingsScope.APP_WIDE
 
-    override fun getSettingsFragment(activity: Activity): PluginSettingsFragment {
-        return PluginSettingsFragment.newInstance(pluginKey, device.deviceId, R.xml.mprisplugin_preferences)
-    }
 
     override fun onCreate() {
         MprisMediaSession.instance.addDevice(context.applicationContext, this, device.deviceId)

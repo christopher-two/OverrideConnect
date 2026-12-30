@@ -13,7 +13,6 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
 import androidx.activity.compose.setContent
-import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.platform.Clipboard
@@ -29,10 +28,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.KdeConnect
+import org.kde.kdeconnect.base.ComposeActivity
 import org.kde.kdeconnect_tp.R
 
 
-class RunCommandActivity : AppCompatActivity() {
+class RunCommandActivity : ComposeActivity() {
 
     val commandList = mutableStateListOf<CommandInfo>()
 

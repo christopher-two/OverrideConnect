@@ -9,7 +9,6 @@ import android.app.NotificationManager
 import android.content.Context
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
-import androidx.preference.PreferenceManager
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic
@@ -27,6 +26,7 @@ import org.kde.kdeconnect.helpers.TrustedDevices
 import org.kde.kdeconnect.helpers.security.RsaHelper
 import org.kde.kdeconnect.helpers.security.SslHelper
 import java.security.cert.CertificateException
+import org.kde.kdeconnect.helpers.DefaultPreferences
 
 class DeviceTest {
     private val context: Context = mockk()
@@ -82,9 +82,9 @@ class DeviceTest {
         val untrustedSettings = MockSharedPreference()
         every { context.getSharedPreferences("unpairedTestDevice", Context.MODE_PRIVATE) } returns untrustedSettings
 
-        mockkStatic(PreferenceManager::class)
+        mockkStatic(DefaultPreferences::class)
         val defaultSettings = MockSharedPreference()
-        every { PreferenceManager.getDefaultSharedPreferences(any()) } returns defaultSettings
+        every { DefaultPreferences.get(any()) } returns defaultSettings
 
         RsaHelper.initialiseRsaKeys(context)
 

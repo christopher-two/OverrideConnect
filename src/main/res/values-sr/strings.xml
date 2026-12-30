@@ -22,7 +22,6 @@
   <string name="clipboard_preference_summary_skip_sensitive">Не усклађуј аутоматски лозинке ни други садржај означен као осетљив</string>
   <string name="pref_plugin_mousepad">Даљински унос</string>
   <string name="pref_plugin_mousepad_desc_nontv">Користите телефон или таблет као додирник и тастатуру</string>
-  <string name="pref_plugin_mousepad_desc_tv">Користите телефон или таблет као даљински управљач телевизора</string>
   <string name="pref_plugin_presenter">Даљински управљач за презентације</string>
   <string name="pref_plugin_presenter_desc">Користите уређај за промену слајдова у презентацији</string>
   <string name="pref_plugin_remotekeyboard_ime">Пријемник тастатуре (преко тастатуре Андроида)</string>
@@ -46,7 +45,6 @@
   <string name="pref_plugin_inputdevicesreceiver_desc">Дели миш и тастатуру са удаљеним уређајем</string>
   <string name="device_list_empty">Нема уређаја</string>
   <string name="ok">У реду</string>
-  <string name="sad_ok">У реду :(</string>
   <string name="cancel">Откажи</string>
   <string name="open_settings">Отвори поставке</string>
   <string name="open_accessibility_settings">Отвори поставке приступачности</string>
@@ -65,7 +63,6 @@
   <string name="open_mousepad_tv">Даљински управљач телевизора</string>
   <string name="mousepad_info">Померајте прст по екрану да бисте померали показивач миша. Тапните за клик или користите два/три прста за десни или средњи клик. Са два прста клизате. Притисните и држите за превлачење. Жироскопски миш можете укључити у поставкама прикључка</string>
   <string name="mousepad_info_double_tap">Померајте прст по екрану да бисте померали показивач миша. Тапните за клик или користите два/три прста за десни или средњи клик. Са два прста клизате. Двапут тапните за превлачење. Жироскопски миш можете укључити у поставкама прикључка</string>
-  <string name="mousepad_info_no_gestures">Померајте прст по екрану да бисте померали показивач миша, тапните за клик.</string>
   <string name="mousepad_keyboard_input_not_supported">Упарени уређај не подржава унос тастатуром</string>
   <string name="mousepad_single_tap_settings_title">Радња за додир једним прстом</string>
   <string name="mousepad_double_tap_settings_title">Радња за додир са два прста</string>
@@ -118,7 +115,6 @@
   <string name="mouse_receiver_plugin_name">Пријемник миша</string>
   <string name="mouse_receiver_no_permissions">Да бисте даљински примали додирни унос, морате дати дозволе приступачности</string>
   <string name="mouse_keyboard_receiver_service_description">Пријем даљинског померања миша и уноса тастатуром</string>
-  <string name="view_status_title">Стање</string>
   <string name="battery_status_format">Батерија: %d%%</string>
   <string name="battery_status_low_format">Батерија: %d%%, при крају</string>
   <string name="battery_status_charging_format">Батерија: %d%%, пуни се</string>
@@ -132,7 +128,6 @@
   <string name="unknown_device">Непознат уређај</string>
   <string name="unknown_sender">Непознат пошиљалац</string>
   <string name="error_not_reachable">Уређај није доступан</string>
-  <string name="error_already_paired">Уређај је већ упарен</string>
   <string name="error_timed_out">Истекло је време</string>
   <string name="error_clocks_not_match">Сатови уређаја нису синхронизовани</string>
   <string name="error_canceled_by_user">Корисник отказао</string>
@@ -186,7 +181,6 @@
   <string name="tap_to_open">Тапните да отворите</string>
   <string name="received_file_text">Тапните да отворите „%1s“</string>
   <string name="cannot_create_file">Не могу да направим фајл %s</string>
-  <string name="tap_to_answer">Тапните да одговорите</string>
   <string name="left_click">Пошаљи леви клик</string>
   <string name="right_click">Пошаљи десни клик</string>
   <string name="middle_click">Пошаљи средњи клик</string>
@@ -235,7 +229,6 @@
   <string name="custom_device_list">Додај уређај по ИП адреси</string>
   <string name="custom_device_deleted">Посебан уређај је обрисан</string>
   <string name="custom_device_list_help">Ако ваш уређај није аутоматски откривен, можете додати његову ИП адресу или име домаћина кликом на дугме испод</string>
-  <string name="custom_device_fab_hint">Додај уређај</string>
   <string name="undo">Опозови</string>
   <string name="share_notification_preference">Бучна обавештења</string>
   <string name="share_notification_preference_summary">Вибрирај и пусти звук кад примаш фајл</string>
@@ -271,16 +264,12 @@
   <string name="digitizer_preference_title_hide_draw_button">Сакриј дугме за цртање</string>
   <string name="digitizer_preference_summary_hide_draw_button">Потпуно скрива дугме за цртање, па цртање прстом постаје немогуће. Укључите ово само ако ваш уређај подржава унос оловком.</string>
   <string name="digitizer_preference_title_draw_button_side">Страна дугмета „Цртај прстом“</string>
-  <string name="digitizer_preference_title_enable_exit_fullscreen_gesture">Укључи покрет за излазак из целог екрана</string>
-  <string name="digitizer_preference_summary_enable_exit_fullscreen_gesture">Ако је укључено, додир и држање прста на површини за цртање искључује режим целог екрана.</string>
   <string-array name="digitizer_preference_entries_draw_button_side">
     <item>горе лево</item>
     <item>горе десно</item>
     <item>доле лево</item>
     <item>доле десно</item>
   </string-array>
-  <string name="block_notification_contents">Блокирај садржај обавештења</string>
-  <string name="block_notification_images">Блокирај слике у обавештењима</string>
   <string name="pairing_title">Уређаји КДЕ‑конекције</string>
   <string name="pairing_description">Други уређаји на вашој мрежи на којима ради КДЕ‑конекција, појавиће се овде.</string>
   <string name="device_rename_title">Преименовање уређаја</string>
@@ -293,7 +282,6 @@
   <string name="no_file_browser">Нема инсталираних прегледача фајлова.</string>
   <string name="pref_plugin_telepathy">Шаљи СМС</string>
   <string name="pref_plugin_telepathy_desc">Шаљите текстуалне поруке помоћу рачунара</string>
-  <string name="pref_plugin_telepathy_mms">Шаљи ММС</string>
   <string name="findmyphone_title">Нађи мој телефон</string>
   <string name="findmyphone_title_tablet">Нађи мој таблет</string>
   <string name="findmyphone_title_tv">Нађи мој телевизор</string>
@@ -303,7 +291,6 @@
   <string name="close">Затвори</string>
   <string name="plugins_need_permission">Неки прикључци траже дозволе да би радили (тапните за више информација):</string>
   <string name="permission_explanation">Овај прикључак тражи дозволе да би радио.</string>
-  <string name="all_permissions_granted">Све дозволе су дате 🎉</string>
   <string name="optional_permission_explanation">Морате дати допунске дозволе за активирање свих функција.</string>
   <string name="plugins_need_optional_permission">Неки прикључци имају деактивиране могућности због недостатка дозвола (тапните за више информација):</string>
   <string name="share_optional_permission_explanation">Да бисте примали фајлове, морате дозволити приступ складишту</string>
@@ -316,7 +303,6 @@
   <string name="select_ringtone">Избор звука звоњења</string>
   <string name="telephony_pref_blocked_title">Блокирани бројеви</string>
   <string name="telephony_pref_blocked_dialog_desc">Не приказуј позиве са ових бројева. Задајте један број по реду</string>
-  <string name="mpris_coverart_description">Омот текућег медијума</string>
   <string name="presenter_fullscreen">Преко целог екрана</string>
   <string name="presenter_exit">Изађи из презентације</string>
   <string name="presenter_change_zoom">Промени увеличање</string>
@@ -325,7 +311,6 @@
   <string name="presenter_zoom">Увеличање</string>
   <string name="presenter_zoom_in">Увеличај</string>
   <string name="presenter_zoom_out">Умањи</string>
-  <string name="presenter_lock_tip">Можете закључати уређај и тастерима за јачину звука прелазити на претходни/следећи слајд</string>
   <string name="add_command">Додај наредбу</string>
   <string name="addcommand_explanation">Нема регистрованих наредаба</string>
   <string name="addcommand_explanation2">Нове наредбе можете да додате у системским поставкама КДЕ‑конекције</string>
@@ -362,7 +347,6 @@
   <string name="all">Све</string>
   <string name="devices">Уређаји</string>
   <string name="settings_rename">Назив уређаја</string>
-  <string name="settings_dark_mode">Тамна тема</string>
   <string name="settings_export_logs">Извези дневнике КДЕ‑конекције</string>
   <string name="settings_export_logs_text">Ствара фајл са подацима о извршавању, који могу помоћи у решавању проблема.</string>
   <string name="settings_more_settings_title">Више поставки</string>
@@ -400,12 +384,8 @@
   <string name="bigscreen_back">Назад</string>
   <string name="bigscreen_mic">Микрофон</string>
   <string name="pref_plugin_bigscreen">Даљински управљач телевизора</string>
-  <string name="pref_plugin_bigscreen_desc">Користите уређај као даљински управљач за Плазму за велики екран</string>
   <string name="bigscreen_optional_permission_explanation">Да бисте делили улаз микрофона са телефона, морате дати приступ звучном улазу телефона</string>
   <string name="bigscreen_speech_extra_prompt">Говор</string>
-  <string name="message_reply_label">ОДГОВОРИ</string>
-  <string name="mark_as_read_label">ОЗНАЧИ КАО ПРОЧИТАНО</string>
-  <string name="user_display_name">Ви</string>
   <string name="set_group_message_as_mms_title">Шаљи групни ММС</string>
   <string name="set_long_text_as_mms_title">Шаљи дугачак текст као ММС</string>
   <string name="convert_to_mms_after_title">Претвори у ММС</string>
@@ -436,12 +416,10 @@
   <string name="website">Веб сајт</string>
   <string name="about">О програму</string>
   <string name="authors">Аутори</string>
-  <string name="thanks_to">Захвалнице</string>
   <string name="easter_egg">Ускршње јаје</string>
   <string name="version">Верзија %s</string>
   <string name="about_kde">О КДЕ‑у</string>
   <string name="kde_be_free">КДЕ — ка слободи!</string>
-  <string name="kde">КДЕ</string>
   <string name="konqi">Конки</string>
   <string name="click_here_to_type">Тапните овде за куцање</string>
   <string name="clear_compose">Очисти</string>

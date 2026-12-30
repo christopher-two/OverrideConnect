@@ -9,7 +9,6 @@ package org.kde.kdeconnect.plugins.mousepad
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.compose.setContent
-import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,20 +28,21 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
-import androidx.preference.PreferenceManager
 import org.kde.kdeconnect.KdeConnect
+import org.kde.kdeconnect.base.ComposeActivity
 import org.kde.kdeconnect.ui.compose.KdeTextButton
 import org.kde.kdeconnect.ui.compose.KdeTextField
 import org.kde.kdeconnect.ui.compose.KdeTheme
 import org.kde.kdeconnect.ui.compose.KdeTopAppBar
 import org.kde.kdeconnect_tp.R
+import org.kde.kdeconnect.helpers.DefaultPreferences
 
 private const val INPUT_CACHE_KEY = "compose_send_input_cache"
 
-class ComposeSendActivity : AppCompatActivity() {
+class ComposeSendActivity : ComposeActivity() {
     private lateinit var plugin: MousePadPlugin
     private val userInput = mutableStateOf(String())
-    private val prefs by lazy { PreferenceManager.getDefaultSharedPreferences(this) }
+    private val prefs by lazy { DefaultPreferences.get(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -92,7 +92,7 @@ class ComposeSendActivity : AppCompatActivity() {
                     KdeTopAppBar(
                         title = stringResource(R.string.compose_send_title),
                         navIconOnClick = { onBackPressedDispatcher.onBackPressed() },
-                        navIconDescription = getString(androidx.appcompat.R.string.abc_action_bar_up_description),
+                        navIconDescription = getString(R.string.navigate_up),
                         actions = {
                             KdeTextButton(
                                 modifier = Modifier.padding(horizontal = 8.dp),

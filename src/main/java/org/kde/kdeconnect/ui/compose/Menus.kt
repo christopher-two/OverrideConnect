@@ -26,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import org.kde.kdeconnect_tp.R
 
 // The values below copy the look of the XML (AppCompat + Material Components) overflow menu so that Compose and XML activities look the same.
 // See abc_popup_menu_item_layout.xml and Widget.AppCompat.PopupMenu.Overflow.
@@ -41,7 +42,7 @@ fun KdeOverflowMenu(content: @Composable ColumnScope.(dismiss: () -> Unit) -> Un
     var expanded by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { expanded = true }) {
-            Icon(Icons.Default.MoreVert, stringResource(androidx.appcompat.R.string.abc_action_menu_overflow_description))
+            Icon(Icons.Default.MoreVert, stringResource(R.string.overflow_menu))
         }
         DropdownMenu(
             expanded = expanded,

@@ -8,99 +8,31 @@ package org.kde.kdeconnect.ui
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.view.MenuItem
 import org.kde.kdeconnect.KdeConnect
-import org.kde.kdeconnect.base.BaseActivity
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.ui.PluginPreference.PluginPreferenceCallback
-import org.kde.kdeconnect_tp.R
-import org.kde.kdeconnect_tp.databinding.ActivityPluginSettingsBinding
+import org.kde.kdeconnect.base.ComposeActivity
+import org.kde.kdeconnect.ui.compose.screen.pluginsettings.PluginSettingsRoute
 
-class PluginSettingsActivity : BaseActivity<ActivityPluginSettingsBinding>(), PluginPreferenceCallback {
+class PluginSettingsActivity : ComposeActivity() {
 
-    override val binding by lazy { ActivityPluginSettingsBinding.inflate(layoutInflater) }
-
-    private lateinit var settingsDeviceId: String
-
-    public override fun onCreate(savedInstanceState: Bundle?) {
-        settingsDeviceId = intent.getStringExtra(EXTRA_DEVICE_ID)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val settingsDeviceId = intent.getStringExtra(EXTRA_DEVICE_ID)
             ?: throw RuntimeException("You must start DeviceSettingActivity using an intent that has a $EXTRA_DEVICE_ID extra")
 
-        // Don't restore a specific plugin settings fragment if the plugin is no longer available
-        val openPluginKey = savedInstanceState?.getString(STATE_OPEN_PLUGIN_KEY)
-        val canRestore = openPluginKey == null ||
-            KdeConnect.getInstance().getDevice(settingsDeviceId)?.getPluginIncludingWithoutPermissions(openPluginKey) != null
-        super.onCreate(if (canRestore) savedInstanceState else null)
+        // Don't restore a specific plugin settings screen if the plugin is no longer available
+        val savedOpenPluginKey = savedInstanceState?.getString(STATE_OPEN_PLUGIN_KEY)
+        val canRestore = savedOpenPluginKey == null ||
+            KdeConnect.getInstance().getDevice(settingsDeviceId)
+                ?.getPluginIncludingWithoutPermissions(savedOpenPluginKey) != null
+        val initialPluginKey = if (canRestore) intent.getStringExtra(EXTRA_PLUGIN_KEY) else null
 
-        setSupportActionBar(binding.toolbarLayout.toolbar)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.setDisplayShowHomeEnabled(true)
-
-        var fragment = supportFragmentManager.findFragmentById(R.id.fragmentPlaceHolder)
-        if (fragment == null) {
-            val pluginKey = intent.getStringExtra(EXTRA_PLUGIN_KEY)
-            if (pluginKey != null) {
-                fragment = KdeConnect.getInstance().getDevice(settingsDeviceId)
-                    ?.getPluginIncludingWithoutPermissions(pluginKey)
-                    ?.getSettingsFragment(this)
-            }
-            if (fragment == null) {
-                fragment = PluginSettingsListFragment.newInstance(settingsDeviceId)
-            }
-
-            supportFragmentManager
-                .beginTransaction()
-                .add(R.id.fragmentPlaceHolder, fragment)
-                .commit()
-        }
-    }
-
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        val fragment = supportFragmentManager.findFragmentById(R.id.fragmentPlaceHolder)
-        if (fragment is PluginSettingsFragment) {
-            outState.putString(STATE_OPEN_PLUGIN_KEY, fragment.pluginKey)
-        }
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == android.R.id.home) {
-            val fm = supportFragmentManager
-
-            if (fm.backStackEntryCount > 0) {
-                fm.popBackStack()
-                return true
-            }
-        }
-
-        return super.onOptionsItemSelected(item)
-    }
-
-    override fun onStartPluginSettingsFragment(plugin: Plugin) {
-        title = getString(R.string.plugin_settings_with_name, plugin.displayName)
-
-        val fragment = plugin.getSettingsFragment(this)
-
-        supportFragmentManager
-            .beginTransaction()
-            .setCustomAnimations(
-                R.anim.slide_in_right,
-                R.anim.slide_out_left,
-                R.anim.slide_in_left,
-                R.anim.slide_out_right
+        setComposeContent {
+            PluginSettingsRoute(
+                deviceId = settingsDeviceId,
+                initialPluginKey = initialPluginKey,
+                onFinish = { finish() },
             )
-            .replace(R.id.fragmentPlaceHolder, fragment)
-            .addToBackStack(null)
-            .commit()
-    }
-
-    override fun onSupportNavigateUp(): Boolean {
-        onBackPressedDispatcher.onBackPressed()
-        return true
-    }
-
-    override fun onFinish() {
-        finish()
+        }
     }
 
     companion object {

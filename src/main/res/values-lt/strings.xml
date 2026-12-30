@@ -34,7 +34,6 @@
   <string name="pref_plugin_sharereceiver_desc">Bendrinti failus ir URL adresus tarp įrenginių</string>
   <string name="device_list_empty">Jokių įrenginių</string>
   <string name="ok">Gerai</string>
-  <string name="sad_ok">Gerai :(</string>
   <string name="cancel">Atsisakyti</string>
   <string name="open_settings">Atverti nuostatas</string>
   <string name="no_permissions">Norėdami gauti prieigą prie pranešimų, turite suteikti leidimą</string>
@@ -88,7 +87,6 @@
   <string name="pref_plugin_mousepad_send_keystrokes">Siųsti kaip klavišų paspaudimus</string>
   <string name="mouse_receiver_plugin_description">Gauti nuotolinius pelės judesius</string>
   <string name="mouse_receiver_plugin_name">Pelės gavėjas</string>
-  <string name="view_status_title">Būsena</string>
   <string name="battery_status_format">Akumuliatorius: %d%%</string>
   <string name="battery_status_low_format">Akumuliatorius: %d%% baigia išsikrauti</string>
   <string name="battery_status_charging_format">Akumuliatorius: %d%% įkraunamas</string>
@@ -100,7 +98,6 @@
   <string name="pair_new_device">Suporuoti naują įrenginį</string>
   <string name="unknown_device">Nežinomas įrenginys</string>
   <string name="error_not_reachable">Įrenginys nepasiekiamas</string>
-  <string name="error_already_paired">Įrenginys jau suporuotas</string>
   <string name="error_timed_out">Pasibaigė skirtas laikas</string>
   <string name="error_canceled_by_user">Naudotojas atsisakė</string>
   <string name="error_canceled_by_other_peer">Lygiarangis atsisakė</string>
@@ -159,7 +156,6 @@
   <string name="tap_to_open">Bakstelėkite, norėdami atverti</string>
   <string name="received_file_text">Bakstelėkite,norėdami atverti \"%1s\"</string>
   <string name="cannot_create_file">Nepavyksta sukurti failo %s</string>
-  <string name="tap_to_answer">Bakstelėkite norėdami atsakyti</string>
   <string name="right_click">Siųsti dešinįjį spustelėjimą</string>
   <string name="middle_click">Siųsti vidurinįjį spustelėjimą</string>
   <string name="show_keyboard">Rodyti klaviatūrą</string>
@@ -195,7 +191,6 @@
   <string name="custom_devices_settings">Tinkintų įrenginių sąrašas</string>
   <string name="custom_device_list">Pridėti įrenginius pagal IP</string>
   <string name="custom_device_deleted">Tinkintas įrenginys ištrintas</string>
-  <string name="custom_device_fab_hint">Pridėti įrenginį</string>
   <string name="undo">Atšaukti</string>
   <string name="share_notification_preference">Triukšmingi pranešimai</string>
   <string name="share_notification_preference_summary">Gaunant failą, vibruoti ir atkurti garsą</string>
@@ -240,7 +235,6 @@
   <string name="no_file_browser">Nėra įdiegta jokių failų tvarkytuvių.</string>
   <string name="pref_plugin_telepathy">Siųsti SMS žinutę</string>
   <string name="pref_plugin_telepathy_desc">Siųsti tekstines žinutes iš savo darbalaukio</string>
-  <string name="pref_plugin_telepathy_mms">Siųsti MMS žinutę</string>
   <string name="findmyphone_title">Rasti telefoną</string>
   <string name="findmyphone_title_tablet">Rasti planšetę</string>
   <string name="findmyphone_title_tv">Rasti televizorių</string>
@@ -258,10 +252,8 @@
   <string name="contacts_permission_explanation">Norėdami bendrinti savo adresatų knygą su darbalaukiu, turite suteikti adresatų leidimą</string>
   <string name="select_ringtone">Pasirinkti skambučio melodiją</string>
   <string name="telephony_pref_blocked_title">Užblokuoti numeriai</string>
-  <string name="mpris_coverart_description">Dabartinės įvairialypės terpės iliustracija</string>
   <string name="presenter_fullscreen">Visas ekranas</string>
   <string name="presenter_exit">Išeiti iš pristatymo</string>
-  <string name="presenter_lock_tip">Galite užrakinti savo įrenginį ir perėjimui prie kitos/ankstesnės skaidrės naudoti garsumo mygtukus</string>
   <string name="add_command">Pridėti komandą</string>
   <string name="addcommand_explanation">Nėra registruota jokių komandų</string>
   <string name="addcommand_explanation2">Galite pridėti naujas komandas KDE Connect sistemos nuostatose</string>
@@ -288,7 +280,6 @@
   <string name="all">Visi</string>
   <string name="devices">Įrenginiai</string>
   <string name="settings_rename">Įrenginio pavadinimas</string>
-  <string name="settings_dark_mode">Tamsus apipavidalinimas</string>
   <string name="settings_more_settings_title">Daugiau nuostatų</string>
   <string name="settings_more_settings_text">Nuostatas kiekvienam atskiram įrenginiui galima rasti įrenginyje \"Papildinio nuostatose\".</string>
   <string name="setting_persistent_notification">Rodyti pastovų pranešimą</string>
@@ -319,12 +310,8 @@
   <string name="bigscreen_right">Dešinėn</string>
   <string name="bigscreen_down">Žemyn</string>
   <string name="bigscreen_mic">Mikrofonas</string>
-  <string name="pref_plugin_bigscreen_desc">Naudoti savo įrenginį kaip Plasma Bigscreen nuotolinį pultą</string>
   <string name="bigscreen_optional_permission_explanation">Norėdami bendrinti mikrofono įvesti iš savo telefono, turite suteikti priegą prie telefono garso įvesties</string>
   <string name="bigscreen_speech_extra_prompt">Šneka</string>
-  <string name="message_reply_label">ATSAKYTI</string>
-  <string name="mark_as_read_label">ŽYMĖTI KAIP SKAITYTĄ</string>
-  <string name="user_display_name">Jūs</string>
   <string name="set_group_message_as_mms_title">Siųsti grupinę MMS žinutę</string>
   <string name="set_long_text_as_mms_title">Siųsti ilgą tekstą kaip MMS žinutę</string>
   <string name="convert_to_mms_after_title">Kovertuoti į MMS žinutę</string>
@@ -355,12 +342,10 @@
   <string name="website">Internetinė svetainė</string>
   <string name="about">Apie</string>
   <string name="authors">Autoriai</string>
-  <string name="thanks_to">Dėkojame</string>
   <string name="easter_egg">Velykų kiaušinis</string>
   <string name="version">Versija %s</string>
   <string name="about_kde">Apie KDE</string>
   <string name="kde_be_free">KDE – būkite laisvi!</string>
-  <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Bakstelėkite čia, norėdami rašyti</string>
   <string name="clear_compose">Išvalyti</string>

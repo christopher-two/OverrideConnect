@@ -9,15 +9,23 @@ package org.kde.kdeconnect.plugins.runcommand
 import android.os.Bundle
 import android.os.Vibrator
 import android.util.Log
-import android.view.Gravity
-import android.widget.TextView
 import androidx.annotation.StringRes
-import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
 import org.kde.kdeconnect.KdeConnect
+import org.kde.kdeconnect.base.ComposeActivity
 import org.kde.kdeconnect_tp.R
 
-class RunCommandUrlActivity : AppCompatActivity() {
+class RunCommandUrlActivity : ComposeActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -65,10 +73,19 @@ class RunCommandUrlActivity : AppCompatActivity() {
     }
 
     private fun error(@StringRes message: Int) {
-        val view = TextView(this).apply {
-            setText(message)
-            gravity = Gravity.CENTER
+        setComposeContent {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = stringResource(message),
+                    style = MaterialTheme.typography.bodyLarge,
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
-        setContentView(view)
     }
 }

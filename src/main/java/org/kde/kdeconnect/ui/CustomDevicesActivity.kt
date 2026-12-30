@@ -9,19 +9,16 @@ package org.kde.kdeconnect.ui
 import android.content.Context
 import android.os.Bundle
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
 import org.kde.kdeconnect.DeviceHost
+import org.kde.kdeconnect.base.ComposeActivity
 import org.kde.kdeconnect.ui.compose.KdeTheme
 import org.kde.kdeconnect.ui.compose.screen.customdevices.CustomDevicesRoute
 
-class CustomDevicesActivity : AppCompatActivity() {
+class CustomDevicesActivity : ComposeActivity() {
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        enableEdgeToEdge()
 
         setContent {
             KdeTheme(this) {

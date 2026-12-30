@@ -27,7 +27,6 @@ import org.kde.kdeconnect.helpers.security.RsaHelper
 import org.kde.kdeconnect.helpers.security.SslHelper
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.PluginFactory
-import org.kde.kdeconnect.ui.ThemeUtil
 import org.kde.kdeconnect_tp.BuildConfig
 import org.slf4j.impl.HandroidLoggerAdapter
 import java.security.cert.CertificateException
@@ -55,7 +54,6 @@ class KdeConnect : Application() {
         _instance = this
         setupSL4JLogging()
         Log.d("KdeConnect/Application", "onCreate")
-        ThemeUtil.setUserPreferredTheme(this)
         DeviceHelper.initializeDeviceId(this)
         RsaHelper.initialiseRsaKeys(this)
         SslHelper.initialiseCertificate(this)

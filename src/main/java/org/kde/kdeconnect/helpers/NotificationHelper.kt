@@ -10,7 +10,6 @@ import android.os.Build
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.edit
-import androidx.preference.PreferenceManager
 import org.kde.kdeconnect_tp.R
 
 object NotificationHelper {
@@ -71,7 +70,7 @@ object NotificationHelper {
     }
 
     fun setPersistentNotificationEnabled(context: Context, enabled: Boolean) {
-        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        val prefs = DefaultPreferences.get(context)
         prefs.edit { putBoolean("persistentNotification", enabled) }
     }
 
@@ -79,7 +78,7 @@ object NotificationHelper {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             return true
         }
-        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        val prefs = DefaultPreferences.get(context)
         return prefs.getBoolean("persistentNotification", false)
     }
 

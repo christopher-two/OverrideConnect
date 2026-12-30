@@ -15,14 +15,10 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.EmptySuper
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.DialogFragment
-import androidx.preference.PreferenceManager
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.ui.AlertDialogFragment
-import org.kde.kdeconnect.ui.PermissionsAlertDialogFragment
-import org.kde.kdeconnect.ui.PluginSettingsFragment
 import org.kde.kdeconnect_tp.R
+import org.kde.kdeconnect.helpers.DefaultPreferences
 
 /**
  * Plugin instances can be created and discarded without [onCreate] or [onDestroy] ever being called (e.g. if
@@ -47,7 +43,7 @@ abstract class Plugin {
         if (device != null) {
             this.device = device
             this.preferences = sharedPreferencesName?.let { context.getSharedPreferences(it, Context.MODE_PRIVATE) }
-                ?: PreferenceManager.getDefaultSharedPreferences(context)
+                ?: DefaultPreferences.get(context)
         }
     }
 
@@ -150,19 +146,9 @@ abstract class Plugin {
 
     /**
      * Where this plugin's settings are stored. Both [preferences] and the
-     * PluginSettingsFragment use the SharedPreferences file this selects.
+     * plugin settings UI use the SharedPreferences file this selects.
      */
     open val settingsScope: SettingsScope = SettingsScope.PER_PLUGIN
-
-    /**
-     * If hasSettings is true, this will be called when the user wants to access this plugin's
-     * preferences.
-     *
-     * @return The PluginSettingsFragment used to display this plugin's settings
-     */
-    open fun getSettingsFragment(activity: Activity): PluginSettingsFragment {
-        throw RuntimeException("Plugin doesn't reimplement getSettingsFragment: $pluginKey")
-    }
 
     @get:CallSuper
     open val isCompatible: Boolean
@@ -276,23 +262,23 @@ abstract class Plugin {
     private fun requestPermissionDialog(
         permissions: Array<String>,
         @StringRes reason: Int
-    ): PermissionsAlertDialogFragment {
-        return PermissionsAlertDialogFragment.Builder()
-            .setTitle(displayName)
-            .setMessage(reason)
-            .setPermissions(permissions)
-            .setReloadPluginsOnResult(true)
-            .create()
+    ): PluginDialogSpec {
+        return PluginDialogSpec(
+            title = displayName,
+            messageRes = reason,
+            permissions = permissions,
+            reloadPluginsOnResult = true,
+        )
     }
 
     /**
-     * If onCreate returns false, should create a dialog explaining
+     * If onCreate returns false, should describe a dialog explaining
      * the problem (and how to fix it, if possible) to the user.
      */
-    open val permissionExplanationDialog: DialogFragment
+    open val permissionExplanationDialog: PluginDialogSpec
         get() = requestPermissionDialog(requiredPermissions, permissionExplanation)
 
-    open val optionalPermissionExplanationDialog: AlertDialogFragment
+    open val optionalPermissionExplanationDialog: PluginDialogSpec
         get() = requestPermissionDialog(optionalPermissions, optionalPermissionExplanation)
 
     open fun checkRequiredPermissions(): Boolean {

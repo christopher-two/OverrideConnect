@@ -9,44 +9,129 @@ package org.kde.kdeconnect.plugins.mousepad
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
-import androidx.preference.PreferenceManager
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import org.kde.kdeconnect.BackgroundService
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.KdeConnect
-import org.kde.kdeconnect.base.BaseActivity
-import org.kde.kdeconnect.extensions.setupBottomPadding
+import org.kde.kdeconnect.base.ComposeActivity
 import org.kde.kdeconnect.helpers.SafeTextChecker
-import org.kde.kdeconnect.ui.list.DeviceItem
-import org.kde.kdeconnect.ui.list.ListAdapter
-import org.kde.kdeconnect.ui.list.SectionItem
+import org.kde.kdeconnect.ui.compose.KdeTopAppBar
+import org.kde.kdeconnect.ui.compose.components.KdeCard
+import org.kde.kdeconnect.ui.compose.components.SectionHeader
 import org.kde.kdeconnect_tp.R
-import org.kde.kdeconnect_tp.databinding.ActivitySendkeystrokesBinding
+import org.kde.kdeconnect.helpers.DefaultPreferences
 
-class SendKeystrokesToHostActivity : BaseActivity<ActivitySendkeystrokesBinding>() {
+class SendKeystrokesToHostActivity : ComposeActivity() {
 
     private var contentIsOkay: Boolean = false
-
-    private val lazyBinding by lazy { ActivitySendkeystrokesBinding.inflate(layoutInflater) }
-
-    override val binding: ActivitySendkeystrokesBinding
-        get() = lazyBinding
-
-    override val isScrollable: Boolean = true
+    private var textToSend by mutableStateOf("")
+    private var devices by mutableStateOf<List<Device>>(emptyList())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setSupportActionBar(binding.toolbarLayout.toolbar)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.setDisplayShowHomeEnabled(true)
-
-        binding.devicesList.setupBottomPadding()
+        setComposeContent {
+            Scaffold(
+                topBar = {
+                    KdeTopAppBar(
+                        title = stringResource(R.string.pref_plugin_mousepad_send_keystrokes),
+                        navIcon = Icons.AutoMirrored.Filled.ArrowBack,
+                        navIconDescription = stringResource(R.string.navigate_up),
+                        navIconOnClick = { onBackPressedDispatcher.onBackPressed() },
+                    )
+                }
+            ) { padding ->
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding)
+                ) {
+                    OutlinedTextField(
+                        value = textToSend,
+                        onValueChange = { textToSend = it },
+                        label = { Text(stringResource(R.string.sendkeystrokes_textbox_hint)) },
+                        singleLine = true,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(4.dp),
+                    )
+                    SectionHeader(title = stringResource(R.string.sendkeystrokes_send_to))
+                    if (devices.isEmpty()) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(16.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = stringResource(R.string.device_list_empty),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    } else {
+                        LazyColumn(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .weight(1f)
+                        ) {
+                            items(items = devices, key = { it.deviceId }) { device ->
+                                KdeCard(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    onClick = { deviceClicked(device) },
+                                    content = {
+                                        androidx.compose.foundation.layout.Row(
+                                            modifier = Modifier.padding(16.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                        ) {
+                                            Icon(
+                                                painter = painterResource(device.iconDrawable),
+                                                contentDescription = null,
+                                            )
+                                            Text(
+                                                text = device.name,
+                                                style = MaterialTheme.typography.bodyLarge,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                                modifier = Modifier.padding(start = 12.dp),
+                                            )
+                                        }
+                                    },
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     override fun onStart() {
         super.onStart()
 
-        val prefs = PreferenceManager.getDefaultSharedPreferences(this)
+        val prefs = DefaultPreferences.get(this)
         if (!prefs.getBoolean(getString(R.string.pref_sendkeystrokes_enabled), true)) {
             Toast.makeText(applicationContext, R.string.sendkeystrokes_disabled_toast, Toast.LENGTH_LONG).show()
             finish()
@@ -56,18 +141,18 @@ class SendKeystrokesToHostActivity : BaseActivity<ActivitySendkeystrokesBinding>
 
             if ("text/x-keystrokes" == type) {
                 val toSend = intent.getStringExtra(Intent.EXTRA_TEXT)
-                binding.textToSend.setText(toSend)
+                textToSend = toSend ?: ""
 
                 // if the preference send_safe_text_immediately is true, we will check if exactly one
                 // device is connected and send the text to it without user confirmation, to make sending of
                 // short and safe text like PINs/TANs very fluent
                 //
                 // (contentIsOkay gets used in updateDeviceList again)
-                if (prefs.getBoolean(getString(R.string.pref_send_safe_text_immediately), true)) {
+                contentIsOkay = if (prefs.getBoolean(getString(R.string.pref_send_safe_text_immediately), true)) {
                     val safeTextChecker = SafeTextChecker(SAFE_CHARS, MAX_SAFE_LENGTH)
-                    contentIsOkay = safeTextChecker.isSafe(toSend)
+                    safeTextChecker.isSafe(toSend)
                 } else {
-                    contentIsOkay = false
+                    false
                 }
 
                 // If we trust the sending app, check if there is only one device paired / reachable...
@@ -102,11 +187,10 @@ class SendKeystrokesToHostActivity : BaseActivity<ActivitySendkeystrokesBinding>
         super.onStop()
     }
 
-    private fun sendKeys(deviceId: Device) {
-        val text = binding.textToSend.text
-        val toSend = text?.toString()?.trim() ?: ""
+    private fun sendKeys(device: Device) {
+        val toSend = textToSend.trim()
         if (toSend.isNotEmpty()) {
-            val plugin = KdeConnect.getInstance().getDevicePlugin(deviceId.deviceId, MousePadPlugin::class.java)
+            val plugin = KdeConnect.getInstance().getDevicePlugin(device.deviceId, MousePadPlugin::class.java)
             if (plugin == null) {
                 finish()
                 return
@@ -114,33 +198,16 @@ class SendKeystrokesToHostActivity : BaseActivity<ActivitySendkeystrokesBinding>
             plugin.sendText(toSend)
             Toast.makeText(
                 applicationContext,
-                getString(R.string.sendkeystrokes_sent_text, toSend, deviceId.name),
+                getString(R.string.sendkeystrokes_sent_text, toSend, device.name),
                 Toast.LENGTH_SHORT
             ).show()
         }
     }
 
     private fun updateDeviceList() {
-        val devices = KdeConnect.getInstance().devices.values
-        val devicesList = ArrayList<Device>()
-        val items = ArrayList<ListAdapter.Item>()
-
-        val section = SectionItem(getString(R.string.sendkeystrokes_send_to))
-        items.add(section)
-
-        for (d in devices) {
-            if (d.isReachable && d.isPaired) {
-                devicesList.add(d)
-                items.add(DeviceItem(d, ::deviceClicked))
-                section.isEmpty = false
-            }
-        }
-
-        binding.devicesList.adapter = ListAdapter(this@SendKeystrokesToHostActivity, items)
-
-        // Configure focus order for Accessibility, for touchpads, and for TV remotes
-        // (allow focus of items in the device list)
-        binding.devicesList.itemsCanFocus = true
+        val devicesList = KdeConnect.getInstance().devices.values
+            .filter { it.isReachable && it.isPaired }
+        devices = devicesList
 
         // only one device is connected and we trust the text to send -> send it and close the activity.
         // Usually we already check it in `onStart` - but if the BackgroundService was not started/connected to the host

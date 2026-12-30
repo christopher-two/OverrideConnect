@@ -22,7 +22,6 @@
   <string name="clipboard_preference_summary_skip_sensitive">Synchroniseer wachtwoorden of andere als gevoelig gemarkeerde inhoud niet automatisch</string>
   <string name="pref_plugin_mousepad">Invoer op afstand</string>
   <string name="pref_plugin_mousepad_desc_nontv">Uw telefoon of tablet gebruiken als een touchpad en toetsenbord</string>
-  <string name="pref_plugin_mousepad_desc_tv">Uw telefoon of tablet gebruiken als afstandsbediening voor de TV</string>
   <string name="pref_plugin_presenter">Presentatie op afstand</string>
   <string name="pref_plugin_presenter_desc">Uw apparaat gebruiken om dia\'s te wisselen in een presentatie</string>
   <string name="pref_plugin_remotekeyboard_ime">Toetsenbordontvanger (via Android-toetsenbord)</string>
@@ -46,7 +45,6 @@
   <string name="pref_plugin_inputdevicesreceiver_desc">Muis en toetsenbord delen met het apparaat op afstand</string>
   <string name="device_list_empty">Geen apparaten</string>
   <string name="ok">OK</string>
-  <string name="sad_ok">OK :(</string>
   <string name="cancel">Annuleren</string>
   <string name="open_settings">Instellingen openen</string>
   <string name="open_accessibility_settings">Toegankelijkheidsinstellingen openen</string>
@@ -65,7 +63,6 @@
   <string name="open_mousepad_tv">TV op afstand</string>
   <string name="mousepad_info">Veeg met een vinger op het scherm om de muiscursor te verplaatsen. Tik om te klikken en gebruik twee/drie vingers voor rechter en middelste knop. Twee vingers gebruiken voor schuiven. Druk lang voor slepen en loslaten. Functionaliteit van gyro-muis kan ingeschakeld worden vanuit voorkeuren in plug-in</string>
   <string name="mousepad_info_double_tap">Veeg met een vinger op het scherm om de muiscursor te verplaatsen. Tik om te klikken en gebruik twee/drie vingers voor rechter en middelste knop. Twee vingers gebruiken voor schuiven. tik tweemaal voor slepen en loslaten. Functionaliteit van gyro-muis kan ingeschakeld worden vanuit voorkeuren in plug-in</string>
-  <string name="mousepad_info_no_gestures">Veeg met een vinger op het scherm om de muiscursor te verplaatsen, tik om te klikken</string>
   <string name="mousepad_keyboard_input_not_supported">Toetsenbordinvoer wordt niet ondersteund door het gepaarde apparaat</string>
   <string name="mousepad_single_tap_settings_title">Tikactie met één vinger instellen</string>
   <string name="mousepad_double_tap_settings_title">Tikactie met twee vingers instellen</string>
@@ -118,7 +115,6 @@
   <string name="mouse_receiver_plugin_name">Muisontvanger</string>
   <string name="mouse_receiver_no_permissions">Om aanraakinvoer op afstand te ontvangen moet u toegangsrechten toekennen</string>
   <string name="mouse_keyboard_receiver_service_description">Muisbewegingen en toetsenbordinvoer van afstand ontvangen</string>
-  <string name="view_status_title">Status</string>
   <string name="battery_status_format">Batterij: %d%%</string>
   <string name="battery_status_low_format">Batterij: %d%% lage batterij</string>
   <string name="battery_status_charging_format">Batterij: %d%% opladen</string>
@@ -132,7 +128,6 @@
   <string name="unknown_device">Onbekend apparaat</string>
   <string name="unknown_sender">Onbekende verzender</string>
   <string name="error_not_reachable">Apparaat niet bereikbaar</string>
-  <string name="error_already_paired">Apparaat is al gepaard</string>
   <string name="error_timed_out">Tijdslimiet overschreden</string>
   <string name="error_clocks_not_match">Klokken op apparaten lopen niet gelijk</string>
   <string name="error_canceled_by_user">Geannuleerd door gebruiker</string>
@@ -178,7 +173,6 @@
   <string name="tap_to_open">Tik om te openen</string>
   <string name="received_file_text">Tap om \'%1s\' te openen</string>
   <string name="cannot_create_file">Kan bestand %s niet aanmaken</string>
-  <string name="tap_to_answer">Tap om te antwoorden</string>
   <string name="left_click">Linker muisklik verzenden</string>
   <string name="right_click">Verstuur een rechter muisklik</string>
   <string name="middle_click">Verstuur een middelste muisklik</string>
@@ -227,7 +221,6 @@
   <string name="custom_device_list">Voeg apparaten toe per IP-adres</string>
   <string name="custom_device_deleted">Aangepaste apparaat verwijderd</string>
   <string name="custom_device_list_help">Als uw apparaat niet automatisch wordt gedetecteerd kunt u zijn IP-adres of hostnaam toevoegen door te klikken op de onderstaande knop</string>
-  <string name="custom_device_fab_hint">Een apparaat toevoegen</string>
   <string name="undo">Ongedaan maken</string>
   <string name="share_notification_preference">Luidruchtige meldingen</string>
   <string name="share_notification_preference_summary">Vibreer en speel een geluidje bij ontvangen van een bestand</string>
@@ -263,16 +256,12 @@
   <string name="digitizer_preference_title_hide_draw_button">Tekenknop verbergen</string>
   <string name="digitizer_preference_summary_hide_draw_button">Verberg de tekenknop helemaal, maakt tekenen met de vinger onmogelijk. Schakel dit alleen in als uw apparaat invoer met stylus ondersteunt.</string>
   <string name="digitizer_preference_title_draw_button_side">Zijkant van knop “Met vinger tekenen”</string>
-  <string name="digitizer_preference_title_enable_exit_fullscreen_gesture">Gebaar voor \"Uit volledige scherm gaan\" inschakelen</string>
-  <string name="digitizer_preference_summary_enable_exit_fullscreen_gesture">Indien ingeschakeld, tikken en zo houden op het tekenpad met uw vinger zal modus volledig scherm uitschakelen.</string>
   <string-array name="digitizer_preference_entries_draw_button_side">
     <item>Linksboven</item>
     <item>Rechtsboven</item>
     <item>Linksonder</item>
     <item>Rechtsonder</item>
   </string-array>
-  <string name="block_notification_contents">Inhoud van meldingen blokkeren</string>
-  <string name="block_notification_images">Afbeeldingen van meldingen blokkeren</string>
   <string name="pairing_title">Apparaten van KDE Connect</string>
   <string name="pairing_description">Andere apparaten met KDE Connect in uw zelfde netwerk zouden hier moeten verschijnen.</string>
   <string name="device_rename_title">Apparaat hernoemen</string>
@@ -285,7 +274,6 @@
   <string name="no_file_browser">Er zijn geen bestandsbrowsers geïnstalleerd.</string>
   <string name="pref_plugin_telepathy">SMS verzenden</string>
   <string name="pref_plugin_telepathy_desc">Stuur tekstberichten van uw bureaublad</string>
-  <string name="pref_plugin_telepathy_mms">MMS verzenden</string>
   <string name="findmyphone_title">Zoek mijn telefoon</string>
   <string name="findmyphone_title_tablet">Zoek mijn tablet</string>
   <string name="findmyphone_title_tv">Zoek mijn tv</string>
@@ -295,7 +283,6 @@
   <string name="close">Sluiten</string>
   <string name="plugins_need_permission">Sommige plug-ins hebben toestemming nodig om te werken (tik voor meer informatie):</string>
   <string name="permission_explanation">Deze plug-in heeft toestemming nodig om te werken</string>
-  <string name="all_permissions_granted">Alle toegangsrechten toegekend 🎉</string>
   <string name="optional_permission_explanation">U moet toestemming geven om alle functies in te schakelen</string>
   <string name="plugins_need_optional_permission">Sommige plug-ins hebben functies uitgeschakeld vanwege ontbrekende toestemming (tik voor meer informatie):</string>
   <string name="share_optional_permission_explanation">Om bestanden te ontvangen die u nodig hebt voor toegang tot opslag</string>
@@ -308,7 +295,6 @@
   <string name="select_ringtone">Selecteer een ringtone</string>
   <string name="telephony_pref_blocked_title">Geblokkeerde nummers</string>
   <string name="telephony_pref_blocked_dialog_desc">Geen oproepen vanaf deze nummers tonen. Specificeer één nummer per regel</string>
-  <string name="mpris_coverart_description">Cover-illustratie van huidige media</string>
   <string name="presenter_fullscreen">Volledig scherm</string>
   <string name="presenter_exit">Presentatie beëindigen</string>
   <string name="presenter_change_zoom">Zoom wijzigen</string>
@@ -317,7 +303,6 @@
   <string name="presenter_zoom">Zoomen</string>
   <string name="presenter_zoom_in">Inzoomen</string>
   <string name="presenter_zoom_out">Uitzoomen</string>
-  <string name="presenter_lock_tip">U kunt uw apparaat vergrendelen en de volumetoetsen gebruiken om naar de vorige/volgende dia te gaan</string>
   <string name="add_command">Een commando toevoegen</string>
   <string name="addcommand_explanation">Er zijn geen commando\'s geregistreerd</string>
   <string name="addcommand_explanation2">U kunt nieuwe commando\'s in de instellingen voor het KDE connect-systeem toevoegen</string>
@@ -354,7 +339,6 @@
   <string name="all">Alles</string>
   <string name="devices">Apparaten</string>
   <string name="settings_rename">Apparaatnaam</string>
-  <string name="settings_dark_mode">Donker thema</string>
   <string name="settings_export_logs">Logs van KDE Connect exporteren</string>
   <string name="settings_export_logs_text">Genereert een bestand met uitvoeringsinformatie die kan helpen problemen op te lossen.</string>
   <string name="settings_more_settings_title">Meer instellingen</string>
@@ -392,12 +376,8 @@
   <string name="bigscreen_back">Terug</string>
   <string name="bigscreen_mic">Mic</string>
   <string name="pref_plugin_bigscreen">TV op afstand</string>
-  <string name="pref_plugin_bigscreen_desc">Gebruik uw apparaat als een Bigscreen op afstand</string>
   <string name="bigscreen_optional_permission_explanation">Om microfooninvoer vanaf uw telefoon te delen moet u toegang geven tot de geluidsinvoer van de telefoon</string>
   <string name="bigscreen_speech_extra_prompt">Spraak</string>
-  <string name="message_reply_label">BEANTWOORDEN</string>
-  <string name="mark_as_read_label">MARKEREN ALS GELEZEN</string>
-  <string name="user_display_name">U</string>
   <string name="set_group_message_as_mms_title">MMS verzenden naar groep</string>
   <string name="set_long_text_as_mms_title">Lange tekst als MMS verzenden</string>
   <string name="convert_to_mms_after_title">Naar MMS converteren</string>
@@ -428,12 +408,10 @@
   <string name="website">Website</string>
   <string name="about">Info over</string>
   <string name="authors">Auteurs</string>
-  <string name="thanks_to">Met dank aan</string>
   <string name="easter_egg">Paasei</string>
   <string name="version">Versie %s</string>
   <string name="about_kde">Over KDE</string>
   <string name="kde_be_free">KDE - Wees vrij!</string>
-  <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Tik hier om te typen</string>
   <string name="clear_compose">Wissen</string>

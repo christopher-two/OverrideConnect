@@ -15,6 +15,26 @@ All this without wires, over the already existing Wi-Fi network, and using TLS e
 
 This is a native Android port of the KDE Connect Qt app. You will find a more complete readme about KDE Connect [here](https://invent.kde.org/network/kdeconnect-kde/).
 
+## Architecture and documentation
+
+The Android UI is implemented with **Jetpack Compose** (single-activity main flow with AndroidX Navigation 3, Compose-only plugin screens and Compose preferences). The only remaining UI XML is the `RemoteViews` layout required by the home-screen widget, plus platform XML resources (IME keyboard definition, manifest, strings, drawables, etc.).
+
+Technical documentation lives in [`docs/`](docs/README.md):
+
+- [Architecture](docs/compose-architecture.md)
+- [Compose components catalog](docs/compose-components.md)
+- [Screens and navigation](docs/screens-and-navigation.md)
+- [Plugins](docs/plugins.md)
+- [Development, build and testing](docs/development.md)
+
+To build and verify:
+
+```bash
+./gradlew testDebugUnitTest
+./gradlew assembleDebug
+./gradlew lintDebug
+```
+
 ## How to install this app
 
 You can install this app from the [Play Store](https://play.google.com/store/apps/details?id=org.kde.kdeconnect_tp) as well as [F-Droid](https://f-droid.org/repository/browse/?fdid=org.kde.kdeconnect_tp). Note you will also need to install the [desktop app](https://invent.kde.org/network/kdeconnect-kde) for it to work.

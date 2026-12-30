@@ -22,7 +22,6 @@
   <string name="clipboard_preference_summary_skip_sensitive">암호나 민감함으로 표시된 항목 자동으로 동기화 안 함</string>
   <string name="pref_plugin_mousepad">원격 입력</string>
   <string name="pref_plugin_mousepad_desc_nontv">내 휴대폰이나 태블릿을 터치패드와 키보드로 사용하기</string>
-  <string name="pref_plugin_mousepad_desc_tv">내 휴대폰이나 태블릿을 TV 리모콘으로 사용하기</string>
   <string name="pref_plugin_presenter">프레젠테이션 리모콘</string>
   <string name="pref_plugin_presenter_desc">내 장치로 프레젠테이션 슬라이드 전환하기</string>
   <string name="pref_plugin_remotekeyboard_ime">키보드 수신기(안드로이드 키보드 사용)</string>
@@ -46,7 +45,6 @@
   <string name="pref_plugin_inputdevicesreceiver_desc">원격 장치와 마우스와 키보드 공유</string>
   <string name="device_list_empty">장치 없음</string>
   <string name="ok">확인</string>
-  <string name="sad_ok">확인 :(</string>
   <string name="cancel">취소</string>
   <string name="open_settings">설정 열기</string>
   <string name="open_accessibility_settings">접근성 설정 열기</string>
@@ -65,7 +63,6 @@
   <string name="open_mousepad_tv">TV 리모콘</string>
   <string name="mousepad_info">화면에서 손가락을 움직이면 마우스 커서를 움직입니다. 화면을 누르면 왼쪽 단추를 누르고, 두 손가락과 세 손가락으로 누르면 오른쪽/가운데 단추를 누릅니다. 두 손가락을 사용하여 스크롤할 수 있습니다. 드래그 앤 드롭을 사용하려면 길게 누르십시오. 플러그인 설정에서 자이로 마우스를 활성화할 수 있습니다</string>
   <string name="mousepad_info_double_tap">화면에서 손가락을 움직이면 마우스 커서를 움직입니다. 화면을 누르면 왼쪽 단추를 누르고, 두 손가락과 세 손가락으로 누르면 오른쪽/가운데 단추를 누릅니다. 두 손가락을 사용하여 스크롤할 수 있습니다. 드래그 앤 드롭을 사용하려면 두 번 탭하십시오. 플러그인 설정에서 자이로 마우스를 활성화할 수 있습니다</string>
-  <string name="mousepad_info_no_gestures">화면에서 손가락을 움직이면 마우스 커서를 움직이며, 탭하면 클릭합니다.</string>
   <string name="mousepad_keyboard_input_not_supported">페어링된 장치에서 키보드 입력을 지원하지 않음</string>
   <string name="mousepad_single_tap_settings_title">한 손가락으로 눌렀을 때 동작 설정</string>
   <string name="mousepad_double_tap_settings_title">두 손가락으로 눌렀을 때 동작 설정</string>
@@ -118,7 +115,6 @@
   <string name="mouse_receiver_plugin_name">마우스 수신기</string>
   <string name="mouse_receiver_no_permissions">원격으로 터치 입력을 받으려면 접근성 권한을 허용해야 합니다</string>
   <string name="mouse_keyboard_receiver_service_description">원격 마우스 움직임과 키보드 입력 받기</string>
-  <string name="view_status_title">상태</string>
   <string name="battery_status_format">배터리: %d%%</string>
   <string name="battery_status_low_format">배터리: %d%% 배터리 부족</string>
   <string name="battery_status_charging_format">배터리: %d%% 충전 중</string>
@@ -132,7 +128,6 @@
   <string name="unknown_device">알 수 없는 장치</string>
   <string name="unknown_sender">알 수 없는 발신자</string>
   <string name="error_not_reachable">장치에 접근할 수 없음</string>
-  <string name="error_already_paired">장치가 이미 페어링됨</string>
   <string name="error_timed_out">시간 초과됨</string>
   <string name="error_clocks_not_match">장치 시계가 맞지 않음</string>
   <string name="error_canceled_by_user">사용자가 취소함</string>
@@ -170,7 +165,6 @@
   <string name="tap_to_open">열려면 누르십시오</string>
   <string name="received_file_text">\'%1s\'을(를) 열려면 누르십시오</string>
   <string name="cannot_create_file">파일 %s을(를) 만들 수 없음</string>
-  <string name="tap_to_answer">눌러서 응답하기</string>
   <string name="left_click">왼쪽 단추 클릭 신호 보내기</string>
   <string name="right_click">오른쪽 단추 클릭 신호 보내기</string>
   <string name="middle_click">가운데 단추 클릭 신호 보내기</string>
@@ -219,7 +213,6 @@
   <string name="custom_device_list">IP로 장치 추가</string>
   <string name="custom_device_deleted">사용자 정의 장치 삭제됨</string>
   <string name="custom_device_list_help">장치가 자동으로 감지되지 않았다면 아래 단추를 클릭해서 IP 주소나 호스트 이름으로 장치를 수동으로 추가할 수 있습니다</string>
-  <string name="custom_device_fab_hint">장치 추가</string>
   <string name="undo">실행 취소</string>
   <string name="share_notification_preference">시끄러운 알림</string>
   <string name="share_notification_preference_summary">파일을 받았을 때 진동과 소리로 알림</string>
@@ -255,16 +248,12 @@
   <string name="digitizer_preference_title_hide_draw_button">그리기 단추 숨기기</string>
   <string name="digitizer_preference_summary_hide_draw_button">그리기 단추를 완전히 숨겨서 손가락으로 그릴 수 없게 됩니다. 장치에서 스타일러스 입력을 지원할 때에만 활성화하십시오.</string>
   <string name="digitizer_preference_title_draw_button_side">\"손가락으로 그리기\" 단추를 표시할 방향</string>
-  <string name="digitizer_preference_title_enable_exit_fullscreen_gesture">전체 화면 끝내기 제스처 활성화</string>
-  <string name="digitizer_preference_summary_enable_exit_fullscreen_gesture">이 옵션을 사용하면 손가락으로 그리기 패드를 탭하고 누르고 있으면 전체 화면 모드를 종료합니다.</string>
   <string-array name="digitizer_preference_entries_draw_button_side">
     <item>왼쪽 위</item>
     <item>오른쪽 위</item>
     <item>왼쪽 아래</item>
     <item>오른쪽 아래</item>
   </string-array>
-  <string name="block_notification_contents">알림 내용 숨기기</string>
-  <string name="block_notification_images">알림 이미지 숨기기</string>
   <string name="pairing_title">KDE Connect 장치</string>
   <string name="pairing_description">같은 네트워크에서 KDE Connect를 실행하는 다른 장치가 여기에 표시됩니다.</string>
   <string name="device_rename_title">장치 이름 바꾸기</string>
@@ -277,7 +266,6 @@
   <string name="no_file_browser">설치된 파일 탐색기가 없습니다.</string>
   <string name="pref_plugin_telepathy">SMS 보내기</string>
   <string name="pref_plugin_telepathy_desc">데스크톱에서 문자 메시지 보내기</string>
-  <string name="pref_plugin_telepathy_mms">MMS 보내기</string>
   <string name="findmyphone_title">내 휴대폰 찾기</string>
   <string name="findmyphone_title_tablet">내 태블릿 찾기</string>
   <string name="findmyphone_title_tv">내 TV 찾기</string>
@@ -287,7 +275,6 @@
   <string name="close">닫기</string>
   <string name="plugins_need_permission">권한이 필요한 플러그인(정보를 보려면 누르기):</string>
   <string name="permission_explanation">이 플러그인을 사용하려면 권한이 필요합니다</string>
-  <string name="all_permissions_granted">모든 권한 허가됨 🎉</string>
   <string name="optional_permission_explanation">모든 기능을 사용하려면 추가 권한이 필요합니다</string>
   <string name="plugins_need_optional_permission">일부 플러그인은 권한이 없어서 비활성화되었습니다(정보를 보려면 누르기):</string>
   <string name="share_optional_permission_explanation">공유된 파일을 받으려면 저장소 접근을 허가해야 합니다</string>
@@ -300,14 +287,12 @@
   <string name="select_ringtone">벨소리 선택</string>
   <string name="telephony_pref_blocked_title">차단된 번호</string>
   <string name="telephony_pref_blocked_dialog_desc">다음 번호에서 걸려 온 통화를 표시하지 않습니다. 한 줄당 하나의 번호를 지정하십시오</string>
-  <string name="mpris_coverart_description">현재 미디어 커버 아트</string>
   <string name="presenter_fullscreen">전체 화면</string>
   <string name="presenter_exit">프레젠테이션 끝내기</string>
   <string name="presenter_change_zoom">확대/축소 수준 변경</string>
   <string name="presenter_zoom">확대/축소</string>
   <string name="presenter_zoom_in">확대</string>
   <string name="presenter_zoom_out">축소</string>
-  <string name="presenter_lock_tip">장치 잠금 상태에서는 음량 키를 이전/다음 슬라이드 단추로 사용할 수 있습니다</string>
   <string name="add_command">명령 추가</string>
   <string name="addcommand_explanation">등록된 명령이 없습니다</string>
   <string name="addcommand_explanation2">시스템 설정의 KDE Connect에서 새로운 명령을 추가할 수 있습니다</string>
@@ -343,7 +328,6 @@
   <string name="all">모두</string>
   <string name="devices">장치</string>
   <string name="settings_rename">장치 이름</string>
-  <string name="settings_dark_mode">어두운 테마</string>
   <string name="settings_export_logs">KDE Connect 로그 내보내기</string>
   <string name="settings_export_logs_text">문제 해결을 위해서 실행 정보를 포함하는 파일을 생성합니다.</string>
   <string name="settings_more_settings_title">더 많은 설정</string>
@@ -381,12 +365,8 @@
   <string name="bigscreen_back">뒤로</string>
   <string name="bigscreen_mic">마이크</string>
   <string name="pref_plugin_bigscreen">TV 리모콘</string>
-  <string name="pref_plugin_bigscreen_desc">내 장치를 Plasma 큰 화면의 리모콘으로 사용</string>
   <string name="bigscreen_optional_permission_explanation">휴대폰 마이크 입력을 공유하려면 오디오 입력 접근 권한이 필요합니다</string>
   <string name="bigscreen_speech_extra_prompt">말하기</string>
-  <string name="message_reply_label">답장</string>
-  <string name="mark_as_read_label">읽은 상태로 표시</string>
-  <string name="user_display_name">나</string>
   <string name="set_group_message_as_mms_title">그룹 MMS 보내기</string>
   <string name="set_long_text_as_mms_title">긴 텍스트를 MMS로 보내기</string>
   <string name="convert_to_mms_after_title">MMS로 변환</string>
@@ -417,12 +397,10 @@
   <string name="website">웹사이트</string>
   <string name="about">정보</string>
   <string name="authors">작성자</string>
-  <string name="thanks_to">고마운 분</string>
   <string name="easter_egg">이스터 에그</string>
   <string name="version">버전 %s</string>
   <string name="about_kde">KDE 정보</string>
   <string name="kde_be_free">KDE - 자유롭게!</string>
-  <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
   <string name="click_here_to_type">입력하려면 누르십시오</string>
   <string name="clear_compose">지우기</string>

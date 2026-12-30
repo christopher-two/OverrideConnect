@@ -286,11 +286,11 @@ class CompositeReceiveFileJob(device: Device, onFinished: (ShareJob) -> Unit)
         val destinationFolderDocument: DocumentFile
 
         // If the file should be opened immediately store it in the standard location to avoid the FileProvider trouble (See ReceiveNotification::setURI)
-        if (open || !ShareSettingsFragment.isCustomDestinationEnabled(device.context)) {
-            val defaultPath = ShareSettingsFragment.getDefaultDestinationDirectory().absolutePath
+        if (open || !ShareDestination.isCustomDestinationEnabled(device.context)) {
+            val defaultPath = ShareDestination.getDefaultDestinationDirectory().absolutePath
             destinationFolderDocument = DocumentFile.fromFile(File(defaultPath))
         } else {
-            destinationFolderDocument = ShareSettingsFragment.getDestinationDirectory(device.context)
+            destinationFolderDocument = ShareDestination.getDestinationDirectory(device.context)
         }
 
         val filenameToUse = FilesHelper.findValidNonExistingFileName(destinationFolderDocument, filename)
@@ -350,7 +350,7 @@ class CompositeReceiveFileJob(device: Device, onFinished: (ShareJob) -> Unit)
     }
 
     private fun publishFile(fileDocument: DocumentFile, size: Long) {
-        if (!ShareSettingsFragment.isCustomDestinationEnabled(device.context)) {
+        if (!ShareDestination.isCustomDestinationEnabled(device.context)) {
             Log.i(TAG, "Adding to downloads")
             try {
                 val manager = device.context.getSystemService<DownloadManager>()

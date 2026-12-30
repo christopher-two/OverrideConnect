@@ -34,7 +34,6 @@
   <string name="pref_plugin_sharereceiver_desc">Faylları və URL\'ları cihazlarla paylaşmaq</string>
   <string name="device_list_empty">Cihaz yoxdur</string>
   <string name="ok">OK</string>
-  <string name="sad_ok">OK :(</string>
   <string name="cancel">İmtina</string>
   <string name="open_settings">Ayarları açmaq</string>
   <string name="no_permissions">Bildirişlər almağa icazə verməniz lazımdır</string>
@@ -92,7 +91,6 @@
   <string name="pref_plugin_mousepad_send_keystrokes">Düymə vuruşu kimi göndərmək</string>
   <string name="mouse_receiver_plugin_description">Uzaqdakı siçanın hərəkətini qəbul etmək</string>
   <string name="mouse_receiver_plugin_name">Siçanı qəbul edən</string>
-  <string name="view_status_title">Vəziyyət</string>
   <string name="battery_status_format">Batareya: %d%%</string>
   <string name="battery_status_low_format">Batareya: %d%% Zəif batareya</string>
   <string name="battery_status_charging_format">Batareya: %d%% doldurulur</string>
@@ -105,7 +103,6 @@
   <string name="cancel_pairing">Qoşulmanı ləğv edin</string>
   <string name="unknown_device">Naməlum Cihaz</string>
   <string name="error_not_reachable">Cihaz əlçatmazdır</string>
-  <string name="error_already_paired">Cihaz artıq qoşulub</string>
   <string name="error_timed_out">Vaxt bitdi</string>
   <string name="error_canceled_by_user">İstifadəçi ləğv etdi</string>
   <string name="error_canceled_by_other_peer">Digər istifadəçi ləğv etdi</string>
@@ -148,7 +145,6 @@
   <string name="tap_to_open">Açmaq üçün toxunun</string>
   <string name="received_file_text">\'%1s\' açmaq üçün toxunun</string>
   <string name="cannot_create_file">%s faylı yaradıla bilmir</string>
-  <string name="tap_to_answer">Cavab üçün toxunun</string>
   <string name="right_click">Sağ Klik göndərmək</string>
   <string name="middle_click">Orta Klik göndərmək</string>
   <string name="show_keyboard">Klaviaturanı göstərmək</string>
@@ -185,7 +181,6 @@
   <string name="custom_devices_settings">Fərdi cihaz siyahısı</string>
   <string name="custom_device_list">Cihazı İP ilə əlavə etmək</string>
   <string name="custom_device_deleted">Fərdi cihaz silindi</string>
-  <string name="custom_device_fab_hint">Cihaz əlavə etmək</string>
   <string name="undo">Geriyə qaytarmaq</string>
   <string name="share_notification_preference">Səsli bildirişlər</string>
   <string name="share_notification_preference_summary">Fayl qəbul edilərkən vibrasiya və səsli bildiriş</string>
@@ -220,8 +215,6 @@
     <item>Bottom left</item>
     <item>Bottom right</item>
   </string-array>
-  <string name="block_notification_contents">Bildirilərin tərkiblərini kilidləmək</string>
-  <string name="block_notification_images">Bildiriş şəlkillərini kilidləmək</string>
   <string name="pairing_title">KDE Connect Cihazları</string>
   <string name="pairing_description">Eyni şəbəkədəki KDE Connect işləyən digər cihazlar burada görünməlidir</string>
   <string name="device_rename_title">Cihazın adını dəyişmək</string>
@@ -233,7 +226,6 @@
   <string name="no_file_browser">Fayllara baxma vasitəsi quraşdırılmayıb.</string>
   <string name="pref_plugin_telepathy">SMS göndərmək</string>
   <string name="pref_plugin_telepathy_desc">İş Masanızdan mətn ismarıcı göndərin</string>
-  <string name="pref_plugin_telepathy_mms">MMS göndərmək</string>
   <string name="findmyphone_title">Telefonumu tapmaq</string>
   <string name="findmyphone_title_tablet">Planşetimi tapmaq</string>
   <string name="findmyphone_title_tv">TV-ni tapmaq</string>
@@ -243,7 +235,6 @@
   <string name="close">Bağlamaq</string>
   <string name="plugins_need_permission">Bəzi qoşmaların işləməsi üçün icazələr lazımdır (daha çox məlumat üçün toxunun):</string>
   <string name="permission_explanation">Bu qoşmanın işləməsi üçün icazələr lazımdır</string>
-  <string name="all_permissions_granted">Bütün icazələr verildi 🎉</string>
   <string name="optional_permission_explanation">Bütün funksiyaların işləməsi üçün əlavə icazələr verməlisiniz</string>
   <string name="plugins_need_optional_permission">Bəzi qoşmalarda icazə çatışmamazlığı səbəbindən bir sıra imkanlar söndürülmüşdür (daha çox məlumat üçün toxunun)</string>
   <string name="share_optional_permission_explanation">Faylları qəbul etmək üçün yaddaşa girişə icazə verilməlidirü</string>
@@ -255,10 +246,8 @@
   <string name="contacts_per_device_confirmation">Telefon əlaqələriniz bu cihaza kopyalanacaq, belə ki, onlar KDE Connect SMS və başqa tətbiqlər tərəfindən istifadə oluna bilər.</string>
   <string name="select_ringtone">Zəng səsini seçmək</string>
   <string name="telephony_pref_blocked_title">Əngəllənmiş nömrələr</string>
-  <string name="mpris_coverart_description">Mövcud medianın üz qabığı</string>
   <string name="presenter_fullscreen">Tam_Ekran</string>
   <string name="presenter_exit">Təqdimatdan çıxış</string>
-  <string name="presenter_lock_tip">Siz cihazınızı kilidləyə və səs düymələri ilə əvvəlki/sonrakı slayda keçid edə bilərsiniz</string>
   <string name="add_command">Əmr əlavə etmək</string>
   <string name="addcommand_explanation">Əmrlər qeyd edilməyib</string>
   <string name="addcommand_explanation2">Sİz KDE Connect sistem ayarlarında yeni əmrlər əlavə edə bilərsiniz</string>
@@ -292,7 +281,6 @@
   <string name="all">Hamısı</string>
   <string name="devices">Cihazlar</string>
   <string name="settings_rename">Cihazın adı</string>
-  <string name="settings_dark_mode">Qaranlıq Görünüş</string>
   <string name="settings_more_settings_title">Digər ayarlar</string>
   <string name="settings_more_settings_text">Hər cihaz üçün ayarları cihazın \'Qoşma Ayarları\' bölməsində tapa bilərsiniz.</string>
   <string name="setting_persistent_notification">Daimi bildirişi göstərmək</string>
@@ -323,12 +311,8 @@
   <string name="bigscreen_right">Sağa</string>
   <string name="bigscreen_down">Aşağı</string>
   <string name="bigscreen_mic">Mik</string>
-  <string name="pref_plugin_bigscreen_desc">Plasma Böyük Ekran\'ını cihazınızla məsafədən idarə edin</string>
   <string name="bigscreen_optional_permission_explanation">Telefonunuzun mikrofon girişini paylaşmaq üçün telefonun səs girişinə icazə verməlisiniz</string>
   <string name="bigscreen_speech_extra_prompt">Danışıq</string>
-  <string name="message_reply_label">CAVAB</string>
-  <string name="mark_as_read_label">OXUNMUŞ KİMİ İŞARƏLƏMƏK</string>
-  <string name="user_display_name">Siz</string>
   <string name="set_group_message_as_mms_title">MMS qrupu göndərmək</string>
   <string name="set_long_text_as_mms_title">Uzun mətni MMS kimi göndərmək</string>
   <string name="convert_to_mms_after_title">MMS\'ə çevirmək</string>
@@ -359,12 +343,10 @@
   <string name="website">Veb sayt</string>
   <string name="about">Haqqında</string>
   <string name="authors">Müəlliflər</string>
-  <string name="thanks_to">Minəttdarlıq</string>
   <string name="easter_egg">Pasxa yumurtası</string>
   <string name="version">Versiya %s</string>
   <string name="about_kde">KDE haqqında</string>
   <string name="kde_be_free">KDE - Sərbəst olun!</string>
-  <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Yazmaq üçün toxunun</string>
   <string name="clear_compose">Təmizləmək</string>

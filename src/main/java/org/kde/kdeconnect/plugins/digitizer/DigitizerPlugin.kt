@@ -13,7 +13,6 @@ import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.helpers.DeviceHelper
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.PluginFactory
-import org.kde.kdeconnect.ui.PluginSettingsFragment
 import org.kde.kdeconnect_tp.R
 
 @PluginFactory.LoadablePlugin
@@ -98,9 +97,6 @@ class DigitizerPlugin : Plugin() {
 
     override val settingsScope = SettingsScope.APP_WIDE
 
-    override fun getSettingsFragment(activity: Activity): PluginSettingsFragment {
-        return PluginSettingsFragment.newInstance(pluginKey, device.deviceId, R.xml.digitizer_preferences)
-    }
 
     override val supportedPacketTypes: Array<String>
         get() = arrayOf()

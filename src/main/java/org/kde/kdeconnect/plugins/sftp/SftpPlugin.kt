@@ -23,11 +23,8 @@ import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.helpers.JsonHelper.json
 import org.kde.kdeconnect.helpers.getLocalIpAddress
 import org.kde.kdeconnect.plugins.Plugin
+import org.kde.kdeconnect.plugins.PluginDialogSpec
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
-import org.kde.kdeconnect.ui.AlertDialogFragment
-import org.kde.kdeconnect.ui.DeviceSettingsAlertDialogFragment
-import org.kde.kdeconnect.ui.PluginSettingsFragment
-import org.kde.kdeconnect.ui.StartActivityAlertDialogFragment
 import org.kde.kdeconnect_tp.BuildConfig
 import org.kde.kdeconnect_tp.R
 import java.nio.file.Path
@@ -44,30 +41,29 @@ class SftpPlugin : Plugin(), OnSharedPreferenceChangeListener {
         return if (SimpleSftpServer.SUPPORTS_NATIVEFS) {
             Environment.isExternalStorageManager()
         } else {
-            SftpSettingsFragment.getStorageInfoList(context, this).isNotEmpty()
+            SftpStorageHelper.getStorageInfoList(context, this).isNotEmpty()
         }
     }
 
-    override val permissionExplanationDialog: AlertDialogFragment
+    override val permissionExplanationDialog: PluginDialogSpec
         get() = if (SimpleSftpServer.SUPPORTS_NATIVEFS) {
-            StartActivityAlertDialogFragment.Builder()
-                .setTitle(displayName)
-                .setMessage(R.string.sftp_manage_storage_permission_explanation)
-                .setPositiveButton(R.string.open_settings)
-                .setNegativeButton(R.string.cancel)
-                .setIntentAction(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION)
-                .setIntentUrl("package:${BuildConfig.APPLICATION_ID}")
-                .setReloadPluginsOnResult(true)
-                .create()
+            PluginDialogSpec(
+                title = displayName,
+                messageRes = R.string.sftp_manage_storage_permission_explanation,
+                positiveButtonRes = R.string.open_settings,
+                negativeButtonRes = R.string.cancel,
+                intentAction = Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
+                intentUri = "package:${BuildConfig.APPLICATION_ID}",
+                reloadPluginsOnResult = true,
+            )
         } else {
-            DeviceSettingsAlertDialogFragment.Builder()
-                .setTitle(displayName)
-                .setMessage(R.string.sftp_saf_permission_explanation)
-                .setPositiveButton(R.string.ok)
-                .setNegativeButton(R.string.cancel)
-                .setDeviceId(device.deviceId)
-                .setPluginKey(pluginKey)
-                .create()
+            PluginDialogSpec(
+                title = displayName,
+                messageRes = R.string.sftp_saf_permission_explanation,
+                positiveButtonRes = R.string.ok,
+                negativeButtonRes = R.string.cancel,
+                openPluginSettings = true,
+            )
         }
 
     override fun onCreate() {
@@ -116,7 +112,7 @@ class SftpPlugin : Plugin(), OnSharedPreferenceChangeListener {
             }
             server.setNativeStorageDirs(paths.map { Path.of(it) })
         } else {
-            val storageInfoList = SftpSettingsFragment.getStorageInfoList(context, this)
+            val storageInfoList = SftpStorageHelper.getStorageInfoList(context, this)
             storageInfoList.sortBy { it.uri }
             if (storageInfoList.isEmpty()) {
                 device.sendPacket(NetworkPacket(PACKET_TYPE_SFTP).apply {
@@ -229,9 +225,6 @@ class SftpPlugin : Plugin(), OnSharedPreferenceChangeListener {
 
     override val settingsScope = SettingsScope.PER_DEVICE
 
-    override fun getSettingsFragment(activity: Activity): PluginSettingsFragment {
-        return SftpSettingsFragment.newInstance(pluginKey, device.deviceId, R.xml.sftpplugin_preferences)
-    }
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences, key: String?) {
         if (key != context.getString(PREFERENCE_KEY_STORAGE_INFO_LIST)) return

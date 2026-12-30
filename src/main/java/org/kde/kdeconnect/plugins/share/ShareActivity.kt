@@ -9,62 +9,54 @@ package org.kde.kdeconnect.plugins.share
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import android.view.Menu
-import android.view.MenuItem
 import android.widget.Toast
-import androidx.appcompat.app.ActionBar
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.core.content.edit
-import androidx.preference.PreferenceManager
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.kde.kdeconnect.BackgroundService
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.KdeConnect
-import org.kde.kdeconnect.base.BaseActivity
+import org.kde.kdeconnect.base.ComposeActivity
 import org.kde.kdeconnect.helpers.IntentHelper
 import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.ui.compose.KdeTheme
+import org.kde.kdeconnect.ui.compose.KdeTopAppBar
 import org.kde.kdeconnect.ui.compose.extensions.device.toUiModel
 import org.kde.kdeconnect.ui.compose.model.device.DeviceUiModel
 import org.kde.kdeconnect.ui.compose.screen.share.ShareScreen
 import org.kde.kdeconnect_tp.R
-import org.kde.kdeconnect_tp.databinding.ActivityShareBinding
+import org.kde.kdeconnect.helpers.DefaultPreferences
 
-class ShareActivity : BaseActivity<ActivityShareBinding>() {
-
-    override val binding: ActivityShareBinding by lazy { ActivityShareBinding.inflate(layoutInflater) }
-
-    override val isScrollable: Boolean = true
+class ShareActivity : ComposeActivity() {
 
     private var isRefreshing by mutableStateOf(value = false)
     private var uiDevices by mutableStateOf<List<DeviceUiModel>>(value = emptyList())
     private var intentHasUrl by mutableStateOf(value = false)
     private var shareStarted = false
 
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        val inflater = menuInflater
-        inflater.inflate(R.menu.refresh, menu)
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return if (item.itemId == R.id.menu_refresh) {
-            refreshDevicesAction()
-            true
-        } else {
-            super.onOptionsItemSelected(item)
-        }
-    }
-
     private fun refreshDevicesAction() {
         isRefreshing = true
 
         BackgroundService.ForceRefreshConnections(context = this)
 
-        binding.devicesListLayout.composeView.postDelayed({
+        lifecycleScope.launch {
+            delay(1500)
             isRefreshing = false
-        }, 1500)
+        }
     }
 
     private fun updateDeviceList() {
@@ -92,7 +84,7 @@ class ShareActivity : BaseActivity<ActivityShareBinding>() {
 
         val device = KdeConnect.getInstance().getDevice(id = deviceId)
         if (device == null) {
-            Toast.makeText(this, getString(R.string.unknown_device), Toast.LENGTH_LONG ).show()
+            Toast.makeText(this, getString(R.string.unknown_device), Toast.LENGTH_LONG).show()
             finish()
         } else if (!device.isReachable) {
             // Store the URL to be delivered once device becomes online
@@ -114,7 +106,7 @@ class ShareActivity : BaseActivity<ActivityShareBinding>() {
         device: Device,
         urls: Set<String>
     ) {
-        val mSharedPrefs = PreferenceManager.getDefaultSharedPreferences(this)
+        val mSharedPrefs = DefaultPreferences.get(this)
         val key = KEY_UNREACHABLE_URL_LIST + device.deviceId
         val existingUrls = mSharedPrefs.getStringSet(key, null) ?: emptySet()
         mSharedPrefs.edit { putStringSet(key, urls + existingUrls) }
@@ -126,28 +118,43 @@ class ShareActivity : BaseActivity<ActivityShareBinding>() {
 
         shareStarted = savedInstanceState?.getBoolean(KEY_SHARE_STARTED) ?: false
 
-        setSupportActionBar(binding.toolbarLayout.toolbar)
-        supportActionBar?.apply {
-            setDisplayHomeAsUpEnabled(true)
-            setDisplayShowHomeEnabled(true)
-            displayOptions =
-                ActionBar.DISPLAY_SHOW_HOME or ActionBar.DISPLAY_SHOW_TITLE or ActionBar.DISPLAY_SHOW_CUSTOM
-        }
-
-        binding.devicesListLayout.composeView.setContent {
-            KdeTheme(this) {
-                ShareScreen(
-                    devices = uiDevices,
-                    intentHasUrl = intentHasUrl,
-                    isRefreshing = isRefreshing,
-                    onDeviceClick = { deviceId ->
-                        shareToDeviceAndFinish(
-                            deviceId = deviceId,
-                            intent = intent
-                        )
-                    },
-                    onRefresh = { refreshDevicesAction() }
-                )
+        setComposeContent {
+            Scaffold(
+                topBar = {
+                    KdeTopAppBar(
+                        title = stringResource(R.string.share_to),
+                        navIcon = Icons.AutoMirrored.Filled.ArrowBack,
+                        navIconDescription = stringResource(R.string.navigate_up),
+                        navIconOnClick = { onBackPressedDispatcher.onBackPressed() },
+                        actions = {
+                            IconButton(onClick = { refreshDevicesAction() }) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_action_refresh_24dp),
+                                    contentDescription = stringResource(R.string.refresh),
+                                )
+                            }
+                        },
+                    )
+                }
+            ) { padding ->
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding)
+                ) {
+                    ShareScreen(
+                        devices = uiDevices,
+                        intentHasUrl = intentHasUrl,
+                        isRefreshing = isRefreshing,
+                        onDeviceClick = { deviceId ->
+                            shareToDeviceAndFinish(
+                                deviceId = deviceId,
+                                intent = intent
+                            )
+                        },
+                        onRefresh = { refreshDevicesAction() }
+                    )
+                }
             }
         }
     }

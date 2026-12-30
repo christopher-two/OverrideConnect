@@ -22,7 +22,6 @@
   <string name="clipboard_preference_summary_skip_sensitive">Non sincronizzare automaticamente le password o altri contenuti contrassegnati come sensibili</string>
   <string name="pref_plugin_mousepad">Impulso remoto</string>
   <string name="pref_plugin_mousepad_desc_nontv">Usa il tuo telefono o tablet come touchpad e tastiera</string>
-  <string name="pref_plugin_mousepad_desc_tv">Usa il tuo telefono o tablet come telecomando della TV</string>
   <string name="pref_plugin_presenter">Presentazione remota</string>
   <string name="pref_plugin_presenter_desc">Utilizza il tuo dispositivo per cambiare le diapositive in una presentazione</string>
   <string name="pref_plugin_remotekeyboard_ime">Ricevitore della tastiera (tramite tastiera Android)</string>
@@ -46,7 +45,6 @@
   <string name="pref_plugin_inputdevicesreceiver_desc">Condividi mouse e tastiera con il dispositivo remoto</string>
   <string name="device_list_empty">Nessun dispositivo</string>
   <string name="ok">OK</string>
-  <string name="sad_ok">OK :(</string>
   <string name="cancel">Annulla</string>
   <string name="open_settings">Apri impostazioni</string>
   <string name="open_accessibility_settings">Apri le impostazioni di accessibilità</string>
@@ -65,7 +63,6 @@
   <string name="open_mousepad_tv">Telecomando TV</string>
   <string name="mousepad_info">Muovi un dito sullo schermo per spostare il puntatore del mouse. Tocca per un clic e usa due/tre dita per i pulsanti destro e centrale. Utilizza 2 dita per scorrere. Utilizza una pressione lunga per trascinare e rilasciare. È possibile abilitare la funzionalità del mouse giroscopico dalle preferenze dell\'estensione</string>
   <string name="mousepad_info_double_tap">Muovi un dito sullo schermo per spostare il puntatore del mouse. Tocca per un clic e usa due/tre dita per i pulsanti destro e centrale. Utilizza 2 dita per scorrere. Tocca due volte per trascinare e rilasciare. La funzionalità di mouse basata su giroscopio può essere attivata nelle preferenze dell\'estensione</string>
-  <string name="mousepad_info_no_gestures">Sposta un dito sullo schermo per spostare il cursore del mouse, tocca per un clic.</string>
   <string name="mousepad_keyboard_input_not_supported">Immissione da tastiera non supportata dal dispositivo associato</string>
   <string name="mousepad_single_tap_settings_title">Imposta azione per il tocco a un dito</string>
   <string name="mousepad_double_tap_settings_title">Imposta azione per il tocco a due dita</string>
@@ -118,7 +115,6 @@
   <string name="mouse_receiver_plugin_name">Ricevitore del mouse</string>
   <string name="mouse_receiver_no_permissions">Per ricevere input tattili da remoto è necessario concedere le autorizzazioni di accessibilità</string>
   <string name="mouse_keyboard_receiver_service_description">Ricevi i movimenti del mouse e inserimento da tastiera in remoto</string>
-  <string name="view_status_title">Stato</string>
   <string name="battery_status_format">Batteria: %d%%</string>
   <string name="battery_status_low_format">Batteria: %d%% livello basso</string>
   <string name="battery_status_charging_format">Batteria: %d%% in carica</string>
@@ -132,7 +128,6 @@
   <string name="unknown_device">Dispositivo sconosciuto</string>
   <string name="unknown_sender">Mittente sconosciuto</string>
   <string name="error_not_reachable">Dispositivo fuori portata</string>
-  <string name="error_already_paired">Dispositivo già associato</string>
   <string name="error_timed_out">Richiesta scaduta</string>
   <string name="error_clocks_not_match">Gli orologi dei dispositivi non sono sincronizzati</string>
   <string name="error_canceled_by_user">Annullata dall\'utente</string>
@@ -178,7 +173,6 @@
   <string name="tap_to_open">Tocca per aprire</string>
   <string name="received_file_text">Tocca per aprire «%1s»</string>
   <string name="cannot_create_file">Impossibile creare il file %s</string>
-  <string name="tap_to_answer">Tocca per rispondere</string>
   <string name="left_click">Invia clic tasto sinistro</string>
   <string name="right_click">Invia clic tasto destro</string>
   <string name="middle_click">Invia clic tasto centrale</string>
@@ -227,7 +221,6 @@
   <string name="custom_device_list">Aggiungi dispositivi per IP</string>
   <string name="custom_device_deleted">Dispositivo personalizzato eliminato</string>
   <string name="custom_device_list_help">Se il tuo dispositivo non è rilevato automaticamente, puoi aggiungere il suo indirizzo IP o il nome host facendo clic sul pulsante seguente</string>
-  <string name="custom_device_fab_hint">Aggiungi un dispositivo</string>
   <string name="undo">Annulla</string>
   <string name="share_notification_preference">Notifiche rumorose</string>
   <string name="share_notification_preference_summary">Vibra e riproduci un suono alla ricezione di un file</string>
@@ -263,16 +256,12 @@
   <string name="digitizer_preference_title_hide_draw_button">Nascondi il pulsante di disegno</string>
   <string name="digitizer_preference_summary_hide_draw_button">Nasconde completamente il pulsante di disegno, rendendo impossibile disegnare con le dita. Abilita questa opzione solo se il tuo dispositivo supporta l\'input tramite stilo.</string>
   <string name="digitizer_preference_title_draw_button_side">Lato del pulsante «Disegna con il dito»</string>
-  <string name="digitizer_preference_title_enable_exit_fullscreen_gesture">Abilita il gesto di uscita a schermo intero</string>
-  <string name="digitizer_preference_summary_enable_exit_fullscreen_gesture">Se abilitata, toccando e tenendo premuto il dito sul tavolo da disegno, la modalità a schermo intero sarà disattivata.</string>
   <string-array name="digitizer_preference_entries_draw_button_side">
     <item>In alto a sinistra</item>
     <item>In alto a destra</item>
     <item>In basso a sinistra</item>
     <item>In basso a destra</item>
   </string-array>
-  <string name="block_notification_contents">Blocca i contenuti delle notifiche</string>
-  <string name="block_notification_images">Blocca le immagini nelle notifiche</string>
   <string name="pairing_title">Dispositivi KDE Connect</string>
   <string name="pairing_description">Altri dispositivi che eseguono KDE Connect nella tua stessa rete dovrebbero apparire qui.</string>
   <string name="device_rename_title">Rinomina dispositivo</string>
@@ -285,7 +274,6 @@
   <string name="no_file_browser">Non ci sono navigatori di file installati.</string>
   <string name="pref_plugin_telepathy">Invia SMS</string>
   <string name="pref_plugin_telepathy_desc">Invia messaggi di testo dal tuo desktop</string>
-  <string name="pref_plugin_telepathy_mms">Invia MMS</string>
   <string name="findmyphone_title">Trova il mio telefono</string>
   <string name="findmyphone_title_tablet">Trova il mio tablet</string>
   <string name="findmyphone_title_tv">Trova il mio televisore</string>
@@ -295,7 +283,6 @@
   <string name="close">Chiudi</string>
   <string name="plugins_need_permission">Alcune estensioni hanno bisogno di permessi per funzionare (tocca per maggiori informazioni):</string>
   <string name="permission_explanation">Questa estensione ha bisogno di permessi per funzionare</string>
-  <string name="all_permissions_granted">Tutti i permessi accordati 🎉</string>
   <string name="optional_permission_explanation">Devi concedere permessi aggiuntivi per abilitare tutte le funzioni</string>
   <string name="plugins_need_optional_permission">Alcune estensioni hanno funzioni disabilitate per una mancanza di permessi (tocca per maggiori informazioni):</string>
   <string name="share_optional_permission_explanation">Per ricevere i file devi consentire l\'accesso allo spazio di archiviazione</string>
@@ -308,7 +295,6 @@
   <string name="select_ringtone">Seleziona una suoneria</string>
   <string name="telephony_pref_blocked_title">Numeri bloccati</string>
   <string name="telephony_pref_blocked_dialog_desc">Non mostrare le chiamate provenienti da questi numeri. Indica un numero per riga</string>
-  <string name="mpris_coverart_description">Copertina del media attuale</string>
   <string name="presenter_fullscreen">Schermo intero</string>
   <string name="presenter_exit">Esci dalla presentazione</string>
   <string name="presenter_change_zoom">Modifica l\'ingrandimento</string>
@@ -317,7 +303,6 @@
   <string name="presenter_zoom">Ingrandimento</string>
   <string name="presenter_zoom_in">Ingrandisci</string>
   <string name="presenter_zoom_out">Rimpicciolisci</string>
-  <string name="presenter_lock_tip">Puoi bloccare il tuo dispositivo e utilizzare i tasti del volume per scorrere le diapositive</string>
   <string name="add_command">Aggiungi un comando</string>
   <string name="addcommand_explanation">Non ci sono comandi registrati</string>
   <string name="addcommand_explanation2">Puoi aggiungere nuovi comandi nelle impostazioni di sistema di KDE Connect</string>
@@ -354,7 +339,6 @@
   <string name="all">Tutto</string>
   <string name="devices">Dispositivi</string>
   <string name="settings_rename">Nome dispositivo</string>
-  <string name="settings_dark_mode">Tema scuro</string>
   <string name="settings_export_logs">Esporta i registri di KDE Connect</string>
   <string name="settings_export_logs_text">Genera un file con informazioni di esecuzione che possono aiutare a risolvere i problemi.</string>
   <string name="settings_more_settings_title">Altre impostazioni</string>
@@ -392,12 +376,8 @@
   <string name="bigscreen_back">Indietro</string>
   <string name="bigscreen_mic">Mic</string>
   <string name="pref_plugin_bigscreen">Telecomando TV</string>
-  <string name="pref_plugin_bigscreen_desc">Utilizza il tuo dispositivo come telecomando per Plasma Bigscreen</string>
   <string name="bigscreen_optional_permission_explanation">Per condividere l\'ingresso del microfono dal telefono è necessario consentire l\'accesso all\'ingresso audio del telefono</string>
   <string name="bigscreen_speech_extra_prompt">Parlato</string>
-  <string name="message_reply_label">RISPONDI</string>
-  <string name="mark_as_read_label">MARCA COME LETTO</string>
-  <string name="user_display_name">Tu</string>
   <string name="set_group_message_as_mms_title">Invia MMS di gruppo</string>
   <string name="set_long_text_as_mms_title">Invia testo lungo come MMS</string>
   <string name="convert_to_mms_after_title">Converti in MMS</string>
@@ -428,12 +408,10 @@
   <string name="website">Sito web</string>
   <string name="about">Informazioni</string>
   <string name="authors">Autori</string>
-  <string name="thanks_to">Ringraziamenti</string>
   <string name="easter_egg">Uovo di Pasqua</string>
   <string name="version">Versione %s</string>
   <string name="about_kde">Informazioni su KDE</string>
   <string name="kde_be_free">KDE - Vivi libero!</string>
-  <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Tocca qui per scrivere</string>
   <string name="clear_compose">Pulisci</string>

@@ -22,7 +22,6 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.WindowManager
 import androidx.activity.compose.setContent
-import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -69,6 +68,7 @@ import androidx.core.content.getSystemService
 import androidx.media.VolumeProviderCompat
 import kotlinx.coroutines.delay
 import org.kde.kdeconnect.KdeConnect
+import org.kde.kdeconnect.base.ComposeActivity
 import org.kde.kdeconnect.ui.compose.KdeButton
 import org.kde.kdeconnect.ui.compose.KdeDropdownMenuItem
 import org.kde.kdeconnect.ui.compose.KdeOverflowMenu
@@ -81,7 +81,7 @@ import kotlin.time.Duration.Companion.milliseconds
 private const val VOLUME_UP = 1
 private const val VOLUME_DOWN = -1
 
-class PresenterActivity : AppCompatActivity(), SensorEventListener, OnSharedPreferenceChangeListener {
+class PresenterActivity : ComposeActivity(), SensorEventListener, OnSharedPreferenceChangeListener {
 
     private val offScreenControlsSupported = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
     private val mediaSession by lazy {
@@ -296,7 +296,7 @@ class PresenterActivity : AppCompatActivity(), SensorEventListener, OnSharedPref
             title = stringResource(R.string.pref_plugin_presenter),
             subTitle = subTitle,
             navIconOnClick = { onBackPressedDispatcher.onBackPressed() },
-            navIconDescription = getString(androidx.appcompat.R.string.abc_action_bar_up_description),
+            navIconDescription = getString(R.string.navigate_up),
             actions = {
                 KdeOverflowMenu { dismiss ->
                     KdeDropdownMenuItem(stringResource(R.string.presenter_fullscreen)) {

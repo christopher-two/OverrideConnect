@@ -18,7 +18,6 @@
   <string name="pref_plugin_clipboard_sent">Klippispjald sent</string>
   <string name="pref_plugin_mousepad">Fjartengd ritun</string>
   <string name="pref_plugin_mousepad_desc_nontv">Notaðu símann þinn eða spjaldtölvu sem snertiplatta og lyklaborð</string>
-  <string name="pref_plugin_mousepad_desc_tv">Notaðu símann þinn eða spjaldtölvu sem sjónvarpsfjarstýringu</string>
   <string name="pref_plugin_presenter">Kynningar-fjarstýring</string>
   <string name="pref_plugin_presenter_desc">Notaðu tækið þitt til að skipta á milli skyggna í kynningum</string>
   <string name="pref_plugin_remotekeyboard_desc">Taktu á móti lyklainnslætti frá fjartengdum tækjum</string>
@@ -38,7 +37,6 @@
   <string name="pref_plugin_sharereceiver_desc">Deildu skrám og slóðum á milli tækja</string>
   <string name="device_list_empty">Engin tæki</string>
   <string name="ok">Í lagi</string>
-  <string name="sad_ok">Í lagi :(</string>
   <string name="cancel">Hætta við</string>
   <string name="open_settings">Opna stillingar</string>
   <string name="no_permissions">Þú verður að gefa heimild til að fá aðgang að tilkynningum</string>
@@ -51,7 +49,6 @@
   <string name="remotekeyboard_multiple_connections">Það eru fleiri en ein tenging fjartengds lyklaborðs, veldu það tæki sem á að stilla</string>
   <string name="open_mousepad">Fjartengd ritun</string>
   <string name="mousepad_info">Færðu fingur á skjánum til að færa bendilinn. Pikkaðu til að smella og notaðu tvo/þrjá fingur sem hægri- og miðjuhnappa. Notaðu tvo fingur til að skruna. Ýttu lengi til að draga-sleppa. Snúningsskynjaraeiginleika músar er hægt að virkja í stillingum viðbótarinnar</string>
-  <string name="mousepad_info_no_gestures">Færðu fingur á skjánum til að færa bendilinn, pikkaðu til að smella.</string>
   <string name="mousepad_keyboard_input_not_supported">Lyklaborðsinnsláttur er ekki studdur af paraða tækinu</string>
   <string name="mousepad_single_tap_settings_title">Stilla aðgerð við pikk með einum fingri</string>
   <string name="mousepad_double_tap_settings_title">Stilla aðgerð við pikk með tveimur fingrum</string>
@@ -99,7 +96,6 @@
   <string name="pref_plugin_mousepad_send_keystrokes">Senda sem lyklaáslátt</string>
   <string name="mouse_receiver_plugin_description">"Taka á móti  fjartengdum músarhreyfingum"</string>
   <string name="mouse_receiver_plugin_name">Móttakari músarmerkja</string>
-  <string name="view_status_title">Staða</string>
   <string name="battery_status_format">Rafhlaða: %d%%</string>
   <string name="battery_status_low_format">Rafhlaða: %d%% lítil hleðsla</string>
   <string name="battery_status_charging_format">Rafhlaða: %d%% í hleðslu</string>
@@ -112,7 +108,6 @@
   <string name="cancel_pairing">Hætta við pörun</string>
   <string name="unknown_device">Óþekkt tæki</string>
   <string name="error_not_reachable">Tæki er ekki aðgengilegt</string>
-  <string name="error_already_paired">Tæki er þegar parað</string>
   <string name="error_timed_out">Féll á tíma</string>
   <string name="error_clocks_not_match">Klukkur tækjanna eru ekki samstilltar</string>
   <string name="error_canceled_by_user">Hætt við af notanda</string>
@@ -158,7 +153,6 @@
   <string name="tap_to_open">Pikkaðu til að opna</string>
   <string name="received_file_text">Pikkaðu til að opna \'%1s\'</string>
   <string name="cannot_create_file">Get ekki búið til skrána %s</string>
-  <string name="tap_to_answer">Pikkaðu til að svara</string>
   <string name="left_click">Senda vinstri músarsmell</string>
   <string name="right_click">Senda hægri músarsmell</string>
   <string name="middle_click">Senda miðjumúsarsmell</string>
@@ -201,7 +195,6 @@
   <string name="custom_devices_settings_summary">%d tækjum bætt við handvirkt</string>
   <string name="custom_device_list">Bæta við tækjum eftir auðkennum</string>
   <string name="custom_device_deleted">Sérsniðnu tæki eytt</string>
-  <string name="custom_device_fab_hint">Bæta við tæki</string>
   <string name="undo">Afturkalla</string>
   <string name="share_notification_preference">Háværar tilkynningar</string>
   <string name="share_notification_preference_summary">Titra og spila hljóð þegar tekið er á móti skrá</string>
@@ -235,8 +228,6 @@
     <item>Bottom left</item>
     <item>Bottom right</item>
   </string-array>
-  <string name="block_notification_contents">Loka á efni í tilkynningum</string>
-  <string name="block_notification_images">Loka á myndir í tilkynningum</string>
   <string name="pairing_title">KDE Connect tæki</string>
   <string name="pairing_description">Önnur tæki sem keyra KDE-tengingar á sama netkerfi ættu að birtast hér.</string>
   <string name="device_rename_title">Endurnefna tæki</string>
@@ -247,7 +238,6 @@
   <string name="no_file_browser">Það eru engir skráavafrar uppsettir.</string>
   <string name="pref_plugin_telepathy">Senda SMS</string>
   <string name="pref_plugin_telepathy_desc">Sendu textaskilaboð úr tölvunni þinni</string>
-  <string name="pref_plugin_telepathy_mms">Senda MMS</string>
   <string name="findmyphone_title">Finna símann minn</string>
   <string name="findmyphone_title_tablet">Finna spjaldtölvuna mína</string>
   <string name="findmyphone_title_tv">Finna sjónvarpið mitt</string>
@@ -257,7 +247,6 @@
   <string name="close">Loka</string>
   <string name="plugins_need_permission">Sumar viðbætur þurfa viðbótarheimildir til að virka (ýttu til að sjá frekari upplýsingar):</string>
   <string name="permission_explanation">Þessi viðbót þarf sérstakar heimildir til að virka</string>
-  <string name="all_permissions_granted">Allar heimildir veittar 🎉</string>
   <string name="optional_permission_explanation">Þú þarft að veita viðbótarheimildir til að virkja alla eiginleika</string>
   <string name="plugins_need_optional_permission">Sumar viðbætur eru með óvirka eiginleika vegna skorts á heimildum (ýttu til að sjá frekari upplýsingar):</string>
   <string name="share_optional_permission_explanation">Til að taka við skrám þarftu að veita aðgang að geymslurými</string>
@@ -266,7 +255,6 @@
   <string name="telephony_optional_permission_explanation">Til að sjá nafn tengiliðar í stað símanúmers þarftu að leyfa aðgang að tengiliðaskrá símans</string>
   <string name="select_ringtone">Veldu hringitón</string>
   <string name="telephony_pref_blocked_title">Útilokuð símanúmer</string>
-  <string name="mpris_coverart_description">Umslagsmyndefni núverandi gagnamiðils</string>
   <string name="presenter_fullscreen">Skjáfylli</string>
   <string name="presenter_exit">Fara úr kynningu</string>
   <string name="add_command">Bæta við skipun</string>
@@ -300,7 +288,6 @@
   <string name="all">Allt</string>
   <string name="devices">Tæki</string>
   <string name="settings_rename">Heiti tækis</string>
-  <string name="settings_dark_mode">Dökkt þema</string>
   <string name="settings_export_logs">Flytja út atvikaskrár KDE Connect</string>
   <string name="settings_more_settings_title">Fleiri stillingar</string>
   <string name="setting_persistent_notification">Birta viðvarandi tilkynningu</string>
@@ -331,11 +318,7 @@
   <string name="bigscreen_down">Niður</string>
   <string name="bigscreen_back">Til baka</string>
   <string name="bigscreen_mic">Hljóðnemi</string>
-  <string name="pref_plugin_bigscreen_desc">Notaðu tækið þitt sem fjarstýringu fyrir Plasma Bigscreen</string>
   <string name="bigscreen_speech_extra_prompt">Tal</string>
-  <string name="message_reply_label">SVARA</string>
-  <string name="mark_as_read_label">MERKJA SEM LESIÐ</string>
-  <string name="user_display_name">Þú</string>
   <string name="set_group_message_as_mms_title">Senda hóp-MMS</string>
   <string name="set_long_text_as_mms_title">Senda langan texta sem MMS</string>
   <string name="convert_to_mms_after_title">Umbreyta í MMS</string>
@@ -366,12 +349,10 @@
   <string name="website">Vefsvæði</string>
   <string name="about">Um hugbúnaðinn</string>
   <string name="authors">Höfundar</string>
-  <string name="thanks_to">Þakkir fá</string>
   <string name="easter_egg">Páskaegg</string>
   <string name="version">Útgáfa %s</string>
   <string name="about_kde">Um KDE</string>
   <string name="kde_be_free">KDE - Vertu frjáls!</string>
-  <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Ýttu hér til að skrifa</string>
   <string name="clear_compose">Hreinsa</string>

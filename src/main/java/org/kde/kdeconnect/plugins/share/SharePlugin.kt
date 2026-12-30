@@ -32,7 +32,6 @@ import org.kde.kdeconnect.helpers.ThreadHelper
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
 import org.kde.kdeconnect.ui.MainActivity
-import org.kde.kdeconnect.ui.PluginSettingsFragment
 import org.kde.kdeconnect_tp.R
 
 /**
@@ -283,9 +282,6 @@ class SharePlugin : Plugin() {
         }
     }
 
-    override fun getSettingsFragment(activity: Activity): PluginSettingsFragment {
-        return ShareSettingsFragment.newInstance(pluginKey, device.deviceId, R.xml.shareplugin_preferences)
-    }
 
     override val supportedPacketTypes= arrayOf(
         PACKET_TYPE_SHARE_REQUEST,

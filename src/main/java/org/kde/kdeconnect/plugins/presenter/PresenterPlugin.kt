@@ -12,8 +12,7 @@ import org.kde.kdeconnect.DeviceType
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
-import org.kde.kdeconnect.plugins.mousepad.KeyListenerView
-import org.kde.kdeconnect.ui.PluginSettingsFragment
+import org.kde.kdeconnect.plugins.mousepad.KeyEventHelper
 import org.kde.kdeconnect_tp.R
 
 
@@ -35,9 +34,6 @@ class PresenterPlugin : Plugin() {
 
     override val settingsScope = SettingsScope.APP_WIDE
 
-    override fun getSettingsFragment(activity: Activity): PluginSettingsFragment {
-        return PluginSettingsFragment.newInstance(pluginKey, device.deviceId, R.xml.presenterplugin_preferences)
-    }
 
     override fun getUiButtons(): List<PluginUiButton> = listOf(
         PluginUiButton(
@@ -56,25 +52,25 @@ class PresenterPlugin : Plugin() {
 
     fun sendNext() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyListenerView.SpecialKeysMap.get(KeyEvent.KEYCODE_PAGE_DOWN)
+        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_PAGE_DOWN)
         device.sendPacket(np)
     }
 
     fun sendPrevious() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyListenerView.SpecialKeysMap.get(KeyEvent.KEYCODE_PAGE_UP)
+        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_PAGE_UP)
         device.sendPacket(np)
     }
 
     fun sendFullscreen() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyListenerView.SpecialKeysMap.get(KeyEvent.KEYCODE_F5)
+        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_F5)
         device.sendPacket(np)
     }
 
     fun sendEsc() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyListenerView.SpecialKeysMap.get(KeyEvent.KEYCODE_ESCAPE)
+        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_ESCAPE)
         device.sendPacket(np)
     }
 

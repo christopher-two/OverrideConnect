@@ -19,7 +19,6 @@ import android.service.controls.actions.ControlAction
 import android.service.controls.templates.StatelessTemplate
 import android.util.Log
 import androidx.annotation.RequiresApi
-import androidx.preference.PreferenceManager
 import io.reactivex.Flowable
 import io.reactivex.processors.ReplayProcessor
 import kotlinx.serialization.SerializationException
@@ -31,6 +30,7 @@ import org.kde.kdeconnect_tp.R
 import org.reactivestreams.FlowAdapters
 import java.util.concurrent.Flow
 import java.util.function.Consumer
+import org.kde.kdeconnect.helpers.DefaultPreferences
 
 private class CommandWithDevice(val info: CommandInfo, val device: Device)
 
@@ -102,7 +102,7 @@ class RunCommandControlsProviderService : ControlsProviderService() {
 
     private fun getSavedCommandsList(device: Device): List<CommandWithDevice> {
         if (!this::sharedPreferences.isInitialized) {
-            sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this)
+            sharedPreferences = DefaultPreferences.get(this)
         }
 
         return try {
@@ -159,7 +159,7 @@ class RunCommandControlsProviderService : ControlsProviderService() {
 
     private fun createStatefulBuilder(commandEntry: CommandWithDevice, controlId: String): Control.StatefulBuilder {
         if (!this::sharedPreferences.isInitialized) {
-            sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this)
+            sharedPreferences = DefaultPreferences.get(this)
         }
         val useNameForTitle = sharedPreferences.getBoolean(getString(R.string.set_runcommand_name_as_title), true)
 

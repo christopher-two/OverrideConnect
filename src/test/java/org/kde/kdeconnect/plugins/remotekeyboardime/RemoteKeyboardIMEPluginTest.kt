@@ -7,7 +7,6 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.ExtractedText
 import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InputConnection
-import androidx.preference.PreferenceManager
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.mockk.every
 import io.mockk.mockk
@@ -22,6 +21,7 @@ import org.junit.runner.RunWith
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.plugins.remotekeyboard.RemoteKeyboardPlugin as AccessibilityRemoteKeyboardPlugin
+import org.kde.kdeconnect.helpers.DefaultPreferences
 
 @RunWith(AndroidJUnit4::class)
 class RemoteKeyboardIMEPluginTest {
@@ -52,8 +52,8 @@ class RemoteKeyboardIMEPluginTest {
             every { apply() } returns Unit
         }
 
-        mockkStatic(PreferenceManager::class)
-        every { PreferenceManager.getDefaultSharedPreferences(context) } returns sharedPreferences
+        mockkStatic(DefaultPreferences::class)
+        every { DefaultPreferences.get(context) } returns sharedPreferences
 
         every { context.getString(any()) } returns "test_key"
         every { context.getSharedPreferences(any(), any()) } returns sharedPreferences

@@ -20,7 +20,6 @@
   <string name="pref_plugin_clipboard_sent">クリップボードが送信されました</string>
   <string name="pref_plugin_mousepad">リモート入力</string>
   <string name="pref_plugin_mousepad_desc_nontv">スマートフォンやタブレットをタッチパッドやキーボードとして利用</string>
-  <string name="pref_plugin_mousepad_desc_tv">スマートフォンやタブレットをテレビリモコンとして利用</string>
   <string name="pref_plugin_presenter">プレゼンテーションリモート</string>
   <string name="pref_plugin_presenter_desc">デバイスを使ってプレゼンテーションのスライドを操作</string>
   <string name="pref_plugin_remotekeyboard_desc">リモートデバイスからキーイベントを受信</string>
@@ -40,7 +39,6 @@
   <string name="pref_plugin_sharereceiver_desc">デバイス間でファイルと URL を共有</string>
   <string name="device_list_empty">デバイスなし</string>
   <string name="ok">OK</string>
-  <string name="sad_ok">OK (´・ω・｀)</string>
   <string name="cancel">キャンセル</string>
   <string name="open_settings">設定を開く</string>
   <string name="no_permissions">通知にアクセスするには権限を付与する必要があります</string>
@@ -54,7 +52,6 @@
   <string name="open_mousepad">リモート入力</string>
   <string name="open_mousepad_tv">テレビリモコン</string>
   <string name="mousepad_info">スクリーン上で指を動かすとマウスカーソルが移動します。タップは左クリックになり、2本指タップは右クリック、3本指タップは中クリックになります。2本指でスクロール、長押しでドラッグ&amp;ドロップできます。プラグイン設定からジャイロマウス機能を有効化できます。</string>
-  <string name="mousepad_info_no_gestures">スクリーン上で指を動かすとマウスカーソルが移動します。タップするとクリックできます。</string>
   <string name="mousepad_keyboard_input_not_supported">ペアリングされたデバイスはキーボード入力をサポートしていません</string>
   <string name="mousepad_single_tap_settings_title">1本指タップのアクションを設定</string>
   <string name="mousepad_double_tap_settings_title">2本指タップのアクションを設定</string>
@@ -101,7 +98,6 @@
   <string name="pref_plugin_mousepad_send_keystrokes">キー入力として送信</string>
   <string name="mouse_receiver_plugin_description">リモートからマウスの動きを受信</string>
   <string name="mouse_receiver_plugin_name">マウスレシーバ</string>
-  <string name="view_status_title">状態</string>
   <string name="battery_status_format">バッテリ: %d%%</string>
   <string name="battery_status_low_format">バッテリ: %d%% 残量低下</string>
   <string name="battery_status_charging_format">バッテリ: %d%% 充電中</string>
@@ -114,7 +110,6 @@
   <string name="cancel_pairing">ペアリングをキャンセル</string>
   <string name="unknown_device">不明なデバイス</string>
   <string name="error_not_reachable">デバイスに到達できません</string>
-  <string name="error_already_paired">デバイスは既にペアリング済みです</string>
   <string name="error_timed_out">タイムアウト</string>
   <string name="error_clocks_not_match">デバイスの時計が同期されていません。</string>
   <string name="error_canceled_by_user">ユーザにキャンセルされました</string>
@@ -152,7 +147,6 @@
   <string name="tap_to_open">タップして開く</string>
   <string name="received_file_text">タップして \'%1s\' を開く</string>
   <string name="cannot_create_file">ファイル %s を作成できません</string>
-  <string name="tap_to_answer">タップして応答</string>
   <string name="left_click">左クリックを送信</string>
   <string name="right_click">右クリックを送信</string>
   <string name="middle_click">中クリックを送信</string>
@@ -198,7 +192,6 @@
   <string name="custom_device_list">IP アドレスでデバイスを追加</string>
   <string name="custom_device_deleted">カスタムデバイスが削除されました</string>
   <string name="custom_device_list_help">デバイスが自動的に検出されない場合、下のボタンから手動で IP アドレスやホスト名を追加できます</string>
-  <string name="custom_device_fab_hint">デバイスを追加</string>
   <string name="undo">元に戻す</string>
   <string name="share_notification_preference">音声付きの通知</string>
   <string name="share_notification_preference_summary">ファイル受信時に振動し、音声を再生します</string>
@@ -238,8 +231,6 @@
     <item>左下</item>
     <item>右下</item>
   </string-array>
-  <string name="block_notification_contents">通知の内容をブロック</string>
-  <string name="block_notification_images">通知の画像をブロック</string>
   <string name="pairing_title">KDE Connect デバイス</string>
   <string name="pairing_description">同じネットワーク内で KDE Connect を実行しているデバイスがここに表示されます</string>
   <string name="device_rename_title">デバイス名を変更</string>
@@ -251,7 +242,6 @@
   <string name="no_file_browser">ファイルブラウザがインストールされていません。</string>
   <string name="pref_plugin_telepathy">SMS を送信</string>
   <string name="pref_plugin_telepathy_desc">デスクトップからテキストメッセージを送信</string>
-  <string name="pref_plugin_telepathy_mms">SMS を送信</string>
   <string name="findmyphone_title">スマートフォンを見つける</string>
   <string name="findmyphone_title_tablet">タブレットを見つける</string>
   <string name="findmyphone_title_tv">TV を探す</string>
@@ -261,7 +251,6 @@
   <string name="close">閉じる</string>
   <string name="plugins_need_permission">以下のプラグインの動作には権限が必要です。(タップして詳細情報を表示):</string>
   <string name="permission_explanation">このプラグインを機能させるには権限が必要です</string>
-  <string name="all_permissions_granted">すべての権限が付与されました 🎉</string>
   <string name="optional_permission_explanation">すべての機能を有効にするには、追加の権限を付与する必要があります</string>
   <string name="plugins_need_optional_permission">以下のプラグインは権限が不足しているため、一部の機能が無効化されています。(タップして詳細情報を表示):</string>
   <string name="share_optional_permission_explanation">ファイルを受信するにはストレージへのアクセスを許可する必要があります</string>
@@ -273,10 +262,8 @@
   <string name="contacts_per_device_confirmation">携帯電話に保存されている連絡先はこのデバイスにコピーされ、KDE Connect SMS App などのアプリで使用できるようになります。</string>
   <string name="select_ringtone">着信音を選択</string>
   <string name="telephony_pref_blocked_title">ブロックされた番号</string>
-  <string name="mpris_coverart_description">現在のメディアのカバーアート</string>
   <string name="presenter_fullscreen">フルスクリーン</string>
   <string name="presenter_exit">プレゼンテーションを終了</string>
-  <string name="presenter_lock_tip">デバイスをロックして、音量キーでスライドを前/次に移動できます</string>
   <string name="add_command">コマンドを追加</string>
   <string name="addcommand_explanation">コマンドが登録されていません</string>
   <string name="addcommand_explanation2">システム設定の KDE Connect ページで新しいコマンドを追加できます</string>
@@ -311,7 +298,6 @@
   <string name="all">すべて</string>
   <string name="devices">デバイス</string>
   <string name="settings_rename">デバイス名</string>
-  <string name="settings_dark_mode">ダークテーマ</string>
   <string name="settings_export_logs">KDE Connect のログをエクスポート</string>
   <string name="settings_export_logs_text">問題のトラブルシューティングに役立つアプリの実行情報ファイルを生成します。</string>
   <string name="settings_more_settings_title">その他の設定</string>
@@ -345,12 +331,8 @@
   <string name="bigscreen_right">右</string>
   <string name="bigscreen_down">下へ</string>
   <string name="bigscreen_mic">マイク</string>
-  <string name="pref_plugin_bigscreen_desc">デバイスを Plasma Bigscreen のリモコンとして使う</string>
   <string name="bigscreen_optional_permission_explanation">端末のマイク入力を共有するには、端末の音声入力へのアクセスを許可する必要があります</string>
   <string name="bigscreen_speech_extra_prompt">発声</string>
-  <string name="message_reply_label">返信</string>
-  <string name="mark_as_read_label">既読としてマーク</string>
-  <string name="user_display_name">あなた</string>
   <string name="set_group_message_as_mms_title">グループ MMS を送信</string>
   <string name="set_long_text_as_mms_title">長いテキストを MMS として送信する</string>
   <string name="convert_to_mms_after_title">MMS に変換</string>
@@ -381,12 +363,10 @@
   <string name="website">ウェブサイト</string>
   <string name="about">情報</string>
   <string name="authors">作者</string>
-  <string name="thanks_to">感謝</string>
   <string name="easter_egg">イースターエッグ</string>
   <string name="version">バージョン %s</string>
   <string name="about_kde">KDE について</string>
   <string name="kde_be_free">KDE - Be Free!</string>
-  <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
   <string name="click_here_to_type">タップしてタイプ</string>
   <string name="clear_compose">クリア</string>

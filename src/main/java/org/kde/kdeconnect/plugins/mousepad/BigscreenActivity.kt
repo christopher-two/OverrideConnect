@@ -11,23 +11,50 @@ import android.content.Intent
 import android.os.Bundle
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
-import android.view.Menu
-import android.view.MenuItem
-import android.view.View
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.kde.kdeconnect.KdeConnect
-import org.kde.kdeconnect.base.BaseActivity
-import org.kde.kdeconnect.extensions.viewBinding
-import org.kde.kdeconnect.ui.PermissionsAlertDialogFragment
-import org.kde.kdeconnect.ui.compose.components.addDeviceDisconnectedOverlay
+import org.kde.kdeconnect.base.ComposeActivity
+import org.kde.kdeconnect.ui.compose.KdeTopAppBar
+import org.kde.kdeconnect.ui.compose.components.DeviceDisconnectedOverlay
+import org.kde.kdeconnect.ui.compose.preferences.rememberBooleanPreference
 import org.kde.kdeconnect_tp.R
-import org.kde.kdeconnect_tp.databinding.ActivityBigscreenBinding
 
-class BigscreenActivity : BaseActivity<ActivityBigscreenBinding>() {
+class BigscreenActivity : ComposeActivity() {
 
     private lateinit var plugin: MousePadPlugin
-
-    override val binding : ActivityBigscreenBinding by viewBinding(ActivityBigscreenBinding::inflate)
 
     private val speechResultLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) {
@@ -42,56 +69,151 @@ class BigscreenActivity : BaseActivity<ActivityBigscreenBinding>() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setSupportActionBar(binding.toolbarLayout.toolbar)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.setDisplayShowHomeEnabled(true)
-
-        if (!SpeechRecognizer.isRecognitionAvailable(this)) {
-            binding.micButton.isEnabled = false
-            binding.micButton.visibility = View.INVISIBLE
-        }
-
         plugin = KdeConnect.getInstance().getDevicePlugin<MousePadPlugin>(intent.getStringExtra(EXTRA_DEVICE_ID))
             ?: return finish()
-        binding.root.addDeviceDisconnectedOverlay(plugin.device)
 
-        binding.leftButton.setOnClickListener { plugin.sendLeft() }
-        binding.rightButton.setOnClickListener { plugin.sendRight() }
-        binding.upButton.setOnClickListener { plugin.sendUp() }
-        binding.downButton.setOnClickListener { plugin.sendDown() }
-        binding.selectButton.setOnClickListener { plugin.sendSelect() }
-        binding.homeButton.setOnClickListener { plugin.sendHome() }
-        binding.backButton.setOnClickListener { plugin.sendBack() }
-        binding.closeButton.setOnClickListener { plugin.sendClose() }
-        binding.micButton.setOnClickListener {
-            if (plugin.hasMicPermission()) {
-                activateSTT()
-            } else {
-                PermissionsAlertDialogFragment.Builder()
-                    .setTitle(plugin.displayName)
-                    .setMessage(R.string.bigscreen_optional_permission_explanation)
-                    .setPermissions(arrayOf(Manifest.permission.RECORD_AUDIO))
-                    .setReloadPluginsOnResult(false) // We will check again when the user clicks micButton again
-                    .create()
-                    .show(supportFragmentManager, null)
+        setComposeContent {
+            val context = LocalContext.current
+            val deviceName by plugin.device.nameFlow.collectAsStateWithLifecycle()
+            val isReachable by plugin.device.isReachableFlow.collectAsStateWithLifecycle()
+            val prefs = plugin.preferences
+
+            val showBack = rememberBooleanPreference(prefs, context.getString(R.string.pref_bigscreen_show_back), true)
+            val showHome = rememberBooleanPreference(prefs, context.getString(R.string.pref_bigscreen_show_home), true)
+            val showClose = rememberBooleanPreference(prefs, context.getString(R.string.pref_bigscreen_show_close), true)
+            val speechAvailable = remember { SpeechRecognizer.isRecognitionAvailable(context) }
+
+            var showMicPermissionDialog by remember { mutableStateOf(false) }
+
+            val micPermissionLauncher = rememberLauncherForActivityResult(
+                ActivityResultContracts.RequestPermission()
+            ) { granted ->
+                if (granted) {
+                    activateSTT()
+                }
             }
-        }
 
-        val prefs = plugin.preferences
-        if (prefs.getBoolean(getString(R.string.pref_bigscreen_show_back), true)) {
-            binding.backButton.visibility = View.VISIBLE
-        } else {
-            binding.backButton.visibility = View.INVISIBLE
-        }
-        if (prefs.getBoolean(getString(R.string.pref_bigscreen_show_home), true)) {
-            binding.homeButton.visibility = View.VISIBLE
-        } else {
-            binding.homeButton.visibility = View.INVISIBLE
-        }
-        if (prefs.getBoolean(getString(R.string.pref_bigscreen_show_close), true)) {
-            binding.closeButton.visibility = View.VISIBLE
-        } else {
-            binding.closeButton.visibility = View.INVISIBLE
+            Scaffold(
+                topBar = {
+                    KdeTopAppBar(
+                        title = stringResource(R.string.pref_plugin_bigscreen),
+                        subTitle = deviceName,
+                        navIcon = Icons.AutoMirrored.Filled.ArrowBack,
+                        navIconDescription = stringResource(R.string.navigate_up),
+                        navIconOnClick = { finish() },
+                        actions = {
+                            IconButton(onClick = {
+                                val intent = Intent(context, MousePadActivity::class.java).apply {
+                                    putExtra(MousePadActivity.EXTRA_DEVICE_ID, plugin.device.deviceId)
+                                }
+                                context.startActivity(intent)
+                            }) {
+                                Icon(
+                                    painter = painterResource(R.drawable.touchpad_plugin_action_24dp),
+                                    contentDescription = stringResource(R.string.show_mouse_and_keyboard),
+                                )
+                            }
+                        },
+                    )
+                }
+            ) { padding ->
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding)
+                        .padding(4.dp)
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        RemoteRow {
+                            RemoteButton(
+                                iconRes = R.drawable.ic_home_black_24dp,
+                                contentDescription = stringResource(R.string.bigscreen_home),
+                                visible = showHome,
+                                onClick = { plugin.sendHome() },
+                            )
+                            RemoteButton(
+                                iconRes = R.drawable.outline_arrow_drop_up_24,
+                                contentDescription = stringResource(R.string.bigscreen_up),
+                                onClick = { plugin.sendUp() },
+                            )
+                            RemoteButton(
+                                iconRes = R.drawable.ic_close,
+                                contentDescription = stringResource(R.string.bigscreen_close),
+                                visible = showClose,
+                                onClick = { plugin.sendClose() },
+                            )
+                        }
+                        RemoteRow {
+                            RemoteButton(
+                                iconRes = R.drawable.outline_arrow_left_24,
+                                contentDescription = stringResource(R.string.bigscreen_left),
+                                onClick = { plugin.sendLeft() },
+                            )
+                            RemoteButton(
+                                iconRes = R.drawable.ic_keyboard_return_black_24dp,
+                                contentDescription = stringResource(R.string.bigscreen_select),
+                                onClick = { plugin.sendSelect() },
+                            )
+                            RemoteButton(
+                                iconRes = R.drawable.outline_arrow_right_24,
+                                contentDescription = stringResource(R.string.bigscreen_right),
+                                onClick = { plugin.sendRight() },
+                            )
+                        }
+                        RemoteRow {
+                            RemoteButton(
+                                iconRes = R.drawable.ic_arrow_back_black_24dp,
+                                contentDescription = stringResource(R.string.bigscreen_back),
+                                visible = showBack,
+                                onClick = { plugin.sendBack() },
+                            )
+                            RemoteButton(
+                                iconRes = R.drawable.outline_arrow_drop_down_24,
+                                contentDescription = stringResource(R.string.bigscreen_down),
+                                onClick = { plugin.sendDown() },
+                            )
+                            RemoteButton(
+                                iconRes = R.drawable.ic_mic_black,
+                                contentDescription = stringResource(R.string.bigscreen_mic),
+                                visible = speechAvailable,
+                                onClick = {
+                                    if (plugin.hasMicPermission()) {
+                                        activateSTT()
+                                    } else {
+                                        showMicPermissionDialog = true
+                                    }
+                                },
+                            )
+                        }
+                    }
+
+                    DeviceDisconnectedOverlay(isReachable = isReachable)
+                }
+            }
+
+            if (showMicPermissionDialog) {
+                AlertDialog(
+                    onDismissRequest = { showMicPermissionDialog = false },
+                    title = { Text(plugin.displayName) },
+                    text = { Text(stringResource(R.string.bigscreen_optional_permission_explanation)) },
+                    confirmButton = {
+                        TextButton(onClick = {
+                            showMicPermissionDialog = false
+                            micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                        }) {
+                            Text(stringResource(R.string.ok))
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { showMicPermissionDialog = false }) {
+                            Text(stringResource(R.string.cancel))
+                        }
+                    },
+                )
+            }
         }
     }
 
@@ -106,31 +228,44 @@ class BigscreenActivity : BaseActivity<ActivityBigscreenBinding>() {
         speechResultLauncher.launch(intent)
     }
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        menuInflater.inflate(R.menu.menu_bigscreen, menu)
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        val id = item.itemId
-        if (id == R.id.menu_use_mouse_and_keyboard) {
-            val intent = Intent(this, MousePadActivity::class.java).apply {
-                putExtra(MousePadActivity.EXTRA_DEVICE_ID, plugin.device.deviceId)
-            }
-            startActivity(intent)
-            return true
-        } else {
-            return super.onOptionsItemSelected(item)
-        }
-    }
-
-    override fun onSupportNavigateUp(): Boolean {
-        onBackPressedDispatcher.onBackPressed()
-        return true
-    }
-
     companion object {
         const val EXTRA_DEVICE_ID = "deviceId"
     }
 }
 
+@Composable
+private fun ColumnScope.RemoteRow(content: @Composable RowScope.() -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .weight(1f),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        content = content,
+    )
+}
+
+@Composable
+private fun RowScope.RemoteButton(
+    iconRes: Int,
+    contentDescription: String,
+    onClick: () -> Unit,
+    visible: Boolean = true,
+) {
+    if (!visible) {
+        Spacer(modifier = Modifier.weight(1f))
+        return
+    }
+    FilledTonalButton(
+        onClick = onClick,
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
+        modifier = Modifier
+            .weight(1f)
+            .fillMaxHeight(),
+    ) {
+        Icon(
+            painter = painterResource(iconRes),
+            contentDescription = contentDescription,
+            modifier = Modifier.size(40.dp),
+        )
+    }
+}

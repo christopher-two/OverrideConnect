@@ -13,12 +13,12 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.ComponentActivity
 import org.kde.kdeconnect.KdeConnect
 import org.kde.kdeconnect.helpers.ThreadHelper
 import org.kde.kdeconnect_tp.R
 
-class SendFileActivity : AppCompatActivity() {
+class SendFileActivity : ComponentActivity() {
 
     private lateinit var deviceId: String
 

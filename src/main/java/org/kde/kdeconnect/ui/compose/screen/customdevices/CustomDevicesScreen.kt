@@ -118,7 +118,7 @@ private fun CustomDevicesScreen(
             KdeTopAppBar(
                 title = stringResource(R.string.custom_devices_settings),
                 navIconDescription = stringResource(
-                    androidx.appcompat.R.string.abc_action_bar_up_description
+                    R.string.navigate_up
                 ),
                 navIconOnClick = onNavigateUp
             )

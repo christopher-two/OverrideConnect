@@ -22,7 +22,6 @@
   <string name="clipboard_preference_summary_skip_sensitive">Samodejno ne sinhroniziraj gesel ali druge vsebine označene kot občutljive</string>
   <string name="pref_plugin_mousepad">Oddaljeni vhod</string>
   <string name="pref_plugin_mousepad_desc_nontv">Uporabi telefon ali tablični računalnik kot sledilno ploščico in tipkovnico</string>
-  <string name="pref_plugin_mousepad_desc_tv">Uporabi telefon ali tablični računalnik kot oddaljeni TV</string>
   <string name="pref_plugin_presenter">Oddaljena predstavitev</string>
   <string name="pref_plugin_presenter_desc">S svojo napravo lahko menjate slike v predstavitvi</string>
   <string name="pref_plugin_remotekeyboard_ime">Tipkovnica sprejemnika (prek tipkovnice Android)</string>
@@ -46,7 +45,6 @@
   <string name="pref_plugin_inputdevicesreceiver_desc">Deli miško in tipkovnico z oddaljeno napravo</string>
   <string name="device_list_empty">Ni naprav</string>
   <string name="ok">V redu</string>
-  <string name="sad_ok">V redu :(</string>
   <string name="cancel">Prekliči</string>
   <string name="open_settings">Odpri nastavitve</string>
   <string name="open_accessibility_settings">Odpri nastavitve dostopnosti</string>
@@ -65,7 +63,6 @@
   <string name="open_mousepad_tv">TV daljinec</string>
   <string name="mousepad_info">Premaknite prst po zaslonu da bi premikali miško. Tapnite za klik in uporabite dva/tri prste za desni in srednji gumb. Za pomikanje uporabite dva prsta. Uporabite dolg pritisk za povleci in spusti. Žiroskopsko zmožnost miške lahko omogočite iz nastavitve vtičnika</string>
   <string name="mousepad_info_double_tap">Premaknite prst po zaslonu da bi premikali miško. Dotaknite za klik in uporabite dva/tri prste za desni in srednji gumb. Za pomikanje uporabite dva prsta. Dvakratni dotik za povleci in spusti. Žiroskopsko zmožnost miške lahko omogočite iz nastavitve vtičnika</string>
-  <string name="mousepad_info_no_gestures">Premaknite prst po zaslonu, da premaknete kazalec miške, tapnite za klik.</string>
   <string name="mousepad_keyboard_input_not_supported">Vnos s tipkovnice ni podprt na sparjeni napravi</string>
   <string name="mousepad_single_tap_settings_title">Nastavite akcijo tapkanja enega prsta</string>
   <string name="mousepad_double_tap_settings_title">Nastavite akcijo tapkanja dveh prstov</string>
@@ -118,7 +115,6 @@
   <string name="mouse_receiver_plugin_name">Sprejemnik miške</string>
   <string name="mouse_receiver_no_permissions">Če želite prejemati vnose na dotik na daljavo, morate podeliti dovoljenja za dostopnost</string>
   <string name="mouse_keyboard_receiver_service_description">Sprejemaj oddaljene premike miške in vnose s tipkovnice</string>
-  <string name="view_status_title">Stanje</string>
   <string name="battery_status_format">Baterija: %d%%</string>
   <string name="battery_status_low_format">Baterija: %d%% skoraj prazna</string>
   <string name="battery_status_charging_format">Baterija: %d%% se polni</string>
@@ -132,7 +128,6 @@
   <string name="unknown_device">Neznana naprava</string>
   <string name="unknown_sender">Neznani pošiljatelj</string>
   <string name="error_not_reachable">Naprava ni dosegljiva</string>
-  <string name="error_already_paired">Naprava je že uparjena</string>
   <string name="error_timed_out">Čas je potekel</string>
   <string name="error_clocks_not_match">Ure naprave niso sinhronizirane</string>
   <string name="error_canceled_by_user">Preklical uporabnik</string>
@@ -194,7 +189,6 @@
   <string name="tap_to_open">Tapkaj, da odpreš</string>
   <string name="received_file_text">Tapkaj, da odpreš \'%1s\'</string>
   <string name="cannot_create_file">Ni mogoče ustvariti datoteke %s</string>
-  <string name="tap_to_answer">Tapkaj za odgovor</string>
   <string name="left_click">Pošlji levi klik</string>
   <string name="right_click">Pošlji desni klik</string>
   <string name="middle_click">Pošlji sredinski klik</string>
@@ -243,7 +237,6 @@
   <string name="custom_device_list">Dodaj naprave po IP</string>
   <string name="custom_device_deleted">Zbrisana naprava po meri</string>
   <string name="custom_device_list_help">Če vaša naprava ni samodejno zaznana, lahko dodate njen IP naslov ali ime gostitelja s klikom na gumb spodaj</string>
-  <string name="custom_device_fab_hint">Dodaj napravo</string>
   <string name="undo">Razveljavi</string>
   <string name="share_notification_preference">Hrupna obvestila</string>
   <string name="share_notification_preference_summary">Vibriraj in predvajaj zvok, ko sprejemaš datoteko</string>
@@ -279,16 +272,12 @@
   <string name="digitizer_preference_title_hide_draw_button">Skrij gumb za risanje</string>
   <string name="digitizer_preference_summary_hide_draw_button">Popolnoma skrije gumb za risanje, zaradi česar je risanje s prsti nemogoče. To omogočite le, če vaša naprava podpira vnos s pisalom.</string>
   <string name="digitizer_preference_title_draw_button_side">Stran gumba »Risanje s prstom«</string>
-  <string name="digitizer_preference_title_enable_exit_fullscreen_gesture">Omogoči gesto za izhod iz celozaslonskega načina</string>
-  <string name="digitizer_preference_summary_enable_exit_fullscreen_gesture">Če je omogočeno, boste s tapkanjem in držanjem risalne površine s prstom onemogočili celozaslonski način.</string>
   <string-array name="digitizer_preference_entries_draw_button_side">
     <item>Zgoraj levo</item>
     <item>Zgoraj desno</item>
     <item>Spodaj levo</item>
     <item>Spodaj desno</item>
   </string-array>
-  <string name="block_notification_contents">Blokiraj vsebine obvestil</string>
-  <string name="block_notification_images">Blokiraj slike v obvestilih</string>
   <string name="pairing_title">Naprave KDE Connect</string>
   <string name="pairing_description">Tu bi se morale prikazati druge naprave, ki poganjajo KDE Connect v istem omrežju.</string>
   <string name="device_rename_title">Preimenuj napravo</string>
@@ -301,7 +290,6 @@
   <string name="no_file_browser">Ni nameščenega nobenega brskalnika datotek.</string>
   <string name="pref_plugin_telepathy">Pošlji SMS</string>
   <string name="pref_plugin_telepathy_desc">Pošlji besedilna sporočila z namizja</string>
-  <string name="pref_plugin_telepathy_mms">Pošlji MMS</string>
   <string name="findmyphone_title">Poišči moj telefon</string>
   <string name="findmyphone_title_tablet">Poišči mojo tablico</string>
   <string name="findmyphone_title_tv">Poišči moj TV</string>
@@ -311,7 +299,6 @@
   <string name="close">Zapri</string>
   <string name="plugins_need_permission">Nekateri vtičniki potrebujejo dovoljenja za delovanje (tapnite za več informacij):</string>
   <string name="permission_explanation">Ti vtičniki potrebujejo dovoljenja za delovanje</string>
-  <string name="all_permissions_granted">Podeljene vse pravice 🎉</string>
   <string name="optional_permission_explanation">Če želite omogočiti vse funkcije, morate podeliti dodatna dovoljenja</string>
   <string name="plugins_need_optional_permission">Nekateri vtičniki imajo funkcije onemogočene zaradi pomanjkanja dovoljenj (tapnite za več informacij):</string>
   <string name="share_optional_permission_explanation">Če želite prejemati datoteke, morate dovoliti dostop do hrambe</string>
@@ -324,7 +311,6 @@
   <string name="select_ringtone">Izberite melodijo zvonjenja</string>
   <string name="telephony_pref_blocked_title">Blokirane številke</string>
   <string name="telephony_pref_blocked_dialog_desc">Ne prikazuj klicev s teh številk. Navedite po eno številko na vrstico</string>
-  <string name="mpris_coverart_description">Naslovnica trenutnega medija</string>
   <string name="presenter_fullscreen">Polni zaslon</string>
   <string name="presenter_exit">Izhod iz predstavitve</string>
   <string name="presenter_change_zoom">Spremeni povečavo</string>
@@ -333,7 +319,6 @@
   <string name="presenter_zoom">Povečava</string>
   <string name="presenter_zoom_in">Povečaj</string>
   <string name="presenter_zoom_out">Pomanjšaj</string>
-  <string name="presenter_lock_tip">Napravo lahko zaklenete in s tipkami za glasnost prehajate na prejšnjo/naslednjo sliko</string>
   <string name="add_command">Dodaj ukaz</string>
   <string name="addcommand_explanation">Nobenih ukazov ni registriranih</string>
   <string name="addcommand_explanation2">Nove ukaze lahko dodate v sistemskih nastavitvah KDE Connect</string>
@@ -370,7 +355,6 @@
   <string name="all">Vse</string>
   <string name="devices">Naprave</string>
   <string name="settings_rename">Ime naprave</string>
-  <string name="settings_dark_mode">Temna tema</string>
   <string name="settings_export_logs">Izvozi dnevnike KDE Connect</string>
   <string name="settings_export_logs_text">Ustvari datoteko z informacijami o izvajanju, ki lahko pomagajo pri odpravljanju težav.</string>
   <string name="settings_more_settings_title">Več nastavitev</string>
@@ -408,12 +392,8 @@
   <string name="bigscreen_back">Nazaj</string>
   <string name="bigscreen_mic">Mikrofon</string>
   <string name="pref_plugin_bigscreen">TV daljinec</string>
-  <string name="pref_plugin_bigscreen_desc">Uporabite svojo napravo kot daljinec za Plasmin veliki zaslon</string>
   <string name="bigscreen_optional_permission_explanation">Če želite deliti vhod mikrofona iz telefona, morate imeti dostop do avdio vhoda telefona</string>
   <string name="bigscreen_speech_extra_prompt">Govor</string>
-  <string name="message_reply_label">ODGOVORI</string>
-  <string name="mark_as_read_label">OZNAČI KOT PREBRANO</string>
-  <string name="user_display_name">Vi</string>
   <string name="set_group_message_as_mms_title">Pošlji skupinski SMS</string>
   <string name="set_long_text_as_mms_title">Pošlji dolgo besedilo kot MMS</string>
   <string name="convert_to_mms_after_title">Pretvori v MMS</string>
@@ -444,12 +424,10 @@
   <string name="website">Spletišče</string>
   <string name="about">O programu</string>
   <string name="authors">Avtorji</string>
-  <string name="thanks_to">Zahvale tudi</string>
   <string name="easter_egg">Velikonočno jajce</string>
   <string name="version">Različica %s</string>
   <string name="about_kde">O KDE</string>
   <string name="kde_be_free">KDE - Bodite svobodni!</string>
-  <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Tapkajte, tukaj za tipkanje</string>
   <string name="clear_compose">Očisti</string>

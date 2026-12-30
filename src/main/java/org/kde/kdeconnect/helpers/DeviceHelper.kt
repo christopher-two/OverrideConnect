@@ -12,7 +12,6 @@ import android.os.Build
 import android.text.SpannableStringBuilder
 import android.util.Log
 import androidx.core.content.edit
-import androidx.preference.PreferenceManager
 import com.univocity.parsers.common.TextParsingException
 import com.univocity.parsers.csv.CsvParser
 import com.univocity.parsers.csv.CsvParserSettings
@@ -63,7 +62,7 @@ object DeviceHelper {
     }
 
     fun getDeviceName(context: Context): String {
-        val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+        val preferences = DefaultPreferences.get(context)
         if (!preferences.contains(KEY_DEVICE_NAME_PREFERENCE)
             && !preferences.getBoolean(KEY_DEVICE_NAME_FETCHED_FROM_THE_INTERNET, false)
             && !fetchingName
@@ -108,7 +107,7 @@ object DeviceHelper {
                 }
 
                 // If we get here we managed to download the file. Mark that as done so we don't try again even if we don't end up finding a name.
-                val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+                val preferences = DefaultPreferences.get(context)
                 preferences.edit { putBoolean(KEY_DEVICE_NAME_FETCHED_FROM_THE_INTERNET, true) }
             } catch (e: IOException) {
                 e.printStackTrace()
@@ -121,12 +120,12 @@ object DeviceHelper {
 
     fun setDeviceName(context: Context, name: String) {
         val filteredName = filterInvalidCharactersFromDeviceNameAndLimitLength(name)
-        val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+        val preferences = DefaultPreferences.get(context)
         preferences.edit { putString(KEY_DEVICE_NAME_PREFERENCE, filteredName) }
     }
 
     fun initializeDeviceId(context: Context) {
-        val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+        val preferences = DefaultPreferences.get(context)
         val deviceId = preferences.getString(KEY_DEVICE_ID_PREFERENCE, "")!!
         if (DeviceInfo.isValidDeviceId(deviceId)) {
             return // We already have an ID
@@ -136,7 +135,7 @@ object DeviceHelper {
     }
 
     fun getDeviceId(context: Context): String {
-        val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+        val preferences = DefaultPreferences.get(context)
         return preferences.getString(KEY_DEVICE_ID_PREFERENCE, null)!!
     }
 

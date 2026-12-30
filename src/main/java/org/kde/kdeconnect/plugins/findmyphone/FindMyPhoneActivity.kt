@@ -8,25 +8,30 @@ package org.kde.kdeconnect.plugins.findmyphone
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import org.kde.kdeconnect.KdeConnect
-import org.kde.kdeconnect.base.BaseActivity
-import org.kde.kdeconnect_tp.databinding.ActivityFindMyPhoneBinding
+import org.kde.kdeconnect.base.ComposeActivity
+import org.kde.kdeconnect.ui.compose.KdeTopAppBar
+import org.kde.kdeconnect_tp.R
 
-class FindMyPhoneActivity : BaseActivity<ActivityFindMyPhoneBinding>() {
+class FindMyPhoneActivity : ComposeActivity() {
     private lateinit var deviceId: String
-
-    override val binding: ActivityFindMyPhoneBinding by lazy {
-        ActivityFindMyPhoneBinding.inflate(layoutInflater)
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        setSupportActionBar(binding.toolbarLayout.toolbar)
-        supportActionBar?.apply {
-            setDisplayHomeAsUpEnabled(true)
-            setDisplayShowHomeEnabled(true)
-        }
 
         deviceId = intent.getStringExtra(EXTRA_DEVICE_ID)
             ?: return finish()
@@ -44,7 +49,36 @@ class FindMyPhoneActivity : BaseActivity<ActivityFindMyPhoneBinding>() {
         }
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
-        binding.bFindMyPhone.setOnClickListener { finish() }
+        setComposeContent {
+            Scaffold(
+                topBar = {
+                    KdeTopAppBar(
+                        title = stringResource(R.string.kde_connect),
+                        navIcon = Icons.AutoMirrored.Filled.ArrowBack,
+                        navIconDescription = stringResource(R.string.navigate_up),
+                        navIconOnClick = { finish() },
+                    )
+                }
+            ) { padding ->
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding)
+                        .padding(16.dp)
+                ) {
+                    Button(
+                        onClick = { finish() },
+                        modifier = Modifier.fillMaxSize(),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.findmyphone_found),
+                            fontSize = 50.sp,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                }
+            }
+        }
     }
 
     override fun onStart() {

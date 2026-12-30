@@ -4,41 +4,80 @@ Writing a plugin for KDE Connect
 For Android (this project):
 -----------------------------------------
 
-1. Change directory to src/main/java/org/kde/kdeconnect/plugins.
-2. Copy "PingPlugin" under a different name ("FindMyPhonePlugin" in this example).
-1. Enter the new "FindMyPhonePlugin" directory.
-4. Rename "PingPlugin.java" to "FindMyPhonePlugin.java"
-5. Edit it. Replace (case sensitive) "Ping" with "FindMyPhone", "ping" with "findmyphone", "PING" with "FINDMYPHONE"
-   and "plugin_ping" with "plugin_findmyphone".
-6. Open res/values/strings.xml. Find and copy the lines "pref_plugin_ping_desc" and "pref_plugin_ping" replacing "ping"
-   with "findmyphone" and edit the plugin name and description between <string> </string>).
-7. Open src/main/java/org/kde/kdeconnect/plugins/PluginFactory.java.
-  A. Copy "import … PingPlugin" line with replacing "PingPlugin" with "FindMyPhonePlugin".
-  B. Copy "PluginFactory.registerPlugin(PingPlugin.class);" line with replacing "PingPlugin" with "FindMyPhonePlugin".
-8. Open src/main/java/org/kde/kdeconnect/NetworkPacket.java. Copy a "public final static String PACKET_TYPE_PING = …" line
-   replacing "PING" with the packet type you will be using (should match the desktop client).
-9. Now you have an empty skeleton to implement your new plugin logic.
+The Android app is now implemented with Jetpack Compose. Plugin settings are
+Compose screens registered in the UI layer; plugins no longer return
+`PluginSettingsFragment` from `getSettingsFragment(...)`.
+
+1. Change directory to `src/main/java/org/kde/kdeconnect/plugins`.
+2. Copy the `ping` plugin directory under a new name (for example
+   `findmyphone` already exists; use `myplugin` as an example) and rename
+   `PingPlugin.kt` to `MyPlugin.kt`.
+3. Edit the new plugin:
+   - Rename the class (for example `PingPlugin` -> `MyPlugin`).
+   - Keep the `@PluginFactory.LoadablePlugin` annotation. `PluginFactory` uses
+     KSP (`classindexksp`) to discover plugins automatically; there is no
+     manual `PluginFactory.registerPlugin(...)` call anymore.
+   - Update `displayName` and `description` to use new string resources.
+   - Implement `supportedPacketTypes` / `outgoingPacketTypes` and override
+     `onPacketReceived(np: NetworkPacket): Boolean` as needed.
+   - Add packet type constants (usually in the plugin class, or
+     `NetworkPacket.kt` for shared packet types). They must match the desktop
+     plugin's packet types.
+   - Override `getUiButtons()` / `getUiMenuEntries()` if the plugin needs UI
+     actions. Button callbacks receive the parent `Activity`.
+   - If the plugin needs permissions, override `requiredPermissions` /
+     `optionalPermissions` and optionally `permissionExplanationDialog`
+     returning a `PluginDialogSpec`. The Compose UI layer renders it through
+     `PluginDialogHost`.
+   - Plugins are instantiated and discarded freely; do not register listeners,
+     start threads or acquire resources in the constructor. Do that in
+     `onCreate()` and clean up in `onDestroy()`.
+4. Add string resources in `src/main/res/values/strings.xml` (for example
+   `pref_plugin_myplugin` and `pref_plugin_myplugin_desc`).
+5. Optional: add plugin settings (Jetpack Compose):
+   - Set `override val hasSettings: Boolean = true`.
+   - Choose `settingsScope` (`PER_DEVICE`, `PER_PLUGIN` or the legacy
+     `APP_WIDE`) so `plugin.preferences` points to the right
+     `SharedPreferences` file.
+   - Add a Compose screen under
+     `src/main/java/org/kde/kdeconnect/ui/compose/screen/pluginsettings/`.
+     Reuse `ui/compose/preferences/` (`PreferenceRow`,
+     `SwitchPreferenceRow`, `ListPreferenceRow`, `SliderPreferenceRow`,
+     `EditTextPreferenceRow`, `rememberPreferencesVersion`,
+     `rememberBooleanPreference`, etc.).
+   - Register the screen in `PluginSettingsContent(...)` inside
+     `PluginSettingsRoute.kt` (match the plugin class or `pluginKey`).
+   - Keep existing `SharedPreferences` keys/default values compatible if the
+     plugin previously had settings.
+6. Add a Compose screen/activity if the plugin has its own UI. Prefer
+   `ComposeActivity` + `setContent { KdeTheme { ... } }`; if the screen is
+   launched externally or has special window requirements it can remain a
+   separate activity, otherwise it can be a route in `MainRoutes` /
+   `KdeConnectApp`.
+7. Add unit tests under `src/test/java/org/kde/kdeconnect/plugins/myplugin/`
+   when possible (JUnit + MockK/Robolectric are already configured).
+8. Update `docs/plugins.md` with the new plugin entry.
 
 For the desktop client (project kdeconnect-kde):
 --------------------------------------
 
-1. Enter the "plugins" directory.
-2. Copy the "ping" under a different name ("findmyphone" in this example).
-3. Add "add_subdirectory(findmyphone)" to CMakeLists.txt after the others "add_subdirectory".
-1. Enter the new "findmyphone" directory.
-5. Edit CMakeLists.txt by replacing "ping" with "findmyphone".
-6. Rename other files in this directory by replacing "ping" with "findmyphone"
-7. Write a description of your plugin into "README"
-8. Edit findmyphoneplugin.cpp and findmyphoneplugin.h.
-  A. Change license header.
-  B. Replace (case sensitive) "ping" with "findmyphone", "PingPlugin" with "FindMyPhonePlugin" and "PING" with "FINDMYPHONE".
-9. Edit kdeconnect_findmyphone.desktop file:
-  A. Replace "ping" with "findmyphone".
-  B. Change name, description, icon, author, email, version, website, license info.
-  C. Remove all the translations
-  D. Set X-KDEConnect-SupportedPacketType and X-KDEConnect-OutgoingPacketType to the packet type your plugin will receive
-     and send, respectively. In this example this is "kdeconnect.findmyphone". Make sure that this matches what is defined in
-     the findmyplugin.h file (in the line "#define PACKET_TYPE_..."), and also in Android.
-10. Now you have an empty skeleton to implement your new plugin logic.
-
-
+1. Enter the `plugins` directory.
+2. Copy `ping` under a new name (for example `myplugin`).
+3. Add `add_subdirectory(myplugin)` to `CMakeLists.txt` after the other
+   `add_subdirectory` calls.
+4. Enter the new plugin directory and edit `CMakeLists.txt` replacing `ping`
+   with `myplugin`.
+5. Rename the other files in this directory replacing `ping` with `myplugin`.
+6. Write a description of your plugin into `README`.
+7. Edit `mypluginplugin.cpp` and `mypluginplugin.h`:
+   - Change the license header.
+   - Replace `ping`/`PingPlugin`/`PING` with your plugin's names.
+8. Edit `kdeconnect_myplugin.desktop`:
+   - Replace `ping` with `myplugin`.
+   - Change name, description, icon, author, email, version, website, license.
+   - Remove all translations.
+   - Set `X-KDEConnect-SupportedPacketType` and
+     `X-KDEConnect-OutgoingPacketType` to the packet types your plugin receives
+     and sends. They must match the constants used in the Android plugin.
+9. Implement the plugin logic. Now you have a skeleton for both Android and
+   desktop.

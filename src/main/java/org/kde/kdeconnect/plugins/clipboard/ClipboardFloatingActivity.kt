@@ -12,7 +12,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.WindowManager
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.ComponentActivity
 import org.kde.kdeconnect_tp.R
 
 /*
@@ -23,7 +23,7 @@ import org.kde.kdeconnect_tp.R
     privileged permission android.permission.READ_LOGS.
     https://developer.android.com/reference/android/Manifest.permission#READ_LOGS
     This permission can be gained by only from the adb by the user.
-    https://www.reddit.com/r/AndroidBusters/comments/fh60lt/how_to_solve_a_problem_with_the_clipboard_on/
+    https://www.reddit.com/r/AndroidBusters/comments/fh60lt/how_to_solve_a_problem_with_the_clipboard_on_android/
     Like:
     # Enable the READ_LOGS permission. There is no other way to do this for a regular user app.
     adb -d shell pm grant org.kde.kdeconnect_tp android.permission.READ_LOGS;
@@ -35,7 +35,7 @@ import org.kde.kdeconnect_tp.R
 
     Currently this activity is being triggered from a button in Foreground Notification or quick settings tile.
  */
-class ClipboardFloatingActivity : AppCompatActivity() {
+class ClipboardFloatingActivity : ComponentActivity() {
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
@@ -51,7 +51,6 @@ class ClipboardFloatingActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_clipboard_floating)
         val wlp = window.attributes
         wlp.dimAmount = 0f
         wlp.flags = WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
