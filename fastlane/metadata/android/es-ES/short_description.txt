@@ -1,1 +1,1 @@
-Override Connect integra tu teléfono inteligente y tu equipo
+Rework visual de KDE Connect inspirado en Material 3 Expressive

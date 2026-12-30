@@ -1,5 +1,5 @@
-Writing a plugin for KDE Connect
-=================================
+Writing a plugin for Override Connect
+=====================================
 
 For Android (this project):
 -----------------------------------------
@@ -58,8 +58,8 @@ Compose screens registered in the UI layer; plugins no longer return
    when possible (JUnit + MockK/Robolectric are already configured).
 8. Update `docs/plugins.md` with the new plugin entry.
 
-For the desktop client (project kdeconnect-kde):
---------------------------------------
+For the compatible desktop client:
+----------------------------------
 
 1. Enter the `plugins` directory.
 2. Copy `ping` under a new name (for example `myplugin`).
