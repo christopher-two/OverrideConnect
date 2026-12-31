@@ -79,6 +79,9 @@ internal fun VideoStage(
     corner: Int,
     modifier: Modifier = Modifier,
     onTap: () -> Unit = {},
+    /** False for [content] that isn't a picture, which mustn't shrink or round off when paused. */
+    framed: Boolean = true,
+    content: (@Composable () -> Unit)? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     val currentUi by rememberUpdatedState(ui)
@@ -99,8 +102,9 @@ internal fun VideoStage(
     }
 
     // A paused video shrinks a little and rounds off
-    val radius by animateDpAsState(if (ui.playing) corner.dp else 48.dp, spring(0.6f, 300f), label = "corner")
-    val scale by animateFloatAsState(if (ui.playing) 1f else 0.96f, spring(0.6f, 200f), label = "scale")
+    val full = ui.playing || !framed
+    val radius by animateDpAsState(if (full) corner.dp else 48.dp, spring(0.6f, 300f), label = "corner")
+    val scale by animateFloatAsState(if (full) 1f else 0.96f, spring(0.6f, 200f), label = "scale")
     val gestureLabel = stringResource(R.string.mpris_gesture_area)
 
     Box(
@@ -164,7 +168,7 @@ internal fun VideoStage(
                 }
             }
     ) {
-        VideoPicture(ui.art, ui.title.quality)
+        if (content != null) content() else VideoPicture(ui.art, ui.title.quality)
 
         target?.let { SeekPreview(it, it - origin) }
         jumpedForward?.let { forward -> JumpFlash(forward, ui.stepSeconds) }

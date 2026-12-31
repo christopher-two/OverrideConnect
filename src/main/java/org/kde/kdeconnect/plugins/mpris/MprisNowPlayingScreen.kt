@@ -115,6 +115,23 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
+import org.kde.kdeconnect.plugins.mpris.catalog.CatalogState
+import org.kde.kdeconnect.plugins.mpris.catalog.CatalogStore
+import org.kde.kdeconnect.plugins.mpris.catalog.Film
+import org.kde.kdeconnect.plugins.mpris.catalog.FilmSheet
+import org.kde.kdeconnect.plugins.mpris.catalog.catalogAvailable
+import org.kde.kdeconnect.plugins.mpris.catalog.MediaInfo
+import org.kde.kdeconnect.plugins.mpris.catalog.Pick
+import org.kde.kdeconnect.plugins.mpris.catalog.PickScreen
+import org.kde.kdeconnect.plugins.mpris.catalog.PickStart
+import org.kde.kdeconnect.plugins.mpris.catalog.guessMedia
+import org.kde.kdeconnect.plugins.mpris.catalog.pickKey
+import org.kde.kdeconnect.plugins.mpris.catalog.pickStart
+import org.kde.kdeconnect.plugins.mpris.catalog.pictureUrl
+import org.kde.kdeconnect.plugins.mpris.catalog.rememberCatalogState
+import org.kde.kdeconnect.plugins.mpris.catalog.rememberPicture
+import org.kde.kdeconnect.plugins.mpris.video.CatalogActions
+import org.kde.kdeconnect.plugins.share.SharePlugin
 import org.kde.kdeconnect.helpers.DefaultPreferences
 import org.kde.kdeconnect.helpers.VideoUrlsHelper
 import org.kde.kdeconnect.plugins.mousepad.MousePadPlugin
@@ -357,9 +374,35 @@ fun MprisNowPlayingScreen(
         guessedVideo = guess
     }
     val choiceKey = plugin.device.deviceId + "/" + targetPlayerName
-    val videoMode = hasPlayer && (VideoModeChoices.byPlayer[choiceKey] ?: guessedVideo)
+    // What the user once said is a film or series is a video, whatever the player reports
+    val picked = remember(choiceKey, title, CatalogStore.version) {
+        catalogAvailable && title.isNotEmpty() && CatalogStore.pick(context, pickKey(choiceKey, title)) != null
+    }
+    val videoMode = hasPlayer && (VideoModeChoices.byPlayer[choiceKey] ?: (picked || guessedVideo))
     var cinemaAsked by rememberSaveable { mutableStateOf(false) }
     val cinema = cinemaAsked && videoMode && isReachable
+
+    // Films and series: their titles are only looked up once the user has allowed it
+    val catalog = rememberCatalogState(choiceKey, title, url, active = videoMode)
+    val catalogInfo = (catalog as? CatalogState.Found)?.info
+    val catalogKey = pickKey(choiceKey, title)
+    // Saying what is playing is about the title there was when it was asked
+    var identifying by remember { mutableStateOf<Identifying?>(null) }
+    var recommended by remember { mutableStateOf<Pair<Film, String>?>(null) }
+    // The theme grows from the poster when there is one, as the computer's picture may be a logo
+    val catalogPicture = pictureUrl(
+        when (catalogInfo) {
+            is MediaInfo.Series -> catalogInfo.show.image
+            is MediaInfo.Movie -> catalogInfo.film.backdrop ?: catalogInfo.film.image
+            null -> null
+        },
+        342,
+    )
+    val catalogBitmap = rememberPicture(catalogPicture)
+    var catalogColor by remember { mutableStateOf<Color?>(null) }
+    LaunchedEffect(catalogBitmap) {
+        catalogColor = catalogBitmap?.let { CoverSeeds.find(catalogPicture.orEmpty(), it) }
+    }
 
     // Lyrics: nothing leaves the device until the user has turned them on
     val appPreferences = remember(context) { DefaultPreferences.get(context) }
@@ -392,7 +435,7 @@ fun MprisNowPlayingScreen(
         openness.animateTo(if (lyricsOpen) 1f else 0f, spring(dampingRatio = 0.8f, stiffness = 300f))
     }
 
-    CoverTheme(seed = coverColor ?: MaterialTheme.colorScheme.primary, black = cinema) {
+    CoverTheme(seed = catalogColor ?: coverColor ?: MaterialTheme.colorScheme.primary, black = cinema) {
         val colors = MaterialTheme.colorScheme
         val barButtonColors = IconButtonDefaults.filledIconButtonColors(
             containerColor = colors.surfaceContainer,
@@ -564,6 +607,18 @@ fun MprisNowPlayingScreen(
                     transitionId?.let(::playerCoverKey), RoundedCornerShape(32.dp)
                 ),
             )
+        } else if (identifying != null) {
+            identifying?.let { asked ->
+                PickScreen(
+                    start = asked.start,
+                    site = asked.site,
+                    onDismiss = { identifying = null },
+                    onPick = { pick ->
+                        CatalogStore.remember(context, asked.key, pick)
+                        identifying = null
+                    },
+                )
+            }
         } else Scaffold(
             // While a side sheet covers it, screen readers shouldn't wander behind
             modifier = if (sideSheets && sheet != null) Modifier.clearAndSetSemantics {} else Modifier,
@@ -581,12 +636,14 @@ fun MprisNowPlayingScreen(
                         barColors
                     },
                     modifier = if (!videoMode) Modifier else Modifier.drawBehind {
-                        val scrolled = maxOf(videoScroll.value, videoSideScroll.value) / 32.dp.toPx()
+                        // A series has its name right under the bar, which has to cover it at once
+                        val text = catalogInfo is MediaInfo.Series
+                        val scrolled = maxOf(videoScroll.value, videoSideScroll.value) / (if (text) 8 else 32).dp.toPx()
                         if (scrolled > 0f) {
                             drawRect(
                                 Brush.verticalGradient(
                                     0f to colors.surface,
-                                    0.6f to colors.surface.copy(alpha = 0.85f),
+                                    (if (text) 0.85f else 0.6f) to colors.surface.copy(alpha = if (text) 1f else 0.85f),
                                     1f to Color.Transparent,
                                 ),
                                 alpha = scrolled.coerceAtMost(1f),
@@ -634,6 +691,27 @@ fun MprisNowPlayingScreen(
                                 ui = videoUi,
                                 actions = videoActions,
                                 position = position,
+                                catalog = catalog,
+                                catalogActions = CatalogActions(
+                                    onEnable = { CatalogStore.allow(context, true) },
+                                    onNotNow = { CatalogStore.allow(context, false) },
+                                    onIdentify = {
+                                        identifying = Identifying(
+                                            key = catalogKey,
+                                            start = pickStart(guessMedia(title, url), catalogInfo),
+                                            site = (catalog as? CatalogState.Identify)?.site,
+                                        )
+                                    },
+                                    onEpisode = { number ->
+                                        (catalogInfo as? MediaInfo.Series)?.let {
+                                            CatalogStore.remember(context, catalogKey, Pick(true, it.show.id, it.season, number))
+                                        }
+                                    },
+                                    onOpenFilm = { film ->
+                                        recommended = film to (catalogInfo as? MediaInfo.Movie)?.film?.name.orEmpty()
+                                        sheet = PlayerSheet.Recommended
+                                    },
+                                ),
                                 pictureModifier = Modifier
                                     .sharedPlayerBounds(transitionId?.let(::playerCoverKey), RoundedCornerShape(32.dp))
                                     .then(modeCover),
@@ -951,12 +1029,29 @@ fun MprisNowPlayingScreen(
                 }
 
                 PlayerSheet.Settings -> MprisPluginSettingsScreen(plugin, Modifier.fillMaxWidth())
+
+                PlayerSheet.Recommended -> recommended?.let { (film, because) ->
+                    val computer = plugin.device.getPlugin<SharePlugin>()?.takeIf { isReachable }
+                    val page = "https://www.themoviedb.org/movie/${film.id}"
+                    FilmSheet(
+                        film = film,
+                        because = because,
+                        onOpenOnComputer = computer?.let {
+                            {
+                                it.sendUrls(listOf(page))
+                                sheet = null
+                            }
+                        },
+                        onShare = { shareText(context, film.name + "\n" + page) },
+                    )
+                }
             }
         }
         val sheetTitle: @Composable (PlayerSheet) -> String = { shown ->
             when (shown) {
                 PlayerSheet.Outputs -> stringResource(R.string.mpris_tab_volume)
                 PlayerSheet.Settings -> plugin.displayName
+                PlayerSheet.Recommended -> stringResource(R.string.mpris_catalog_recommended)
             }
         }
         if (sideSheets) {
@@ -972,7 +1067,8 @@ fun MprisNowPlayingScreen(
         } else {
             sheet?.let { shown ->
                 PlayerBottomSheet(
-                    title = sheetTitle(shown),
+                    // A film's sheet starts with its own name
+                    title = if (shown == PlayerSheet.Recommended) "" else sheetTitle(shown),
                     onDismiss = { sheet = null },
                     onVolumeKey = onVolumeKey,
                 ) { sheetContent(shown) }
@@ -983,7 +1079,10 @@ fun MprisNowPlayingScreen(
 }
 
 /** What can be opened over the player. */
-private enum class PlayerSheet { Outputs, Settings }
+private enum class PlayerSheet { Outputs, Settings, Recommended }
+
+/** What was on when the user went to say what it is. */
+private data class Identifying(val key: String, val start: PickStart, val site: String?)
 
 /**
  * The chosen player, in the middle of the top bar: its name jumps to the next one, and the arrow

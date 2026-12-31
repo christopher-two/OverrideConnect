@@ -57,6 +57,7 @@ import org.kde.kdeconnect.ui.about.AboutData
 import org.kde.kdeconnect.ui.about.AboutPerson
 import org.kde.kdeconnect.ui.about.applicationAboutData
 import org.kde.kdeconnect.ui.compose.KdeGroup
+import org.kde.kdeconnect.plugins.mpris.catalog.catalogAvailable
 import org.kde.kdeconnect.ui.compose.KdeShapeBadge
 import org.kde.kdeconnect.ui.compose.KdeTheme
 import org.kde.kdeconnect.ui.compose.components.KdeThemePreviews
@@ -124,6 +125,21 @@ fun AboutScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp)
+                )
+            }
+        }
+
+        // The film service asks to be named where the app is described
+        if (catalogAvailable) {
+            item {
+                Text(
+                    text = stringResource(R.string.tmdb_notice),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp, vertical = 4.dp)
                 )
             }
         }

@@ -6,6 +6,8 @@
 package org.kde.kdeconnect.ui.compose.screen.pluginsettings
 
 import org.kde.kdeconnect.helpers.DefaultPreferences
+import org.kde.kdeconnect.plugins.mpris.catalog.CatalogStore
+import org.kde.kdeconnect.plugins.mpris.catalog.catalogAvailable
 import org.kde.kdeconnect.plugins.mpris.lyrics.LyricsConsent
 import org.kde.kdeconnect.ui.compose.KdeGroup
 import org.kde.kdeconnect.ui.compose.KdeThickSlider
@@ -383,6 +385,7 @@ fun MprisPluginSettingsScreen(plugin: Plugin, modifier: Modifier = Modifier.fill
     // Lyrics are one choice for the whole app, not per device
     val appPrefs = remember(context) { DefaultPreferences.get(context) }
     val lyrics = rememberBooleanPreference(appPrefs, LyricsConsent.KEY, false)
+    val catalog = rememberBooleanPreference(appPrefs, CatalogStore.KEY, false)
 
     val timeEntries = stringArrayResource(R.array.mpris_time_entries).toList()
     val timeValues = stringArrayResource(R.array.mpris_time_entries_values).toList()
@@ -422,6 +425,14 @@ fun MprisPluginSettingsScreen(plugin: Plugin, modifier: Modifier = Modifier.fill
                     checked = lyrics,
                     onCheckedChange = { LyricsConsent.set(appPrefs, it) },
                 )
+                if (catalogAvailable) {
+                    SwitchPreferenceRow(
+                        title = stringResource(R.string.mpris_catalog_settings_title),
+                        summary = stringResource(R.string.mpris_catalog_settings_summary),
+                        checked = catalog,
+                        onCheckedChange = { CatalogStore.allow(context, it) },
+                    )
+                }
             }
         }
     }

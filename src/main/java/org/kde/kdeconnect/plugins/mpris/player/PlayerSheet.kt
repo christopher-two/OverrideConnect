@@ -95,7 +95,7 @@ fun PlayerBottomSheet(
                 .focusRequester(focus)
                 .focusable()
         ) {
-            SheetTitle(title, Modifier.padding(start = 24.dp, end = 24.dp, bottom = 8.dp))
+            if (title.isNotEmpty()) SheetTitle(title, Modifier.padding(start = 24.dp, end = 24.dp, bottom = 8.dp))
             content()
         }
     }

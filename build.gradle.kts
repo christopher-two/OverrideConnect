@@ -11,6 +11,7 @@ import org.objectweb.asm.ClassVisitor
 import org.objectweb.asm.MethodVisitor
 import org.objectweb.asm.Opcodes.CHECKCAST
 import org.objectweb.asm.Opcodes.INVOKESTATIC
+import java.util.Properties
 
 buildscript {
     dependencies {
@@ -29,6 +30,24 @@ plugins {
 
 val licenseResDir = "$projectDir/build/dependency-license-res"
 
+// The film and series screens need a key for The Movie Database, which stays out of the repository:
+// "tmdb.apiKey" in local.properties, or the TMDB_API_KEY environment variable. Without it they are hidden.
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
+fun catalogSetting(name: String, variable: String, default: String): String {
+    val value = providers.gradleProperty(name).orNull
+        ?: localProperties.getProperty(name)
+        ?: providers.environmentVariable(variable).orNull
+        ?: default
+    return "\"" + value.trim().replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+}
+
+val catalogApiUrl = "https://api.themoviedb.org/3"
+val catalogImageUrl = "https://image.tmdb.org/t/p"
+
 kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.JVM_11
@@ -44,6 +63,9 @@ android {
         targetSdk = 37
         versionCode = 13708
         versionName = "1.37.8"
+        buildConfigField("String", "TMDB_API_KEY", catalogSetting("tmdb.apiKey", "TMDB_API_KEY", ""))
+        buildConfigField("String", "TMDB_API_URL", "\"$catalogApiUrl\"")
+        buildConfigField("String", "TMDB_IMAGE_URL", "\"$catalogImageUrl\"")
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
     buildFeatures {
@@ -87,6 +109,9 @@ android {
             signingConfig = signingConfigs.getByName("debug")
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
+            // Debug builds can be pointed at a stand-in service to test against
+            buildConfigField("String", "TMDB_API_URL", catalogSetting("tmdb.apiUrl", "TMDB_API_URL", catalogApiUrl))
+            buildConfigField("String", "TMDB_IMAGE_URL", catalogSetting("tmdb.imageUrl", "TMDB_IMAGE_URL", catalogImageUrl))
         }
         getByName("release") {
             isMinifyEnabled = true
