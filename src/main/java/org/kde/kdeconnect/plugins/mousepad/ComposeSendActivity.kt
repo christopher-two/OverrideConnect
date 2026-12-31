@@ -9,27 +9,36 @@ package org.kde.kdeconnect.plugins.mousepad
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import org.kde.kdeconnect.KdeConnect
 import org.kde.kdeconnect.base.ComposeActivity
-import org.kde.kdeconnect.ui.compose.KdeTextButton
-import org.kde.kdeconnect.ui.compose.KdeTextField
 import org.kde.kdeconnect.ui.compose.KdeTheme
 import org.kde.kdeconnect.ui.compose.KdeTopAppBar
 import org.kde.kdeconnect_tp.R
@@ -86,40 +95,71 @@ class ComposeSendActivity : ComposeActivity() {
 
         KdeTheme(this) {
             Scaffold(
-                modifier = Modifier.safeDrawingPadding(),
+                modifier = Modifier.imePadding(),
                 topBar = {
                     KdeTopAppBar(
-                        title = stringResource(R.string.compose_send_title),
+                        title = stringResource(R.string.compose_title),
+                        subTitle = stringResource(R.string.compose_subtitle),
                         navIconOnClick = { onBackPressedDispatcher.onBackPressed() },
                         navIconDescription = getString(R.string.navigate_up),
                         actions = {
-                            KdeTextButton(
-                                modifier = Modifier.padding(horizontal = 8.dp),
+                            FilledTonalButton(
                                 onClick = { clearComposeInput() },
-                                text = stringResource(R.string.clear_compose),
-                            )
+                                modifier = Modifier.padding(horizontal = 8.dp),
+                                colors = ButtonDefaults.filledTonalButtonColors(
+                                    containerColor = MaterialTheme.colorScheme.surfaceBright,
+                                    contentColor = MaterialTheme.colorScheme.onSurface,
+                                ),
+                            ) {
+                                Text(stringResource(R.string.clear_compose))
+                            }
                         }
                     )
                 },
             ) { scaffoldPadding ->
-                Box(modifier = Modifier.padding(scaffoldPadding).fillMaxSize()) {
-                    KdeTextField(
+                Column(
+                    modifier = Modifier
+                        .padding(scaffoldPadding)
+                        .fillMaxSize()
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    // Large text area with big corners; the content is the same plain text state as before.
+                    TextField(
+                        value = userInput.value,
+                        onValueChange = { userInput.value = it },
                         modifier = Modifier
                             .focusRequester(focusRequester)
-                            .padding(horizontal = 16.dp)
-                            .padding(bottom = 80.dp)
-                            .align(Alignment.BottomStart)
-                            .fillMaxWidth(),
-                        input = userInput,
-                        label = stringResource(R.string.click_here_to_type),
+                            .fillMaxWidth()
+                            .weight(1f),
+                        placeholder = { Text(stringResource(R.string.compose_placeholder)) },
+                        textStyle = MaterialTheme.typography.titleLarge,
+                        shape = RoundedCornerShape(32.dp),
+                        colors = TextFieldDefaults.colors(
+                            focusedContainerColor = MaterialTheme.colorScheme.surfaceBright,
+                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceBright,
+                            focusedIndicatorColor = Color.Transparent,
+                            unfocusedIndicatorColor = Color.Transparent,
+                        ),
                     )
-                    KdeTextButton(
+                    Button(
                         onClick = { sendComposed() },
-                        modifier = Modifier.padding(all = 16.dp).align(Alignment.BottomEnd),
                         enabled = userInput.value.isNotEmpty(),
-                        text = stringResource(R.string.send_compose),
-                        iconLeft = AppIcons.Send,
-                    )
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(72.dp),
+                        shape = RoundedCornerShape(36.dp),
+                    ) {
+                        Icon(
+                            imageVector = AppIcons.Upload,
+                            contentDescription = null,
+                            modifier = Modifier.padding(end = 8.dp),
+                        )
+                        Text(
+                            text = stringResource(R.string.send_compose),
+                            style = MaterialTheme.typography.titleLarge,
+                        )
+                    }
                 }
             }
         }

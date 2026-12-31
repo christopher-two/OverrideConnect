@@ -5,6 +5,8 @@
  */
 package org.kde.kdeconnect.ui.compose.screen.pluginsettings
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.TextFieldDefaults
 import android.Manifest
 import android.content.Context
 import android.content.pm.ApplicationInfo
@@ -18,24 +20,26 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -46,6 +50,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
@@ -59,6 +64,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.notifications.AppDatabase
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.ui.text.font.FontWeight
+import org.kde.kdeconnect.ui.compose.KdeRowIcon
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
+import org.kde.kdeconnect.ui.compose.KdeGroup
+import org.kde.kdeconnect.ui.compose.segmentShape
 import org.kde.kdeconnect.ui.compose.preferences.SwitchPreferenceRow
 import org.kde.kdeconnect.ui.compose.preferences.rememberBooleanPreference
 import org.kde.kdeconnect_tp.R
@@ -96,23 +109,30 @@ fun NotificationsPluginSettingsScreen(plugin: Plugin) {
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        SwitchPreferenceRow(
-            title = stringResource(R.string.show_notification_if_screen_off),
-            checked = screenOffOnly,
-            onCheckedChange = { prefs.edit { putBoolean(screenOffKey, it) } },
-        )
-        HorizontalDivider()
+        KdeGroup {
+            SwitchPreferenceRow(
+                title = stringResource(R.string.notifications_only_screen_off),
+                checked = screenOffOnly,
+                onCheckedChange = { prefs.edit { putBoolean(screenOffKey, it) } },
+            )
+        }
         Text(
             text = stringResource(R.string.filter_apps_info),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
         )
-        OutlinedTextField(
+        TextField(
             value = query,
             onValueChange = { query = it },
-            label = { Text(stringResource(android.R.string.search_go)) },
+            placeholder = { Text(stringResource(R.string.notifications_search_apps)) },
+            leadingIcon = { Icon(imageVector = AppIcons.Search, contentDescription = null) },
             singleLine = true,
+            colors = TextFieldDefaults.colors(
+                focusedIndicatorColor = Color.Transparent,
+                unfocusedIndicatorColor = Color.Transparent,
+            ),
+            shape = CircleShape,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp),
@@ -130,53 +150,71 @@ fun NotificationsPluginSettingsScreen(plugin: Plugin) {
                 CircularProgressIndicator()
             }
         } else {
+            val totalRows = filteredApps.size + 1
             LazyColumn(
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxWidth()
+                    .fillMaxWidth(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 120.dp),
+                verticalArrangement = Arrangement.spacedBy(3.dp),
             ) {
                 item(key = "__all__") {
-                    Row(
+                    Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable {
-                                val newValue = !allEnabled
-                                allEnabled = newValue
-                                appDatabase.allEnabled = newValue
-                                allApps = apps.map { it.copy(isEnabled = newValue) }
-                            }
-                            .padding(horizontal = 16.dp, vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
+                            .clip(segmentShape(0, totalRows))
+                            .background(MaterialTheme.colorScheme.surfaceBright),
                     ) {
-                        Checkbox(
-                            checked = allEnabled,
-                            onCheckedChange = { checked ->
-                                allEnabled = checked
-                                appDatabase.allEnabled = checked
-                                allApps = apps.map { it.copy(isEnabled = checked) }
-                            },
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = stringResource(R.string.all),
-                            style = MaterialTheme.typography.bodyLarge,
-                        )
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    val newValue = !allEnabled
+                                    allEnabled = newValue
+                                    appDatabase.allEnabled = newValue
+                                    allApps = apps.map { it.copy(isEnabled = newValue) }
+                                }
+                                .padding(horizontal = 18.dp, vertical = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            KdeRowIcon(icon = AppIcons.Notifications)
+                            Spacer(modifier = Modifier.width(14.dp))
+                            Text(
+                                text = stringResource(R.string.notifications_all_apps),
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Checkbox(
+                                checked = allEnabled,
+                                onCheckedChange = { checked ->
+                                    allEnabled = checked
+                                    appDatabase.allEnabled = checked
+                                    allApps = apps.map { it.copy(isEnabled = checked) }
+                                },
+                            )
+                        }
                     }
-                    HorizontalDivider()
                 }
 
-                items(items = filteredApps, key = { it.pkg }) { app ->
-                    AppFilterRow(
-                        app = app,
-                        onToggle = { checked ->
-                            appDatabase.setEnabled(app.pkg, checked)
-                            allApps = apps.map {
-                                if (it.pkg == app.pkg) it.copy(isEnabled = checked) else it
-                            }
-                        },
-                        onLongClick = { extraOptionsApp = app },
-                    )
-                    HorizontalDivider()
+                itemsIndexed(items = filteredApps, key = { _, app -> app.pkg }) { index, app ->
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(segmentShape(index + 1, totalRows))
+                            .background(MaterialTheme.colorScheme.surfaceBright),
+                    ) {
+                        AppFilterRow(
+                            app = app,
+                            onToggle = { checked ->
+                                appDatabase.setEnabled(app.pkg, checked)
+                                allApps = apps.map {
+                                    if (it.pkg == app.pkg) it.copy(isEnabled = checked) else it
+                                }
+                            },
+                            onLongClick = { extraOptionsApp = app },
+                        )
+                    }
                 }
             }
         }
@@ -306,25 +344,35 @@ private fun AppFilterRow(
                 onClick = { onToggle(!app.isEnabled) },
                 onLongClick = onLongClick,
             )
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = 18.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Checkbox(
-            checked = app.isEnabled,
-            onCheckedChange = onToggle,
-        )
-        Spacer(modifier = Modifier.width(8.dp))
-        Image(
-            bitmap = app.icon,
-            contentDescription = null,
-            modifier = Modifier.size(32.dp),
-        )
-        Spacer(modifier = Modifier.width(12.dp))
+        // The real app icon sits in the same 44dp tile as the other rows.
+        Box(
+            modifier = Modifier
+                .size(44.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(MaterialTheme.colorScheme.secondaryContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            Image(
+                bitmap = app.icon,
+                contentDescription = null,
+                modifier = Modifier.size(32.dp),
+            )
+        }
+        Spacer(modifier = Modifier.width(14.dp))
         Text(
             text = app.name,
             style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        Checkbox(
+            checked = app.isEnabled,
+            onCheckedChange = onToggle,
         )
     }
 }

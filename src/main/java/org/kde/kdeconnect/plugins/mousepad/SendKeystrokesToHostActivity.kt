@@ -18,7 +18,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
@@ -67,7 +67,7 @@ class SendKeystrokesToHostActivity : ComposeActivity() {
                         .fillMaxSize()
                         .padding(padding)
                 ) {
-                    OutlinedTextField(
+                    TextField(
                         value = textToSend,
                         onValueChange = { textToSend = it },
                         label = { Text(stringResource(R.string.sendkeystrokes_textbox_hint)) },

@@ -6,20 +6,12 @@
 package org.kde.kdeconnect.ui.compose.screen.about
 
 import android.content.Intent
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
-import org.kde.kdeconnect.ui.about.EasterEggActivity
-import org.kde.kdeconnect.ui.about.LicensesActivity
 import org.kde.kdeconnect.ui.about.applicationAboutData
-import org.kde.kdeconnect.ui.compose.KdeTopAppBar
-import org.kde.kdeconnect_tp.R
+import org.kde.kdeconnect.ui.about.LicensesActivity
+import org.kde.kdeconnect.ui.about.EasterEggActivity
 
 @Composable
 fun AboutRoute() {
@@ -30,31 +22,18 @@ fun AboutRoute() {
         url?.let { context.startActivity(Intent(Intent.ACTION_VIEW, it.toUri())) }
     }
 
-    Scaffold(
-        topBar = {
-            KdeTopAppBar(
-                title = stringResource(R.string.about),
-            )
-        }
-    ) { padding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-        ) {
-            AboutScreen(
-                aboutData = aboutData,
-                onEasterEggTriggered = {
-                    context.startActivity(Intent(context, EasterEggActivity::class.java))
-                },
-                onReportBugClicked = { openUrl(aboutData.bugURL) },
-                onDonateClicked = { openUrl(aboutData.donateURL) },
-                onSourceCodeClicked = { openUrl(aboutData.sourceCodeURL) },
-                onLicensesClicked = {
-                    context.startActivity(Intent(context, LicensesActivity::class.java))
-                },
-                onWebsiteClicked = { openUrl(aboutData.websiteURL) },
-            )
-        }
-    }
+    // No top bar on this screen: the header is the title.
+    AboutScreen(
+        aboutData = aboutData,
+        onEasterEggTriggered = {
+            context.startActivity(Intent(context, EasterEggActivity::class.java))
+        },
+        onReportBugClicked = { openUrl(aboutData.bugURL) },
+        onDonateClicked = { openUrl(aboutData.donateURL) },
+        onSourceCodeClicked = { openUrl(aboutData.sourceCodeURL) },
+        onLicensesClicked = {
+            context.startActivity(Intent(context, LicensesActivity::class.java))
+        },
+        onWebsiteClicked = { openUrl(aboutData.websiteURL) },
+    )
 }

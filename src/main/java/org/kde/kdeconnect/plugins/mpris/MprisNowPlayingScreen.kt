@@ -5,6 +5,8 @@
  */
 package org.kde.kdeconnect.plugins.mpris
 
+import org.kde.kdeconnect.ui.compose.KdeMenuItem
+import org.kde.kdeconnect.ui.compose.KdeDropdownMenu
 import android.content.Context
 import android.content.Intent
 import android.os.Handler
@@ -17,21 +19,26 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -46,10 +53,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -61,6 +72,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import org.kde.kdeconnect.helpers.VideoUrlsHelper
 import org.kde.kdeconnect.plugins.mpris.MprisPlugin.MprisPlayer
+import org.kde.kdeconnect.ui.compose.KdeShapeBadge
+import org.kde.kdeconnect.ui.compose.KdeThickSlider
 import org.kde.kdeconnect.ui.compose.preferences.rememberPreferencesVersion
 import org.kde.kdeconnect_tp.R
 import kotlin.math.roundToInt
@@ -87,6 +100,12 @@ private fun durationToProgress(duration: Duration): String = buildString {
     append(seconds)
 }
 
+private val AlbumArtSize = 232.dp
+private val TransportSideSize = 72.dp
+private val TransportCenterHeight = 96.dp
+private val SecondaryControlHeight = 52.dp
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun MprisNowPlayingScreen(
     plugin: MprisPlugin,
@@ -172,11 +191,6 @@ fun MprisNowPlayingScreen(
     val tick = positionTick
     val emptyPlayer = remember(refreshKey) { plugin.getEmptyPlayer() }
     val displayPlayer = targetPlayer ?: emptyPlayer
-    val song = if (displayPlayer.artist.isEmpty()) {
-        displayPlayer.title
-    } else {
-        "${displayPlayer.title} - ${displayPlayer.artist}"
-    }
 
     val albumArt = remember(refreshKey, targetPlayerName) {
         runCatching { targetPlayer?.getAlbumArt() }.getOrNull()
@@ -200,35 +214,61 @@ fun MprisNowPlayingScreen(
         displayPlayer.position.coerceAtLeast(0)
     }
 
+    // Surfaces for the secondary pill buttons (surfaceBright on the tinted page).
+    val pillColors = IconButtonDefaults.filledTonalIconButtonColors(
+        containerColor = MaterialTheme.colorScheme.surfaceBright,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    )
+
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        // Artwork: the real cover when there is one, otherwise the two-shape placeholder from the design
         if (albumArt != null) {
             Image(
                 bitmap = albumArt.asImageBitmap(),
                 contentDescription = null,
-                contentScale = ContentScale.Fit,
+                contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 120.dp, max = 280.dp)
-                    .padding(8.dp),
+                    .size(AlbumArtSize)
+                    .clip(RoundedCornerShape(36.dp)),
             )
         } else {
-            Icon(
-                imageVector = AppIcons.MusicNote,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 120.dp, max = 280.dp)
-                    .padding(8.dp),
-            )
+            KdeShapeBadge(
+                size = AlbumArtSize,
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                shape = MaterialShapes.Cookie12Sided,
+            ) {
+                KdeShapeBadge(
+                    size = AlbumArtSize / 2,
+                    containerColor = MaterialTheme.colorScheme.primary,
+                ) {
+                    Icon(
+                        imageVector = AppIcons.MusicNote,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(56.dp),
+                    )
+                }
+            }
         }
 
+        // Title
+        Text(
+            text = displayPlayer.title,
+            style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold),
+            color = MaterialTheme.colorScheme.onSurface,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+
+        // "Artist · player ▾": tapping it opens the player selector
         if (playerList.isEmpty()) {
             Text(
                 text = stringResource(R.string.no_players_connected),
@@ -237,166 +277,49 @@ fun MprisNowPlayingScreen(
                 modifier = Modifier.padding(vertical = 8.dp),
             )
         } else {
+            val playerName = targetPlayerName.ifEmpty { playerList.first() }
+            val artistLine = if (displayPlayer.artist.isNotEmpty()) {
+                "${displayPlayer.artist} · $playerName"
+            } else {
+                playerName
+            }
             Box(modifier = Modifier.fillMaxWidth()) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable { showPlayerMenu = true }
-                        .padding(vertical = 8.dp),
+                        .padding(vertical = 4.dp),
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = targetPlayerName.ifEmpty { playerList.first() },
-                        style = MaterialTheme.typography.bodyLarge,
+                        text = artistLine,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
                     )
                     Icon(
                         imageVector = AppIcons.ArrowDropDown,
                         contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                DropdownMenu(
+                KdeDropdownMenu(
                     expanded = showPlayerMenu,
                     onDismissRequest = { showPlayerMenu = false },
-                ) {
-                    playerList.forEach { name ->
-                        DropdownMenuItem(
-                            text = { Text(name) },
-                            onClick = {
-                                selectPlayer(name)
-                                showPlayerMenu = false
-                            },
-                        )
-                    }
-                }
-            }
-        }
-
-        Text(
-            text = song,
-            style = MaterialTheme.typography.titleMedium,
-            textAlign = TextAlign.Center,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 8.dp),
-        )
-
-        // Playback mode controls
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (displayPlayer.isLoopStatusAllowed) {
-                val loopIcon = when (displayPlayer.loopStatus) {
-                    "Track" -> AppIcons.RepeatOne
-                    "Playlist" -> AppIcons.RepeatOn
-                    else -> AppIcons.Repeat
-                }
-                IconButton(onClick = {
-                    val p = targetPlayer ?: return@IconButton
-                    when (p.loopStatus) {
-                        "None" -> p.sendSetLoopStatus("Track")
-                        "Track" -> p.sendSetLoopStatus("Playlist")
-                        "Playlist" -> p.sendSetLoopStatus("None")
-                    }
-                }) {
-                    Icon(
-                        imageVector = loopIcon,
-                        contentDescription = stringResource(R.string.mpris_loop),
-                    )
-                }
-            }
-            IconButton(
-                onClick = { targetPlayer?.sendPlayPause() },
-                enabled = if (displayPlayer.isPlaying) displayPlayer.isPauseAllowed else displayPlayer.isPlayAllowed,
-            ) {
-                Icon(
-                    imageVector = if (displayPlayer.isPlaying) AppIcons.Pause else AppIcons.PlayArrow,
-                    contentDescription = stringResource(
-                        if (displayPlayer.isPlaying) R.string.mpris_pause else R.string.mpris_play
-                    ),
+                    items = playerList.map { name ->
+                        KdeMenuItem(name, selected = name == targetPlayerName) {
+                            selectPlayer(name)
+                            showPlayerMenu = false
+                        }
+                    },
                 )
             }
-            if (displayPlayer.isShuffleAllowed) {
-                IconButton(onClick = { targetPlayer?.sendSetShuffle(!displayPlayer.shuffle) }) {
-                    Icon(
-                        imageVector = if (displayPlayer.shuffle) AppIcons.ShuffleOn else AppIcons.Shuffle,
-                        contentDescription = stringResource(R.string.mpris_shuffle),
-                    )
-                }
-            }
         }
 
-        // Transport controls
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (displayPlayer.isGoPreviousAllowed || displayPlayer.isGoNextAllowed) {
-                IconButton(
-                    onClick = { targetPlayer?.sendPrevious() },
-                    enabled = displayPlayer.isGoPreviousAllowed,
-                    modifier = Modifier.weight(1f),
-                ) {
-                    Icon(
-                        imageVector = AppIcons.SkipPrevious,
-                        contentDescription = stringResource(R.string.mpris_previous),
-                    )
-                }
-            }
-            if (seekAllowed) {
-                IconButton(
-                    onClick = { targetPlayer?.sendSeek(intervalTime * -1) },
-                    modifier = Modifier.weight(1f),
-                ) {
-                    Icon(
-                        imageVector = AppIcons.FastRewind,
-                        contentDescription = stringResource(R.string.mpris_rew),
-                    )
-                }
-            }
-            if (displayPlayer.isStopAllowed) {
-                IconButton(
-                    onClick = { targetPlayer?.sendStop() },
-                    modifier = Modifier.weight(1f),
-                ) {
-                    Icon(
-                        imageVector = AppIcons.Stop,
-                        contentDescription = stringResource(R.string.mpris_stop),
-                    )
-                }
-            }
-            if (seekAllowed) {
-                IconButton(
-                    onClick = { targetPlayer?.sendSeek(intervalTime) },
-                    modifier = Modifier.weight(1f),
-                ) {
-                    Icon(
-                        imageVector = AppIcons.FastForward,
-                        contentDescription = stringResource(R.string.mpris_ff),
-                    )
-                }
-            }
-            if (displayPlayer.isGoPreviousAllowed || displayPlayer.isGoNextAllowed) {
-                IconButton(
-                    onClick = { targetPlayer?.sendNext() },
-                    enabled = displayPlayer.isGoNextAllowed,
-                    modifier = Modifier.weight(1f),
-                ) {
-                    Icon(
-                        imageVector = AppIcons.SkipNext,
-                        contentDescription = stringResource(R.string.mpris_next),
-                    )
-                }
-            }
-        }
-
+        // Seek bar: a library Slider (draggable) whose track is a wavy progress indicator
         if (seekAllowed) {
             val maxPosition = length.coerceAtLeast(1).toFloat()
             val sliderValue = if (draggingPosition) {
@@ -405,27 +328,42 @@ fun MprisNowPlayingScreen(
                 currentPosition.toFloat().coerceIn(0f, maxPosition)
             }
             val remaining = (length - currentPosition).coerceAtLeast(0)
+            val seekState = remember(maxPosition) {
+                SliderState(value = sliderValue, trackRange = 0f..maxPosition)
+            }
+            seekState.value = sliderValue
+
+            Slider(
+                state = seekState,
+                onValueChange = {
+                    draggingPosition = true
+                    sliderPosition = it
+                },
+                onValueChangeFinished = {
+                    targetPlayer?.sendSetPosition(sliderPosition.roundToInt())
+                    draggingPosition = false
+                },
+                modifier = Modifier.fillMaxWidth(),
+                track = { sliderState ->
+                    LinearWavyProgressIndicator(
+                        progress = { sliderState.coercedValueAsFraction },
+                        color = MaterialTheme.colorScheme.primary,
+                        trackColor = MaterialTheme.colorScheme.secondaryContainer,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(24.dp),
+                    )
+                },
+            )
             Row(
                 modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     text = durationToProgress(currentPosition.milliseconds),
                     style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.padding(end = 8.dp),
-                )
-                Slider(
-                    value = sliderValue,
-                    onValueChange = {
-                        draggingPosition = true
-                        sliderPosition = it
-                    },
-                    onValueChangeFinished = {
-                        targetPlayer?.sendSetPosition(sliderPosition.roundToInt())
-                        draggingPosition = false
-                    },
-                    valueRange = 0f..maxPosition,
-                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
                     text = if (showRemainingTime) {
@@ -434,13 +372,162 @@ fun MprisNowPlayingScreen(
                         durationToProgress(length.milliseconds)
                     },
                     style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier
                         .clickable { showRemainingTime = !showRemainingTime }
-                        .padding(start = 8.dp),
+                        .padding(vertical = 12.dp),
                 )
             }
         }
 
+        // Transport row: small previous, wide play/pause, small next
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (displayPlayer.isGoPreviousAllowed || displayPlayer.isGoNextAllowed) {
+                FilledTonalIconButton(
+                    onClick = { targetPlayer?.sendPrevious() },
+                    enabled = displayPlayer.isGoPreviousAllowed,
+                    modifier = Modifier.size(TransportSideSize),
+                    shape = RoundedCornerShape(28.dp),
+                ) {
+                    Icon(
+                        imageVector = AppIcons.SkipPrevious,
+                        contentDescription = stringResource(R.string.mpris_previous),
+                        modifier = Modifier.size(28.dp),
+                    )
+                }
+            }
+            FilledIconButton(
+                onClick = { targetPlayer?.sendPlayPause() },
+                enabled = if (displayPlayer.isPlaying) displayPlayer.isPauseAllowed else displayPlayer.isPlayAllowed,
+                modifier = Modifier
+                    .weight(1f)
+                    .height(TransportCenterHeight),
+                shape = RoundedCornerShape(36.dp),
+            ) {
+                Icon(
+                    imageVector = if (displayPlayer.isPlaying) AppIcons.Pause else AppIcons.PlayArrow,
+                    contentDescription = stringResource(
+                        if (displayPlayer.isPlaying) R.string.mpris_pause else R.string.mpris_play
+                    ),
+                    modifier = Modifier.size(40.dp),
+                )
+            }
+            if (displayPlayer.isGoPreviousAllowed || displayPlayer.isGoNextAllowed) {
+                FilledTonalIconButton(
+                    onClick = { targetPlayer?.sendNext() },
+                    enabled = displayPlayer.isGoNextAllowed,
+                    modifier = Modifier.size(TransportSideSize),
+                    shape = RoundedCornerShape(28.dp),
+                ) {
+                    Icon(
+                        imageVector = AppIcons.SkipNext,
+                        contentDescription = stringResource(R.string.mpris_next),
+                        modifier = Modifier.size(28.dp),
+                    )
+                }
+            }
+        }
+
+        // Secondary actions: equal pills, only those the player supports
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (displayPlayer.isShuffleAllowed) {
+                FilledTonalIconButton(
+                    onClick = { targetPlayer?.sendSetShuffle(!displayPlayer.shuffle) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(SecondaryControlHeight),
+                    shape = CircleShape,
+                    colors = pillColors,
+                ) {
+                    Icon(
+                        imageVector = if (displayPlayer.shuffle) AppIcons.ShuffleOn else AppIcons.Shuffle,
+                        contentDescription = stringResource(R.string.mpris_shuffle),
+                    )
+                }
+            }
+            if (seekAllowed) {
+                FilledTonalIconButton(
+                    onClick = { targetPlayer?.sendSeek(intervalTime * -1) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(SecondaryControlHeight),
+                    shape = CircleShape,
+                    colors = pillColors,
+                ) {
+                    Icon(
+                        imageVector = AppIcons.FastRewind,
+                        contentDescription = stringResource(R.string.mpris_rew),
+                    )
+                }
+            }
+            if (displayPlayer.isStopAllowed) {
+                FilledTonalIconButton(
+                    onClick = { targetPlayer?.sendStop() },
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(SecondaryControlHeight),
+                    shape = CircleShape,
+                    colors = pillColors,
+                ) {
+                    Icon(
+                        imageVector = AppIcons.Stop,
+                        contentDescription = stringResource(R.string.mpris_stop),
+                    )
+                }
+            }
+            if (seekAllowed) {
+                FilledTonalIconButton(
+                    onClick = { targetPlayer?.sendSeek(intervalTime) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(SecondaryControlHeight),
+                    shape = CircleShape,
+                    colors = pillColors,
+                ) {
+                    Icon(
+                        imageVector = AppIcons.FastForward,
+                        contentDescription = stringResource(R.string.mpris_ff),
+                    )
+                }
+            }
+            if (displayPlayer.isLoopStatusAllowed) {
+                val loopIcon = when (displayPlayer.loopStatus) {
+                    "Track" -> AppIcons.RepeatOne
+                    "Playlist" -> AppIcons.RepeatOn
+                    else -> AppIcons.Repeat
+                }
+                FilledTonalIconButton(
+                    onClick = {
+                        val p = targetPlayer ?: return@FilledTonalIconButton
+                        when (p.loopStatus) {
+                            "None" -> p.sendSetLoopStatus("Track")
+                            "Track" -> p.sendSetLoopStatus("Playlist")
+                            "Playlist" -> p.sendSetLoopStatus("None")
+                        }
+                    },
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(SecondaryControlHeight),
+                    shape = CircleShape,
+                    colors = pillColors,
+                ) {
+                    Icon(
+                        imageVector = loopIcon,
+                        contentDescription = stringResource(R.string.mpris_loop),
+                    )
+                }
+            }
+        }
+
+        // Thick volume slider for the player
         if (displayPlayer.isSetVolumeAllowed) {
             var volumeValue by remember(targetPlayerName) {
                 mutableFloatStateOf(displayPlayer.volume.coerceAtLeast(0).toFloat())
@@ -448,30 +535,19 @@ fun MprisNowPlayingScreen(
             LaunchedEffect(refreshKey, displayPlayer.volume) {
                 volumeValue = displayPlayer.volume.coerceAtLeast(0).toFloat()
             }
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    imageVector = AppIcons.VolumeUp,
-                    contentDescription = stringResource(R.string.mpris_volume),
-                    modifier = Modifier
-                        .width(30.dp)
-                        .height(30.dp),
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Slider(
-                    value = volumeValue,
-                    onValueChange = { value ->
-                        volumeValue = value
-                        targetPlayer?.sendSetVolume(value.roundToInt())
-                    },
-                    valueRange = 0f..100f,
-                    modifier = Modifier.weight(1f),
-                )
-            }
+            KdeThickSlider(
+                value = volumeValue,
+                onValueChange = { value ->
+                    volumeValue = value
+                    targetPlayer?.sendSetVolume(value.roundToInt())
+                },
+                onValueChangeFinished = null,
+                valueRange = 0f..100f,
+                icon = AppIcons.VolumeUp,
+                modifier = Modifier.semantics {
+                    contentDescription = context.getString(R.string.mpris_volume)
+                },
+            )
         }
     }
 }

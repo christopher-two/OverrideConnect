@@ -1,30 +1,41 @@
 package org.kde.kdeconnect.plugins.runcommand
 
+import org.kde.kdeconnect.ui.compose.KdeMenuItem
+import org.kde.kdeconnect.ui.compose.KdeDropdownMenu
 import androidx.activity.OnBackPressedDispatcher
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -49,6 +60,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -57,10 +69,12 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.kde.kdeconnect.ui.compose.KdeDropdownMenuItem
+import org.kde.kdeconnect.ui.compose.KdeGroup
+import org.kde.kdeconnect.ui.compose.KdeRowIcon
 import org.kde.kdeconnect.ui.compose.KdeOverflowMenu
 import org.kde.kdeconnect.ui.compose.KdeTheme
 import org.kde.kdeconnect.ui.compose.KdeTopAppBar
+import org.kde.kdeconnect.ui.compose.segmentShape
 import org.kde.kdeconnect.ui.compose.components.DeviceDisconnectedOverlay
 import org.kde.kdeconnect_tp.R
 import kotlin.time.Duration.Companion.seconds
@@ -97,30 +111,32 @@ fun RunCommandScreen(
         }
     }
 
-    val showOutputCard = canShowOutput && commandList.isNotEmpty()
+    val hasOutput = canShowOutput && outputList.isNotEmpty()
 
     KdeTheme(context) {
         Scaffold(
-            modifier = Modifier.safeDrawingPadding(),
             topBar = {
                 RunCommandAppBar(
                     subTitle = deviceName,
                     onBackPressedDispatcher = onBackPressedDispatcher,
-                    showClearOutput = showOutputCard,
+                    showClearOutput = hasOutput,
                     onClearOutput = { plugin.clearOutput() },
                 )
             },
             floatingActionButton = {
                 if (plugin.canAddCommand() && isReachable) {
-                    FloatingActionButton(onClick = {
-                        plugin.sendSetupPacket()
-                        showDialog = true
-                    }) {
-                        Icon(
-                            AppIcons.Edit,
-                            stringResource(R.string.add_command)
-                        )
-                    }
+                    ExtendedFloatingActionButton(
+                        onClick = {
+                            plugin.sendSetupPacket()
+                            showDialog = true
+                        },
+                        text = { Text(stringResource(R.string.runcommand_add_command_fab)) },
+                        icon = { Icon(AppIcons.Add, contentDescription = null) },
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary,
+                        shape = RoundedCornerShape(24.dp),
+                        modifier = Modifier.height(68.dp),
+                    )
                 }
             },
         ) {
@@ -152,90 +168,120 @@ fun RunCommandScreen(
             }
 
             if (!commandList.isEmpty()) {
-                LazyColumn(
+                Column(
                     modifier = Modifier
                         .padding(it)
                         .fillMaxSize()
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    if (showOutputCard) {
-                        item {
-                            OutputCard(outputList, plugin)
-                        }
-                    }
-                    items(commandList) { command ->
-                        var menuExpanded by remember { mutableStateOf(false) }
-                        var pressOffset by remember { mutableStateOf(IntOffset.Zero) }
-                        Box {
-                            Row(
-                                modifier = Modifier
-                                    .pointerInput(command.key) {
-                                        awaitEachGesture {
-                                            val down = awaitFirstDown(
-                                                requireUnconsumed = false,
-                                                pass = PointerEventPass.Initial,
-                                            )
-                                            pressOffset = IntOffset(
-                                                down.position.x.toInt(),
-                                                down.position.y.toInt(),
-                                            )
-                                        }
-                                    }
-                                    .combinedClickable(
-                                        indication = ripple(),
-                                        interactionSource = remember { MutableInteractionSource() },
-                                        onClick = { plugin.runCommand(command.key) },
-                                        onLongClick = {
-                                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                            menuExpanded = true
-                                        }
-                                    )
-                            ) {
-                                Column(
+                    KdeGroup {
+                        commandList.forEachIndexed { index, command ->
+                            var menuExpanded by remember { mutableStateOf(false) }
+                            var pressOffset by remember { mutableStateOf(IntOffset.Zero) }
+                            Box {
+                                Row(
                                     modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = 20.dp, vertical = 10.dp)
-                                ) {
-                                    Text(
-                                        text = command.name,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                        style = MaterialTheme.typography.titleLarge,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                    Text(
-                                        text = command.command,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = Color.Gray,
-                                    )
-                                }
-                            }
-                            Box(modifier = Modifier.offset { pressOffset }) {
-                                DropdownMenu(
-                                    expanded = menuExpanded,
-                                    onDismissRequest = { menuExpanded = false },
-                                ) {
-                                    KdeDropdownMenuItem(stringResource(R.string.copy_url_to_clipboard)) {
-                                        menuExpanded = false
-                                        onCopyUrlToClipboard(command)
-                                    }
-                                    if (onAddToHomeScreen != null) {
-                                        KdeDropdownMenuItem(stringResource(R.string.add_to_home_screen)) {
-                                            menuExpanded = false
-                                            onAddToHomeScreen(command)
+                                        .clip(segmentShape(index, commandList.size))
+                                        .background(MaterialTheme.colorScheme.surfaceBright)
+                                        .pointerInput(command.key) {
+                                            awaitEachGesture {
+                                                val down = awaitFirstDown(
+                                                    requireUnconsumed = false,
+                                                    pass = PointerEventPass.Initial,
+                                                )
+                                                pressOffset = IntOffset(
+                                                    down.position.x.toInt(),
+                                                    down.position.y.toInt(),
+                                                )
+                                            }
                                         }
+                                        .combinedClickable(
+                                            indication = ripple(),
+                                            interactionSource = remember { MutableInteractionSource() },
+                                            onClick = { plugin.runCommand(command.key) },
+                                            onLongClick = {
+                                                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                menuExpanded = true
+                                            }
+                                        )
+                                        .padding(horizontal = 18.dp, vertical = 14.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                                ) {
+                                    KdeRowIcon(icon = iconFor(command))
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = command.name,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                        )
+                                        Text(
+                                            text = command.command,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontFamily = FontFamily.Monospace,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
                                     }
+                                    FilledTonalIconButton(
+                                        onClick = { plugin.runCommand(command.key) },
+                                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        ),
+                                    ) {
+                                        Icon(
+                                            imageVector = AppIcons.PlayArrow,
+                                            contentDescription = stringResource(R.string.runcommand_run_named, command.name),
+                                        )
+                                    }
+                                }
+                                Box(modifier = Modifier.offset { pressOffset }) {
+                                    KdeDropdownMenu(
+                                        expanded = menuExpanded,
+                                        onDismissRequest = { menuExpanded = false },
+                                        items = listOfNotNull(
+                                            KdeMenuItem(stringResource(R.string.copy_url_to_clipboard)) {
+                                                menuExpanded = false
+                                                onCopyUrlToClipboard(command)
+                                            },
+                                            onAddToHomeScreen?.let { addToHomeScreen ->
+                                                KdeMenuItem(stringResource(R.string.add_to_home_screen)) {
+                                                    menuExpanded = false
+                                                    addToHomeScreen(command)
+                                                }
+                                            },
+                                        ),
+                                    )
                                 }
                             }
                         }
                     }
+                    if (hasOutput) {
+                        OutputCard(outputList, plugin)
+                    } else {
+                        Text(
+                            text = stringResource(R.string.runcommand_output_hint),
+                            modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    // Clearance so the extended FAB never covers the last content.
+                    Spacer(Modifier.height(88.dp))
                 }
             } else {
                 Column(
                     modifier = Modifier
                         .padding(it)
-                        .fillMaxSize(),
+                        .fillMaxSize()
+                        .padding(horizontal = 32.dp),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
@@ -243,7 +289,12 @@ fun RunCommandScreen(
                     if (!plugin.canAddCommand()) {
                         text += "\n" + stringResource(R.string.addcommand_explanation2)
                     }
-                    Text(text, textAlign = TextAlign.Center)
+                    Text(
+                        text,
+                        textAlign = TextAlign.Center,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
 
@@ -274,8 +325,10 @@ private fun OutputCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(300.dp)
-            .padding(horizontal = 20.dp, vertical = 10.dp)
+            .height(if (outputList.isEmpty()) 132.dp else 300.dp)
+            .padding(horizontal = 16.dp),
+        shape = RoundedCornerShape(28.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceBright),
     ) {
         if (outputList.isNotEmpty()) {
             Box {
@@ -293,7 +346,7 @@ private fun OutputCard(
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = if (text.isCommand) FontWeight.ExtraBold else FontWeight.Normal,
                             color = when (text.commandStatus) {
-                                RunCommandStatus.COMMAND_SUCCESSFUL -> Color(0xFF2E7D32)
+                                RunCommandStatus.COMMAND_SUCCESSFUL -> MaterialTheme.colorScheme.primary
                                 RunCommandStatus.COMMAND_FAILED -> MaterialTheme.colorScheme.error
                                 else -> Color.Unspecified
                             }
@@ -348,6 +401,22 @@ private fun OutputCard(
     }
 }
 
+/** Picks a row icon from the command's name and text; falls back to a terminal. */
+private fun iconFor(command: CommandInfo): ImageVector {
+    val text = "${command.name} ${command.command}".lowercase()
+    val keywords = listOf(
+        listOf("lock") to AppIcons.Lock,
+        listOf("screenshot", "spectacle", "screen") to AppIcons.Monitor,
+        listOf("backup", "rsync", "sync") to AppIcons.Upload,
+        listOf("code", "project", "editor") to AppIcons.Code,
+        listOf("volume", "mute", "audio") to AppIcons.VolumeUp,
+        listOf("music", "media", "song") to AppIcons.MusicNote,
+        listOf("http", "web", "browser") to AppIcons.Language,
+        listOf("keyboard", "type") to AppIcons.Keyboard,
+    )
+    return keywords.firstOrNull { (words, _) -> words.any { text.contains(it) } }?.second ?: AppIcons.Terminal
+}
+
 @Composable
 fun RunCommandAppBar(
     subTitle: String,
@@ -362,12 +431,11 @@ fun RunCommandAppBar(
         navIconDescription = stringResource(R.string.navigate_up),
         actions = {
             if (showClearOutput) {
-                KdeOverflowMenu { dismiss ->
-                    KdeDropdownMenuItem(stringResource(R.string.runcommand_clear_output)) {
-                        dismiss()
-                        onClearOutput()
-                    }
-                }
+                KdeOverflowMenu(
+                    items = listOf(
+                        KdeMenuItem(stringResource(R.string.runcommand_clear_output), onClick = onClearOutput),
+                    ),
+                )
             }
         },
     )

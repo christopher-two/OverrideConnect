@@ -399,6 +399,60 @@
     <item>Oscuro</item>
     <item>Negro</item>
   </string-array>
+  <string name="theme_appearance_title">Apariencia</string>
+  <string name="theme_color_source_title">Origen del color</string>
+  <string name="theme_color_source_wallpaper">Fondo de pantalla</string>
+  <string name="theme_color_source_custom">Color personalizado</string>
+  <string name="theme_seed_color_title">Color base</string>
+  <string name="theme_palette_style_title">Estilo de paleta</string>
+  <string name="theme_contrast_title">Contraste</string>
+  <string name="theme_spec_title">Especificación de color</string>
+  <string name="theme_spec_2021">2021</string>
+  <string name="theme_spec_2025">2025</string>
+  <string name="theme_seed_kde_blue">Azul KDE</string>
+  <string name="theme_seed_purple">Morado</string>
+  <string name="theme_seed_blue">Azul</string>
+  <string name="theme_seed_teal">Verde azulado</string>
+  <string name="theme_seed_green">Verde</string>
+  <string name="theme_seed_orange">Naranja</string>
+  <string name="theme_seed_red">Rojo</string>
+  <string name="theme_seed_pink">Rosa</string>
+  <string name="theme_seed_indigo">Índigo</string>
+  <string name="theme_seed_brown">Marrón</string>
+  <string-array name="theme_contrast_list">
+    <item>Predeterminado</item>
+    <item>Medio</item>
+    <item>Alto</item>
+    <item>Reducido</item>
+  </string-array>
+  <string-array name="theme_contrast_list_values" translatable="false">
+    <item>Default</item>
+    <item>Medium</item>
+    <item>High</item>
+    <item>Reduced</item>
+  </string-array>
+  <string-array name="theme_palette_style_list">
+    <item>Tonal</item>
+    <item>Neutro</item>
+    <item>Vibrante</item>
+    <item>Expresivo</item>
+    <item>Arcoíris</item>
+    <item>Ensalada de frutas</item>
+    <item>Monocromo</item>
+    <item>Fidelidad</item>
+    <item>Contenido</item>
+  </string-array>
+  <string-array name="theme_palette_style_list_values" translatable="false">
+    <item>TonalSpot</item>
+    <item>Neutral</item>
+    <item>Vibrant</item>
+    <item>Expressive</item>
+    <item>Rainbow</item>
+    <item>FruitSalad</item>
+    <item>Monochrome</item>
+    <item>Fidelity</item>
+    <item>Content</item>
+  </string-array>
   <string name="report_bug">Informar de fallo</string>
   <string name="donate">Hacer un donativo</string>
   <string name="source_code">Código fuente</string>
@@ -417,6 +471,8 @@
   <string name="hold_to_drag">Mantener para arrastrar</string>
   <string name="maintainer_and_developer">Mantenedor y desarrollador</string>
   <string name="developer">Desarrollador</string>
+  <string name="main_developer">Desarrollo principal</string>
+  <string name="development_company">Empresa desarrolladora</string>
   <string name="apple_support">Soporte para macOS. Trabajando en el soporte para iOS</string>
   <string name="bug_fixes_and_general_improvements">Corrección de errores y mejoras generales</string>
   <string name="samoilenko_yuri_task">Implementación de SFTP, corrección de errores y mejoras generales</string>
@@ -457,4 +513,108 @@
   <string name="runcommand_clear_output">Limpiar salida</string>
   <string name="pref_mpris_volume_control_title">Teclas de volumen hardware</string>
   <string name="pref_mpris_volume_control_summary">Controle el volumen de los dispositivos conectados con los botones hardware de este teléfono</string>
+  <string name="pairing_visible_as">Visible como %1$s</string>
+  <string name="pairing_connected_battery">Conectado · %1$d%%</string>
+  <string name="pairing_connected">Conectado</string>
+  <string name="pairing_open">Abrir</string>
+  <string name="pairing_pair">Emparejar</string>
+  <string name="pairing_nearby">Cercanos</string>
+  <string name="pairing_nearby_not_paired">Cercano · sin emparejar</string>
+  <string name="pairing_looking_wifi">Buscando dispositivos en esta Wi-Fi</string>
+  <string name="pairing_looking_around">Buscando alrededor...</string>
+  <string name="pairing_empty_explanation">Abre Override Connect en tu computadora, en la misma Wi-Fi.</string>
+  <string name="pairing_add_by_ip">Añadir dispositivo por IP</string>
+  <string name="device_battery">%1$d%%</string>
+  <string name="device_battery_charging">%1$d%% cargando</string>
+  <string name="device_allow_more_features">Permitir más funciones</string>
+  <string name="device_all_devices">Todos los dispositivos</string>
+  <string name="device_done">Listo</string>
+  <string name="device_not_now">Ahora no</string>
+  <string name="device_pair_with_name">¿Emparejar con %1$s?</string>
+  <string name="device_pairing_check_code">Comprueba que este código coincida</string>
+  <string name="device_encryption_this_device">Este dispositivo · SHA-256</string>
+  <string name="device_encryption_remote_device">%1$s · SHA-256</string>
+  <string name="device_out_of_reach">Fuera de alcance</string>
+  <string name="device_make_sure_awake">Asegúrate de que %1$s esté despierto y en la misma red.</string>
+  <string name="device_pair_explanation">Ambos dispositivos podrán acceder el uno al otro. Empareja solo dispositivos que sean tuyos.</string>
+  <string name="device_ring_summary">Haz que el ordenador emita un pitido</string>
+  <string name="device_encryption">Cifrado</string>
+  <string name="mpris_tab_playing">Reproduciendo</string>
+  <string name="mpris_tab_volume">Volumen</string>
+  <string name="mousepad_hint_pointer">Deslice para mover el puntero</string>
+  <string name="mousepad_hint_tap">Pulse para clic · 2 dedos clic derecho</string>
+  <string name="mousepad_hint_tap_drag">3 dedos clic central · doble pulsación para arrastrar</string>
+  <string name="mousepad_hint_tap_no_drag">3 dedos clic central</string>
+  <string name="mousepad_button_left">Izquierdo</string>
+  <string name="mousepad_button_right">Derecho</string>
+  <string name="compose_title">Redactar</string>
+  <string name="compose_subtitle">Escriba aquí y envíelo todo de una vez</string>
+  <string name="compose_placeholder">Empiece a escribir...</string>
+  <string name="volume_in_use">En uso</string>
+  <string name="volume_use">Usar</string>
+  <string name="presenter_title">Presentación</string>
+  <string name="presenter_volume_keys_subtitle">Las teclas de volumen también cambian las diapositivas</string>
+  <string name="presenter_next_slide">Siguiente diapositiva</string>
+  <string name="presenter_back">Atrás</string>
+  <string name="presenter_hold_to_point">Mantén para señalar</string>
+  <string name="runcommand_output_hint">La salida del comando aparece aquí después de ejecutar uno.</string>
+  <string name="runcommand_run_named">Ejecutar %1$s</string>
+  <string name="runcommand_add_command_fab">Añadir comando</string>
+  <string name="share_device_ready">Listo</string>
+  <string name="share_offline_note">Los enlaces enviados a un dispositivo sin conexión se entregan cuando vuelva.</string>
+  <plurals name="share_files_count">
+    <item quantity="one">%1$d archivo</item>
+    <item quantity="other">%1$d archivos</item>
+  </plurals>
+  <string name="findmyphone_right_here">Estoy aquí</string>
+  <string name="findmyphone_ringing_this_phone">%1$s está sonando en este teléfono</string>
+    <string name="plugins_title">Plugins</string>
+    <string name="plugins_subtitle">%1$s · toca una fila para configurar</string>
+    <string name="plugins_section_control">Controlar el equipo</string>
+    <string name="plugins_section_sync">Sincronizar</string>
+    <string name="plugins_section_reach">Acceder a este teléfono</string>
+    <string name="plugins_section_other">Otros</string>
+    <string name="plugin_sub_mousepad">Panel táctil y teclado</string>
+    <string name="plugin_sub_mpris">Reproductores y volumen</string>
+    <string name="plugin_sub_notifications">Enviar las alertas de este teléfono</string>
+    <string name="plugin_sub_share">Archivos y enlaces</string>
+    <string name="plugin_sub_findmyphone">Hacerlo sonar desde el ordenador</string>
+    <string name="plugin_sub_sftp">Explorar archivos de forma remota</string>
+    <string name="plugin_touchpad_title">Panel táctil</string>
+    <string name="mousepad_plugin_subtitle">Ajustes de entrada remota</string>
+    <string name="notifications_plugin_subtitle">Elige qué llega a tu ordenador</string>
+    <string name="notifications_only_screen_off">Solo con la pantalla apagada</string>
+    <string name="notifications_search_apps">Buscar apps</string>
+    <string name="notifications_all_apps">Todas las apps</string>
+    <string name="share_destination_custom_title">Destino personalizado</string>
+    <string name="share_destination_folder_title">Carpeta de destino</string>
+    <string name="findmyphone_ringtone_title">Tono</string>
+    <string name="findmyphone_flash_title">Hacer parpadear la linterna</string>
+    <string name="mousepad_taps_section">Toques</string>
+    <string name="mousepad_tap_fingers_1">1 dedo</string>
+    <string name="mousepad_tap_fingers_2">2 dedos</string>
+    <string name="mousepad_tap_fingers_3">3 dedos</string>
+    <string name="mousepad_more_section">Más</string>
+    <string name="gyro_mouse_enabled_summary">Mueve el teléfono para mover el puntero</string>
+    <string name="theme_label_auto">Auto</string>
+    <string name="theme_label_light">Claro</string>
+    <string name="theme_label_dark">Oscuro</string>
+    <string name="theme_label_black">Negro</string>
+    <string name="settings_this_phone_section">Este teléfono</string>
+    <string name="settings_connection_section">Conexión</string>
+    <string name="settings_help_section">Ayuda</string>
+    <string name="settings_per_device_footer">Las opciones de cada dispositivo están en sus Plugins.</string>
+    <string name="trusted_hero_any_title">Cualquier red</string>
+    <string name="trusted_hero_any_desc">Desactívalo para que los dispositivos te encuentren solo en las redes en las que confías.</string>
+    <string name="trusted_hero_only_title">Solo redes de confianza</string>
+    <string name="trusted_hero_only_desc">Los dispositivos solo te encuentran en las redes de la lista.</string>
+    <string name="allow_all_networks_row">Permitir todas las redes</string>
+    <string name="custom_devices_title">Dispositivos por IP</string>
+    <string name="custom_devices_subtitle">Para dispositivos que no aparecen solos</string>
+    <string name="add_device_placeholder">192.168.1.20</string>
+    <string name="custom_device_delete">Eliminar dispositivo</string>
+    <string name="about_version_line">Versión %1$s · basado en KDE Connect</string>
+    <string name="bluetooth_beta_summary">Beta</string>
+    <string name="trusted_networks_summary_all">Se permiten todas las redes</string>
+    <string name="trusted_networks_summary_some">Solo redes de confianza</string>
 </resources>

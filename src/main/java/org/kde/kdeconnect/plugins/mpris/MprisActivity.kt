@@ -5,17 +5,22 @@
  */
 package org.kde.kdeconnect.plugins.mpris
 
+import org.kde.kdeconnect.ui.compose.KdeMenuItem
+import org.kde.kdeconnect.ui.compose.KdeDropdownMenu
 import android.os.Bundle
 import android.view.KeyEvent
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
-import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -32,12 +37,10 @@ import org.kde.kdeconnect.plugins.systemvolume.SystemVolumePlugin
 import org.kde.kdeconnect.plugins.systemvolume.SystemVolumeScreen
 import org.kde.kdeconnect.plugins.systemvolume.getDefaultSink
 import org.kde.kdeconnect.ui.PluginSettingsActivity
-import org.kde.kdeconnect.ui.compose.KdeDropdownMenuItem
-import org.kde.kdeconnect.ui.compose.KdeOverflowMenu
-import org.kde.kdeconnect.ui.compose.KdeTopAppBar
+import org.kde.kdeconnect.ui.compose.KdeToggleGroup
 import org.kde.kdeconnect.ui.compose.components.DeviceDisconnectedOverlay
-import org.kde.kdeconnect_tp.R
 import org.kde.kdeconnect.ui.compose.icons.AppIcons
+import org.kde.kdeconnect_tp.R
 
 class MprisActivity : ComposeActivity() {
 
@@ -104,29 +107,57 @@ class MprisActivity : ComposeActivity() {
 
             Scaffold(
                 topBar = {
-                    Column {
-                        KdeTopAppBar(
-                            title = stringResource(R.string.open_mpris_controls),
-                            subTitle = deviceName,
-                            navIcon = AppIcons.ArrowBack,
-                            navIconDescription = stringResource(R.string.navigate_up),
-                            navIconOnClick = { finish() },
-                            actions = {
-                                KdeOverflowMenu { dismiss ->
-                                    val target = currentPlayer
-                                    if (!target?.getHttpUrl().isNullOrEmpty()) {
-                                        KdeDropdownMenuItem(
-                                            text = stringResource(R.string.mpris_open_url),
-                                            onClick = {
-                                                dismiss()
+                    TopAppBar(
+                        title = {
+                            // Single row: the Playing / Volume segmented toggle sits in the middle
+                            KdeToggleGroup(
+                                options = listOf(
+                                    stringResource(R.string.mpris_tab_playing),
+                                    stringResource(R.string.mpris_tab_volume),
+                                ),
+                                selectedIndex = currentTab,
+                                onSelect = { selectedTab = it },
+                            )
+                        },
+                        navigationIcon = {
+                            FilledIconButton(
+                                onClick = { finish() },
+                                colors = IconButtonDefaults.filledIconButtonColors(
+                                    containerColor = MaterialTheme.colorScheme.surfaceBright,
+                                    contentColor = MaterialTheme.colorScheme.onSurface,
+                                ),
+                            ) {
+                                Icon(AppIcons.ArrowBack, stringResource(R.string.navigate_up))
+                            }
+                        },
+                        actions = {
+                            var menuExpanded by remember { mutableStateOf(false) }
+                            Box {
+                                FilledIconButton(
+                                    onClick = { menuExpanded = true },
+                                    colors = IconButtonDefaults.filledIconButtonColors(
+                                        containerColor = MaterialTheme.colorScheme.surfaceBright,
+                                        contentColor = MaterialTheme.colorScheme.onSurface,
+                                    ),
+                                ) {
+                                    Icon(AppIcons.MoreVert, stringResource(R.string.overflow_menu))
+                                }
+                                val target = currentPlayer
+                                val openUrlLabel = stringResource(R.string.mpris_open_url)
+                                KdeDropdownMenu(
+                                    expanded = menuExpanded,
+                                    onDismissRequest = { menuExpanded = false },
+                                    items = listOfNotNull(
+                                        if (target?.getHttpUrl().isNullOrEmpty()) {
+                                            null
+                                        } else {
+                                            KdeMenuItem(openUrlLabel) {
+                                                menuExpanded = false
                                                 openPlayerUrl(context, target)
-                                            },
-                                        )
-                                    }
-                                    KdeDropdownMenuItem(
-                                        text = stringResource(R.string.device_menu_plugins),
-                                        onClick = {
-                                            dismiss()
+                                            }
+                                        },
+                                        KdeMenuItem(stringResource(R.string.device_menu_plugins)) {
+                                            menuExpanded = false
                                             context.startActivity(
                                                 PluginSettingsActivity.createIntent(
                                                     context,
@@ -135,23 +166,15 @@ class MprisActivity : ComposeActivity() {
                                                 )
                                             )
                                         },
-                                    )
-                                }
-                            },
-                        )
-                        TabRow(selectedTabIndex = currentTab) {
-                            Tab(
-                                selected = currentTab == 0,
-                                onClick = { selectedTab = 0 },
-                                text = { Text(stringResource(R.string.mpris_play)) },
-                            )
-                            Tab(
-                                selected = currentTab == 1,
-                                onClick = { selectedTab = 1 },
-                                text = { Text(stringResource(R.string.devices)) },
-                            )
-                        }
-                    }
+                                    ),
+                                )
+                            }
+                        },
+                        colors = TopAppBarDefaults.topAppBarColors(
+                            containerColor = MaterialTheme.colorScheme.background,
+                            scrolledContainerColor = MaterialTheme.colorScheme.background,
+                        ),
+                    )
                 }
             ) { padding ->
                 Box(

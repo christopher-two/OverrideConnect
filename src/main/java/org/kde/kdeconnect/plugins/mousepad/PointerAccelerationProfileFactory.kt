@@ -10,6 +10,8 @@ import kotlin.math.sqrt
 
 
 object PointerAccelerationProfileFactory {
+    private const val MIN_MULTIPLIER = 0.6f
+
     fun getProfileWithName(name: String): PointerAccelerationProfile = when (name) {
         "weaker" -> PolynomialProfile(0.25f)
         "weak" -> PolynomialProfile(0.5f)
@@ -41,8 +43,10 @@ object PointerAccelerationProfileFactory {
 
     /* Base class for acceleration profiles that takes touch movement speed into account.
      * To calculate the speed, a history of 32 touch events are stored
-     * and then later used to calculate the speed. */
-    private abstract class SpeedBasedAccelerationProfile : PointerAccelerationProfile() {
+     * and then later used to calculate the speed.
+     * The multiplier is bounded: without limits a slow finger barely moves the pointer
+     * and a quick swipe throws it several screens away. */
+    private abstract class SpeedBasedAccelerationProfile(val maxMultiplier: Float) : PointerAccelerationProfile() {
         var accumulatedX: Float = 0.0f
         var accumulatedY: Float = 0.0f
 
@@ -88,7 +92,7 @@ object PointerAccelerationProfileFactory {
                 calculateMultiplier(speed)
             }
 
-            return multiplier.coerceAtLeast(0.01f)
+            return multiplier.coerceIn(MIN_MULTIPLIER, maxMultiplier)
         }
 
         override fun touchMoved(deltaX: Float, deltaY: Float, eventTime: Long) {
@@ -119,7 +123,7 @@ object PointerAccelerationProfileFactory {
 
     /* Pointer acceleration with mouse_delta = touch_delta * ( touch_speed ^ exponent )
      * It is similar to x.org server's Polynomial pointer acceleration profile. */
-    private class PolynomialProfile(val exponent: Float) : SpeedBasedAccelerationProfile() {
+    private class PolynomialProfile(val exponent: Float) : SpeedBasedAccelerationProfile(1.0f + exponent / 2) {
         override fun calculateMultiplier(speed: Float): Float {
             // The value 600 was chosen arbitrarily.
             return ((speed / 600).toDouble().pow(exponent.toDouble())).toFloat()
@@ -129,7 +133,7 @@ object PointerAccelerationProfileFactory {
 
     /* Mimics the behavior of xorg's Power profile.
      * Currently not visible to the user since it is rather hard to control. */
-    private class PowerProfile : SpeedBasedAccelerationProfile() {
+    private class PowerProfile : SpeedBasedAccelerationProfile(1.5f) {
         override fun calculateMultiplier(speed: Float): Float {
             return (2.0.pow((speed / 1000).toDouble())).toFloat() - 1
         }

@@ -8,19 +8,28 @@ package org.kde.kdeconnect.ui.compose.screen.trustednetworks
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -33,16 +42,21 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.kde.kdeconnect.helpers.TrustedNetworkHelper
+import org.kde.kdeconnect.ui.compose.KdeGroup
+import org.kde.kdeconnect.ui.compose.KdeShapeBadge
 import org.kde.kdeconnect.ui.compose.KdeTopAppBar
 import org.kde.kdeconnect.ui.compose.preferences.SwitchPreferenceRow
+import org.kde.kdeconnect.ui.compose.segmentShape
 import org.kde.kdeconnect_tp.R
 import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun TrustedNetworksScreen(onNavigateUp: () -> Unit) {
     val context = LocalContext.current
@@ -82,24 +96,64 @@ fun TrustedNetworksScreen(onNavigateUp: () -> Unit) {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .padding(top = 0.dp, bottom = 16.dp)
         ) {
-            SwitchPreferenceRow(
-                title = stringResource(R.string.allow_all_networks_text),
-                checked = allowAll,
-                onCheckedChange = { checked ->
-                    if (helper.hasPermissions) {
-                        helper.allNetworksAllowed = checked
-                        allowAll = checked
-                        reloadCurrentSsid()
-                    } else {
-                        allowAll = true
-                        showLocationPermissionDialog = true
-                    }
-                },
-                modifier = Modifier.padding(horizontal = 0.dp),
-            )
-            HorizontalDivider()
+            // Hero card: explains the current state, as in the mockup.
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+                    .clip(RoundedCornerShape(36.dp))
+                    .background(MaterialTheme.colorScheme.surfaceBright)
+                    .padding(horizontal = 24.dp, vertical = 28.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                KdeShapeBadge(size = 96.dp, containerColor = MaterialTheme.colorScheme.primaryContainer) {
+                    Icon(
+                        imageVector = AppIcons.Wifi,
+                        contentDescription = null,
+                        modifier = Modifier.size(40.dp),
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    )
+                }
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = stringResource(
+                        if (allowAll) R.string.trusted_hero_any_title else R.string.trusted_hero_only_title
+                    ),
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    textAlign = TextAlign.Center,
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = stringResource(
+                        if (allowAll) R.string.trusted_hero_any_desc else R.string.trusted_hero_only_desc
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                )
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            KdeGroup {
+                SwitchPreferenceRow(
+                    title = stringResource(R.string.allow_all_networks_row),
+                    checked = allowAll,
+                    onCheckedChange = { checked ->
+                        if (helper.hasPermissions) {
+                            helper.allNetworksAllowed = checked
+                            allowAll = checked
+                            reloadCurrentSsid()
+                        } else {
+                            allowAll = true
+                            showLocationPermissionDialog = true
+                        }
+                    },
+                )
+            }
+            Spacer(modifier = Modifier.height(8.dp))
 
             Box(
                 modifier = Modifier
@@ -120,13 +174,19 @@ fun TrustedNetworksScreen(onNavigateUp: () -> Unit) {
                             .padding(horizontal = 16.dp),
                     )
                 } else {
-                    LazyColumn(modifier = Modifier.fillMaxSize()) {
-                        items(networks, key = { it }) { network ->
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(horizontal = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        itemsIndexed(networks, key = { _, network -> network }) { index, network ->
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
+                                    .clip(segmentShape(index, networks.size))
+                                    .background(MaterialTheme.colorScheme.surfaceBright)
                                     .clickable { networkToDelete = network }
-                                    .padding(vertical = 14.dp),
+                                    .padding(horizontal = 16.dp, vertical = 14.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
@@ -135,7 +195,6 @@ fun TrustedNetworksScreen(onNavigateUp: () -> Unit) {
                                     modifier = Modifier.weight(1f),
                                 )
                             }
-                            HorizontalDivider()
                         }
                     }
                 }
@@ -150,9 +209,16 @@ fun TrustedNetworksScreen(onNavigateUp: () -> Unit) {
                             helper.trustedNetworks = networks.toList()
                         }
                     },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                        .height(ButtonDefaults.LargeContainerHeight),
+                    contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.LargeContainerHeight),
                 ) {
-                    Text(text = stringResource(R.string.add_trusted_network, ssid))
+                    Text(
+                        text = stringResource(R.string.add_trusted_network, ssid),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
                 }
             }
         }

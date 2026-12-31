@@ -6,6 +6,7 @@
 package org.kde.kdeconnect.ui.compose.preferences
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,11 +17,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -36,6 +39,11 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.vector.ImageVector
+import org.kde.kdeconnect.ui.compose.KdeRowAction
+import org.kde.kdeconnect.ui.compose.KdeRowIcon
+import org.kde.kdeconnect.ui.compose.KdeSwitch
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 import org.kde.kdeconnect_tp.R
 import kotlin.math.roundToInt
 
@@ -43,11 +51,11 @@ import kotlin.math.roundToInt
 fun PreferenceCategory(title: String) {
     Text(
         text = title,
-        style = MaterialTheme.typography.titleSmall,
+        style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 8.dp)
+            .padding(start = 24.dp, end = 16.dp, top = 20.dp, bottom = 8.dp)
             .semantics { heading() },
     )
 }
@@ -76,6 +84,11 @@ fun LongSummaryPreferenceCategory(title: String, summary: String) {
     }
 }
 
+/**
+ * A row in a [KdeGroup]. [icon] renders a [KdeRowIcon] tile at the start. A navigable row ([onClick] set
+ * and no [trailing]) gets a [KdeRowAction] circle at the end showing [actionIcon].
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun PreferenceRow(
     title: String,
@@ -84,6 +97,8 @@ fun PreferenceRow(
     enabled: Boolean = true,
     onClick: (() -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
+    icon: ImageVector? = null,
+    actionIcon: ImageVector = AppIcons.ChevronRight,
 ) {
     val contentColor = if (enabled) {
         MaterialTheme.colorScheme.onSurface
@@ -95,37 +110,65 @@ fun PreferenceRow(
     } else {
         MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
     }
-
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .then(
-                if (onClick != null) {
-                    Modifier.clickable(enabled = enabled, onClick = onClick)
-                } else {
-                    Modifier
-                }
-            )
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
+    val shapes = ListItemDefaults.shapes(shape = RoundedCornerShape(8.dp))
+    val colors = ListItemDefaults.segmentedColors(
+        containerColor = MaterialTheme.colorScheme.surfaceBright,
+    )
+    val headline: @Composable () -> Unit = {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.bodyLarge,
+            color = contentColor,
+        )
+    }
+    val supporting: (@Composable () -> Unit)? = if (!summary.isNullOrEmpty()) {
+        {
             Text(
-                text = title,
-                style = MaterialTheme.typography.bodyLarge,
-                color = contentColor,
+                text = summary,
+                style = MaterialTheme.typography.bodyMedium,
+                color = summaryColor,
             )
-            if (!summary.isNullOrEmpty()) {
-                Text(
-                    text = summary,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = summaryColor,
-                )
-            }
         }
-        trailing?.let {
-            it()
+    } else {
+        null
+    }
+
+    val leading: (@Composable () -> Unit)? = icon?.let { imageVector ->
+        {
+            KdeRowIcon(icon = imageVector)
         }
+    }
+    val action: (@Composable () -> Unit)? = if (onClick != null && trailing == null) {
+        {
+            KdeRowAction(icon = actionIcon, contentDescription = null)
+        }
+    } else {
+        trailing
+    }
+
+    if (onClick != null) {
+        SegmentedListItem(
+            onClick = onClick,
+            shapes = shapes,
+            modifier = modifier.fillMaxWidth(),
+            enabled = enabled,
+            colors = colors,
+            leadingContent = leading,
+            supportingContent = supporting,
+            trailingContent = action,
+            content = headline,
+        )
+    } else {
+        SegmentedListItem(
+            shapes = shapes,
+            modifier = modifier.fillMaxWidth(),
+            enabled = enabled,
+            colors = colors,
+            leadingContent = leading,
+            supportingContent = supporting,
+            trailingContent = action,
+            content = headline,
+        )
     }
 }
 
@@ -137,15 +180,17 @@ fun SwitchPreferenceRow(
     modifier: Modifier = Modifier,
     summary: String? = null,
     enabled: Boolean = true,
+    icon: ImageVector? = null,
 ) {
     PreferenceRow(
         title = title,
         summary = summary,
         enabled = enabled,
         modifier = modifier,
+        icon = icon,
         onClick = { onCheckedChange(!checked) },
         trailing = {
-            Switch(
+            KdeSwitch(
                 checked = checked,
                 onCheckedChange = onCheckedChange,
                 enabled = enabled,
@@ -163,6 +208,7 @@ fun ListPreferenceRow(
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
     summary: String? = null,
+    icon: ImageVector? = null,
 ) {
     var showDialog by remember { mutableStateOf(false) }
     val selectedIndex = values.indexOf(value)
@@ -172,6 +218,7 @@ fun ListPreferenceRow(
         title = title,
         summary = displaySummary,
         modifier = modifier,
+        icon = icon,
         onClick = { showDialog = true },
     )
 
@@ -276,6 +323,7 @@ fun EditTextPreferenceRow(
         summary = summary ?: value,
         modifier = modifier,
         onClick = { showDialog = true },
+        actionIcon = AppIcons.Edit,
     )
 
     if (showDialog) {
@@ -293,7 +341,7 @@ fun EditTextPreferenceRow(
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                     }
-                    OutlinedTextField(
+                    TextField(
                         value = text,
                         onValueChange = { text = it },
                         singleLine = singleLine,

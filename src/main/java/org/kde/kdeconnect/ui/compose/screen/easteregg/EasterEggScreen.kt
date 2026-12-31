@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
@@ -47,8 +48,6 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import org.kde.kdeconnect.ui.compose.icons.AppIcons
 import kotlin.math.PI
 import kotlin.math.atan2
-
-private val OVERRIDE_ICON_BACKGROUND_COLOR = Color(0xFF111111)
 
 @Composable
 fun EasterEggScreen() {
@@ -130,7 +129,7 @@ fun EasterEggScreen() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(OVERRIDE_ICON_BACKGROUND_COLOR)
+            .background(MaterialTheme.colorScheme.inverseSurface)
             .pointerInput(Unit) {
                 detectTapGestures(
                     onLongPress = {
@@ -144,7 +143,7 @@ fun EasterEggScreen() {
             Icon(
                 imageVector = currentIcon,
                 contentDescription = null,
-                tint = Color.White,
+                tint = MaterialTheme.colorScheme.inverseOnSurface,
                 modifier = Modifier
                     .size(396.dp)
                     .rotate(animatedRotation),
@@ -153,7 +152,7 @@ fun EasterEggScreen() {
             if (accelerometer != null) {
                 Text(
                     text = "${currentAngle.toInt()}°",
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.inverseOnSurface,
                     fontSize = 18.sp
                 )
             }

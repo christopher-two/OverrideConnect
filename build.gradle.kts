@@ -40,7 +40,7 @@ android {
     compileSdk = 37
     defaultConfig {
         applicationId = "org.kde.kdeconnect_tp"
-        minSdk = 23 // https://apilevels.com/
+        minSdk = 24 // https://apilevels.com/
         targetSdk = 37
         versionCode = 13708
         versionName = "1.37.8"
@@ -263,6 +263,7 @@ dependencies {
 
     // Compose
     implementation(libs.androidx.compose.material3)
+    implementation(libs.material.kolor)
     implementation(libs.material.icons.cmp)
     implementation(libs.material.icons.filled)
     implementation(libs.androidx.activity.compose)

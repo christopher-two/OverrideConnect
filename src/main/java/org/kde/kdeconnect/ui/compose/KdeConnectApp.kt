@@ -5,21 +5,31 @@
  */
 package org.kde.kdeconnect.ui.compose
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -37,6 +47,9 @@ import org.kde.kdeconnect.ui.MainDestination
 import org.kde.kdeconnect.ui.MainViewModel
 import org.kde.kdeconnect.ui.OverviewDestination
 import org.kde.kdeconnect.ui.SettingsDestination
+import org.kde.kdeconnect.ui.compose.components.KdeFabMenu
+import org.kde.kdeconnect.ui.compose.components.KdeFabMenuScrim
+import org.kde.kdeconnect.ui.compose.components.KdeFabMenuState
 import org.kde.kdeconnect.ui.compose.screen.about.AboutRoute
 import org.kde.kdeconnect.ui.compose.screen.device.DeviceRoute
 import org.kde.kdeconnect.ui.compose.screen.pairing.PairingRoute
@@ -76,6 +89,7 @@ fun KdeConnectApp(
     }
 
     val currentDestination = backStack.lastOrNull() as? MainDestination
+    val fabMenuState = remember { KdeFabMenuState() }
     val showBottomBar = currentDestination is OverviewDestination ||
         currentDestination is SettingsDestination ||
         currentDestination is AboutDestination
@@ -99,23 +113,17 @@ fun KdeConnectApp(
         backStack.navigateAbout()
     }
 
+    val fabMenuItems = fabMenuState.items
+    val showFabMenu = currentDestination is OverviewDestination && fabMenuItems.isNotEmpty()
+    var fabMenuExpanded by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(currentDestination) {
+        fabMenuExpanded = false
+    }
+    BackHandler(enabled = fabMenuExpanded) { fabMenuExpanded = false }
+
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        bottomBar = {
-            AnimatedVisibility(
-                visible = showBottomBar,
-                enter = expandVertically(),
-                exit = shrinkVertically(),
-            ) {
-                KdeBottomNavigationBar(
-                    currentDestination = currentDestination,
-                    onOverviewClick = navigateOverview,
-                    onSettingsClick = navigateSettings,
-                    onAboutClick = navigateAbout,
-                )
-            }
-        },
     ) { padding ->
         Box(
             modifier = Modifier
@@ -139,6 +147,7 @@ fun KdeConnectApp(
                         PairingRoute(
                             onDeviceClick = { device -> navigateDevice(device.deviceId) },
                             permissionsVersion = permissionsVersion,
+                            fabMenuState = fabMenuState,
                         )
                     }
                     entry<DeviceDestination> { destination ->
@@ -155,6 +164,40 @@ fun KdeConnectApp(
                     }
                 },
             )
+
+            // Overlay: the navigation toolbar floats over the content, with the FAB menu beside it.
+            KdeFabMenuScrim(
+                expanded = fabMenuExpanded,
+                onDismiss = { fabMenuExpanded = false },
+            )
+            AnimatedVisibility(
+                visible = showBottomBar,
+                modifier = Modifier.align(Alignment.BottomCenter),
+                enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
+                exit = slideOutVertically(targetOffsetY = { it }) + fadeOut(),
+            ) {
+                // Toolbar and FAB are one centred group, so they stay together on wide windows.
+                KdeFloatingNavigationLayout(
+                    modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars),
+                    toolbar = {
+                        KdeBottomNavigationBar(
+                            currentDestination = currentDestination,
+                            onOverviewClick = navigateOverview,
+                            onSettingsClick = navigateSettings,
+                            onAboutClick = navigateAbout,
+                        )
+                    },
+                    fabMenu = {
+                        if (showFabMenu) {
+                            KdeFabMenu(
+                                items = fabMenuItems,
+                                expanded = fabMenuExpanded,
+                                onExpandedChange = { fabMenuExpanded = it },
+                            )
+                        }
+                    },
+                )
+            }
         }
     }
 }
