@@ -13,13 +13,22 @@ import android.os.Looper
 import android.util.Log
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.BoundsTransform
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -73,6 +82,7 @@ import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
@@ -191,7 +201,7 @@ private fun durationToProgress(duration: Duration): String = buildString {
 private val lyricsRepository = LyricsRepository()
 
 /** The media remote: cover, controls and lyrics of what a computer is playing. */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class, ExperimentalSharedTransitionApi::class)
 @Composable
 fun MprisNowPlayingScreen(
     plugin: MprisPlugin,
@@ -461,10 +471,15 @@ fun MprisNowPlayingScreen(
             onCinema = { cinemaAsked = true },
         )
 
+        // With two columns of music the picker sits over the left one
+        val pickerShift by animateFloatAsState(
+            if (videoMode) 0f else chipShift,
+            MaterialTheme.motionScheme.defaultSpatialSpec(),
+            label = "pickerShift",
+        )
         val playerPicker: @Composable () -> Unit = {
             if (playerList.isNotEmpty()) {
-                // With two columns of music the picker sits over the left one
-                Box(Modifier.offset { IntOffset(if (videoMode) 0 else chipShift.dp.roundToPx(), 0) }) {
+                Box(Modifier.offset { IntOffset(pickerShift.dp.roundToPx(), 0) }) {
                     PlayerSplitButton(
                         name = targetPlayerName.ifEmpty { playerList.first() },
                         menuOpen = showPlayerMenu,
@@ -561,7 +576,7 @@ fun MprisNowPlayingScreen(
                     navigationIcon = backButton,
                     actions = barActions,
                     colors = if (videoMode) {
-                        TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
+                        TopAppBarDefaults.topAppBarColors(containerColor = colors.surface.copy(alpha = 0f))
                     } else {
                         barColors
                     },
@@ -581,328 +596,351 @@ fun MprisNowPlayingScreen(
                 )
             }
         ) { padding ->
-            if (videoMode) {
-                val direction = LocalLayoutDirection.current
-                Box(
-                    Modifier
-                        .fillMaxSize()
-                        .padding(
-                            start = padding.calculateStartPadding(direction),
-                            end = padding.calculateEndPadding(direction),
-                            bottom = padding.calculateBottomPadding(),
-                        )
-                ) {
-                    VideoScreen(
-                        topInset = padding.calculateTopPadding(),
-                        scroll = videoScroll,
-                        sideScroll = videoSideScroll,
-                        ui = videoUi,
-                        actions = videoActions,
-                        position = position,
-                        pictureModifier = Modifier.sharedPlayerBounds(
-                            transitionId?.let(::playerCoverKey), RoundedCornerShape(32.dp)
-                        ),
+            // Changing mode, the cover turns into the video's picture or back, and the rest fades across
+            SharedTransitionLayout(Modifier.fillMaxSize()) {
+                val morph = MaterialTheme.motionScheme.defaultSpatialSpec<Rect>()
+                val slide = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
+                val appear = MaterialTheme.motionScheme.slowEffectsSpec<Float>()
+                val vanish = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
+                AnimatedContent(
+                    targetState = videoMode,
+                    transitionSpec = {
+                        (fadeIn(appear) + slideInVertically(slide) { it / 16 }) togetherWith fadeOut(vanish)
+                    },
+                    label = "playerMode",
+                ) { video ->
+                    val modeCover = Modifier.sharedBounds(
+                        sharedContentState = rememberSharedContentState("mode-cover"),
+                        animatedVisibilityScope = this,
+                        boundsTransform = BoundsTransform { _, _ -> morph },
+                        resizeMode = SharedTransitionScope.ResizeMode.scaleToBounds(ContentScale.Crop),
+                        clipInOverlayDuringTransition = OverlayClip(RoundedCornerShape(32.dp)),
                     )
-                    DeviceDisconnectedOverlay(isReachable = isReachable)
-                }
-            } else BoxWithConstraints(
-                Modifier
-                    .fillMaxSize()
-                    .padding(padding)
-            ) {
-                val wide = isWidePlayer(maxWidth.value, maxHeight.value)
-                val fontScale = LocalDensity.current.fontScale
-                val closed = if (wide) {
-                    wideFrames(maxWidth.value, maxHeight.value, fontScale)
-                } else {
-                    phoneFrames(maxWidth.value, maxHeight.value, fontScale, openLyrics = false)
-                }
-                val opened = if (wide) closed else phoneFrames(maxWidth.value, maxHeight.value, fontScale, openLyrics = true)
-
-                val shift = if (wide) closed.cover.x + closed.cover.width / 2 - maxWidth.value / 2 else 0f
-                SideEffect { chipShift = shift }
-
-                val scrollState = rememberScrollState()
-                LaunchedEffect(lyricsOpen) {
-                    if (lyricsOpen) scrollState.animateScrollTo(0)
-                }
-                BackHandler(enabled = lyricsOpen && !wide) { lyricsOpen = false }
-
-                val look = remember(title, artist) { coverLookFor(title, artist) }
-                val shapeKey = playing to look
-
-                PlayerLayout(
-                    closed = closed,
-                    opened = opened,
-                    openness = { if (wide) 0f else openness.value },
-                    modifier = Modifier.verticalScroll(scrollState, enabled = wide || !lyricsOpen),
-                    halo = {
-                        val shape = rememberMorphingShape(shapeKey) {
-                            if (playing) flowerOutline(look.lobes, look.depth * 1.6f) else squircleOutline()
-                        }
-                        val alpha by animateFloatAsState(if (playing) 0.75f else 0f, label = "halo")
-                        val rotation = remember { Animatable(0f) }
-                        LaunchedEffect(playing) {
-                            if (playing) {
-                                rotation.animateTo(
-                                    rotation.value + 360f,
-                                    infiniteRepeatable(tween(28_000, easing = LinearEasing)),
+                    if (video) {
+                        val direction = LocalLayoutDirection.current
+                        Box(
+                            Modifier
+                                .fillMaxSize()
+                                .padding(
+                                    start = padding.calculateStartPadding(direction),
+                                    end = padding.calculateEndPadding(direction),
+                                    bottom = padding.calculateBottomPadding(),
                                 )
-                            }
-                        }
-                        Box(
-                            Modifier
-                                .fillMaxSize()
-                                .graphicsLayer {
-                                    this.shape = shape()
-                                    clip = true
-                                    rotationZ = rotation.value
-                                    this.alpha = alpha
-                                }
-                                .background(colors.primaryContainer)
-                        )
-                    },
-                    cover = {
-                        val shape = rememberMorphingShape(shapeKey) {
-                            if (playing) flowerOutline(look.lobes, look.depth) else squircleOutline()
-                        }
-                        val scale by animateFloatAsState(
-                            if (playing || lyricsOpen) 1f else 0.9f,
-                            spring(dampingRatio = 0.6f, stiffness = 200f),
-                            label = "coverScale",
-                        )
-                        Box(
-                            Modifier
-                                .sharedPlayerBounds(transitionId?.let(::playerCoverKey), RoundedCornerShape(32.dp))
-                                .fillMaxSize()
-                                .graphicsLayer {
-                                    this.shape = shape()
-                                    clip = true
-                                    scaleX = scale
-                                    scaleY = scale
-                                }
                         ) {
-                            Cover(albumArt)
+                            VideoScreen(
+                                topInset = padding.calculateTopPadding(),
+                                scroll = videoScroll,
+                                sideScroll = videoSideScroll,
+                                ui = videoUi,
+                                actions = videoActions,
+                                position = position,
+                                pictureModifier = Modifier
+                                    .sharedPlayerBounds(transitionId?.let(::playerCoverKey), RoundedCornerShape(32.dp))
+                                    .then(modeCover),
+                            )
+                            DeviceDisconnectedOverlay(isReachable = isReachable)
                         }
-                    },
-                    title = {
-                        val open = openness.value.coerceIn(0f, 1f).takeUnless { wide } ?: 0f
-                        val alignment = BiasAlignment.Horizontal(-open)
-                        val shareable = hasPlayer && title.isNotEmpty()
-                        Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
-                            // Balances the share button while the title is centered
-                            if (shareable) Spacer(Modifier.width(48.dp * (1 - open)))
-                            Column(Modifier.weight(1f)) {
-                                Text(
-                                    text = if (hasPlayer) title else stringResource(R.string.no_players_connected),
-                                    fontSize = lerp(28.sp, 21.sp, open),
-                                    lineHeight = lerp(34.sp, 26.sp, open),
-                                    fontWeight = FontWeight.ExtraBold,
-                                    color = colors.onSurface,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.align(alignment),
-                                )
-                                Text(
-                                    text = artist,
-                                    fontSize = 15.sp,
-                                    lineHeight = 20.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = colors.onSurfaceVariant,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.align(alignment),
-                                )
-                            }
-                            if (shareable) {
-                                IconButton(onClick = {
-                                    shareText(context, songShareText(title, artist, targetPlayer?.getHttpUrl()))
-                                }) {
-                                    Icon(
-                                        AppIcons.Share,
-                                        stringResource(R.string.mpris_share_song),
-                                        tint = colors.onSurfaceVariant,
-                                    )
-                                }
-                            }
+                    } else BoxWithConstraints(
+                        Modifier
+                            .fillMaxSize()
+                            .padding(padding)
+                    ) {
+                        val wide = isWidePlayer(maxWidth.value, maxHeight.value)
+                        val fontScale = LocalDensity.current.fontScale
+                        val closed = if (wide) {
+                            wideFrames(maxWidth.value, maxHeight.value, fontScale)
+                        } else {
+                            phoneFrames(maxWidth.value, maxHeight.value, fontScale, openLyrics = false)
                         }
-                    },
-                    progress = {
-                        if (seekAllowed) {
-                            Column(Modifier.fillMaxSize()) {
-                                WavySeekBar(
-                                    position = position,
-                                    length = length,
-                                    playing = playing,
-                                    onSeeking = {
-                                        draggingPosition = true
-                                        sliderPosition = it
-                                    },
-                                    onSeekFinished = {
-                                        targetPlayer?.sendSetPosition(sliderPosition.roundToInt())
-                                        positionMs = sliderPosition.toLong()
-                                        draggingPosition = false
-                                    },
-                                    modifier = Modifier.height(32.dp),
-                                )
-                                PlaybackTimes(
-                                    position = position,
-                                    length = length,
-                                    showRemaining = showRemainingTime,
-                                    onToggle = { showRemainingTime = !showRemainingTime },
-                                )
-                            }
+                        val opened = if (wide) closed else phoneFrames(maxWidth.value, maxHeight.value, fontScale, openLyrics = true)
+
+                        val shift = if (wide) closed.cover.x + closed.cover.width / 2 - maxWidth.value / 2 else 0f
+                        SideEffect { chipShift = shift }
+
+                        val scrollState = rememberScrollState()
+                        LaunchedEffect(lyricsOpen) {
+                            if (lyricsOpen) scrollState.animateScrollTo(0)
                         }
-                    },
-                    transport = {
-                        TransportGroup(
-                            playing = playing,
-                            showSkips = displayPlayer.isGoPreviousAllowed || displayPlayer.isGoNextAllowed,
-                            previousEnabled = hasPlayer && displayPlayer.isGoPreviousAllowed,
-                            playEnabled = hasPlayer &&
-                                if (playing) displayPlayer.isPauseAllowed else displayPlayer.isPlayAllowed,
-                            nextEnabled = hasPlayer && displayPlayer.isGoNextAllowed,
-                            onPrevious = { targetPlayer?.sendPrevious() },
-                            onPlayPause = { targetPlayer?.sendPlayPause() },
-                            onNext = { targetPlayer?.sendNext() },
-                        )
-                    },
-                    secondary = {
-                        // Only the actions the player supports
-                        val actions = listOfNotNull(
-                            if (displayPlayer.isShuffleAllowed) {
-                                val shuffle = displayPlayer.shuffle
-                                PlayerAction(
-                                    icon = if (shuffle) AppIcons.ShuffleOn else AppIcons.Shuffle,
-                                    label = stringResource(R.string.mpris_shuffle),
-                                    checked = shuffle,
-                                ) { targetPlayer?.sendSetShuffle(!shuffle) }
-                            } else {
-                                null
-                            },
-                            if (seekAllowed) {
-                                PlayerAction(AppIcons.FastRewind, stringResource(R.string.mpris_rew)) {
-                                    targetPlayer?.sendSeek(intervalTime * -1)
+                        BackHandler(enabled = lyricsOpen && !wide) { lyricsOpen = false }
+
+                        val look = remember(title, artist) { coverLookFor(title, artist) }
+                        val shapeKey = playing to look
+
+                        PlayerLayout(
+                            closed = closed,
+                            opened = opened,
+                            openness = { if (wide) 0f else openness.value },
+                            modifier = Modifier.verticalScroll(scrollState, enabled = wide || !lyricsOpen),
+                            halo = {
+                                val shape = rememberMorphingShape(shapeKey) {
+                                    if (playing) flowerOutline(look.lobes, look.depth * 1.6f) else squircleOutline()
                                 }
-                            } else {
-                                null
-                            },
-                            if (hasPlayer && displayPlayer.isStopAllowed) {
-                                PlayerAction(AppIcons.Stop, stringResource(R.string.mpris_stop)) {
-                                    targetPlayer?.sendStop()
-                                }
-                            } else {
-                                null
-                            },
-                            if (seekAllowed) {
-                                PlayerAction(AppIcons.FastForward, stringResource(R.string.mpris_ff)) {
-                                    targetPlayer?.sendSeek(intervalTime)
-                                }
-                            } else {
-                                null
-                            },
-                            if (displayPlayer.isLoopStatusAllowed) {
-                                val loop = displayPlayer.loopStatus
-                                PlayerAction(
-                                    icon = when (loop) {
-                                        "Track" -> AppIcons.RepeatOne
-                                        "Playlist" -> AppIcons.RepeatOn
-                                        else -> AppIcons.Repeat
-                                    },
-                                    label = stringResource(R.string.mpris_loop),
-                                    checked = loop == "Track" || loop == "Playlist",
-                                ) {
-                                    targetPlayer?.sendSetLoopStatus(
-                                        when (loop) {
-                                            "None" -> "Track"
-                                            "Track" -> "Playlist"
-                                            else -> "None"
-                                        }
-                                    )
-                                }
-                            } else {
-                                null
-                            },
-                        )
-                        ActionRow(actions)
-                    },
-                    volume = {
-                        VolumeRow(
-                            volume = volumeValue.takeIf { hasPlayer && displayPlayer.isSetVolumeAllowed },
-                            onVolumeChange = { value ->
-                                volumeValue = value
-                                targetPlayer?.sendSetVolume(value.roundToInt())
-                            },
-                            onOpenOutputs = if (volumePlugin == null) null else ({ sheet = PlayerSheet.Outputs }),
-                        )
-                    },
-                    lyrics = {
-                        // With two columns the panel is always open
-                        val panelOpenness = { if (wide) 1f else openness.value.coerceIn(0f, 1f) }
-                        val showPanel by remember(wide) { derivedStateOf { panelOpenness() > 0.5f } }
-                        val shareLyrics: (() -> Unit)? = (lyricsState as? LyricsUiState.Loaded)
-                            ?.let { lyricsShareText(title, artist, it.lyrics) }
-                            ?.let { text -> { shareText(context, text) } }
-                        Box(Modifier.fillMaxSize()) {
-                            Box(
-                                Modifier
-                                    .fillMaxSize()
-                                    // While collapsed, the card leaves room above it for its tab
-                                    .layout { measurable, constraints ->
-                                        val top = (PEEK_TAB_HEIGHT * (1 - panelOpenness())).dp.roundToPx()
-                                        val card = measurable.measure(constraints.offset(vertical = -top))
-                                        layout(constraints.maxWidth, constraints.maxHeight) { card.place(0, top) }
-                                    }
-                                    .graphicsLayer {
-                                        shape = RoundedCornerShape(lerp(28.dp, 36.dp, panelOpenness()))
-                                        clip = true
-                                    }
-                                    .background(colors.surfaceContainerHigh)
-                            ) {
-                                if (showPanel) {
-                                    Box(Modifier.graphicsLayer { alpha = 2 * panelOpenness() - 1 }) {
-                                        LyricsPanel(
-                                            state = lyricsState,
-                                            position = position,
-                                            large = wide,
-                                            onEnable = { LyricsConsent.set(appPreferences, true) },
-                                            onRetry = {
-                                                lookup = null
-                                                lyricsRetry++
-                                            },
-                                            onSeek = if (seekAllowed) {
-                                                { time: Long ->
-                                                    targetPlayer?.sendSetPosition(time.toInt())
-                                                    positionMs = time
-                                                }
-                                            } else {
-                                                null
-                                            },
-                                            onClose = if (wide) null else ({ lyricsOpen = false }),
-                                            onShare = shareLyrics,
+                                val alpha by animateFloatAsState(if (playing) 0.75f else 0f, label = "halo")
+                                val rotation = remember { Animatable(0f) }
+                                LaunchedEffect(playing) {
+                                    if (playing) {
+                                        rotation.animateTo(
+                                            rotation.value + 360f,
+                                            infiniteRepeatable(tween(28_000, easing = LinearEasing)),
                                         )
                                     }
-                                } else {
-                                    LyricsPeek(
-                                        state = lyricsState,
-                                        position = position,
-                                        onClick = { lyricsOpen = true },
-                                        modifier = Modifier.graphicsLayer { alpha = 1 - 2 * panelOpenness() },
-                                    )
                                 }
-                            }
-                            if (!showPanel) {
-                                LyricsTab(
-                                    onClick = { lyricsOpen = true },
-                                    modifier = Modifier
-                                        .align(Alignment.TopCenter)
-                                        .graphicsLayer { alpha = 1 - 2 * panelOpenness() },
+                                Box(
+                                    Modifier
+                                        .fillMaxSize()
+                                        .graphicsLayer {
+                                            this.shape = shape()
+                                            clip = true
+                                            rotationZ = rotation.value
+                                            this.alpha = alpha
+                                        }
+                                        .background(colors.primaryContainer)
                                 )
-                            }
-                        }
-                    },
-                )
-                DeviceDisconnectedOverlay(isReachable = isReachable)
+                            },
+                            cover = {
+                                val shape = rememberMorphingShape(shapeKey) {
+                                    if (playing) flowerOutline(look.lobes, look.depth) else squircleOutline()
+                                }
+                                val scale by animateFloatAsState(
+                                    if (playing || lyricsOpen) 1f else 0.9f,
+                                    spring(dampingRatio = 0.6f, stiffness = 200f),
+                                    label = "coverScale",
+                                )
+                                Box(
+                                    Modifier
+                                        .sharedPlayerBounds(transitionId?.let(::playerCoverKey), RoundedCornerShape(32.dp))
+                                        .then(modeCover)
+                                        .fillMaxSize()
+                                        .graphicsLayer {
+                                            this.shape = shape()
+                                            clip = true
+                                            scaleX = scale
+                                            scaleY = scale
+                                        }
+                                ) {
+                                    Cover(albumArt)
+                                }
+                            },
+                            title = {
+                                val open = openness.value.coerceIn(0f, 1f).takeUnless { wide } ?: 0f
+                                val alignment = BiasAlignment.Horizontal(-open)
+                                val shareable = hasPlayer && title.isNotEmpty()
+                                Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
+                                    // Balances the share button while the title is centered
+                                    if (shareable) Spacer(Modifier.width(48.dp * (1 - open)))
+                                    Column(Modifier.weight(1f)) {
+                                        Text(
+                                            text = if (hasPlayer) title else stringResource(R.string.no_players_connected),
+                                            fontSize = lerp(28.sp, 21.sp, open),
+                                            lineHeight = lerp(34.sp, 26.sp, open),
+                                            fontWeight = FontWeight.ExtraBold,
+                                            color = colors.onSurface,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            modifier = Modifier.align(alignment),
+                                        )
+                                        Text(
+                                            text = artist,
+                                            fontSize = 15.sp,
+                                            lineHeight = 20.sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = colors.onSurfaceVariant,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            modifier = Modifier.align(alignment),
+                                        )
+                                    }
+                                    if (shareable) {
+                                        IconButton(onClick = {
+                                            shareText(context, songShareText(title, artist, targetPlayer?.getHttpUrl()))
+                                        }) {
+                                            Icon(
+                                                AppIcons.Share,
+                                                stringResource(R.string.mpris_share_song),
+                                                tint = colors.onSurfaceVariant,
+                                            )
+                                        }
+                                    }
+                                }
+                            },
+                            progress = {
+                                if (seekAllowed) {
+                                    Column(Modifier.fillMaxSize()) {
+                                        WavySeekBar(
+                                            position = position,
+                                            length = length,
+                                            playing = playing,
+                                            onSeeking = {
+                                                draggingPosition = true
+                                                sliderPosition = it
+                                            },
+                                            onSeekFinished = {
+                                                targetPlayer?.sendSetPosition(sliderPosition.roundToInt())
+                                                positionMs = sliderPosition.toLong()
+                                                draggingPosition = false
+                                            },
+                                            modifier = Modifier.height(32.dp),
+                                        )
+                                        PlaybackTimes(
+                                            position = position,
+                                            length = length,
+                                            showRemaining = showRemainingTime,
+                                            onToggle = { showRemainingTime = !showRemainingTime },
+                                        )
+                                    }
+                                }
+                            },
+                            transport = {
+                                TransportGroup(
+                                    playing = playing,
+                                    showSkips = displayPlayer.isGoPreviousAllowed || displayPlayer.isGoNextAllowed,
+                                    previousEnabled = hasPlayer && displayPlayer.isGoPreviousAllowed,
+                                    playEnabled = hasPlayer &&
+                                        if (playing) displayPlayer.isPauseAllowed else displayPlayer.isPlayAllowed,
+                                    nextEnabled = hasPlayer && displayPlayer.isGoNextAllowed,
+                                    onPrevious = { targetPlayer?.sendPrevious() },
+                                    onPlayPause = { targetPlayer?.sendPlayPause() },
+                                    onNext = { targetPlayer?.sendNext() },
+                                )
+                            },
+                            secondary = {
+                                // Only the actions the player supports
+                                val actions = listOfNotNull(
+                                    if (displayPlayer.isShuffleAllowed) {
+                                        val shuffle = displayPlayer.shuffle
+                                        PlayerAction(
+                                            icon = if (shuffle) AppIcons.ShuffleOn else AppIcons.Shuffle,
+                                            label = stringResource(R.string.mpris_shuffle),
+                                            checked = shuffle,
+                                        ) { targetPlayer?.sendSetShuffle(!shuffle) }
+                                    } else {
+                                        null
+                                    },
+                                    if (seekAllowed) {
+                                        PlayerAction(AppIcons.FastRewind, stringResource(R.string.mpris_rew)) {
+                                            targetPlayer?.sendSeek(intervalTime * -1)
+                                        }
+                                    } else {
+                                        null
+                                    },
+                                    if (hasPlayer && displayPlayer.isStopAllowed) {
+                                        PlayerAction(AppIcons.Stop, stringResource(R.string.mpris_stop)) {
+                                            targetPlayer?.sendStop()
+                                        }
+                                    } else {
+                                        null
+                                    },
+                                    if (seekAllowed) {
+                                        PlayerAction(AppIcons.FastForward, stringResource(R.string.mpris_ff)) {
+                                            targetPlayer?.sendSeek(intervalTime)
+                                        }
+                                    } else {
+                                        null
+                                    },
+                                    if (displayPlayer.isLoopStatusAllowed) {
+                                        val loop = displayPlayer.loopStatus
+                                        PlayerAction(
+                                            icon = when (loop) {
+                                                "Track" -> AppIcons.RepeatOne
+                                                "Playlist" -> AppIcons.RepeatOn
+                                                else -> AppIcons.Repeat
+                                            },
+                                            label = stringResource(R.string.mpris_loop),
+                                            checked = loop == "Track" || loop == "Playlist",
+                                        ) {
+                                            targetPlayer?.sendSetLoopStatus(
+                                                when (loop) {
+                                                    "None" -> "Track"
+                                                    "Track" -> "Playlist"
+                                                    else -> "None"
+                                                }
+                                            )
+                                        }
+                                    } else {
+                                        null
+                                    },
+                                )
+                                ActionRow(actions)
+                            },
+                            volume = {
+                                VolumeRow(
+                                    volume = volumeValue.takeIf { hasPlayer && displayPlayer.isSetVolumeAllowed },
+                                    onVolumeChange = { value ->
+                                        volumeValue = value
+                                        targetPlayer?.sendSetVolume(value.roundToInt())
+                                    },
+                                    onOpenOutputs = if (volumePlugin == null) null else ({ sheet = PlayerSheet.Outputs }),
+                                )
+                            },
+                            lyrics = {
+                                // With two columns the panel is always open
+                                val panelOpenness = { if (wide) 1f else openness.value.coerceIn(0f, 1f) }
+                                val showPanel by remember(wide) { derivedStateOf { panelOpenness() > 0.5f } }
+                                val shareLyrics: (() -> Unit)? = (lyricsState as? LyricsUiState.Loaded)
+                                    ?.let { lyricsShareText(title, artist, it.lyrics) }
+                                    ?.let { text -> { shareText(context, text) } }
+                                Box(Modifier.fillMaxSize()) {
+                                    Box(
+                                        Modifier
+                                            .fillMaxSize()
+                                            // While collapsed, the card leaves room above it for its tab
+                                            .layout { measurable, constraints ->
+                                                val top = (PEEK_TAB_HEIGHT * (1 - panelOpenness())).dp.roundToPx()
+                                                val card = measurable.measure(constraints.offset(vertical = -top))
+                                                layout(constraints.maxWidth, constraints.maxHeight) { card.place(0, top) }
+                                            }
+                                            .graphicsLayer {
+                                                shape = RoundedCornerShape(lerp(28.dp, 36.dp, panelOpenness()))
+                                                clip = true
+                                            }
+                                            .background(colors.surfaceContainerHigh)
+                                    ) {
+                                        if (showPanel) {
+                                            Box(Modifier.graphicsLayer { alpha = 2 * panelOpenness() - 1 }) {
+                                                LyricsPanel(
+                                                    state = lyricsState,
+                                                    position = position,
+                                                    large = wide,
+                                                    onEnable = { LyricsConsent.set(appPreferences, true) },
+                                                    onRetry = {
+                                                        lookup = null
+                                                        lyricsRetry++
+                                                    },
+                                                    onSeek = if (seekAllowed) {
+                                                        { time: Long ->
+                                                            targetPlayer?.sendSetPosition(time.toInt())
+                                                            positionMs = time
+                                                        }
+                                                    } else {
+                                                        null
+                                                    },
+                                                    onClose = if (wide) null else ({ lyricsOpen = false }),
+                                                    onShare = shareLyrics,
+                                                )
+                                            }
+                                        } else {
+                                            LyricsPeek(
+                                                state = lyricsState,
+                                                position = position,
+                                                onClick = { lyricsOpen = true },
+                                                modifier = Modifier.graphicsLayer { alpha = 1 - 2 * panelOpenness() },
+                                            )
+                                        }
+                                    }
+                                    if (!showPanel) {
+                                        LyricsTab(
+                                            onClick = { lyricsOpen = true },
+                                            modifier = Modifier
+                                                .align(Alignment.TopCenter)
+                                                .graphicsLayer { alpha = 1 - 2 * panelOpenness() },
+                                        )
+                                    }
+                                }
+                            },
+                        )
+                        DeviceDisconnectedOverlay(isReachable = isReachable)
+                    }
+                }
             }
         }
 
