@@ -14,6 +14,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -27,10 +28,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import com.materialkolor.Contrast
+import com.materialkolor.DynamicMaterialExpressiveTheme
 import com.materialkolor.PaletteStyle
 import com.materialkolor.dynamiccolor.ColorSpec
 import com.materialkolor.rememberDynamicColorScheme
@@ -74,6 +77,30 @@ private fun readThemeSettings(preferences: SharedPreferences): ThemeSettings {
         } else {
             ColorSpec.SpecVersion.SPEC_2025
         },
+    )
+}
+
+/**
+ * The app theme re-seeded with [seed], such as the main color of a cover. It keeps the app's light,
+ * dark or black mode and contrast, and fades from one seed to the next.
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun CoverTheme(seed: Color, content: @Composable () -> Unit) {
+    val context = LocalContext.current
+    val settings = remember(context) { readThemeSettings(DefaultPreferences.get(context)) }
+    val current = MaterialTheme.colorScheme
+    val darkTheme = current.background.luminance() < 0.5f
+    DynamicMaterialExpressiveTheme(
+        seedColor = seed,
+        motionScheme = MotionScheme.expressive(),
+        isDark = darkTheme,
+        isAmoled = settings.mode == ThemeUtil.BLACK_MODE && darkTheme,
+        style = PaletteStyle.TonalSpot,
+        contrastLevel = settings.contrast.value,
+        specVersion = settings.specVersion,
+        animate = true,
+        content = content,
     )
 }
 

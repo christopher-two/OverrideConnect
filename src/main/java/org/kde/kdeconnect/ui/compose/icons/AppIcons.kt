@@ -14,6 +14,8 @@ import com.composables.icons.materialicons.filled.Contacts
 import com.composables.icons.materialicons.filled.Extension
 import com.composables.icons.materialicons.filled.Folder
 import com.composables.icons.materialicons.filled.Keyboard_alt
+import com.composables.icons.materialicons.filled.Keyboard_arrow_down
+import com.composables.icons.materialicons.filled.Keyboard_arrow_up
 import com.composables.icons.materialicons.filled.Lan
 import com.composables.icons.materialicons.filled.Notifications
 import com.composables.icons.materialicons.filled.Radar
@@ -127,6 +129,8 @@ object AppIcons {
     val BugReport: ImageVector get() = MaterialIcons.Filled.Bug_report
     val Build: ImageVector get() = MaterialIcons.Filled.Build
     val Check: ImageVector get() = MaterialIcons.Filled.Check
+    val ChevronDown: ImageVector get() = MaterialIcons.Filled.Keyboard_arrow_down
+    val ChevronUp: ImageVector get() = MaterialIcons.Filled.Keyboard_arrow_up
     val ChevronRight: ImageVector get() = MaterialIcons.Filled.Chevron_right
     val Close: ImageVector get() = MaterialIcons.Filled.Close
     val Code: ImageVector get() = MaterialIcons.Filled.Code

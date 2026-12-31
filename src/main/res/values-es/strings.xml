@@ -617,4 +617,26 @@
     <string name="bluetooth_beta_summary">Beta</string>
     <string name="trusted_networks_summary_all">Se permiten todas las redes</string>
     <string name="trusted_networks_summary_some">Solo redes de confianza</string>
+  <string name="mpris_lyrics_settings_title">Letras de las canciones</string>
+  <string name="mpris_lyrics_settings_summary">Buscar letras en LRCLIB. Se envían a ese servicio el título, el artista, el álbum y la duración de la canción.</string>
+  <string name="mpris_lyrics_show">Mostrar la letra</string>
+  <string name="mpris_lyrics_consent">Se busca en LRCLIB, un servicio gratuito en internet. Le enviamos el título, el artista, el álbum y la duración de cada canción.</string>
+  <string name="mpris_lyrics_enable">Activar letras</string>
+  <string name="mpris_lyrics_not_now">Ahora no</string>
+  <string name="mpris_lyrics_peek_off">Activa la letra</string>
+  <string name="mpris_lyrics_searching">Buscando…</string>
+  <string name="mpris_lyrics_none">Sin letra para esta canción</string>
+  <string name="mpris_lyrics_none_hint">LRCLIB no la tiene. Disfruta la música.</string>
+  <string name="mpris_lyrics_instrumental">Canción instrumental</string>
+  <string name="mpris_lyrics_failed">No se pudo buscar la letra</string>
+  <string name="mpris_lyrics_retry">Reintentar</string>
+  <string name="mpris_lyrics_nothing_playing">No hay nada sonando</string>
+  <string name="mpris_lyrics_open">Abrir la letra</string>
+  <string name="mpris_lyrics_close">Cerrar la letra</string>
+  <string name="mpris_position">Posición</string>
+  <string name="mpris_choose_player">Elegir reproductor</string>
+  <string name="mpris_computer_volume">Salidas de audio de la computadora</string>
+  <string name="mpris_lyrics_view">Ver la letra</string>
+  <string name="mpris_share_lyrics">Compartir la letra</string>
+  <string name="mpris_share_song">Compartir la canción</string>
 </resources>

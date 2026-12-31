@@ -6,10 +6,8 @@
 
 package org.kde.kdeconnect.ui.compose.screen.device
 
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.foundation.Image
 import android.graphics.Bitmap
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -45,7 +43,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.ImageVector.Builder as ImageVectorBuilder
+import androidx.compose.ui.graphics.vector.path
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -65,11 +67,12 @@ import org.kde.kdeconnect.ui.compose.KdeRowIcon
 import org.kde.kdeconnect.ui.compose.KdeTheme
 import org.kde.kdeconnect.ui.compose.components.KdeThemePreviews
 import org.kde.kdeconnect.ui.compose.icons.AppIcons
+import org.kde.kdeconnect.ui.compose.playerContainerKey
+import org.kde.kdeconnect.ui.compose.playerCoverKey
 import org.kde.kdeconnect.ui.compose.preferences.PreferenceCategory
 import org.kde.kdeconnect.ui.compose.preferences.PreferenceRow
+import org.kde.kdeconnect.ui.compose.sharedPlayerBounds
 import org.kde.kdeconnect_tp.R
-import androidx.compose.ui.graphics.vector.ImageVector.Builder as ImageVectorBuilder
-import androidx.compose.ui.graphics.vector.path
 
 /**
  * Device hub: status chips, the now-playing card, the plugin tiles (2x2 with asymmetric corners)
@@ -94,6 +97,7 @@ fun PluginsScreen(
     actionNeedPermissions: (plugin: Plugin) -> Unit,
     actionNeedOptionalPermissions: (plugin: Plugin) -> Unit,
     bottomContentPadding: Dp = 96.dp,
+    playerTransitionId: String? = null,
 ) {
     val bottomPadding = safeDrawingBottomPadding().calculateBottomPadding()
     val numColumns = LocalResources.current.getInteger(R.integer.plugins_columns)
@@ -119,6 +123,7 @@ fun PluginsScreen(
                     albumArt = nowPlayingArt,
                     onClick = onNowPlayingClick,
                     onPlayPause = onNowPlayingPlayPause,
+                    transitionId = playerTransitionId,
                 )
             }
 
@@ -232,6 +237,7 @@ private fun NowPlayingCard(
     albumArt: Bitmap?,
     onClick: () -> Unit,
     onPlayPause: () -> Unit,
+    transitionId: String?,
 ) {
     val playerLabel = player.playerName.replaceFirstChar { it.titlecase() }
     val subtitle = if (player.artist.isNotEmpty()) "${player.artist} · $playerLabel" else playerLabel
@@ -240,8 +246,14 @@ private fun NowPlayingCard(
         shape = RoundedCornerShape(32.dp),
         color = MaterialTheme.colorScheme.primaryContainer,
         contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .sharedPlayerBounds(transitionId?.let(::playerContainerKey), RoundedCornerShape(32.dp))
+            .fillMaxWidth(),
     ) {
+        val coverModifier = Modifier
+            .sharedPlayerBounds(transitionId?.let(::playerCoverKey), RoundedCornerShape(22.dp))
+            .size(64.dp)
+            .clip(RoundedCornerShape(22.dp))
         Row(
             modifier = Modifier.padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -253,16 +265,11 @@ private fun NowPlayingCard(
                     bitmap = albumArt.asImageBitmap(),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .size(64.dp)
-                        .clip(RoundedCornerShape(22.dp)),
+                    modifier = coverModifier,
                 )
             } else {
                 Box(
-                    modifier = Modifier
-                        .size(64.dp)
-                        .clip(RoundedCornerShape(22.dp))
-                        .background(MaterialTheme.colorScheme.primary),
+                    modifier = coverModifier.background(MaterialTheme.colorScheme.primary),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(

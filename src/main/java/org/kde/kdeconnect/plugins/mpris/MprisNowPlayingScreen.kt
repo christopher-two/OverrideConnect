@@ -5,44 +5,58 @@
  */
 package org.kde.kdeconnect.plugins.mpris
 
-import org.kde.kdeconnect.ui.compose.KdeMenuItem
-import org.kde.kdeconnect.ui.compose.KdeDropdownMenu
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.LinearWavyProgressIndicator
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderState
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SplitButtonDefaults
+import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -52,34 +66,83 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.core.content.edit
+import androidx.compose.ui.unit.lerp
+import androidx.compose.ui.unit.offset
+import androidx.compose.ui.unit.sp
+import androidx.core.graphics.scale
 import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LifecycleEventEffect
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
-import org.kde.kdeconnect.helpers.VideoUrlsHelper
-import org.kde.kdeconnect.plugins.mpris.MprisPlugin.MprisPlayer
-import org.kde.kdeconnect.ui.compose.KdeShapeBadge
-import org.kde.kdeconnect.ui.compose.KdeThickSlider
-import org.kde.kdeconnect.ui.compose.preferences.rememberPreferencesVersion
-import org.kde.kdeconnect_tp.R
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import kotlin.math.roundToInt
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import org.kde.kdeconnect.helpers.DefaultPreferences
+import org.kde.kdeconnect.helpers.VideoUrlsHelper
+import org.kde.kdeconnect.plugins.mpris.MprisPlugin.MprisPlayer
+import org.kde.kdeconnect.plugins.mpris.lyrics.Lyrics
+import org.kde.kdeconnect.plugins.mpris.lyrics.LyricsConsent
+import org.kde.kdeconnect.plugins.mpris.lyrics.LyricsRepository
+import org.kde.kdeconnect.plugins.mpris.lyrics.SongKey
+import org.kde.kdeconnect.plugins.mpris.player.ActionRow
+import org.kde.kdeconnect.plugins.mpris.player.CoverSeeds
+import org.kde.kdeconnect.plugins.mpris.player.LyricsPanel
+import org.kde.kdeconnect.plugins.mpris.player.LyricsPeek
+import org.kde.kdeconnect.plugins.mpris.player.LyricsTab
+import org.kde.kdeconnect.plugins.mpris.player.LyricsUiState
+import org.kde.kdeconnect.plugins.mpris.player.PEEK_TAB_HEIGHT
+import org.kde.kdeconnect.plugins.mpris.player.PlayerAction
+import org.kde.kdeconnect.plugins.mpris.player.PlayerBottomSheet
+import org.kde.kdeconnect.plugins.mpris.player.PlayerLayout
+import org.kde.kdeconnect.plugins.mpris.player.PlayerSideSheet
+import org.kde.kdeconnect.plugins.mpris.player.SIDE_SHEET_MIN_WIDTH_DP
+import org.kde.kdeconnect.plugins.mpris.player.TransportGroup
+import org.kde.kdeconnect.plugins.mpris.player.VolumeRow
+import org.kde.kdeconnect.plugins.mpris.player.WavySeekBar
+import org.kde.kdeconnect.plugins.mpris.player.coverLookFor
+import org.kde.kdeconnect.plugins.mpris.player.flowerOutline
+import org.kde.kdeconnect.plugins.mpris.player.isWidePlayer
+import org.kde.kdeconnect.plugins.mpris.player.lyricsShareText
+import org.kde.kdeconnect.plugins.mpris.player.phoneFrames
+import org.kde.kdeconnect.plugins.mpris.player.rememberMorphingShape
+import org.kde.kdeconnect.plugins.mpris.player.shareText
+import org.kde.kdeconnect.plugins.mpris.player.songShareText
+import org.kde.kdeconnect.plugins.mpris.player.squircleOutline
+import org.kde.kdeconnect.plugins.mpris.player.wideFrames
+import org.kde.kdeconnect.plugins.systemvolume.SystemVolumePlugin
+import org.kde.kdeconnect.plugins.systemvolume.SystemVolumeScreen
+import org.kde.kdeconnect.ui.compose.CoverTheme
+import org.kde.kdeconnect.ui.compose.KdeDropdownMenu
+import org.kde.kdeconnect.ui.compose.KdeMenuItem
+import org.kde.kdeconnect.ui.compose.components.DeviceDisconnectedOverlay
 import org.kde.kdeconnect.ui.compose.icons.AppIcons
+import org.kde.kdeconnect.ui.compose.playerContainerKey
+import org.kde.kdeconnect.ui.compose.playerCoverKey
+import org.kde.kdeconnect.ui.compose.preferences.rememberBooleanPreference
+import org.kde.kdeconnect.ui.compose.preferences.rememberPreferencesVersion
+import org.kde.kdeconnect.ui.compose.screen.pluginsettings.MprisPluginSettingsScreen
+import org.kde.kdeconnect.ui.compose.sharedPlayerBounds
+import org.kde.kdeconnect_tp.R
 
 private fun remainingToProgress(remaining: Duration): String = "-" + durationToProgress(remaining)
 
@@ -100,20 +163,25 @@ private fun durationToProgress(duration: Duration): String = buildString {
     append(seconds)
 }
 
-private val AlbumArtSize = 232.dp
-private val TransportSideSize = 72.dp
-private val TransportCenterHeight = 96.dp
-private val SecondaryControlHeight = 52.dp
+/** Shared so that lyrics already looked up survive leaving the screen. */
+private val lyricsRepository = LyricsRepository()
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
+/** The media remote: cover, controls and lyrics of what a computer is playing. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MprisNowPlayingScreen(
     plugin: MprisPlugin,
     initialPlayerName: String,
     onTargetPlayerChanged: (MprisPlayer?) -> Unit,
-    modifier: Modifier = Modifier,
+    isReachable: Boolean,
+    onBack: () -> Unit,
+    volumePlugin: SystemVolumePlugin?,
+    onOutputsShownChange: (Boolean) -> Unit,
+    onVolumeKey: (up: Boolean) -> Unit,
+    transitionId: String? = null,
 ) {
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     val mainHandler = remember { Handler(Looper.getMainLooper()) }
     var refreshState by remember { mutableIntStateOf(0) }
     var playerList by remember { mutableStateOf(plugin.playerList) }
@@ -121,9 +189,13 @@ fun MprisNowPlayingScreen(
     var targetPlayer by remember { mutableStateOf(plugin.getPlayerStatus(initialPlayerName)) }
     var showRemainingTime by rememberSaveable { mutableStateOf(false) }
     var showPlayerMenu by remember { mutableStateOf(false) }
+    var sheet by rememberSaveable { mutableStateOf<PlayerSheet?>(null) }
+    var lyricsOpen by rememberSaveable { mutableStateOf(false) }
     var draggingPosition by remember { mutableStateOf(false) }
     var sliderPosition by remember { mutableFloatStateOf(0f) }
-    var positionTick by remember { mutableLongStateOf(0L) }
+    var positionMs by remember { mutableLongStateOf(0L) }
+    // With two columns the player picker sits over the left one, not in the middle of the screen
+    var chipShift by remember { mutableFloatStateOf(0f) }
 
     fun selectPlayer(name: String) {
         targetPlayerName = name
@@ -161,6 +233,7 @@ fun MprisNowPlayingScreen(
         }
         plugin.setPlayerListUpdatedHandler("activity", listHandler)
         plugin.setPlayerStatusUpdatedHandler("activity", statusHandler)
+        syncPlayers()
         onDispose {
             plugin.removePlayerListUpdatedHandler("activity")
             plugin.removePlayerStatusUpdatedHandler("activity")
@@ -168,32 +241,59 @@ fun MprisNowPlayingScreen(
         }
     }
 
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+    // Also cleared when the screen goes away inside an activity that stays
+    LifecycleResumeEffect(plugin) {
         plugin.isControlActivityVisible = true
-    }
-    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
-        plugin.isControlActivityVisible = false
+        onPauseOrDispose { plugin.isControlActivityVisible = false }
     }
 
     LaunchedEffect(targetPlayer) {
         onTargetPlayerChanged(targetPlayer)
     }
-
-    // Tick once per second to keep the position display up to date.
-    LaunchedEffect(targetPlayerName, refreshState) {
-        while (isActive) {
-            delay(1000)
-            positionTick++
-        }
+    // The volume keys follow whichever volume is on screen
+    LaunchedEffect(sheet) {
+        onOutputsShownChange(sheet == PlayerSheet.Outputs)
+    }
+    LaunchedEffect(isReachable) {
+        if (!isReachable) sheet = null
     }
 
+    // The player object changes in place, so reading this is what brings the new values in
     val refreshKey = refreshState
-    val tick = positionTick
-    val emptyPlayer = remember(refreshKey) { plugin.getEmptyPlayer() }
+    val emptyPlayer = remember { plugin.getEmptyPlayer() }
+    val hasPlayer = targetPlayer != null
     val displayPlayer = targetPlayer ?: emptyPlayer
+    val playing = displayPlayer.isPlaying
+    val title = displayPlayer.title
+    val artist = displayPlayer.artist
+    val length = displayPlayer.length
+    val seekAllowed = displayPlayer.isSeekAllowed
+
+    LaunchedEffect(targetPlayer, refreshKey) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            while (isActive) {
+                positionMs = targetPlayer?.position?.coerceAtLeast(0) ?: 0
+                delay(if (targetPlayer?.isPlaying == true) 200 else 1000)
+            }
+        }
+    }
+    val position: () -> Long = remember {
+        { if (draggingPosition) sliderPosition.toLong() else positionMs }
+    }
 
     val albumArt = remember(refreshKey, targetPlayerName) {
         runCatching { targetPlayer?.getAlbumArt() }.getOrNull()
+    }
+    // Starting with the color found before the player opened avoids changing color once it is here
+    var coverColor by remember { mutableStateOf(CoverSeeds.peek(displayPlayer.albumArtUrl)) }
+    val artUrl = displayPlayer.albumArtUrl
+    LaunchedEffect(albumArt, artUrl) {
+        if (albumArt != null) {
+            coverColor = CoverSeeds.find(artUrl, albumArt)
+        } else if (artUrl.isEmpty()) {
+            // While the next cover is still on its way the last color stays
+            coverColor = null
+        }
     }
 
     val preferencesVersion = rememberPreferencesVersion(plugin.preferences)
@@ -204,351 +304,559 @@ fun MprisNowPlayingScreen(
         ) ?: context.getString(R.string.mpris_time_default)).toIntOrNull() ?: 10000000
     }
 
-    val length = displayPlayer.length
-    val seekAllowed = displayPlayer.isSeekAllowed
-    val currentPosition = if (draggingPosition) {
-        sliderPosition.toLong()
-    } else {
-        // Reference tick so this is re-evaluated every second.
-        val unusedTick = tick
-        displayPlayer.position.coerceAtLeast(0)
+    // Lyrics: nothing leaves the device until the user has turned them on
+    val appPreferences = remember(context) { DefaultPreferences.get(context) }
+    val lyricsEnabled = rememberBooleanPreference(appPreferences, LyricsConsent.KEY, false)
+    var lyricsRetry by remember { mutableIntStateOf(0) }
+    var lookup by remember { mutableStateOf<Pair<SongKey, Lyrics>?>(null) }
+    val song = SongKey(title, artist, displayPlayer.album, if (length > 0) (length + 500) / 1000 else 0)
+    LaunchedEffect(lyricsEnabled, song, lyricsRetry) {
+        if (!lyricsEnabled || song.title.isEmpty()) return@LaunchedEffect
+        // Players report a new song in several messages; wait for it to settle
+        delay(600)
+        lookup = song to lyricsRepository.lyrics(song)
+    }
+    val lyricsState = when {
+        !lyricsEnabled -> LyricsUiState.Off
+        song.title.isEmpty() -> LyricsUiState.NothingPlaying
+        else -> lookup?.takeIf { it.first == song }?.let { LyricsUiState.Loaded(it.second) }
+            ?: LyricsUiState.Loading
     }
 
-    // Surfaces for the secondary pill buttons (surfaceBright on the tinted page).
-    val pillColors = IconButtonDefaults.filledTonalIconButtonColors(
-        containerColor = MaterialTheme.colorScheme.surfaceBright,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-    )
+    var volumeValue by remember(targetPlayerName) {
+        mutableFloatStateOf(displayPlayer.volume.coerceAtLeast(0).toFloat())
+    }
+    LaunchedEffect(refreshKey, displayPlayer.volume) {
+        volumeValue = displayPlayer.volume.coerceAtLeast(0).toFloat()
+    }
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        // Artwork: the real cover when there is one, otherwise the two-shape placeholder from the design
-        if (albumArt != null) {
-            Image(
-                bitmap = albumArt.asImageBitmap(),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .size(AlbumArtSize)
-                    .clip(RoundedCornerShape(36.dp)),
-            )
-        } else {
-            KdeShapeBadge(
-                size = AlbumArtSize,
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                shape = MaterialShapes.Cookie12Sided,
-            ) {
-                KdeShapeBadge(
-                    size = AlbumArtSize / 2,
-                    containerColor = MaterialTheme.colorScheme.primary,
-                ) {
-                    Icon(
-                        imageVector = AppIcons.MusicNote,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(56.dp),
-                    )
-                }
-            }
-        }
+    val openness = remember { Animatable(if (lyricsOpen) 1f else 0f) }
+    LaunchedEffect(lyricsOpen) {
+        openness.animateTo(if (lyricsOpen) 1f else 0f, spring(dampingRatio = 0.8f, stiffness = 300f))
+    }
 
-        // Title
-        Text(
-            text = displayPlayer.title,
-            style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.ExtraBold),
-            color = MaterialTheme.colorScheme.onSurface,
-            textAlign = TextAlign.Center,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+    CoverTheme(seed = coverColor ?: MaterialTheme.colorScheme.primary) {
+        val colors = MaterialTheme.colorScheme
+        val barButtonColors = IconButtonDefaults.filledIconButtonColors(
+            containerColor = colors.surfaceContainer,
+            contentColor = colors.onSurface,
         )
-
-        // "Artist · player ▾": tapping it opens the player selector
-        if (playerList.isEmpty()) {
-            Text(
-                text = stringResource(R.string.no_players_connected),
-                style = MaterialTheme.typography.bodyLarge,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(vertical = 8.dp),
-            )
-        } else {
-            val playerName = targetPlayerName.ifEmpty { playerList.first() }
-            val artistLine = if (displayPlayer.artist.isNotEmpty()) {
-                "${displayPlayer.artist} · $playerName"
-            } else {
-                playerName
+        BoxWithConstraints(
+            Modifier
+                .sharedPlayerBounds(transitionId?.let(::playerContainerKey), RoundedCornerShape(32.dp))
+                .fillMaxSize()
+        ) {
+        val sideSheets = maxWidth >= SIDE_SHEET_MIN_WIDTH_DP.dp
+        Scaffold(
+            // While a side sheet covers it, screen readers shouldn't wander behind
+            modifier = if (sideSheets && sheet != null) Modifier.clearAndSetSemantics {} else Modifier,
+            containerColor = colors.surface,
+            topBar = {
+                CenterAlignedTopAppBar(
+                    title = {
+                        if (playerList.isNotEmpty()) {
+                            Box(Modifier.offset { IntOffset(chipShift.dp.roundToPx(), 0) }) {
+                                PlayerSplitButton(
+                                    name = targetPlayerName.ifEmpty { playerList.first() },
+                                    menuOpen = showPlayerMenu,
+                                    onNext = {
+                                        // With nothing else to jump to, the list is shown instead
+                                        if (playerList.size > 1) {
+                                            selectPlayer(playerList[(playerList.indexOf(targetPlayerName) + 1) % playerList.size])
+                                        } else {
+                                            showPlayerMenu = true
+                                        }
+                                    },
+                                    onMenuChange = { showPlayerMenu = it },
+                                )
+                                KdeDropdownMenu(
+                                    expanded = showPlayerMenu,
+                                    onDismissRequest = { showPlayerMenu = false },
+                                    items = playerList.map { name ->
+                                        KdeMenuItem(name, selected = name == targetPlayerName) {
+                                            selectPlayer(name)
+                                            showPlayerMenu = false
+                                        }
+                                    },
+                                )
+                            }
+                        }
+                    },
+                    navigationIcon = {
+                        FilledIconButton(
+                            onClick = onBack,
+                            colors = barButtonColors,
+                            modifier = Modifier
+                                .padding(start = 12.dp)
+                                .size(48.dp),
+                        ) {
+                            Icon(AppIcons.ArrowBack, stringResource(R.string.navigate_up))
+                        }
+                    },
+                    actions = {
+                        val target = targetPlayer
+                        // Only players that report a web address can be continued on this device
+                        if (target != null && !target.getHttpUrl().isNullOrEmpty()) {
+                            FilledIconButton(
+                                onClick = { openPlayerUrl(context, target) },
+                                colors = barButtonColors,
+                                modifier = Modifier
+                                    .padding(end = 8.dp)
+                                    .size(48.dp),
+                            ) {
+                                Icon(AppIcons.Phonelink, stringResource(R.string.mpris_open_url))
+                            }
+                        }
+                        FilledIconButton(
+                            onClick = { sheet = PlayerSheet.Settings },
+                            colors = barButtonColors,
+                            modifier = Modifier
+                                .padding(end = 12.dp)
+                                .size(48.dp),
+                        ) {
+                            Icon(AppIcons.Settings, stringResource(R.string.settings))
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = colors.surface,
+                        scrolledContainerColor = colors.surface,
+                    ),
+                )
             }
-            Box(modifier = Modifier.fillMaxWidth()) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { showPlayerMenu = true }
-                        .padding(vertical = 4.dp),
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = artistLine,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
-                    )
-                    Icon(
-                        imageVector = AppIcons.ArrowDropDown,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+        ) { padding ->
+            BoxWithConstraints(
+                Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+            ) {
+                val wide = isWidePlayer(maxWidth.value, maxHeight.value)
+                val fontScale = LocalDensity.current.fontScale
+                val closed = if (wide) {
+                    wideFrames(maxWidth.value, maxHeight.value, fontScale)
+                } else {
+                    phoneFrames(maxWidth.value, maxHeight.value, fontScale, openLyrics = false)
                 }
-                KdeDropdownMenu(
-                    expanded = showPlayerMenu,
-                    onDismissRequest = { showPlayerMenu = false },
-                    items = playerList.map { name ->
-                        KdeMenuItem(name, selected = name == targetPlayerName) {
-                            selectPlayer(name)
-                            showPlayerMenu = false
+                val opened = if (wide) closed else phoneFrames(maxWidth.value, maxHeight.value, fontScale, openLyrics = true)
+
+                val shift = if (wide) closed.cover.x + closed.cover.width / 2 - maxWidth.value / 2 else 0f
+                SideEffect { chipShift = shift }
+
+                val scrollState = rememberScrollState()
+                LaunchedEffect(lyricsOpen) {
+                    if (lyricsOpen) scrollState.animateScrollTo(0)
+                }
+                BackHandler(enabled = lyricsOpen && !wide) { lyricsOpen = false }
+
+                val look = remember(title, artist) { coverLookFor(title, artist) }
+                val shapeKey = playing to look
+
+                PlayerLayout(
+                    closed = closed,
+                    opened = opened,
+                    openness = { if (wide) 0f else openness.value },
+                    modifier = Modifier.verticalScroll(scrollState, enabled = wide || !lyricsOpen),
+                    halo = {
+                        val shape = rememberMorphingShape(shapeKey) {
+                            if (playing) flowerOutline(look.lobes, look.depth * 1.6f) else squircleOutline()
+                        }
+                        val alpha by animateFloatAsState(if (playing) 0.75f else 0f, label = "halo")
+                        val rotation = remember { Animatable(0f) }
+                        LaunchedEffect(playing) {
+                            if (playing) {
+                                rotation.animateTo(
+                                    rotation.value + 360f,
+                                    infiniteRepeatable(tween(28_000, easing = LinearEasing)),
+                                )
+                            }
+                        }
+                        Box(
+                            Modifier
+                                .fillMaxSize()
+                                .graphicsLayer {
+                                    this.shape = shape()
+                                    clip = true
+                                    rotationZ = rotation.value
+                                    this.alpha = alpha
+                                }
+                                .background(colors.primaryContainer)
+                        )
+                    },
+                    cover = {
+                        val shape = rememberMorphingShape(shapeKey) {
+                            if (playing) flowerOutline(look.lobes, look.depth) else squircleOutline()
+                        }
+                        val scale by animateFloatAsState(
+                            if (playing || lyricsOpen) 1f else 0.9f,
+                            spring(dampingRatio = 0.6f, stiffness = 200f),
+                            label = "coverScale",
+                        )
+                        Box(
+                            Modifier
+                                .sharedPlayerBounds(transitionId?.let(::playerCoverKey), RoundedCornerShape(32.dp))
+                                .fillMaxSize()
+                                .graphicsLayer {
+                                    this.shape = shape()
+                                    clip = true
+                                    scaleX = scale
+                                    scaleY = scale
+                                }
+                        ) {
+                            Cover(albumArt)
+                        }
+                    },
+                    title = {
+                        val open = openness.value.coerceIn(0f, 1f).takeUnless { wide } ?: 0f
+                        val alignment = BiasAlignment.Horizontal(-open)
+                        val shareable = hasPlayer && title.isNotEmpty()
+                        Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
+                            // Balances the share button while the title is centered
+                            if (shareable) Spacer(Modifier.width(48.dp * (1 - open)))
+                            Column(Modifier.weight(1f)) {
+                                Text(
+                                    text = if (hasPlayer) title else stringResource(R.string.no_players_connected),
+                                    fontSize = lerp(28.sp, 21.sp, open),
+                                    lineHeight = lerp(34.sp, 26.sp, open),
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = colors.onSurface,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.align(alignment),
+                                )
+                                Text(
+                                    text = artist,
+                                    fontSize = 15.sp,
+                                    lineHeight = 20.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = colors.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.align(alignment),
+                                )
+                            }
+                            if (shareable) {
+                                IconButton(onClick = {
+                                    shareText(context, songShareText(title, artist, targetPlayer?.getHttpUrl()))
+                                }) {
+                                    Icon(
+                                        AppIcons.Share,
+                                        stringResource(R.string.mpris_share_song),
+                                        tint = colors.onSurfaceVariant,
+                                    )
+                                }
+                            }
+                        }
+                    },
+                    progress = {
+                        if (seekAllowed) {
+                            Column(Modifier.fillMaxSize()) {
+                                WavySeekBar(
+                                    position = position,
+                                    length = length,
+                                    playing = playing,
+                                    onSeeking = {
+                                        draggingPosition = true
+                                        sliderPosition = it
+                                    },
+                                    onSeekFinished = {
+                                        targetPlayer?.sendSetPosition(sliderPosition.roundToInt())
+                                        positionMs = sliderPosition.toLong()
+                                        draggingPosition = false
+                                    },
+                                    modifier = Modifier.height(32.dp),
+                                )
+                                PlaybackTimes(
+                                    position = position,
+                                    length = length,
+                                    showRemaining = showRemainingTime,
+                                    onToggle = { showRemainingTime = !showRemainingTime },
+                                )
+                            }
+                        }
+                    },
+                    transport = {
+                        TransportGroup(
+                            playing = playing,
+                            showSkips = displayPlayer.isGoPreviousAllowed || displayPlayer.isGoNextAllowed,
+                            previousEnabled = hasPlayer && displayPlayer.isGoPreviousAllowed,
+                            playEnabled = hasPlayer &&
+                                if (playing) displayPlayer.isPauseAllowed else displayPlayer.isPlayAllowed,
+                            nextEnabled = hasPlayer && displayPlayer.isGoNextAllowed,
+                            onPrevious = { targetPlayer?.sendPrevious() },
+                            onPlayPause = { targetPlayer?.sendPlayPause() },
+                            onNext = { targetPlayer?.sendNext() },
+                        )
+                    },
+                    secondary = {
+                        // Only the actions the player supports
+                        val actions = listOfNotNull(
+                            if (displayPlayer.isShuffleAllowed) {
+                                val shuffle = displayPlayer.shuffle
+                                PlayerAction(
+                                    icon = if (shuffle) AppIcons.ShuffleOn else AppIcons.Shuffle,
+                                    label = stringResource(R.string.mpris_shuffle),
+                                    checked = shuffle,
+                                ) { targetPlayer?.sendSetShuffle(!shuffle) }
+                            } else {
+                                null
+                            },
+                            if (seekAllowed) {
+                                PlayerAction(AppIcons.FastRewind, stringResource(R.string.mpris_rew)) {
+                                    targetPlayer?.sendSeek(intervalTime * -1)
+                                }
+                            } else {
+                                null
+                            },
+                            if (hasPlayer && displayPlayer.isStopAllowed) {
+                                PlayerAction(AppIcons.Stop, stringResource(R.string.mpris_stop)) {
+                                    targetPlayer?.sendStop()
+                                }
+                            } else {
+                                null
+                            },
+                            if (seekAllowed) {
+                                PlayerAction(AppIcons.FastForward, stringResource(R.string.mpris_ff)) {
+                                    targetPlayer?.sendSeek(intervalTime)
+                                }
+                            } else {
+                                null
+                            },
+                            if (displayPlayer.isLoopStatusAllowed) {
+                                val loop = displayPlayer.loopStatus
+                                PlayerAction(
+                                    icon = when (loop) {
+                                        "Track" -> AppIcons.RepeatOne
+                                        "Playlist" -> AppIcons.RepeatOn
+                                        else -> AppIcons.Repeat
+                                    },
+                                    label = stringResource(R.string.mpris_loop),
+                                    checked = loop == "Track" || loop == "Playlist",
+                                ) {
+                                    targetPlayer?.sendSetLoopStatus(
+                                        when (loop) {
+                                            "None" -> "Track"
+                                            "Track" -> "Playlist"
+                                            else -> "None"
+                                        }
+                                    )
+                                }
+                            } else {
+                                null
+                            },
+                        )
+                        ActionRow(actions)
+                    },
+                    volume = {
+                        VolumeRow(
+                            volume = volumeValue.takeIf { hasPlayer && displayPlayer.isSetVolumeAllowed },
+                            onVolumeChange = { value ->
+                                volumeValue = value
+                                targetPlayer?.sendSetVolume(value.roundToInt())
+                            },
+                            onOpenOutputs = if (volumePlugin == null) null else ({ sheet = PlayerSheet.Outputs }),
+                        )
+                    },
+                    lyrics = {
+                        // With two columns the panel is always open
+                        val panelOpenness = { if (wide) 1f else openness.value.coerceIn(0f, 1f) }
+                        val showPanel by remember(wide) { derivedStateOf { panelOpenness() > 0.5f } }
+                        val shareLyrics: (() -> Unit)? = (lyricsState as? LyricsUiState.Loaded)
+                            ?.let { lyricsShareText(title, artist, it.lyrics) }
+                            ?.let { text -> { shareText(context, text) } }
+                        Box(Modifier.fillMaxSize()) {
+                            Box(
+                                Modifier
+                                    .fillMaxSize()
+                                    // While collapsed, the card leaves room above it for its tab
+                                    .layout { measurable, constraints ->
+                                        val top = (PEEK_TAB_HEIGHT * (1 - panelOpenness())).dp.roundToPx()
+                                        val card = measurable.measure(constraints.offset(vertical = -top))
+                                        layout(constraints.maxWidth, constraints.maxHeight) { card.place(0, top) }
+                                    }
+                                    .graphicsLayer {
+                                        shape = RoundedCornerShape(lerp(28.dp, 36.dp, panelOpenness()))
+                                        clip = true
+                                    }
+                                    .background(colors.surfaceContainerHigh)
+                            ) {
+                                if (showPanel) {
+                                    Box(Modifier.graphicsLayer { alpha = 2 * panelOpenness() - 1 }) {
+                                        LyricsPanel(
+                                            state = lyricsState,
+                                            position = position,
+                                            large = wide,
+                                            onEnable = { LyricsConsent.set(appPreferences, true) },
+                                            onRetry = {
+                                                lookup = null
+                                                lyricsRetry++
+                                            },
+                                            onSeek = if (seekAllowed) {
+                                                { time: Long ->
+                                                    targetPlayer?.sendSetPosition(time.toInt())
+                                                    positionMs = time
+                                                }
+                                            } else {
+                                                null
+                                            },
+                                            onClose = if (wide) null else ({ lyricsOpen = false }),
+                                            onShare = shareLyrics,
+                                        )
+                                    }
+                                } else {
+                                    LyricsPeek(
+                                        state = lyricsState,
+                                        position = position,
+                                        onClick = { lyricsOpen = true },
+                                        modifier = Modifier.graphicsLayer { alpha = 1 - 2 * panelOpenness() },
+                                    )
+                                }
+                            }
+                            if (!showPanel) {
+                                LyricsTab(
+                                    onClick = { lyricsOpen = true },
+                                    modifier = Modifier
+                                        .align(Alignment.TopCenter)
+                                        .graphicsLayer { alpha = 1 - 2 * panelOpenness() },
+                                )
+                            }
                         }
                     },
                 )
+                DeviceDisconnectedOverlay(isReachable = isReachable)
             }
         }
 
-        // Seek bar: a library Slider (draggable) whose track is a wavy progress indicator
-        if (seekAllowed) {
-            val maxPosition = length.coerceAtLeast(1).toFloat()
-            val sliderValue = if (draggingPosition) {
-                sliderPosition
-            } else {
-                currentPosition.toFloat().coerceIn(0f, maxPosition)
-            }
-            val remaining = (length - currentPosition).coerceAtLeast(0)
-            val seekState = remember(maxPosition) {
-                SliderState(value = sliderValue, trackRange = 0f..maxPosition)
-            }
-            seekState.value = sliderValue
-
-            Slider(
-                state = seekState,
-                onValueChange = {
-                    draggingPosition = true
-                    sliderPosition = it
-                },
-                onValueChangeFinished = {
-                    targetPlayer?.sendSetPosition(sliderPosition.roundToInt())
-                    draggingPosition = false
-                },
-                modifier = Modifier.fillMaxWidth(),
-                track = { sliderState ->
-                    LinearWavyProgressIndicator(
-                        progress = { sliderState.coercedValueAsFraction },
-                        color = MaterialTheme.colorScheme.primary,
-                        trackColor = MaterialTheme.colorScheme.secondaryContainer,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(24.dp),
-                    )
-                },
-            )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = durationToProgress(currentPosition.milliseconds),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(
-                    text = if (showRemainingTime) {
-                        remainingToProgress(remaining.milliseconds)
-                    } else {
-                        durationToProgress(length.milliseconds)
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier
-                        .clickable { showRemainingTime = !showRemainingTime }
-                        .padding(vertical = 12.dp),
-                )
-            }
-        }
-
-        // Transport row: small previous, wide play/pause, small next
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (displayPlayer.isGoPreviousAllowed || displayPlayer.isGoNextAllowed) {
-                FilledTonalIconButton(
-                    onClick = { targetPlayer?.sendPrevious() },
-                    enabled = displayPlayer.isGoPreviousAllowed,
-                    modifier = Modifier.size(TransportSideSize),
-                    shape = RoundedCornerShape(28.dp),
-                ) {
-                    Icon(
-                        imageVector = AppIcons.SkipPrevious,
-                        contentDescription = stringResource(R.string.mpris_previous),
-                        modifier = Modifier.size(28.dp),
-                    )
+        val sheetContent: @Composable (PlayerSheet) -> Unit = { shown ->
+            when (shown) {
+                PlayerSheet.Outputs -> volumePlugin?.let {
+                    SystemVolumeScreen(plugin = it, modifier = Modifier.fillMaxWidth())
                 }
+
+                PlayerSheet.Settings -> MprisPluginSettingsScreen(plugin, Modifier.fillMaxWidth())
             }
-            FilledIconButton(
-                onClick = { targetPlayer?.sendPlayPause() },
-                enabled = if (displayPlayer.isPlaying) displayPlayer.isPauseAllowed else displayPlayer.isPlayAllowed,
+        }
+        val sheetTitle: @Composable (PlayerSheet) -> String = { shown ->
+            when (shown) {
+                PlayerSheet.Outputs -> stringResource(R.string.mpris_tab_volume)
+                PlayerSheet.Settings -> plugin.displayName
+            }
+        }
+        if (sideSheets) {
+            // Remembers what it showed, so that it can slide away with its content
+            var last by remember { mutableStateOf(PlayerSheet.Settings) }
+            val shown = sheet ?: last
+            SideEffect { last = shown }
+            PlayerSideSheet(
+                visible = sheet != null,
+                title = sheetTitle(shown),
+                onDismiss = { sheet = null },
+            ) { sheetContent(shown) }
+        } else {
+            sheet?.let { shown ->
+                PlayerBottomSheet(
+                    title = sheetTitle(shown),
+                    onDismiss = { sheet = null },
+                    onVolumeKey = onVolumeKey,
+                ) { sheetContent(shown) }
+            }
+        }
+        }
+    }
+}
+
+/** What can be opened over the player. */
+private enum class PlayerSheet { Outputs, Settings }
+
+/**
+ * The chosen player, in the middle of the top bar: its name jumps to the next one, and the arrow
+ * beside it lists them all.
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun PlayerSplitButton(name: String, menuOpen: Boolean, onNext: () -> Unit, onMenuChange: (Boolean) -> Unit) {
+    val chooseLabel = stringResource(R.string.mpris_choose_player)
+    val turn by animateFloatAsState(if (menuOpen) 180f else 0f, label = "chevron")
+    SplitButtonLayout(
+        leadingButton = {
+            SplitButtonDefaults.TonalLeadingButton(onClick = onNext, modifier = Modifier.height(48.dp)) {
+                Text(
+                    text = name,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        },
+        trailingButton = {
+            SplitButtonDefaults.TonalTrailingButton(
+                checked = menuOpen,
+                onCheckedChange = onMenuChange,
                 modifier = Modifier
-                    .weight(1f)
-                    .height(TransportCenterHeight),
-                shape = RoundedCornerShape(36.dp),
+                    .height(48.dp)
+                    .semantics { contentDescription = chooseLabel },
             ) {
                 Icon(
-                    imageVector = if (displayPlayer.isPlaying) AppIcons.Pause else AppIcons.PlayArrow,
-                    contentDescription = stringResource(
-                        if (displayPlayer.isPlaying) R.string.mpris_pause else R.string.mpris_play
-                    ),
-                    modifier = Modifier.size(40.dp),
+                    AppIcons.ChevronDown,
+                    null,
+                    Modifier
+                        .size(SplitButtonDefaults.TrailingIconSize)
+                        .graphicsLayer { rotationZ = turn },
                 )
             }
-            if (displayPlayer.isGoPreviousAllowed || displayPlayer.isGoNextAllowed) {
-                FilledTonalIconButton(
-                    onClick = { targetPlayer?.sendNext() },
-                    enabled = displayPlayer.isGoNextAllowed,
-                    modifier = Modifier.size(TransportSideSize),
-                    shape = RoundedCornerShape(28.dp),
-                ) {
-                    Icon(
-                        imageVector = AppIcons.SkipNext,
-                        contentDescription = stringResource(R.string.mpris_next),
-                        modifier = Modifier.size(28.dp),
-                    )
-                }
-            }
-        }
+        },
+    )
+}
 
-        // Secondary actions: equal pills, only those the player supports
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (displayPlayer.isShuffleAllowed) {
-                FilledTonalIconButton(
-                    onClick = { targetPlayer?.sendSetShuffle(!displayPlayer.shuffle) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(SecondaryControlHeight),
-                    shape = CircleShape,
-                    colors = pillColors,
-                ) {
-                    Icon(
-                        imageVector = if (displayPlayer.shuffle) AppIcons.ShuffleOn else AppIcons.Shuffle,
-                        contentDescription = stringResource(R.string.mpris_shuffle),
-                    )
-                }
-            }
-            if (seekAllowed) {
-                FilledTonalIconButton(
-                    onClick = { targetPlayer?.sendSeek(intervalTime * -1) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(SecondaryControlHeight),
-                    shape = CircleShape,
-                    colors = pillColors,
-                ) {
-                    Icon(
-                        imageVector = AppIcons.FastRewind,
-                        contentDescription = stringResource(R.string.mpris_rew),
-                    )
-                }
-            }
-            if (displayPlayer.isStopAllowed) {
-                FilledTonalIconButton(
-                    onClick = { targetPlayer?.sendStop() },
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(SecondaryControlHeight),
-                    shape = CircleShape,
-                    colors = pillColors,
-                ) {
-                    Icon(
-                        imageVector = AppIcons.Stop,
-                        contentDescription = stringResource(R.string.mpris_stop),
-                    )
-                }
-            }
-            if (seekAllowed) {
-                FilledTonalIconButton(
-                    onClick = { targetPlayer?.sendSeek(intervalTime) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(SecondaryControlHeight),
-                    shape = CircleShape,
-                    colors = pillColors,
-                ) {
-                    Icon(
-                        imageVector = AppIcons.FastForward,
-                        contentDescription = stringResource(R.string.mpris_ff),
-                    )
-                }
-            }
-            if (displayPlayer.isLoopStatusAllowed) {
-                val loopIcon = when (displayPlayer.loopStatus) {
-                    "Track" -> AppIcons.RepeatOne
-                    "Playlist" -> AppIcons.RepeatOn
-                    else -> AppIcons.Repeat
-                }
-                FilledTonalIconButton(
-                    onClick = {
-                        val p = targetPlayer ?: return@FilledTonalIconButton
-                        when (p.loopStatus) {
-                            "None" -> p.sendSetLoopStatus("Track")
-                            "Track" -> p.sendSetLoopStatus("Playlist")
-                            "Playlist" -> p.sendSetLoopStatus("None")
-                        }
-                    },
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(SecondaryControlHeight),
-                    shape = CircleShape,
-                    colors = pillColors,
-                ) {
-                    Icon(
-                        imageVector = loopIcon,
-                        contentDescription = stringResource(R.string.mpris_loop),
-                    )
-                }
-            }
-        }
-
-        // Thick volume slider for the player
-        if (displayPlayer.isSetVolumeAllowed) {
-            var volumeValue by remember(targetPlayerName) {
-                mutableFloatStateOf(displayPlayer.volume.coerceAtLeast(0).toFloat())
-            }
-            LaunchedEffect(refreshKey, displayPlayer.volume) {
-                volumeValue = displayPlayer.volume.coerceAtLeast(0).toFloat()
-            }
-            KdeThickSlider(
-                value = volumeValue,
-                onValueChange = { value ->
-                    volumeValue = value
-                    targetPlayer?.sendSetVolume(value.roundToInt())
-                },
-                onValueChangeFinished = null,
-                valueRange = 0f..100f,
-                icon = AppIcons.VolumeUp,
-                modifier = Modifier.semantics {
-                    contentDescription = context.getString(R.string.mpris_volume)
-                },
+@Composable
+private fun Cover(albumArt: Bitmap?) {
+    Crossfade(albumArt, animationSpec = tween(500), label = "cover") { art ->
+        if (art != null) {
+            Image(
+                bitmap = art.asImageBitmap(),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
             )
+        } else {
+            BoxWithConstraints(
+                Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.primaryContainer),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = AppIcons.MusicNote,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(maxWidth * 0.4f),
+                )
+            }
         }
+    }
+}
+
+/** Elapsed and total time. Tapping the total switches it to the time left. */
+@Composable
+private fun PlaybackTimes(position: () -> Long, length: Long, showRemaining: Boolean, onToggle: () -> Unit) {
+    val elapsed = position().coerceIn(0, length.coerceAtLeast(0))
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(
+            text = durationToProgress(elapsed.milliseconds),
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = if (showRemaining) {
+                remainingToProgress((length - elapsed).milliseconds)
+            } else {
+                durationToProgress(length.milliseconds)
+            },
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.clickable(onClick = onToggle),
+        )
     }
 }
 

@@ -75,6 +75,7 @@ import org.kde.kdeconnect.plugins.connectivityreport.ConnectivityReportPlugin
 import org.kde.kdeconnect.plugins.findremotedevice.FindRemoteDevicePlugin
 import org.kde.kdeconnect.plugins.mousepad.MousePadPlugin
 import org.kde.kdeconnect.plugins.mpris.MprisPlugin
+import org.kde.kdeconnect.plugins.mpris.player.CoverSeeds
 import org.kde.kdeconnect.plugins.notifications.NotificationsPlugin
 import org.kde.kdeconnect.plugins.ping.PingPlugin
 import org.kde.kdeconnect.plugins.presenter.PresenterPlugin
@@ -108,6 +109,7 @@ private const val DEVICE_MPRIS_HANDLER_ID = "device_route"
 fun DeviceRoute(
     deviceId: String,
     onNavigateToOverview: () -> Unit,
+    onOpenPlayer: (playerName: String) -> Unit,
     viewModel: DeviceViewModel = viewModel(),
 ) {
     val device = remember(deviceId) { KdeConnect.getInstance().getDevice(deviceId) }
@@ -237,7 +239,11 @@ fun DeviceRoute(
     val nowPlayingArt = remember(refreshKey, nowPlaying) {
         runCatching { nowPlaying?.getAlbumArt() }.getOrNull()
     }
-    val mprisButton = mprisPlugin?.getUiButtons()?.firstOrNull()
+    // Find the cover's color now, so that the player has it from the first frame when it opens
+    val nowPlayingArtUrl = nowPlaying?.albumArtUrl.orEmpty()
+    LaunchedEffect(nowPlayingArt, nowPlayingArtUrl) {
+        if (nowPlayingArt != null) CoverSeeds.find(nowPlayingArtUrl, nowPlayingArt)
+    }
 
     val refreshDevicesAction: () -> Unit = {
         BackgroundService.ForceRefreshConnections(context)
@@ -328,24 +334,31 @@ fun DeviceRoute(
                             device.isPluginEnabled(plugin.pluginKey)
                         }
                         // Tiles in mockup order; the Multimedia tile only when there is no now-playing card.
-                        val tileButtons = device.loadedPlugins.values
+                        val tiles = device.loadedPlugins.values
                             .flatMap { plugin -> plugin.getUiButtons().map { button -> plugin to button } }
                             .filterNot { (plugin, _) -> nowPlaying != null && plugin is MprisPlugin }
                             .sortedBy { (plugin, _) -> tileOrder(plugin) }
-                            .map { (_, button) -> button }
+                        val tileButtons = tiles.map { (_, button) -> button }
+                        // The player opens inside this activity, so it can grow out of what was tapped
+                        val playerTile = tiles.firstOrNull { (plugin, _) -> plugin is MprisPlugin }?.second
                         PluginsScreen(
                             connectedLabel = connectedLabel,
                             batteryPercent = batteryInfo?.currentCharge,
                             isCharging = batteryInfo?.isCharging == true,
                             nowPlaying = nowPlaying,
                             nowPlayingArt = nowPlayingArt,
-                            onNowPlayingClick = { mprisButton?.let { button -> activity?.let { button.onClick(it) } } },
+                            onNowPlayingClick = { onOpenPlayer(nowPlaying?.playerName.orEmpty()) },
+                            playerTransitionId = deviceId,
                             onNowPlayingPlayPause = { nowPlaying?.sendPlayPause() },
                             pluginsWithButtons = tileButtons,
                             pluginsNeedPermissions = pluginsNeedPermissions,
                             pluginsNeedOptionalPermissions = pluginsNeedOptionalPermissions,
                             onButtonClick = { button ->
-                                activity?.let { button.onClick(it) }
+                                if (button === playerTile) {
+                                    onOpenPlayer("")
+                                } else {
+                                    activity?.let { button.onClick(it) }
+                                }
                             },
                             actionNeedPermissions = { plugin ->
                                 permissionDialogTarget = PermissionDialogTarget(plugin, optional = false)

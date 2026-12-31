@@ -12,6 +12,7 @@ import android.content.pm.PackageManager.PERMISSION_GRANTED
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
+import android.view.KeyEvent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
@@ -34,6 +35,22 @@ class MainActivity : ComposeActivity() {
     private val permissionsVersion = MutableStateFlow(0)
     private var backStack: NavBackStack<NavKey>? = null
     private var pendingDestination: MainDestination? = null
+
+    /** Set while a screen wants the volume keys for itself. */
+    var volumeKeyHandler: ((up: Boolean) -> Unit)? = null
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        val handler = volumeKeyHandler
+        if (handler == null || !keyCode.isVolumeKey) return super.onKeyDown(keyCode, event)
+        handler(keyCode == KeyEvent.KEYCODE_VOLUME_UP)
+        return true
+    }
+
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean =
+        (volumeKeyHandler != null && keyCode.isVolumeKey) || super.onKeyUp(keyCode, event)
+
+    private val Int.isVolumeKey: Boolean
+        get() = this == KeyEvent.KEYCODE_VOLUME_UP || this == KeyEvent.KEYCODE_VOLUME_DOWN
 
     private val upfrontPermissionsLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()

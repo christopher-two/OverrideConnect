@@ -57,7 +57,7 @@ import kotlin.math.roundToInt
 @Composable
 fun SystemVolumeScreen(
     plugin: SystemVolumePlugin,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier.fillMaxSize(),
 ) {
     val mainHandler = remember { Handler(Looper.getMainLooper()) }
     var sinks by remember { mutableStateOf(plugin.sinks.toList()) }
@@ -95,7 +95,7 @@ fun SystemVolumeScreen(
     val refreshKey = refreshState
 
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier,
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {

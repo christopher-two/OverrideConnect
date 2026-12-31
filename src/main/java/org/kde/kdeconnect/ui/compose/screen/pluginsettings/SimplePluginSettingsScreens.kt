@@ -5,6 +5,8 @@
  */
 package org.kde.kdeconnect.ui.compose.screen.pluginsettings
 
+import org.kde.kdeconnect.helpers.DefaultPreferences
+import org.kde.kdeconnect.plugins.mpris.lyrics.LyricsConsent
 import org.kde.kdeconnect.ui.compose.KdeGroup
 import org.kde.kdeconnect.ui.compose.KdeThickSlider
 import org.kde.kdeconnect.ui.compose.KdeToggleGroup
@@ -365,7 +367,7 @@ fun MousePadPluginSettingsScreen(plugin: MousePadPlugin) {
 }
 
 @Composable
-fun MprisPluginSettingsScreen(plugin: Plugin) {
+fun MprisPluginSettingsScreen(plugin: Plugin, modifier: Modifier = Modifier.fillMaxSize()) {
     val context = LocalContext.current
     val prefs = plugin.preferences
 
@@ -378,11 +380,14 @@ fun MprisPluginSettingsScreen(plugin: Plugin) {
     val notification = rememberBooleanPreference(prefs, notificationKey, true)
     val keepWatching = rememberBooleanPreference(prefs, keepWatchingKey, true)
     val volumeControl = rememberBooleanPreference(prefs, volumeControlKey, true)
+    // Lyrics are one choice for the whole app, not per device
+    val appPrefs = remember(context) { DefaultPreferences.get(context) }
+    val lyrics = rememberBooleanPreference(appPrefs, LyricsConsent.KEY, false)
 
     val timeEntries = stringArrayResource(R.array.mpris_time_entries).toList()
     val timeValues = stringArrayResource(R.array.mpris_time_entries_values).toList()
 
-    LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
+    LazyColumn(modifier = modifier, contentPadding = PaddingValues(bottom = 16.dp)) {
         item {
             KdeGroup {
                 ListPreferenceRow(
@@ -410,6 +415,12 @@ fun MprisPluginSettingsScreen(plugin: Plugin) {
                     summary = stringResource(R.string.pref_mpris_volume_control_summary),
                     checked = volumeControl,
                     onCheckedChange = { prefs.edit { putBoolean(volumeControlKey, it) } },
+                )
+                SwitchPreferenceRow(
+                    title = stringResource(R.string.mpris_lyrics_settings_title),
+                    summary = stringResource(R.string.mpris_lyrics_settings_summary),
+                    checked = lyrics,
+                    onCheckedChange = { LyricsConsent.set(appPrefs, it) },
                 )
             }
         }
