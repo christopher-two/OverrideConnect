@@ -784,4 +784,26 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
   <string name="mpris_lyrics_view">View the lyrics</string>
   <string name="mpris_share_lyrics">Share the lyrics</string>
   <string name="mpris_share_song">Share the song</string>
+    <string name="mpris_video_mode">Switch to video mode</string>
+    <string name="mpris_music_mode">Switch to music mode</string>
+    <string name="mpris_time_left">Left</string>
+    <string name="mpris_ends_at">Ends at</string>
+    <string name="mpris_subtitles">Subtitles (sends the key to your computer)</string>
+    <string name="mpris_fullscreen">Full screen (sends the key to your computer)</string>
+    <string name="mpris_cinema_mode">Cinema mode</string>
+    <string name="mpris_cinema_exit">Leave cinema mode</string>
+    <string name="mpris_cinema_screen_on">The screen stays on</string>
+    <string name="mpris_cinema_tap">Tap to see the controls</string>
+    <string name="mpris_gesture_area">Video picture. Double tap a side to jump, drag to seek or change the volume</string>
+    <string name="mpris_gesture_hint">Double tap: ±%1$d s · Drag: seek and volume</string>
+    <string name="mpris_gesture_hint_seek">Double tap: ±%1$d s · Drag: seek</string>
+    <string name="mpris_gesture_hint_volume">Drag up or down: volume</string>
+    <string name="mpris_previous_video">Previous video</string>
+    <string name="mpris_next_video">Next video</string>
+    <string name="mpris_file_in">File in %1$s</string>
+    <string name="mpris_seconds">%1$d s</string>
+    <string name="mpris_step_back">Back %1$d seconds</string>
+    <string name="mpris_step_forward">Forward %1$d seconds</string>
+    <string name="mpris_fix_mark">Correct the mark without sending the key</string>
+    <string name="mpris_fullscreen_exit">Leave full screen (sends the key to your computer)</string>
 </resources>

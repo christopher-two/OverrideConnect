@@ -82,11 +82,12 @@ private fun readThemeSettings(preferences: SharedPreferences): ThemeSettings {
 
 /**
  * The app theme re-seeded with [seed], such as the main color of a cover. It keeps the app's light,
- * dark or black mode and contrast, and fades from one seed to the next.
+ * dark or black mode and contrast, and fades from one seed to the next. [black] forces the black
+ * scheme, for watching in the dark.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun CoverTheme(seed: Color, content: @Composable () -> Unit) {
+fun CoverTheme(seed: Color, black: Boolean = false, content: @Composable () -> Unit) {
     val context = LocalContext.current
     val settings = remember(context) { readThemeSettings(DefaultPreferences.get(context)) }
     val current = MaterialTheme.colorScheme
@@ -94,8 +95,8 @@ fun CoverTheme(seed: Color, content: @Composable () -> Unit) {
     DynamicMaterialExpressiveTheme(
         seedColor = seed,
         motionScheme = MotionScheme.expressive(),
-        isDark = darkTheme,
-        isAmoled = settings.mode == ThemeUtil.BLACK_MODE && darkTheme,
+        isDark = darkTheme || black,
+        isAmoled = black || (settings.mode == ThemeUtil.BLACK_MODE && darkTheme),
         style = PaletteStyle.TonalSpot,
         contrastLevel = settings.contrast.value,
         specVersion = settings.specVersion,

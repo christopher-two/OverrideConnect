@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -39,14 +38,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ShapeDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -80,6 +75,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -283,53 +279,17 @@ fun LyricsPanel(
 
         val buttons = listOfNotNull(
             onShare?.takeIf { lyrics is Lyrics.Synced || lyrics is Lyrics.Plain }?.let {
-                PanelAction(AppIcons.Share, stringResource(R.string.mpris_share_lyrics), it)
+                ConnectedAction(AppIcons.Share, stringResource(R.string.mpris_share_lyrics), it)
             },
-            onClose?.let { PanelAction(AppIcons.ChevronDown, stringResource(R.string.mpris_lyrics_close), it) },
+            onClose?.let { ConnectedAction(AppIcons.ChevronDown, stringResource(R.string.mpris_lyrics_close), it) },
         )
-        PanelButtons(
+        ConnectedIconButtons(
             buttons,
+            DpSize(52.dp, 44.dp),
             Modifier
                 .align(Alignment.TopEnd)
                 .padding(12.dp),
         )
-    }
-}
-
-private class PanelAction(val icon: ImageVector, val label: String, val onClick: () -> Unit)
-
-/** The buttons of the panel, joined as one connected group. */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun PanelButtons(actions: List<PanelAction>, modifier: Modifier = Modifier) {
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
-        actions.forEachIndexed { index, action ->
-            val shapes = when {
-                // A button on its own stays round
-                actions.size == 1 -> IconButtonDefaults.shapes()
-                index == 0 -> IconButtonDefaults.shapes(
-                    shape = ButtonGroupDefaults.connectedLeadingButtonShape,
-                    pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape,
-                )
-
-                index == actions.lastIndex -> IconButtonDefaults.shapes(
-                    shape = ButtonGroupDefaults.connectedTrailingButtonShape,
-                    pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape,
-                )
-
-                else -> IconButtonDefaults.shapes(
-                    shape = ShapeDefaults.Small,
-                    pressedShape = ButtonGroupDefaults.connectedMiddleButtonPressShape,
-                )
-            }
-            FilledTonalIconButton(
-                onClick = action.onClick,
-                shapes = shapes,
-                modifier = Modifier.size(width = 52.dp, height = 44.dp),
-            ) {
-                Icon(action.icon, action.label, Modifier.size(22.dp))
-            }
-        }
     }
 }
 

@@ -28,7 +28,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -69,18 +72,23 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
@@ -99,12 +107,15 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import org.kde.kdeconnect.helpers.DefaultPreferences
 import org.kde.kdeconnect.helpers.VideoUrlsHelper
+import org.kde.kdeconnect.plugins.mousepad.MousePadPlugin
 import org.kde.kdeconnect.plugins.mpris.MprisPlugin.MprisPlayer
 import org.kde.kdeconnect.plugins.mpris.lyrics.Lyrics
 import org.kde.kdeconnect.plugins.mpris.lyrics.LyricsConsent
 import org.kde.kdeconnect.plugins.mpris.lyrics.LyricsRepository
 import org.kde.kdeconnect.plugins.mpris.lyrics.SongKey
 import org.kde.kdeconnect.plugins.mpris.player.ActionRow
+import org.kde.kdeconnect.plugins.mpris.player.ConnectedAction
+import org.kde.kdeconnect.plugins.mpris.player.ConnectedIconButtons
 import org.kde.kdeconnect.plugins.mpris.player.CoverSeeds
 import org.kde.kdeconnect.plugins.mpris.player.LyricsPanel
 import org.kde.kdeconnect.plugins.mpris.player.LyricsPeek
@@ -129,6 +140,17 @@ import org.kde.kdeconnect.plugins.mpris.player.shareText
 import org.kde.kdeconnect.plugins.mpris.player.songShareText
 import org.kde.kdeconnect.plugins.mpris.player.squircleOutline
 import org.kde.kdeconnect.plugins.mpris.player.wideFrames
+import org.kde.kdeconnect.plugins.mpris.video.CinemaScreen
+import org.kde.kdeconnect.plugins.mpris.video.VideoActions
+import org.kde.kdeconnect.plugins.mpris.video.VideoKeyMarks
+import org.kde.kdeconnect.plugins.mpris.video.VideoModeChoices
+import org.kde.kdeconnect.plugins.mpris.video.VideoScreen
+import org.kde.kdeconnect.plugins.mpris.video.VideoUi
+import org.kde.kdeconnect.plugins.mpris.video.cleanTitle
+import org.kde.kdeconnect.plugins.mpris.video.isMusicApp
+import org.kde.kdeconnect.plugins.mpris.video.looksLikeVideo
+import org.kde.kdeconnect.plugins.mpris.video.siteName
+import org.kde.kdeconnect.plugins.mpris.video.subtitleKey
 import org.kde.kdeconnect.plugins.systemvolume.SystemVolumePlugin
 import org.kde.kdeconnect.plugins.systemvolume.SystemVolumeScreen
 import org.kde.kdeconnect.ui.compose.CoverTheme
@@ -145,6 +167,8 @@ import org.kde.kdeconnect.ui.compose.sharedPlayerBounds
 import org.kde.kdeconnect_tp.R
 
 private fun remainingToProgress(remaining: Duration): String = "-" + durationToProgress(remaining)
+
+internal fun durationToProgress(millis: Long): String = durationToProgress(millis.milliseconds)
 
 private fun durationToProgress(duration: Duration): String = buildString {
     val length = duration.inWholeSeconds
@@ -304,14 +328,37 @@ fun MprisNowPlayingScreen(
         ) ?: context.getString(R.string.mpris_time_default)).toIntOrNull() ?: 10000000
     }
 
+    // Videos get their own screen. The computer doesn't say what it plays, so it is guessed
+    val url = displayPlayer.url
+    val album = displayPlayer.album
+    val guess = looksLikeVideo(
+        targetPlayerName, title, album, url,
+        coverAspect = albumArt?.let { it.width.toFloat() / it.height },
+    )
+    var guessedVideo by rememberSaveable { mutableStateOf(guess) }
+    var guessedFor by rememberSaveable { mutableStateOf(targetPlayerName) }
+    val artPending = albumArt == null && artUrl.isNotEmpty()
+    LaunchedEffect(targetPlayerName, guess, artPending, title.isEmpty()) {
+        // Between two videos, and after the last one, there is no title: the screen stays as it was
+        if (title.isEmpty() && guessedFor == targetPlayerName) return@LaunchedEffect
+        // Players report new media in several messages and its picture later: let them settle
+        if (guessedFor == targetPlayerName) delay(if (artPending) 2000 else 400)
+        guessedFor = targetPlayerName
+        guessedVideo = guess
+    }
+    val choiceKey = plugin.device.deviceId + "/" + targetPlayerName
+    val videoMode = hasPlayer && (VideoModeChoices.byPlayer[choiceKey] ?: guessedVideo)
+    var cinemaAsked by rememberSaveable { mutableStateOf(false) }
+    val cinema = cinemaAsked && videoMode && isReachable
+
     // Lyrics: nothing leaves the device until the user has turned them on
     val appPreferences = remember(context) { DefaultPreferences.get(context) }
     val lyricsEnabled = rememberBooleanPreference(appPreferences, LyricsConsent.KEY, false)
     var lyricsRetry by remember { mutableIntStateOf(0) }
     var lookup by remember { mutableStateOf<Pair<SongKey, Lyrics>?>(null) }
     val song = SongKey(title, artist, displayPlayer.album, if (length > 0) (length + 500) / 1000 else 0)
-    LaunchedEffect(lyricsEnabled, song, lyricsRetry) {
-        if (!lyricsEnabled || song.title.isEmpty()) return@LaunchedEffect
+    LaunchedEffect(lyricsEnabled, song, lyricsRetry, videoMode) {
+        if (!lyricsEnabled || song.title.isEmpty() || videoMode) return@LaunchedEffect
         // Players report a new song in several messages; wait for it to settle
         delay(600)
         lookup = song to lyricsRepository.lyrics(song)
@@ -335,7 +382,7 @@ fun MprisNowPlayingScreen(
         openness.animateTo(if (lyricsOpen) 1f else 0f, spring(dampingRatio = 0.8f, stiffness = 300f))
     }
 
-    CoverTheme(seed = coverColor ?: MaterialTheme.colorScheme.primary) {
+    CoverTheme(seed = coverColor ?: MaterialTheme.colorScheme.primary, black = cinema) {
         val colors = MaterialTheme.colorScheme
         val barButtonColors = IconButtonDefaults.filledIconButtonColors(
             containerColor = colors.surfaceContainer,
@@ -347,84 +394,218 @@ fun MprisNowPlayingScreen(
                 .fillMaxSize()
         ) {
         val sideSheets = maxWidth >= SIDE_SHEET_MIN_WIDTH_DP.dp
-        Scaffold(
+
+        val videoSource = cleanTitle(title).let { clean ->
+            if (clean.isFile) {
+                listOfNotNull(clean.year, stringResource(R.string.mpris_file_in, targetPlayerName))
+            } else {
+                listOfNotNull(artist.ifEmpty { null }, siteName(url) ?: targetPlayerName)
+            }.joinToString(" · ")
+        }
+        val stepSeconds = intervalTime / 1_000_000
+        val videoUi = VideoUi(
+            title = cleanTitle(title),
+            source = videoSource,
+            art = albumArt,
+            playing = playing,
+            length = length,
+            seekable = seekAllowed,
+            rate = displayPlayer.playbackRate.takeIf { it > 0 } ?: 1.0,
+            volume = volumeValue.takeIf { hasPlayer && displayPlayer.isSetVolumeAllowed },
+            stepSeconds = stepSeconds,
+            previousEnabled = displayPlayer.isGoPreviousAllowed,
+            playEnabled = if (playing) displayPlayer.isPauseAllowed else displayPlayer.isPlayAllowed,
+            nextEnabled = displayPlayer.isGoNextAllowed,
+            subtitlesOn = VideoKeyMarks.subtitles[choiceKey] == true,
+            fullscreenOn = VideoKeyMarks.fullscreen[choiceKey] == true,
+        )
+        fun flip(marks: MutableMap<String, Boolean>) {
+            marks[choiceKey] = marks[choiceKey] != true
+        }
+        // Subtitles and full screen are typed on the computer, which needs its remote input
+        val keyboard = plugin.device.getPlugin<MousePadPlugin>()?.takeIf { it.isKeyboardEnabled }
+        val videoActions = VideoActions(
+            onPlayPause = { targetPlayer?.sendPlayPause() },
+            onStep = { forward ->
+                targetPlayer?.sendSeek(if (forward) intervalTime else -intervalTime)
+                val step = (if (forward) intervalTime else -intervalTime) / 1000
+                positionMs = (positionMs + step).coerceIn(0, length.coerceAtLeast(0))
+            },
+            onSeekTo = { moment ->
+                targetPlayer?.sendSetPosition(moment.toInt())
+                positionMs = moment
+            },
+            onPrevious = { targetPlayer?.sendPrevious() },
+            onNext = { targetPlayer?.sendNext() },
+            onVolume = { value ->
+                volumeValue = value
+                targetPlayer?.sendSetVolume(value.roundToInt())
+            },
+            onOpenOutputs = if (volumePlugin == null) null else ({ sheet = PlayerSheet.Outputs }),
+            onSubtitles = keyboard?.let { plugin ->
+                {
+                    plugin.sendText(subtitleKey(targetPlayerName))
+                    flip(VideoKeyMarks.subtitles)
+                }
+            },
+            onFullscreen = keyboard?.let { plugin ->
+                {
+                    plugin.sendText("f")
+                    flip(VideoKeyMarks.fullscreen)
+                }
+            },
+            onFixSubtitles = { flip(VideoKeyMarks.subtitles) },
+            onFixFullscreen = { flip(VideoKeyMarks.fullscreen) },
+            onContinueHere = targetPlayer?.takeIf { !it.getHttpUrl().isNullOrEmpty() }
+                ?.let { target -> { openPlayerUrl(context, target) } },
+            onCinema = { cinemaAsked = true },
+        )
+
+        val playerPicker: @Composable () -> Unit = {
+            if (playerList.isNotEmpty()) {
+                // With two columns of music the picker sits over the left one
+                Box(Modifier.offset { IntOffset(if (videoMode) 0 else chipShift.dp.roundToPx(), 0) }) {
+                    PlayerSplitButton(
+                        name = targetPlayerName.ifEmpty { playerList.first() },
+                        menuOpen = showPlayerMenu,
+                        onNext = {
+                            // With nothing else to jump to, the list is shown instead
+                            if (playerList.size > 1) {
+                                selectPlayer(playerList[(playerList.indexOf(targetPlayerName) + 1) % playerList.size])
+                            } else {
+                                showPlayerMenu = true
+                            }
+                        },
+                        onMenuChange = { showPlayerMenu = it },
+                    )
+                    KdeDropdownMenu(
+                        expanded = showPlayerMenu,
+                        onDismissRequest = { showPlayerMenu = false },
+                        items = playerList.map { name ->
+                            KdeMenuItem(name, selected = name == targetPlayerName) {
+                                selectPlayer(name)
+                                showPlayerMenu = false
+                            }
+                        },
+                    )
+                }
+            }
+        }
+        val backButton: @Composable () -> Unit = {
+            FilledIconButton(
+                onClick = onBack,
+                colors = barButtonColors,
+                modifier = Modifier
+                    .padding(start = 12.dp)
+                    .size(48.dp),
+            ) {
+                Icon(AppIcons.ArrowBack, stringResource(R.string.navigate_up))
+            }
+        }
+        val barActions: @Composable RowScope.() -> Unit = {
+            val target = targetPlayer
+            ConnectedIconButtons(
+                actions = listOfNotNull(
+                    // Only players that report a web address can be continued on this device
+                    if (!videoMode && target != null && !target.getHttpUrl().isNullOrEmpty()) {
+                        ConnectedAction(AppIcons.Phonelink, stringResource(R.string.mpris_open_url)) {
+                            openPlayerUrl(context, target)
+                        }
+                    } else {
+                        null
+                    },
+                    // The guess can be wrong, so the mode can always be changed by hand
+                    if (hasPlayer && (videoMode || !isMusicApp(targetPlayerName))) {
+                        ConnectedAction(
+                            if (videoMode) AppIcons.MusicNote else AppIcons.Movie,
+                            stringResource(if (videoMode) R.string.mpris_music_mode else R.string.mpris_video_mode),
+                        ) { VideoModeChoices.byPlayer[choiceKey] = !videoMode }
+                    } else {
+                        null
+                    },
+                    ConnectedAction(AppIcons.Settings, stringResource(R.string.settings)) {
+                        sheet = PlayerSheet.Settings
+                    },
+                ),
+                buttonSize = DpSize(52.dp, 48.dp),
+                modifier = Modifier.padding(end = 12.dp),
+            )
+        }
+        val barColors = TopAppBarDefaults.topAppBarColors(
+            containerColor = colors.surface,
+            scrolledContainerColor = colors.surface,
+        )
+
+        val videoScroll = rememberScrollState()
+        val videoSideScroll = rememberScrollState()
+
+        if (cinema) {
+            CinemaScreen(
+                ui = videoUi,
+                actions = videoActions,
+                position = position,
+                onExit = { cinemaAsked = false },
+                pictureModifier = Modifier.sharedPlayerBounds(
+                    transitionId?.let(::playerCoverKey), RoundedCornerShape(32.dp)
+                ),
+            )
+        } else Scaffold(
             // While a side sheet covers it, screen readers shouldn't wander behind
             modifier = if (sideSheets && sheet != null) Modifier.clearAndSetSemantics {} else Modifier,
             containerColor = colors.surface,
             topBar = {
+                // The video's glow goes on behind the bar, which only gets a fade of its own while
+                // something is scrolled under it
                 CenterAlignedTopAppBar(
-                    title = {
-                        if (playerList.isNotEmpty()) {
-                            Box(Modifier.offset { IntOffset(chipShift.dp.roundToPx(), 0) }) {
-                                PlayerSplitButton(
-                                    name = targetPlayerName.ifEmpty { playerList.first() },
-                                    menuOpen = showPlayerMenu,
-                                    onNext = {
-                                        // With nothing else to jump to, the list is shown instead
-                                        if (playerList.size > 1) {
-                                            selectPlayer(playerList[(playerList.indexOf(targetPlayerName) + 1) % playerList.size])
-                                        } else {
-                                            showPlayerMenu = true
-                                        }
-                                    },
-                                    onMenuChange = { showPlayerMenu = it },
-                                )
-                                KdeDropdownMenu(
-                                    expanded = showPlayerMenu,
-                                    onDismissRequest = { showPlayerMenu = false },
-                                    items = playerList.map { name ->
-                                        KdeMenuItem(name, selected = name == targetPlayerName) {
-                                            selectPlayer(name)
-                                            showPlayerMenu = false
-                                        }
-                                    },
-                                )
-                            }
+                    title = playerPicker,
+                    navigationIcon = backButton,
+                    actions = barActions,
+                    colors = if (videoMode) {
+                        TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
+                    } else {
+                        barColors
+                    },
+                    modifier = if (!videoMode) Modifier else Modifier.drawBehind {
+                        val scrolled = maxOf(videoScroll.value, videoSideScroll.value) / 32.dp.toPx()
+                        if (scrolled > 0f) {
+                            drawRect(
+                                Brush.verticalGradient(
+                                    0f to colors.surface,
+                                    0.6f to colors.surface.copy(alpha = 0.85f),
+                                    1f to Color.Transparent,
+                                ),
+                                alpha = scrolled.coerceAtMost(1f),
+                            )
                         }
                     },
-                    navigationIcon = {
-                        FilledIconButton(
-                            onClick = onBack,
-                            colors = barButtonColors,
-                            modifier = Modifier
-                                .padding(start = 12.dp)
-                                .size(48.dp),
-                        ) {
-                            Icon(AppIcons.ArrowBack, stringResource(R.string.navigate_up))
-                        }
-                    },
-                    actions = {
-                        val target = targetPlayer
-                        // Only players that report a web address can be continued on this device
-                        if (target != null && !target.getHttpUrl().isNullOrEmpty()) {
-                            FilledIconButton(
-                                onClick = { openPlayerUrl(context, target) },
-                                colors = barButtonColors,
-                                modifier = Modifier
-                                    .padding(end = 8.dp)
-                                    .size(48.dp),
-                            ) {
-                                Icon(AppIcons.Phonelink, stringResource(R.string.mpris_open_url))
-                            }
-                        }
-                        FilledIconButton(
-                            onClick = { sheet = PlayerSheet.Settings },
-                            colors = barButtonColors,
-                            modifier = Modifier
-                                .padding(end = 12.dp)
-                                .size(48.dp),
-                        ) {
-                            Icon(AppIcons.Settings, stringResource(R.string.settings))
-                        }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = colors.surface,
-                        scrolledContainerColor = colors.surface,
-                    ),
                 )
             }
         ) { padding ->
-            BoxWithConstraints(
+            if (videoMode) {
+                val direction = LocalLayoutDirection.current
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .padding(
+                            start = padding.calculateStartPadding(direction),
+                            end = padding.calculateEndPadding(direction),
+                            bottom = padding.calculateBottomPadding(),
+                        )
+                ) {
+                    VideoScreen(
+                        topInset = padding.calculateTopPadding(),
+                        scroll = videoScroll,
+                        sideScroll = videoSideScroll,
+                        ui = videoUi,
+                        actions = videoActions,
+                        position = position,
+                        pictureModifier = Modifier.sharedPlayerBounds(
+                            transitionId?.let(::playerCoverKey), RoundedCornerShape(32.dp)
+                        ),
+                    )
+                    DeviceDisconnectedOverlay(isReachable = isReachable)
+                }
+            } else BoxWithConstraints(
                 Modifier
                     .fillMaxSize()
                     .padding(padding)

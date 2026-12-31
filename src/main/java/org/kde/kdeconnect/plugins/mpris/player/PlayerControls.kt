@@ -16,6 +16,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -49,15 +50,18 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlin.math.PI
+import kotlin.math.sin
 import org.kde.kdeconnect.ui.compose.KdeThickSlider
 import org.kde.kdeconnect.ui.compose.icons.AppIcons
 import org.kde.kdeconnect_tp.R
-import kotlin.math.PI
-import kotlin.math.sin
 
 private fun <T> bouncy() = spring<T>(dampingRatio = 0.6f, stiffness = Spring.StiffnessMediumLow)
 
@@ -135,17 +139,22 @@ fun TransportGroup(
     onPlayPause: () -> Unit,
     onNext: () -> Unit,
     modifier: Modifier = Modifier,
+    previousLabel: String = stringResource(R.string.mpris_previous),
+    nextLabel: String = stringResource(R.string.mpris_next),
+    roundSides: Boolean = false,
+    previousIcon: @Composable () -> Unit = { Icon(AppIcons.SkipPrevious, null, Modifier.size(30.dp)) },
+    nextIcon: @Composable () -> Unit = { Icon(AppIcons.SkipNext, null, Modifier.size(30.dp)) },
 ) {
     val colors = MaterialTheme.colorScheme
     // The round shape moves from play to its neighbours when the music stops
     val playCorner = if (playing) 28.dp else 44.dp
-    val sideCorner = if (playing) 44.dp else 28.dp
+    val sideCorner = if (roundSides) 56.dp else if (playing) 44.dp else 28.dp
     Row(modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (showSkips) {
             GroupButton(
-                stringResource(R.string.mpris_previous), onPrevious, previousEnabled, 1f, sideCorner,
-                colors.secondaryContainer, colors.onSecondaryContainer,
-            ) { Icon(AppIcons.SkipPrevious, null, Modifier.size(30.dp)) }
+                previousLabel, onPrevious, previousEnabled, 1f, sideCorner,
+                colors.secondaryContainer, colors.onSecondaryContainer, previousIcon,
+            )
         }
         GroupButton(
             stringResource(if (playing) R.string.mpris_pause else R.string.mpris_play),
@@ -159,9 +168,9 @@ fun TransportGroup(
         }
         if (showSkips) {
             GroupButton(
-                stringResource(R.string.mpris_next), onNext, nextEnabled, 1f, sideCorner,
-                colors.secondaryContainer, colors.onSecondaryContainer,
-            ) { Icon(AppIcons.SkipNext, null, Modifier.size(30.dp)) }
+                nextLabel, onNext, nextEnabled, 1f, sideCorner,
+                colors.secondaryContainer, colors.onSecondaryContainer, nextIcon,
+            )
         }
     }
 }
@@ -171,14 +180,16 @@ data class PlayerAction(
     val icon: ImageVector,
     val label: String,
     val checked: Boolean? = null,
+    val onLongClick: (() -> Unit)? = null,
+    val longClickLabel: String? = null,
     val onClick: () -> Unit,
 )
 
 @Composable
-fun ActionRow(actions: List<PlayerAction>, modifier: Modifier = Modifier) {
+fun ActionRow(actions: List<PlayerAction>, modifier: Modifier = Modifier, pillEnds: Boolean = false) {
     val colors = MaterialTheme.colorScheme
     Row(modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        actions.forEach { action ->
+        actions.forEachIndexed { index, action ->
             val on = action.checked == true
             // Toggles are pills that square off and fill in when they are on
             val corner by animateDpAsState(
@@ -190,17 +201,33 @@ fun ActionRow(actions: List<PlayerAction>, modifier: Modifier = Modifier) {
                 bouncy(),
                 label = "corner",
             )
+            val inner = corner.coerceAtLeast(0.dp)
+            val start = if (pillEnds && index == 0) 26.dp else inner
+            val end = if (pillEnds && index == actions.lastIndex) 26.dp else inner
             Surface(
-                onClick = action.onClick,
-                shape = RoundedCornerShape(corner.coerceAtLeast(0.dp)),
+                shape = RoundedCornerShape(topStart = start, topEnd = end, bottomEnd = end, bottomStart = start),
                 color = if (on) colors.primary else colors.surfaceContainer,
                 contentColor = if (on) colors.onPrimary else colors.onSurface,
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxHeight()
-                    .semantics { contentDescription = action.label },
+                    .fillMaxHeight(),
             ) {
-                Box(contentAlignment = Alignment.Center) { Icon(action.icon, null) }
+                // The click is inside, as the surface's own one knows nothing of long presses
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .combinedClickable(
+                            role = Role.Button,
+                            onLongClickLabel = action.longClickLabel,
+                            onLongClick = action.onLongClick,
+                            onClick = action.onClick,
+                        )
+                        .semantics {
+                            contentDescription = action.label
+                            action.checked?.let { toggleableState = ToggleableState(it) }
+                        },
+                    contentAlignment = Alignment.Center,
+                ) { Icon(action.icon, null) }
             }
         }
     }
