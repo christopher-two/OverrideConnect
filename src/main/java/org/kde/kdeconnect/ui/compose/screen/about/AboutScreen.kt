@@ -12,6 +12,7 @@ import android.content.ClipboardManager
 import android.os.SystemClock
 import android.widget.Toast
 import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,6 +26,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -129,8 +131,19 @@ fun AboutScreen(
             }
         }
 
-        // The film service asks to be named where the app is described
+        // The film service asks to be named, with its logo, where the app is described
         if (catalogAvailable) {
+            item {
+                // Smaller than the app's own logo, as its terms require, and in the colors TMDB publishes it in
+                Image(
+                    painter = painterResource(R.drawable.ic_tmdb_logo),
+                    contentDescription = "TMDB",
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 16.dp, bottom = 4.dp)
+                        .wrapContentWidth()
+                )
+            }
             item {
                 Text(
                     text = stringResource(R.string.tmdb_notice),

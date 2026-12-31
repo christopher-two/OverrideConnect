@@ -694,6 +694,6 @@
     <string name="mpris_catalog_open_note">No empieza a reproducirse: se abre su página en el navegador.</string>
     <string name="mpris_catalog_settings_title">Carátulas y datos de series y películas</string>
     <string name="mpris_catalog_settings_summary">Se envían a TMDB los títulos de los videos que ves.</string>
-    <string name="tmdb_notice">Esta app usa la API de TMDB pero no está avalada ni certificada por TMDB.</string>
+    <string name="tmdb_notice">Esta app usa TMDB y las API de TMDB, pero no está avalada, certificada ni aprobada de ninguna otra forma por TMDB.</string>
     <string name="mpris_catalog_seasons">%1$d temporadas</string>
 </resources>
