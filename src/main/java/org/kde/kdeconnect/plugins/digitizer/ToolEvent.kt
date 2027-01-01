@@ -9,13 +9,9 @@ package org.kde.kdeconnect.plugins.digitizer
 data class ToolEvent(
     val active: Boolean? = null,
     val touching: Boolean? = null,
-    val tool: Tool? = null,
+    val tool: DigitizerTool? = null,
     val x: Int? = null,
     val y: Int? = null,
     val pressure: Double? = null
 ) {
-    enum class Tool {
-        Pen,
-        Rubber,
-    }
 }

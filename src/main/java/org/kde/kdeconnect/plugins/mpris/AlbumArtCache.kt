@@ -12,46 +12,37 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.collection.LruCache
 import androidx.core.content.getSystemService
-import androidx.core.net.ConnectivityManagerCompat
 import androidx.core.net.toUri
 import coil3.ImageLoader
-import coil3.decode.DataSource
-import coil3.decode.ImageSource
 import coil3.disk.DiskCache
-import coil3.fetch.FetchResult
-import coil3.fetch.Fetcher
-import coil3.fetch.SourceFetchResult
 import coil3.memory.MemoryCache
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.CachePolicy
 import coil3.request.ImageRequest
-import coil3.request.Options
 import coil3.request.allowHardware
 import coil3.size.Precision
 import coil3.toBitmap
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
-import okio.Path.Companion.toOkioPath
-import okio.source
-import org.kde.kdeconnect.NetworkPacket.Payload
-import org.kde.kdeconnect.plugins.mpris.AlbumArtCache.DEVICE_FETCH_SCHEMES
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import okio.Path.Companion.toOkioPath
+import okio.source
+import org.kde.kdeconnect.core.device.protocol.PacketPayload
+import org.kde.kdeconnect.core.common.dispatchers.AppDispatchers
 
 /**
  * Handles the cache for album art. Downloading, decoding, resizing and caching are delegated to Coil.
  */
-internal object AlbumArtCache {
-    private const val TAG = "KDE/Mpris/AlbumArtCache"
+class AlbumArtCache(private val context: Context, dispatchers: AppDispatchers) {
 
     /**
      * Urls we failed to fetch, so we don't retry them. Bounded, so they get retried eventually.
      */
-    private val failedUrls = LruCache<String, Boolean>(10)
+    private val failedUrls = LruCache<String, Boolean>(MAX_FAILED_URLS)
 
     /**
      * Urls currently being loaded or written to the disk cache.
@@ -64,65 +55,41 @@ internal object AlbumArtCache {
     private val requestedTransfers = ConcurrentHashMap<String, Long>()
 
     /**
-     * After this long without an answer, we ask the connected device to transfer the art again.
-     */
-    private const val TRANSFER_REQUEST_TIMEOUT_MS = 30_000L
-
-    /**
      * Loads album art from http(s) or from the disk cache (for art transferred from the device).
      * Its memory cache holds at most 16 MB of uncompressed bitmaps, and its disk cache at most 12 MB of image files.
      */
-    private lateinit var imageLoader: ImageLoader
-
-    private lateinit var appContext: Context
+    private val imageLoader: ImageLoader by lazy {
+        ImageLoader.Builder(context)
+            .memoryCache {
+                MemoryCache.Builder()
+                    .maxSizeBytes(MEMORY_CACHE_BYTES)
+                    .build()
+            }
+            .diskCache {
+                DiskCache.Builder()
+                    .directory(File(context.cacheDir, "album_art").toOkioPath())
+                    .maxSizeBytes(DISK_CACHE_BYTES)
+                    .build()
+            }
+            .components {
+                add(OkHttpNetworkFetcherFactory())
+                add(DeviceAlbumArtFetcherFactory())
+            }
+            .build()
+    }
 
     /**
      * Used to check if the connection is metered
      */
-    private lateinit var connectivityManager: ConnectivityManager
+    private val connectivityManager: ConnectivityManager?
+        get() = context.getSystemService<ConnectivityManager>()
 
     /**
      * A list of plugins to notify on fetched album art
      */
     private val registeredPlugins = CopyOnWriteArrayList<MprisPlugin>()
 
-    val ALLOWED_SCHEMES = listOf("http", "https", "file", "kdeconnect", "data")
-
-    /**
-     * A list of art url schemes that require a transfer from the connected device.
-     */
-    private val DEVICE_FETCH_SCHEMES = listOf("file", "kdeconnect")
-
-    private val cacheScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-
-    /**
-     * Initializes the disk cache. Needs to be called at least once before trying to use the cache
-     *
-     * @param context The context
-     */
-    @Synchronized
-    fun initializeDiskCache(context: Context) {
-        if (this::imageLoader.isInitialized) return
-        appContext = context.applicationContext
-        connectivityManager = appContext.getSystemService<ConnectivityManager>()!!
-        imageLoader = ImageLoader.Builder(appContext)
-            .memoryCache {
-                MemoryCache.Builder()
-                    .maxSizeBytes(16L * 1024L * 1024L)
-                    .build()
-            }
-            .diskCache {
-                DiskCache.Builder()
-                    .directory(File(appContext.cacheDir, "album_art").toOkioPath())
-                    .maxSizeBytes(1000L * 1000L * 12L)
-                    .build()
-            }
-            .components {
-                add(OkHttpNetworkFetcherFactory())
-                add(DeviceAlbumArtFetcher.Factory())
-            }
-            .build()
-    }
+    private val cacheScope = CoroutineScope(dispatchers.io + SupervisorJob())
 
     /**
      * Registers a mpris plugin, such that it gets notified of fetched album art
@@ -158,11 +125,6 @@ internal object AlbumArtCache {
         val url = albumUrl.toUri()
 
         if (url.scheme !in ALLOWED_SCHEMES) {
-            return null
-        }
-
-        if (!this::imageLoader.isInitialized) {
-            Log.e(TAG, "The cache is not initialized!")
             return null
         }
 
@@ -226,7 +188,7 @@ internal object AlbumArtCache {
         // Embedded images in a data: url need no download nor disk cache
         val isDataUrl = albumUrl.startsWith("data:")
         // Only download art on unmetered networks (wifi etc.), but still use what's in the disk cache
-        val metered = ConnectivityManagerCompat.isActiveNetworkMetered(connectivityManager)
+        val metered = connectivityManager?.isActiveNetworkMetered ?: true
         if (!fromDevice && !isDataUrl && metered && !isInDiskCache(albumUrl)) {
             // Not a failure, it will be downloaded once we are on an unmetered network
             return
@@ -235,7 +197,7 @@ internal object AlbumArtCache {
             // Was already pending
             return
         }
-        val request = ImageRequest.Builder(appContext)
+        val request = ImageRequest.Builder(context)
             .data(if (fromDevice) DeviceAlbumArt(albumUrl) else albumUrl)
             .memoryCacheKey(albumUrl)
             .diskCacheKey(albumUrl)
@@ -244,7 +206,7 @@ internal object AlbumArtCache {
             // The bitmaps get passed to the media session and notifications
             .allowHardware(false)
             // Downscale big images (we don't need more for the notification or the now playing screen), never upscale
-            .size(1024)
+            .size(MAX_PICTURE_SIZE)
             .precision(Precision.INEXACT)
             .listener(
                 onCancel = { pendingUrls.remove(albumUrl) },
@@ -277,14 +239,14 @@ internal object AlbumArtCache {
      * @param albumUrl The url of the album art (must be one of the [DEVICE_FETCH_SCHEMES])
      * @param payload  The payload input stream
      */
-    fun payloadToDiskCache(albumUrl: String, payload: Payload?) {
+    fun payloadToDiskCache(albumUrl: String, payload: PacketPayload?) {
         if (payload == null) {
             return
         }
         // We need the disk cache for this
-        val diskCache = if (this::imageLoader.isInitialized) imageLoader.diskCache else null
+        val diskCache = imageLoader.diskCache
         if (diskCache == null) {
-            Log.e(TAG, "The disk cache is not initialized!")
+            Log.e(TAG, "There is no disk cache!")
             payload.close()
             return
         }
@@ -314,7 +276,7 @@ internal object AlbumArtCache {
                     Log.e(TAG, "Two disk cache edits happened at the same time, should be impossible!")
                     return@launch
                 }
-                val inputStream = payload.inputStream ?: throw IOException("Payload without input stream")
+                val inputStream = payload.inputStream ?: throw IOException("PacketPayload without input stream")
                 diskCache.fileSystem.write(editor.data) {
                     inputStream.source().use { writeAll(it) }
                 }
@@ -339,28 +301,24 @@ internal object AlbumArtCache {
         }
     }
 
-    /**
-     * Album art transferred from the connected device, which can only be found in the disk cache
-     */
-    private class DeviceAlbumArt(val url: String)
+    companion object {
+        private const val TAG = "KDE/Mpris/AlbumArtCache"
 
-    /**
-     * Reads [DeviceAlbumArt] from the disk cache. Prevents Coil from interpreting file:// urls as local files.
-     */
-    private class DeviceAlbumArtFetcher(private val url: String, private val diskCache: DiskCache) : Fetcher {
-        override suspend fun fetch(): FetchResult {
-            val snapshot = diskCache.openSnapshot(url) ?: throw IOException("Album art not in the disk cache: $url")
-            return SourceFetchResult(
-                source = ImageSource(snapshot.data, diskCache.fileSystem, url, snapshot),
-                mimeType = null,
-                dataSource = DataSource.DISK,
-            )
-        }
+        val ALLOWED_SCHEMES = listOf("http", "https", "file", "kdeconnect", "data")
 
-        class Factory : Fetcher.Factory<DeviceAlbumArt> {
-            override fun create(data: DeviceAlbumArt, options: Options, imageLoader: ImageLoader): Fetcher? {
-                return imageLoader.diskCache?.let { DeviceAlbumArtFetcher(data.url, it) }
-            }
-        }
+        /**
+         * A list of art url schemes that require a transfer from the connected device.
+         */
+        private val DEVICE_FETCH_SCHEMES = listOf("file", "kdeconnect")
+
+        /**
+         * After this long without an answer, we ask the connected device to transfer the art again.
+         */
+        private const val TRANSFER_REQUEST_TIMEOUT_MS = 30_000L
+
+        private const val MAX_FAILED_URLS = 10
+        private const val MEMORY_CACHE_BYTES = 16L * 1024 * 1024
+        private const val DISK_CACHE_BYTES = 12L * 1000 * 1000
+        private const val MAX_PICTURE_SIZE = 1024
     }
 }

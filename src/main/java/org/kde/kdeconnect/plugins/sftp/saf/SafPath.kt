@@ -11,36 +11,27 @@ import androidx.documentfile.provider.DocumentFile
 import org.apache.sshd.common.file.util.BasePath
 import java.net.URI
 import java.nio.file.LinkOption
+import java.nio.file.NoSuchFileException // Not the one of Kotlin, they are different
 
-class SafPath(
+internal class SafPath(
     fileSystem: SafFileSystem,
+    /** Null if it doesn't exist, or if it's the root. */
     var safUri: Uri?,
     root: String?,
-    names: List<String>
+    names: List<String>,
 ) : BasePath<SafPath, SafFileSystem>(fileSystem, root, names) {
 
     fun getNames(): List<String> = super.names
 
-    override fun toRealPath(vararg options: LinkOption?): SafPath {
-        return this.normalize()
-    }
+    override fun toRealPath(vararg options: LinkOption?): SafPath = normalize()
 
-    override fun toUri(): URI {
-        return URI.create(safUri.toString()) ?: throw IllegalStateException("SafUri is null")
-    }
+    override fun toUri(): URI = URI.create(safUri.toString())
 
-    fun getDocumentFile(ctx: Context): DocumentFile? {
-        if (safUri == null) return null
-        return DocumentFile.fromTreeUri(ctx, safUri!!)
-    }
+    fun getDocumentFile(context: Context): DocumentFile? = safUri?.let { DocumentFile.fromTreeUri(context, it) }
 
-    fun isRoot(): Boolean {
-        return (root == "/") && names.isEmpty()
-    }
+    @Throws(NoSuchFileException::class)
+    fun requireDocumentFile(context: Context): DocumentFile =
+        getDocumentFile(context) ?: throw NoSuchFileException(toString())
 
-    companion object {
-        fun newRootPath(fileSystem: SafFileSystem): SafPath {
-            return SafPath(fileSystem, null, "/", emptyList())
-        }
-    }
+    fun isRoot(): Boolean = root == "/" && names.isEmpty()
 }

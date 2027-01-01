@@ -9,7 +9,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.decodeFromJsonElement
-import org.kde.kdeconnect.helpers.JsonHelper.json
+import org.kde.kdeconnect.core.device.protocol.ProtocolJson.json
 import kotlin.math.roundToInt
 
 class Sink {
@@ -23,10 +23,6 @@ class Sink {
         val enabled: Boolean = false,
     )
 
-    interface UpdateListener {
-        fun updateSink(sink: Sink)
-    }
-
     var volume: Int
         private set
     val description: String
@@ -35,7 +31,7 @@ class Sink {
         private set
     val maxVolume: Int
     private var enabled: Boolean
-    private val listeners: MutableList<UpdateListener> = mutableListOf()
+    private val listeners: MutableList<SinkUpdateListener> = mutableListOf()
 
     @Throws(SerializationException::class)
     constructor(obj: JsonElement) {
@@ -69,13 +65,13 @@ class Sink {
             updateListeners()
         }
 
-    fun addListener(l: UpdateListener) {
+    fun addListener(l: SinkUpdateListener) {
         if (!listeners.contains(l)) {
             listeners.add(l)
         }
     }
 
-    fun removeListener(l: UpdateListener) {
+    fun removeListener(l: SinkUpdateListener) {
         listeners.remove(l)
     }
 

@@ -73,7 +73,7 @@ No se trata solo de cambiar el tema o los iconos: la experiencia completa se est
 | **Navegación** | AndroidX Navigation 3 con destinos tipados (`NavKey`), `NavBackStack` y decoradores de estado/ViewModel. |
 | **Tema** | `KdeTheme` con modos claro, oscuro, negro y colores dinámicos; estilos mínimos en XML. |
 | **Arquitectura** | Actividad principal única, ViewModels con `StateFlow`, callbacks de dispositivo/plugins y servicio en segundo plano. |
-| **Plataforma** | Kotlin, corrutinas, Gradle 9.9.3, AGP 9.5.3, `compileSdk`/`targetSdk` 37 y `minSdk` 24. |
+| **Plataforma** | Kotlin, corrutinas, Gradle 9.9.4, AGP 9.5.3, `compileSdk` 37.1, `targetSdk` 37 y `minSdk` 24. |
 | **Widgets** | `RemoteViews` mínimo para el widget de comandos; el resto de la UI es Compose. |
 
 ## 📚 Documentación

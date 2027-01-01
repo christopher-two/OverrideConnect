@@ -61,12 +61,7 @@
   <string name="remotekeyboard_multiple_connections">Постоји више од једне везе даљинске тастатуре. Изаберите уређај да бисте подесили</string>
   <string name="open_mousepad">Даљински унос</string>
   <string name="open_mousepad_tv">Даљински управљач телевизора</string>
-  <string name="mousepad_info">Померајте прст по екрану да бисте померали показивач миша. Тапните за клик или користите два/три прста за десни или средњи клик. Са два прста клизате. Притисните и држите за превлачење. Жироскопски миш можете укључити у поставкама прикључка</string>
-  <string name="mousepad_info_double_tap">Померајте прст по екрану да бисте померали показивач миша. Тапните за клик или користите два/три прста за десни или средњи клик. Са два прста клизате. Двапут тапните за превлачење. Жироскопски миш можете укључити у поставкама прикључка</string>
   <string name="mousepad_keyboard_input_not_supported">Упарени уређај не подржава унос тастатуром</string>
-  <string name="mousepad_single_tap_settings_title">Радња за додир једним прстом</string>
-  <string name="mousepad_double_tap_settings_title">Радња за додир са два прста</string>
-  <string name="mousepad_triple_tap_settings_title">Радња за додир са три прста</string>
   <string name="mousepad_sensitivity_settings_title">Постави осетљивост додирника</string>
   <string name="mousepad_mouse_buttons_title">Прикажи дугмад миша</string>
   <string name="mousepad_acceleration_profile_settings_title">Постави убрзање показивача</string>
@@ -115,11 +110,7 @@
   <string name="mouse_receiver_plugin_name">Пријемник миша</string>
   <string name="mouse_receiver_no_permissions">Да бисте даљински примали додирни унос, морате дати дозволе приступачности</string>
   <string name="mouse_keyboard_receiver_service_description">Пријем даљинског померања миша и уноса тастатуром</string>
-  <string name="battery_status_format">Батерија: %d%%</string>
-  <string name="battery_status_low_format">Батерија: %d%%, при крају</string>
-  <string name="battery_status_charging_format">Батерија: %d%%, пуни се</string>
   <string name="category_connected_devices">Повезани уређаји</string>
-  <string name="category_not_paired_devices">Доступни уређаји</string>
   <string name="category_remembered_devices">Упамћени уређаји</string>
   <string name="device_menu_plugins">Поставке прикључака</string>
   <string name="device_menu_unpair">Распари</string>
@@ -132,8 +123,6 @@
   <string name="error_canceled_by_user">Корисник отказао</string>
   <string name="error_canceled_by_other_peer">Отказала друга страна</string>
   <string name="encryption_info_title">Подаци о шифровању</string>
-  <string name="my_device_fingerprint">СХА‑256 отисак сертификата вашег уређаја је:</string>
-  <string name="remote_device_fingerprint">СХА‑256 отисак сертификата удаљеног уређаја је:</string>
   <string name="pair_requested">Упаривање је тражено</string>
   <string name="pair_succeeded">Упаривање је успело</string>
   <string name="pairing_request_from">Захтев за упаривање са „%1s“</string>
@@ -185,13 +174,11 @@
   <string name="middle_click">Пошаљи средњи клик</string>
   <string name="show_keyboard">Прикажи тастатуру</string>
   <string name="show_mouse_and_keyboard">Прикажи миш и тастатуру</string>
-  <string name="device_not_paired">Уређај није упарен</string>
   <string name="pairing_missing_local_network_permission">Недостаје дозвола за приступ оближњим уређајима, програм неће радити.</string>
   <string name="pairing_duplicate_names">Пажња: постоји више уређаја са истим именом.</string>
   <string name="request_pairing">Тражи упаривање</string>
   <string name="pairing_accept">Прихвати</string>
   <string name="pairing_reject">Одбаци</string>
-  <string name="pairing_explanation">Упаривањем два уређаја дајете им међусобан приступ. Упаривајте само своје уређаје.</string>
   <string name="settings">Поставке</string>
   <string name="mpris_play">Пусти</string>
   <string name="mpris_pause">Паузирај</string>
@@ -216,14 +203,12 @@
   <string name="mpris_notification_settings_summary">Омогућава управљање медија плејерима без отварања КДЕ‑конекције</string>
   <string name="share_to">Дели…</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
-  <string name="unreachable_device_url_share_text">УРЛ‑ови подељени са недоступним уређајем биће му испоручени чим постане доступан.\n\n</string>
   <string name="unreachable_share_toast">УРЛ ће бити подељен при следећем повезивању уређаја.</string>
   <string name="protocol_version">Верзија протокола:</string>
   <string name="protocol_version_newer">Овај уређај користи новију верзију протокола</string>
   <string name="plugin_settings_with_name">%s — поставке</string>
   <string name="invalid_device_name">Неисправан назив уређаја</string>
   <string name="shareplugin_text_saved">Примљен текст, сачуван у клипборд</string>
-  <string name="custom_devices_settings">Списак посебних уређаја</string>
   <string name="custom_devices_settings_summary">Ручно додатих уређаја: %d</string>
   <string name="custom_device_list">Додај уређај по ИП адреси</string>
   <string name="custom_device_deleted">Посебан уређај је обрисан</string>
@@ -231,14 +216,11 @@
   <string name="undo">Опозови</string>
   <string name="share_notification_preference">Бучна обавештења</string>
   <string name="share_notification_preference_summary">Вибрирај и пусти звук кад примаш фајл</string>
-  <string name="share_destination_customize">Прилагоди одредишну фасциклу</string>
   <string name="share_destination_customize_summary_disabled">Фајлови се смештају у Downloads</string>
   <string name="share_destination_customize_summary_enabled">Фајлови се смештају у фасциклу испод</string>
-  <string name="share_destination_folder_preference">Одредишна фасцикла</string>
   <string name="share">Подели</string>
   <string name="share_received_file">Подели „%s“</string>
   <string name="filter_apps_info">Обавештења ће се синхронизовати за изабране апликације.</string>
-  <string name="show_notification_if_screen_off">Шаљи обавештења само кад је екран искључен</string>
   <string name="add_device_dialog_title">Додај уређај</string>
   <string name="add_device_hint">Име домаћина или ИП адреса</string>
   <string name="sftp_preference_configured_storage_locations">Подешене локације складишта</string>
@@ -270,7 +252,6 @@
     <item>доле десно</item>
   </string-array>
   <string name="pairing_title">Уређаји КДЕ‑конекције</string>
-  <string name="pairing_description">Други уређаји на вашој мрежи на којима ради КДЕ‑конекција, појавиће се овде.</string>
   <string name="device_rename_title">Преименовање уређаја</string>
   <string name="device_rename_confirm">Преименуј</string>
   <string name="refresh">Освежи</string>
@@ -298,7 +279,6 @@
   <string name="telephony_optional_permission_explanation">Да бисте видели име контакта уместо броја телефона морате дати приступ за контакте на телефону.</string>
   <string name="contacts_permission_explanation">Да бисте делили контакте са рачунаром, морате дати дозволу за контакте</string>
   <string name="contacts_per_device_confirmation">Контакти са телефона биће копирани на овај уређај, да би их могли користити СМС програм КДЕ‑конекције и други програми.</string>
-  <string name="select_ringtone">Избор звука звоњења</string>
   <string name="telephony_pref_blocked_title">Блокирани бројеви</string>
   <string name="telephony_pref_blocked_dialog_desc">Не приказуј позиве са ових бројева. Задајте један број по реду</string>
   <string name="presenter_fullscreen">Преко целог екрана</string>
@@ -334,7 +314,6 @@
   <string name="runcommand_widget_no_device">Кликните на наслов да бисте изабрали уређај.</string>
   <string name="runcommand_category_device_controls_title">Управљање уређајима</string>
   <string name="runcommand_device_controls_summary">Ако ваш уређај подржава „Управљање уређајима“, наредбе које сте подесили појавиће се тамо.</string>
-  <string name="set_runcommand_name_as_title">set_runcommand_name_as_title</string>
   <string name="runcommand_name_as_title_title">Прикажи име као наслов</string>
   <string name="pref_plugin_findremotedevice">Нађи удаљени уређај</string>
   <string name="pref_plugin_findremotedevice_desc">Активира звоно удаљеног уређаја</string>
@@ -342,13 +321,10 @@
   <string name="pref_plugin_systemvolume">Јачина звука система</string>
   <string name="pref_plugin_systemvolume_desc">Управљајте јачином звука система на удаљеном уређају</string>
   <string name="mute">Утишај</string>
-  <string name="all">Све</string>
   <string name="devices">Уређаји</string>
   <string name="settings_rename">Назив уређаја</string>
   <string name="settings_export_logs">Извези дневнике КДЕ‑конекције</string>
   <string name="settings_export_logs_text">Ствара фајл са подацима о извршавању, који могу помоћи у решавању проблема.</string>
-  <string name="settings_more_settings_title">Више поставки</string>
-  <string name="settings_more_settings_text">Поставке по уређају налазе се под „Поставке прикључака“ унутар уређаја.</string>
   <string name="setting_persistent_notification">Прикажи стално обавештење</string>
   <string name="setting_persistent_notification_oreo">Стално обавештење</string>
   <string name="setting_persistent_notification_description">Тапните да укључите/искључите у поставкама обавештења</string>
@@ -358,15 +334,11 @@
   <string name="block_contents">Блокирај садржај обавештења</string>
   <string name="block_images">Блокирај слике у обавештењима</string>
   <string name="notification_channel_receivenotification">Обавештења са других уређаја</string>
-  <string name="findmyphone_preference_title_flashlight">Трепћи батеријском лампом</string>
   <string name="no_app_for_opening">Нема одговарајућег програма за отварање овог фајла</string>
   <string name="remote_keyboard_service">Даљинска тастатура КДЕ‑конекције</string>
-  <string name="presenter_pointer">Показивач</string>
   <string name="trusted_networks">Поуздане мреже</string>
-  <string name="trusted_networks_desc">Ограничи аутоматско откривање на познате мреже</string>
   <string name="add_trusted_network">Додај %1s</string>
   <string name="empty_trusted_networks_list_text">Још нисте додали ниједну поуздану мрежу</string>
-  <string name="allow_all_networks_text">Дозволи све</string>
   <string name="location_permission_needed_title">Потребна је дозвола</string>
   <string name="bluetooth_permission_needed_desc">КДЕ‑конекцији је потребна дозвола за повезивање са оближњим уређајима, како би уређаји упарени преко блутута били доступни у КДЕ‑конекцији.</string>
   <string name="location_permission_needed_desc">КДЕ‑конекцији је потребна дозвола за локацију у позадини, да би се знало на коју сте вај‑фај мрежу повезани чак и кад је програм у позадини. Разлог је то што имена вај‑фај мрежа око вас могу послужити за утврђивање ваше локације, иако КДЕ‑конекција то не ради.</string>
@@ -395,31 +367,13 @@
     <item>после пет порука</item>
   </string-array>
   <string name="theme_dialog_title">Избор теме</string>
-  <string-array name="theme_list">
-    <item>по уштеди батерије</item>
-    <item>светла</item>
-    <item>тамна</item>
-    <item>Black</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>системски подразумевана</item>
-    <item>светла</item>
-    <item>тамна</item>
-    <item>Black</item>
-  </string-array>
   <string name="report_bug">Пријави грешку</string>
-  <string name="donate">Донирај</string>
   <string name="source_code">Изворни код</string>
   <string name="licenses">Лиценце</string>
-  <string name="website">Веб сајт</string>
   <string name="about">О програму</string>
   <string name="authors">Аутори</string>
-  <string name="easter_egg">Ускршње јаје</string>
-  <string name="version">Верзија %s</string>
-  <string name="click_here_to_type">Тапните овде за куцање</string>
   <string name="clear_compose">Очисти</string>
   <string name="send_compose">Пошаљи</string>
-  <string name="compose_send_title">Састави и пошаљи</string>
   <string name="open_compose_send">Састави текст</string>
   <string name="double_tap_to_drag">Двапут тапните за превлачење</string>
   <string name="hold_to_drag">Задржите за превлачење</string>
@@ -457,10 +411,6 @@
   <string name="pref_presenter_enable_volume_keys_title">Тастери за јачину звука мењају слајдове</string>
   <string name="pref_presenter_sensitivity_title">Осетљивост показивача</string>
   <string name="pref_presenter_enable_volume_keys_summary">У стању приправности није подржано на верзијама Андроида од 13 до 15</string>
-  <string name="presenter_volume_keys_foreground_tip">Можете оставити екран укључен да бисте тастерима за јачину звука прелазили на претходни/следећи слајд</string>
-  <string name="presenter_volume_keys_tip">Можете оставити екран укључен или закључати уређај да бисте тастерима за јачину звука прелазили на претходни/следећи слајд</string>
-  <string name="runcommand_output_no_output_desc">Излаз наредби ће се појавити овде.</string>
-  <string name="runcommand_output_no_output">Нема извршених наредби</string>
   <string name="runcommand_stop">Заустави текућу наредбу</string>
   <string name="runcommand_clear_output">Очисти излаз</string>
   <string name="pref_mpris_volume_control_title">Хардверски тастери за јачину звука</string>

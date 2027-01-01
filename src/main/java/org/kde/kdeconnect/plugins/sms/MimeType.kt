@@ -5,30 +5,17 @@
  */
 package org.kde.kdeconnect.plugins.sms
 
-object MimeType {
-    const val TYPE_TEXT: String = "text/plain"
-    const val TYPE_IMAGE: String = "image"
-    const val TYPE_VIDEO: String = "video"
-    const val TYPE_AUDIO: String = "audio"
+internal object MimeType {
+    private const val TYPE_TEXT: String = "text/plain"
+    private const val TYPE_IMAGE: String = "image"
+    private const val TYPE_VIDEO: String = "video"
+    private const val TYPE_AUDIO: String = "audio"
 
-    fun isTypeText(mimeType: String): Boolean {
-        return mimeType.startsWith(TYPE_TEXT)
-    }
+    fun isTypeText(mimeType: String): Boolean = mimeType.startsWith(TYPE_TEXT)
 
-    fun isTypeImage(mimeType: String): Boolean {
-        return mimeType.startsWith(TYPE_IMAGE)
-    }
+    fun isTypeImage(mimeType: String): Boolean = mimeType.startsWith(TYPE_IMAGE)
 
-    fun isTypeVideo(mimeType: String): Boolean {
-        return mimeType.startsWith(TYPE_VIDEO)
-    }
+    fun isTypeVideo(mimeType: String): Boolean = mimeType.startsWith(TYPE_VIDEO)
 
-    fun isTypeAudio(mimeType: String): Boolean {
-        return mimeType.startsWith(TYPE_AUDIO)
-    }
-
-    fun postfixOf(mimeType: String): String {
-        return mimeType.substring(mimeType.lastIndexOf('/') + 1)
-    }
+    fun isTypeAudio(mimeType: String): Boolean = mimeType.startsWith(TYPE_AUDIO)
 }
-

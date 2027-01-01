@@ -17,15 +17,19 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.getSystemService
 import androidx.core.graphics.scale
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.helpers.NotificationHelper
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
-import org.kde.kdeconnect.ui.MainActivity
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.common.notifications.NotificationChannelIds
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
+import org.kde.kdeconnect.core.navigation.AppScreens
 import org.kde.kdeconnect_tp.R
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
 @LoadablePlugin
-class ReceiveNotificationsPlugin : Plugin() {
+class ReceiveNotificationsPlugin : Plugin(), KoinComponent {
+    private val appScreens: AppScreens by inject()
+
     override val displayName: String
         get() = context.resources.getString(R.string.pref_plugin_receive_notifications)
 
@@ -47,7 +51,7 @@ class ReceiveNotificationsPlugin : Plugin() {
             return true
         }
 
-        val resultPendingIntent = PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java).setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        val resultPendingIntent = PendingIntent.getActivity(context, 0, appScreens.app().setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
         var largeIcon: Bitmap? = null
         val payload = np.payload
@@ -70,7 +74,7 @@ class ReceiveNotificationsPlugin : Plugin() {
         val notificationManager = context.getSystemService<NotificationManager>() ?: return true
 
         val noti =
-            NotificationCompat.Builder(context, NotificationHelper.Channels.RECEIVENOTIFICATION)
+            NotificationCompat.Builder(context, NotificationChannelIds.RECEIVENOTIFICATION)
                 .setContentTitle(np.getString("appName"))
                 .setContentText(np.getString("ticker"))
                 .setContentIntent(resultPendingIntent)

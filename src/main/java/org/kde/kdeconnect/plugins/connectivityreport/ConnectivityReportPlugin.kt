@@ -9,14 +9,16 @@ import android.Manifest
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
-import org.kde.kdeconnect.plugins.connectivityreport.ConnectivityListener.SubscriptionState
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
 import org.kde.kdeconnect_tp.R
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
 @LoadablePlugin
-class ConnectivityReportPlugin : Plugin() {
+class ConnectivityReportPlugin : Plugin(), KoinComponent {
+    private val connectivityListener: ConnectivityListener by inject()
 
     override val displayName: String
         get() = context.resources.getString(R.string.pref_plugin_connectivity_report)
@@ -49,7 +51,7 @@ class ConnectivityReportPlugin : Plugin() {
      */
     private val connectivityInfo = NetworkPacket(PACKET_TYPE_CONNECTIVITY_REPORT)
 
-    var listener = object : ConnectivityListener.StateCallback {
+    var listener = object : StateCallback {
         override fun statesChanged(states : Map<Int, SubscriptionState>) {
             val activeStates = states.filterValues { !it.isOff }
             val signalStrengths = buildJsonObject {
@@ -75,11 +77,11 @@ class ConnectivityReportPlugin : Plugin() {
         private set
 
     override fun onCreate() {
-        ConnectivityListener.getInstance(context).listenStateChanges(listener)
+        connectivityListener.listenStateChanges(listener)
     }
 
     override fun onDestroy() {
-        ConnectivityListener.getInstance(context).cancelActiveListener(listener)
+        connectivityListener.cancelActiveListener(listener)
     }
 
     override fun onPacketReceived(np: NetworkPacket): Boolean {

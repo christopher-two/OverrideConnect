@@ -70,12 +70,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="remotekeyboard_multiple_connections" translatable="true">There is more than one remote keyboard connection, select the device to configure</string>
     <string name="open_mousepad">Remote input</string>
     <string name="open_mousepad_tv">TV remote</string>
-    <string name="mousepad_info">Move a finger on the screen to move the mouse cursor. Tap for a click, and use two/three fingers for right and middle buttons. Use 2 fingers to scroll. Use a long press to drag\'n drop. Gyro mouse functionality can be enabled from plugin preferences</string>
-    <string name="mousepad_info_double_tap">Move a finger on the screen to move the mouse cursor. Tap for a click, and use two/three fingers for right and middle buttons. Use 2 fingers to scroll. Double tap to drag\'n drop. Gyro mouse functionality can be enabled from plugin preferences</string>
     <string name="mousepad_keyboard_input_not_supported">Keyboard input not supported by the paired device</string>
-    <string name="mousepad_single_tap_settings_title">Set one finger tap action</string>
-    <string name="mousepad_double_tap_settings_title">Set two finger tap action</string>
-    <string name="mousepad_triple_tap_settings_title">Set three finger tap action</string>
     <string name="mousepad_sensitivity_settings_title">Set touchpad sensitivity</string>
     <string name="mousepad_mouse_buttons_title">Show mouse buttons</string>
     <string name="mousepad_acceleration_profile_settings_title">Set pointer acceleration</string>
@@ -175,12 +170,8 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="mouse_receiver_no_permissions">To receive touch inputs remotely you need to grant Accessibility permissions</string>
 
     <string name="mouse_keyboard_receiver_service_description">Receive remote mouse movement and Keyboard input</string>
-    <string name="battery_status_format">Battery: %d%%</string>
-    <string name="battery_status_low_format">Battery: %d%% Low Battery</string>
-    <string name="battery_status_charging_format">Battery: %d%% charging</string>
 
     <string name="category_connected_devices">Connected devices</string>
-    <string name="category_not_paired_devices">Available devices</string>
     <string name="category_remembered_devices">Remembered devices</string>
     <string name="device_menu_plugins">Plugin settings</string>
     <string name="device_menu_unpair">Unpair</string>
@@ -193,8 +184,6 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="error_canceled_by_user">Canceled by user</string>
     <string name="error_canceled_by_other_peer">Canceled by other peer</string>
     <string name="encryption_info_title">Encryption Info</string>
-    <string name="my_device_fingerprint">SHA256 fingerprint of your device certificate is:</string>
-    <string name="remote_device_fingerprint">SHA256 fingerprint of remote device certificate is:</string>
     <string name="pair_requested">Pair requested</string>
     <string name="pair_succeeded">Pair succeeded</string>
     <string name="pairing_verification_code" translatable="false">🔑 %1s</string>
@@ -239,13 +228,11 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="middle_click">Send Middle Click</string>
     <string name="show_keyboard">Show Keyboard</string>
     <string name="show_mouse_and_keyboard">Show Mouse and Keyboard</string>
-    <string name="device_not_paired">Device not paired</string>
     <string name="pairing_missing_local_network_permission">Missing permission to access nearby devices, the app will not work.</string>
     <string name="pairing_duplicate_names">Caution: There are multiple devices with the same name.</string>
     <string name="request_pairing">Request pairing</string>
     <string name="pairing_accept">Accept</string>
     <string name="pairing_reject">Reject</string>
-    <string name="pairing_explanation">Pairing two devices will give them access to each other. Only pair together your own devices.</string>
     <string name="settings">Settings</string>
     <string name="mpris_play">Play</string>
     <string name="mpris_pause">Pause</string>
@@ -280,14 +267,12 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="mpris_notification_key" translatable="false">mpris_notification_enabled</string>
     <string name="share_to">Share to…</string>
     <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
-    <string name="unreachable_device_url_share_text">URLs shared to an unreachable device will be delivered to it once it becomes reachable.\n\n</string>
     <string name="unreachable_share_toast">The URL will be shared the next time the device is connected.</string>
     <string name="protocol_version">Protocol version:</string>
     <string name="protocol_version_newer">This device uses a newer protocol version</string>
     <string name="plugin_settings_with_name">%s settings</string>
     <string name="invalid_device_name">Invalid device name</string>
     <string name="shareplugin_text_saved">Received text, saved to clipboard</string>
-    <string name="custom_devices_settings">Custom device list</string>
     <string name="custom_devices_settings_summary">%d devices added manually</string>
     <string name="custom_device_list">Add devices by IP</string>
     <string name="custom_device_deleted">Custom device deleted</string>
@@ -295,14 +280,11 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="undo">Undo</string>
     <string name="share_notification_preference">Noisy notifications</string>
     <string name="share_notification_preference_summary">Vibrate and play a sound when receiving a file</string>
-    <string name="share_destination_customize">Customize destination directory</string>
     <string name="share_destination_customize_summary_disabled">Received files will appear in Downloads</string>
     <string name="share_destination_customize_summary_enabled">Files will be stored in the directory below</string>
-    <string name="share_destination_folder_preference">Destination directory</string>
     <string name="share">Share</string>
     <string name="share_received_file">Share \"%s\"</string>
     <string name="filter_apps_info">Notifications will be synchronized for the selected apps.</string>
-    <string name="show_notification_if_screen_off">Send notifications only if the screen is off</string>
     <string name="add_device_dialog_title">Add device</string>
     <string name="add_device_hint">Hostname or IP address</string>
     <string name="sftp_preference_configured_storage_locations">Configured storage locations</string>
@@ -345,7 +327,6 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="digitizer_preference_value_default_draw_button_side" translatable="false">bottom_left</string>
 
     <string name="pairing_title">Override Connect Devices</string>
-    <string name="pairing_description">Other devices running Override Connect in your same network should appear here.</string>
     <string name="device_rename_title">Rename device</string>
     <string name="device_rename_confirm">Rename</string>
     <string name="refresh">Refresh</string>
@@ -376,7 +357,6 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="contacts_permission_explanation">To share your contacts book with the desktop, you need to give contacts permission</string>
     <string name="contacts_per_device_confirmation">Your phone contacts will be copied over to this device, so they can be used by the Override Connect SMS app and other apps.</string>
 
-    <string name="select_ringtone">Select a ringtone</string>
     <string name="telephony_pref_blocked_title">Blocked numbers</string>
     <string name="telephony_pref_blocked_dialog_desc">Don\'t show calls from these numbers. Please specify one number per line</string>
 
@@ -417,8 +397,9 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="runcommand_widget_no_device">Click the title to select a device.</string>
     <string name="runcommand_category_device_controls_title">Device Controls</string>
     <string name="runcommand_device_controls_summary">If your device supports Device Controls, commands you have configured will appear there.</string>
-    <string name="set_runcommand_name_as_title">set_runcommand_name_as_title</string>
     <string name="runcommand_name_as_title_title">Show name as title</string>
+    <string name="runcommand_name_as_title_summary_on">The title is the name, and the command goes below</string>
+    <string name="runcommand_name_as_title_summary_off">The title is the command, and the name goes below</string>
 
     <string name="pref_plugin_findremotedevice">Find remote device</string>
     <string name="pref_plugin_findremotedevice_desc">Ring your remote device</string>
@@ -427,7 +408,6 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="pref_plugin_systemvolume">System volume</string>
     <string name="pref_plugin_systemvolume_desc">Control the system volume of the remote device</string>
     <string name="mute">Mute</string>
-    <string name="all">All</string>
 
     <string name="devices">Devices</string>
 
@@ -435,8 +415,6 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="settings_export_logs">Export Override Connect logs</string>
     <string name="settings_export_logs_text">Generate a file with execution information that can help troubleshoot issues.</string>
 
-    <string name="settings_more_settings_title">More settings</string>
-    <string name="settings_more_settings_text">Per-device settings can be found under \'Plugin settings\' from within a device.</string>
     <string name="setting_persistent_notification">Show persistent notification</string>
     <string name="setting_persistent_notification_oreo">Persistent notification</string>
     <string name="setting_persistent_notification_description">Tap to enable/disable in Notification settings</string>
@@ -450,17 +428,13 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 
     <string name="findmyphone_preference_key_ringtone" translatable="false">findmyphone_ringtone</string>
     <string name="findmyphone_preference_key_flashlight" translatable="false">findmyphone_flashlight</string>
-    <string name="findmyphone_preference_title_flashlight">Flash flashlight</string>
 
     <string name="no_app_for_opening">No suitable app found to open this file</string>
     <string name="remote_keyboard_service">Override Connect Remote Keyboard</string>
-    <string name="presenter_pointer">Pointer</string>
 
     <string name="trusted_networks">Trusted networks</string>
-    <string name="trusted_networks_desc">Restrict autodiscovery to known networks</string>
     <string name="add_trusted_network">Add %1s</string>
     <string name="empty_trusted_networks_list_text">You haven\'t added any trusted network yet</string>
-    <string name="allow_all_networks_text">Allow all</string>
 
     <string name="location_permission_needed_title">Permission required</string>
     <string name="bluetooth_permission_needed_desc">Override Connect needs permission to connect to nearby devices to make devices paired using Bluetooth available in Override Connect.</string>
@@ -503,26 +477,8 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     </string-array>
 
     <string name="theme_dialog_title">Choose theme</string>
-    <string-array name="theme_list">
-      <item>Set by Battery Saver</item>
-      <item>Light</item>
-      <item>Dark</item>
-      <item>Black</item>
-    </string-array>
 
-    <string-array name="theme_list_v28">
-      <item>System Default</item>
-      <item>Light</item>
-      <item>Dark</item>
-      <item>Black</item>
-    </string-array>
 
-    <string-array name="theme_list_values" translatable="false">
-      <item>default</item>
-      <item>light</item>
-      <item>dark</item>
-      <item>black</item>
-    </string-array>
     <string name="theme_appearance_title">Appearance</string>
     <string name="theme_color_source_title">Color source</string>
     <string name="theme_color_source_wallpaper">Wallpaper</string>
@@ -549,12 +505,6 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
       <item>High</item>
       <item>Reduced</item>
     </string-array>
-    <string-array name="theme_contrast_list_values" translatable="false">
-      <item>Default</item>
-      <item>Medium</item>
-      <item>High</item>
-      <item>Reduced</item>
-    </string-array>
     <string-array name="theme_palette_style_list">
       <item>Tonal spot</item>
       <item>Neutral</item>
@@ -566,32 +516,16 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
       <item>Fidelity</item>
       <item>Content</item>
     </string-array>
-    <string-array name="theme_palette_style_list_values" translatable="false">
-      <item>TonalSpot</item>
-      <item>Neutral</item>
-      <item>Vibrant</item>
-      <item>Expressive</item>
-      <item>Rainbow</item>
-      <item>FruitSalad</item>
-      <item>Monochrome</item>
-      <item>Fidelity</item>
-      <item>Content</item>
-    </string-array>
     <string name="report_bug">Report Bug</string>
-    <string name="donate">Donate</string>
     <string name="source_code">Source Code</string>
     <string name="licenses">Licenses</string>
-    <string name="website">Website</string>
     <string name="about">About</string>
     <string name="authors">Authors</string>
-    <string name="easter_egg">Easter Egg</string>
-    <string name="version">Version %s</string>
 
-  <string name="click_here_to_type">Tap here to type</string>
   <string name="clear_compose">Clear</string>
   <string name="send_compose">Send</string>
-  <string name="compose_send_title">Compose send</string>
   <string name="open_compose_send">Compose text</string>
+    <string name="mousepad_drag_title">Drag and drop behavior</string>
   <string name="double_tap_to_drag">Double tap to drag</string>
   <string name="hold_to_drag">Hold to drag</string>
 
@@ -644,10 +578,6 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="pref_presenter_sensitivity" translatable="false">pref_presenter_sensitivity</string>
     <string name="pref_presenter_sensitivity_title">Pointer sensitivity</string>
     <string name="pref_presenter_enable_volume_keys_summary">On standby not supported on Android version between 13 and 15</string>
-    <string name="presenter_volume_keys_foreground_tip">You can leave the screen on to use the volume keys to go to the previous/next slide</string>
-    <string name="presenter_volume_keys_tip">You can leave the screen on or lock your device to use the volume keys to go to the previous/next slide</string>
-    <string name="runcommand_output_no_output_desc">The output from the commands will appear here.</string>
-    <string name="runcommand_output_no_output">No commands executed</string>
     <string name="runcommand_stop">Stop the current command</string>
     <string name="runcommand_clear_output">Clear output</string>
 
@@ -684,7 +614,6 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="device_pair_explanation">Both devices will be able to access each other. Only pair devices you own.</string>
     <string name="device_ring_summary">Make the computer beep</string>
     <string name="device_encryption">Encryption</string>
-  <string name="mpris_tab_playing">Playing</string>
   <string name="mpris_tab_volume">Volume</string>
   <string name="mousepad_hint_pointer">Slide to move the pointer</string>
   <string name="mousepad_hint_tap">Tap to click · 2 fingers right click</string>
@@ -754,6 +683,8 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="trusted_hero_only_title">Trusted networks only</string>
     <string name="trusted_hero_only_desc">Devices can find you only on the networks listed below.</string>
     <string name="allow_all_networks_row">Allow all networks</string>
+    <string name="trusted_network_delete_message">Delete %1$s?</string>
+    <string name="trusted_network_delete_confirm">Delete</string>
     <string name="custom_devices_title">Devices by IP</string>
     <string name="custom_devices_subtitle">For devices that don\'t show up on their own</string>
     <string name="add_device_placeholder">192.168.1.20</string>
@@ -840,5 +771,9 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="mpris_catalog_settings_title">Posters and details of films and series</string>
     <string name="mpris_catalog_settings_summary">The titles of the videos you watch are sent to TMDB.</string>
     <string name="tmdb_notice">This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</string>
+    <string name="mpris_catalog_minutes" translatable="false">%1$d min</string>
+    <string name="mpris_catalog_hours" translatable="false">%1$d h %2$d min</string>
     <string name="mpris_catalog_seasons">%1$d seasons</string>
+    <string name="scroll_to_top">Scroll to top</string>
+    <string name="scroll_to_bottom">Scroll to bottom</string>
 </resources>

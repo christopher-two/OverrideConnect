@@ -6,210 +6,42 @@
 package org.kde.kdeconnect.plugins.mpris
 
 import android.Manifest
-import android.app.Activity
-import android.app.NotificationManager
-import android.app.PendingIntent
-import android.content.Intent
 import android.graphics.Bitmap
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
-import androidx.core.app.NotificationCompat
-import androidx.core.content.getSystemService
 import androidx.core.net.toUri
-import org.kde.kdeconnect.Device
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.helpers.NotificationHelper
-import org.kde.kdeconnect.helpers.ThreadHelper
-import org.kde.kdeconnect.helpers.VideoUrlsHelper
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
-import org.kde.kdeconnect.plugins.mpris.AlbumArtCache.deregisterPlugin
-import org.kde.kdeconnect.plugins.mpris.AlbumArtCache.getAlbumArt
-import org.kde.kdeconnect.plugins.mpris.AlbumArtCache.initializeDiskCache
-import org.kde.kdeconnect.plugins.mpris.AlbumArtCache.payloadToDiskCache
-import org.kde.kdeconnect.plugins.mpris.AlbumArtCache.registerPlugin
-import org.kde.kdeconnect_tp.R
-import java.net.MalformedURLException
+import androidx.core.os.postDelayed
 import java.util.concurrent.ConcurrentHashMap
-import org.kde.kdeconnect.ui.compose.icons.AppIcons
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.PluginToolTarget
+import org.kde.kdeconnect.core.device.ToolScreen
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
+import org.kde.kdeconnect.core.device.plugin.PluginUiButton
+import org.kde.kdeconnect.core.device.plugin.SettingsScope
+import org.kde.kdeconnect.core.device.LocalDeviceType
+import org.kde.kdeconnect_tp.R
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
 @LoadablePlugin
-class MprisPlugin : Plugin() {
-    inner class MprisPlayer internal constructor() {
-        var playerName: String = ""
-            internal set
-        var isPlaying: Boolean = false
-            internal set(value) {
-                if (value && !field) {
-                    playStartTime = SystemClock.elapsedRealtime()
-                }
-                field = value
-            }
-        var playStartTime: Long = 0L
-            internal set
-        var title: String = ""
-            internal set
-        var artist: String = ""
-            internal set
-        var album: String = ""
-            internal set
-        internal var albumArtUrl: String = ""
-            set(value) {
-                if (value != field) {
-                    fetchedAlbumArt = null
-                }
-                field = value
-            }
-        /**
-         * The album art delivered by [AlbumArtCache], together with the url it was fetched from
-         */
-        internal var fetchedAlbumArt: Pair<String, Bitmap>? = null
-        internal var url: String = ""
-        var loopStatus: String = ""
-            internal set
-        var isLoopStatusAllowed: Boolean = false
-            internal set
-        var shuffle: Boolean = false
-            internal set
-        var isShuffleAllowed: Boolean = false
-            internal set
-        var volume: Int = 50
-            internal set
-        var length: Long = -1
-            internal set
-        var lastPosition: Long = 0
-            internal set
-        var lastPositionTime: Long
-            internal set
-        var isPlayAllowed: Boolean = true
-            internal set
-        var isPauseAllowed: Boolean = true
-            internal set
-        var isStopAllowed: Boolean = true
-            internal set
-        var isGoNextAllowed: Boolean = true
-            internal set
-        var isGoPreviousAllowed: Boolean = true
-            internal set
-        var seekAllowed: Boolean = true
-            internal set
-
-        init {
-            lastPositionTime = SystemClock.elapsedRealtime()
-        }
-
-        val isSpotify: Boolean
-            get() = playerName.equals("spotify", ignoreCase = true)
-
-        val isSeekAllowed: Boolean
-            get() = seekAllowed && length >= 0 && position >= 0
-
-        /**
-         * Returns the album art (if available). Note that this can return null even if albumArtUrl is set
-         *
-         * @return The album art, or null if not available
-         */
-        fun getAlbumArt(): Bitmap? {
-            fetchedAlbumArt?.let { (url, bitmap) ->
-                if (url == albumArtUrl) return bitmap
-            }
-            return getAlbumArt(albumArtUrl, this@MprisPlugin, playerName)
-        }
-
-        fun getHttpUrl(): String? {
-            return url.takeIf { it.startsWith("http://") || it.startsWith("https://") }
-        }
-
-        val isSetVolumeAllowed: Boolean
-            get() = volume > -1
-
-        var playbackRate: Double = 1.0
-            internal set
-
-        val position: Long
-            get() = if (isPlaying) {
-                lastPosition + ((SystemClock.elapsedRealtime() - lastPositionTime) * playbackRate).toLong()
-            } else {
-                lastPosition
-            }
-
-        fun sendPlayPause() {
-            if (isPauseAllowed || isPlayAllowed) {
-                sendCommand(playerName, "action", "PlayPause")
-            }
-        }
-
-        fun sendPlay() {
-            if (isPlayAllowed) {
-                sendCommand(playerName, "action", "Play")
-            }
-        }
-
-        fun sendPause() {
-            if (isPauseAllowed) {
-                sendCommand(playerName, "action", "Pause")
-            }
-        }
-
-        fun sendStop() {
-            sendCommand(playerName, "action", "Stop")
-        }
-
-        fun sendPrevious() {
-            if (isGoPreviousAllowed) {
-                sendCommand(playerName, "action", "Previous")
-            }
-        }
-
-        fun sendNext() {
-            if (isGoNextAllowed) {
-                sendCommand(playerName, "action", "Next")
-            }
-        }
-
-        fun sendSetLoopStatus(loopStatus: String) {
-            sendCommand(playerName, "setLoopStatus", loopStatus)
-        }
-
-        fun sendSetShuffle(shuffle: Boolean) {
-            sendCommand(playerName, "setShuffle", shuffle)
-        }
-
-        fun sendSetVolume(volume: Int) {
-            if (isSetVolumeAllowed) {
-                sendCommand(playerName, "setVolume", volume)
-            }
-        }
-
-        fun sendSetPosition(position: Int) {
-            if (isSeekAllowed) {
-                sendCommand(playerName, "SetPosition", position)
-
-                lastPosition = position.toLong()
-                lastPositionTime = SystemClock.elapsedRealtime()
-            }
-        }
-
-        fun sendSeek(offset: Int) {
-            if (isSeekAllowed) {
-                sendCommand(playerName, "Seek", offset)
-            }
-        }
-
-        val device : Device
-            get() = this@MprisPlugin.device
-    }
+class MprisPlugin : Plugin(), KoinComponent {
+    private val mediaSession: MprisMediaSession by inject()
+    private val albumArtCache: AlbumArtCache by inject()
+    private val localDeviceType: LocalDeviceType by inject()
 
     private val players = ConcurrentHashMap<String, MprisPlayer>()
     private var fallbackPlayer: String? = null
     private var supportAlbumArtPayload = false
     private val playerStatusUpdated = ConcurrentHashMap<String, () -> Unit>()
     private val playerListUpdated = ConcurrentHashMap<String, () -> Unit>()
+
+    /** While the user is looking at the player, there is no need to offer to go on watching. */
     @Volatile
-    var isControlActivityVisible = false
+    var isPlayerOnScreen = false
 
     override val displayName: String
         get() = context.resources.getString(R.string.pref_plugin_mpris)
@@ -220,13 +52,8 @@ class MprisPlugin : Plugin() {
     override fun getUiButtons(): List<PluginUiButton> = listOf(
         PluginUiButton(
             context.getString(R.string.open_mpris_controls),
-            AppIcons.MusicNote
-        ) { parentActivity ->
-            val intent = Intent(parentActivity, MprisActivity::class.java).apply {
-                putExtra(MprisActivity.EXTRA_DEVICE_ID, device.deviceId)
-            }
-            parentActivity.startActivity(intent)
-        }
+            PluginToolTarget.Screen(ToolScreen.Player),
+        )
     )
 
     override val hasSettings: Boolean = true
@@ -235,25 +62,23 @@ class MprisPlugin : Plugin() {
 
     override val settingsScope = SettingsScope.APP_WIDE
 
-
     override fun onCreate() {
-        MprisMediaSession.instance.addDevice(context.applicationContext, this, device.deviceId)
+        mediaSession.addDevice(this, device.deviceId)
 
         // Always request the player list so the data is up-to-date
         requestPlayerList()
 
-        initializeDiskCache(context)
-        registerPlugin(this)
+        albumArtCache.registerPlugin(this)
     }
 
     override fun onDestroy() {
         players.clear()
         notifyPlayerListUpdated() // The player list will be sent again on reconnection
-        deregisterPlugin(this)
-        MprisMediaSession.instance.removeDevice(this, device.deviceId)
+        albumArtCache.deregisterPlugin(this)
+        mediaSession.removeDevice(this, device.deviceId)
     }
 
-    private fun sendCommand(player: String, method: String, value: String) {
+    internal fun sendCommand(player: String, method: String, value: String) {
         val np = NetworkPacket(PACKET_TYPE_MPRIS_REQUEST).apply {
             this["player"] = player
             this[method] = value
@@ -261,7 +86,7 @@ class MprisPlugin : Plugin() {
         device.sendPacket(np)
     }
 
-    private fun sendCommand(player: String, method: String, value: Boolean) {
+    internal fun sendCommand(player: String, method: String, value: Boolean) {
         val np = NetworkPacket(PACKET_TYPE_MPRIS_REQUEST).apply {
             this["player"] = player
             this[method] = value
@@ -269,7 +94,7 @@ class MprisPlugin : Plugin() {
         device.sendPacket(np)
     }
 
-    private fun sendCommand(player: String, method: String, value: Int) {
+    internal fun sendCommand(player: String, method: String, value: Int) {
         val np = NetworkPacket(PACKET_TYPE_MPRIS_REQUEST).apply {
             this["player"] = player
             this[method] = value
@@ -279,7 +104,7 @@ class MprisPlugin : Plugin() {
 
     override fun onPacketReceived(np: NetworkPacket): Boolean {
         if (np.getBoolean("transferringAlbumArt", false)) {
-            payloadToDiskCache(np.getString("albumArtUrl"), np.payload)
+            albumArtCache.payloadToDiskCache(np.getString("albumArtUrl"), np.payload)
             return true
         }
 
@@ -331,7 +156,7 @@ class MprisPlugin : Plugin() {
                 notifyPlayerStatusUpdated()
 
                 // Check to see if a stream has stopped playing and we should deliver a notification
-                if (np.has("isPlaying") && !playerStatus.isPlaying && wasPlaying && !isControlActivityVisible) {
+                if (np.has("isPlaying") && !playerStatus.isPlaying && wasPlaying && !isPlayerOnScreen) {
                     showContinueWatchingNotification(playerStatus)
                 }
             }
@@ -346,7 +171,7 @@ class MprisPlugin : Plugin() {
             var equals = true
             newPlayerList.filter { !players.containsKey(it) }.forEach { newPlayer ->
                 equals = false
-                val player = MprisPlayer().apply {
+                val player = MprisPlayer(this).apply {
                     playerName = newPlayer
                 }
                 players[newPlayer] = player
@@ -381,43 +206,16 @@ class MprisPlugin : Plugin() {
     }
 
     private fun showContinueWatchingNotification(playerStatus: MprisPlayer) {
-        if (playerStatus.playStartTime + 5000 > SystemClock.elapsedRealtime()) {
+        if (playerStatus.playStartTime + MIN_PLAY_MS > SystemClock.elapsedRealtime()) {
             // Playback was too short
             return
         }
-        ThreadHelper.runOnNewThread {
-            Thread.sleep(500)
-            if (playerStatus.isPlaying) {
-                // Pause was too short. Probably just the gap between songs
-                return@runOnNewThread
-            }
-            val httpUrl = playerStatus.getHttpUrl()
-            if (preferences.getBoolean(context.getString(R.string.mpris_keepwatching_key), true) && httpUrl != null) {
-                try {
-                    val transformedUrl = httpUrl
-                        .let { VideoUrlsHelper.convertToAndFromYoutubeTvLinks(it) }
-                        .let { VideoUrlsHelper.formatUriWithSeek(it, playerStatus.position) }
-                        .toUri()
-                    val browserIntent = Intent(Intent.ACTION_VIEW, transformedUrl)
-                    val pendingIntent = PendingIntent.getActivity(context, 0, browserIntent, PendingIntent.FLAG_IMMUTABLE)
-
-                    Handler(Looper.getMainLooper()).post {
-                        val notificationManager = context.getSystemService<NotificationManager>()!!
-                        val builder = NotificationCompat.Builder(context, NotificationHelper.Channels.CONTINUEWATCHING)
-                            .setContentTitle(context.resources.getString(R.string.app_name))
-                            .setSmallIcon(R.drawable.ic_play_white)
-                            .setTimeoutAfter(3000)
-                            .setContentIntent(pendingIntent)
-                            .setContentText(context.resources.getString(R.string.mpris_keepwatching) + " " + playerStatus.title)
-                        try {
-                            notificationManager.notify(CONTINUE_WATCHING_NOTIFICATION_ID, builder.build())
-                        } catch (e: IllegalStateException) {
-                            Log.e(TAG, "Failed to post continue watching notification", e)
-                        }
-                    }
-                } catch (e: MalformedURLException) {
-                    e.printStackTrace()
-                }
+        Handler(Looper.getMainLooper()).postDelayed(SONG_GAP_MS) {
+            val url = playerStatus.getHttpUrl()
+            val isWanted = preferences.getBoolean(context.getString(R.string.mpris_keepwatching_key), true)
+            // If it's playing again, it was probably just the gap between songs
+            if (!playerStatus.isPlaying && url != null && isWanted) {
+                ContinueWatchingNotification(context, localDeviceType).show(playerStatus.title, url, playerStatus.position)
             }
         }
     }
@@ -471,8 +269,6 @@ class MprisPlugin : Plugin() {
 
     fun getPlayerStatus(player: String?): MprisPlayer? = player?.let { players[it] }
 
-    fun getEmptyPlayer(): MprisPlayer = MprisPlayer()
-
     val playingPlayer: MprisPlayer?
         /**
          * Returns a playing mpris player if any exist
@@ -498,6 +294,9 @@ class MprisPlugin : Plugin() {
         }
         device.sendPacket(np)
     }
+
+    /** The cover at [url], or null if it isn't here yet. Then it's asked for, and [fetchedAlbumArt] tells when it is. */
+    internal fun getAlbumArt(url: String, playerName: String): Bitmap? = albumArtCache.getAlbumArt(url, this, playerName)
 
     fun fetchedAlbumArt(url: String, albumArt: Bitmap) {
         val matchingPlayers = players.values.filter { player -> url == player.albumArtUrl }
@@ -538,7 +337,11 @@ class MprisPlugin : Plugin() {
         private const val TAG = "MprisPlugin"
         private const val PACKET_TYPE_MPRIS = "kdeconnect.mpris"
         private const val PACKET_TYPE_MPRIS_REQUEST = "kdeconnect.mpris.request"
-        private const val CONTINUE_WATCHING_NOTIFICATION_ID =
-            0xea94d2f7.toInt() // echo MprisContinueWatching | md5sum | head -c 8
+
+        /** What has played for less than this isn't worth going on with. */
+        private const val MIN_PLAY_MS = 5_000L
+
+        /** Some players stop for a moment between two songs. */
+        private const val SONG_GAP_MS = 500L
     }
 }

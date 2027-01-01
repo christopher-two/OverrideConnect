@@ -5,16 +5,17 @@
  */
 package org.kde.kdeconnect.plugins.presenter
 
-import android.app.Activity
-import android.content.Intent
 import android.view.KeyEvent
-import org.kde.kdeconnect.DeviceType
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
-import org.kde.kdeconnect.plugins.mousepad.KeyEventHelper
+import org.kde.kdeconnect.core.device.DeviceType
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.PluginToolTarget
+import org.kde.kdeconnect.core.device.ToolScreen
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
+import org.kde.kdeconnect.core.device.plugin.PluginUiButton
+import org.kde.kdeconnect.core.device.plugin.SettingsScope
+import org.kde.kdeconnect.plugins.mousepad.SpecialKeys
 import org.kde.kdeconnect_tp.R
-import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 
 @LoadablePlugin
@@ -39,13 +40,9 @@ class PresenterPlugin : Plugin() {
     override fun getUiButtons(): List<PluginUiButton> = listOf(
         PluginUiButton(
             context.getString(R.string.pref_plugin_presenter),
-            AppIcons.Slideshow
-        ) { parentActivity ->
-            val intent = Intent(parentActivity, PresenterActivity::class.java).apply {
-                putExtra(PresenterActivity.EXTRA_DEVICE_ID, device.deviceId)
-            }
-            parentActivity.startActivity(intent)
-        })
+            PluginToolTarget.Screen(ToolScreen.Presenter),
+        )
+    )
 
     override val supportedPacketTypes: Array<String> = emptyArray()
 
@@ -53,25 +50,25 @@ class PresenterPlugin : Plugin() {
 
     fun sendNext() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_PAGE_DOWN)
+        np["specialKey"] = SpecialKeys.requireCodeOf(KeyEvent.KEYCODE_PAGE_DOWN)
         device.sendPacket(np)
     }
 
     fun sendPrevious() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_PAGE_UP)
+        np["specialKey"] = SpecialKeys.requireCodeOf(KeyEvent.KEYCODE_PAGE_UP)
         device.sendPacket(np)
     }
 
     fun sendFullscreen() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_F5)
+        np["specialKey"] = SpecialKeys.requireCodeOf(KeyEvent.KEYCODE_F5)
         device.sendPacket(np)
     }
 
     fun sendEsc() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_ESCAPE)
+        np["specialKey"] = SpecialKeys.requireCodeOf(KeyEvent.KEYCODE_ESCAPE)
         device.sendPacket(np)
     }
 

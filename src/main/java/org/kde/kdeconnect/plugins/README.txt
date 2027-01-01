@@ -39,21 +39,18 @@ Compose screens registered in the UI layer; plugins no longer return
    - Choose `settingsScope` (`PER_DEVICE`, `PER_PLUGIN` or the legacy
      `APP_WIDE`) so `plugin.preferences` points to the right
      `SharedPreferences` file.
-   - Add a Compose screen under
-     `src/main/java/org/kde/kdeconnect/ui/compose/screen/pluginsettings/`.
-     Reuse `ui/compose/preferences/` (`PreferenceRow`,
-     `SwitchPreferenceRow`, `ListPreferenceRow`, `SliderPreferenceRow`,
-     `EditTextPreferenceRow`, `rememberPreferencesVersion`,
-     `rememberBooleanPreference`, etc.).
-   - Register the screen in `PluginSettingsContent(...)` inside
-     `PluginSettingsRoute.kt` (match the plugin class or `pluginKey`).
+   - Add the settings to `SwitchSetting`, `NumberSetting` or `TextSetting` in
+     `feature/pluginsettings/domain/model/`, and their keys to `SettingKeys`.
+   - Say how they look in `settingGroupsOf(...)`. Plugins that need more than
+     rows have a screen of their own in `feature/pluginsettings/presentation/`,
+     which `PluginSettingsRoot` chooses by `pluginKey`.
    - Keep existing `SharedPreferences` keys/default values compatible if the
      plugin previously had settings.
 6. Add a Compose screen/activity if the plugin has its own UI. Prefer
    `ComposeActivity` + `setContent { KdeTheme { ... } }`; if the screen is
    launched externally or has special window requirements it can remain a
-   separate activity, otherwise it can be a route in `MainRoutes` /
-   `KdeConnectApp`.
+   separate activity, otherwise it can be a route in `RouteMain`, registered in
+   `app/navigation/MainEntries.kt`.
 7. Add unit tests under `src/test/java/org/kde/kdeconnect/plugins/myplugin/`
    when possible (JUnit + MockK/Robolectric are already configured).
 8. Update `docs/plugins.md` with the new plugin entry.

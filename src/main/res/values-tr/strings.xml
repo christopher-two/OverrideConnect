@@ -61,12 +61,7 @@
   <string name="remotekeyboard_multiple_connections">Birden çok uzak klavye bağlantısı mevcut, yapılandırmak istediğiniz aygıtı seçin</string>
   <string name="open_mousepad">Uzaktan giriş</string>
   <string name="open_mousepad_tv">TV kumandası</string>
-  <string name="mousepad_info">İmleç denetimi için parmağınızı ekranda hareket ettirin. Tıklamak için hafifçe vurun, sağ ve orta düğmeler için iki/üç parmağınızı kullanın. Sarmak için 2 parmağınızı kullanın. Bırakıp sürüklemek için uzun basın. Cayro fare işlevi, eklenti tercihlerinden etkinleştirilebilir</string>
-  <string name="mousepad_info_double_tap">İmleç denetimi için parmağınızı ekranda hareket ettirin. Tıklamak için hafifçe vurun, sağ ve orta düğmeler için iki/üç parmağınızı kullanın. Sarmak için 2 parmağınızı kullanın. Bırakıp sürüklemek için iki kez basın. Cayro fare işlevi, eklenti tercihlerinden etkinleştirilebilir</string>
   <string name="mousepad_keyboard_input_not_supported">Klavye girişi, eşlenen aygıt tarafından desteklenmiyor</string>
-  <string name="mousepad_single_tap_settings_title">Tek parmak dokunma eylemini ayarla</string>
-  <string name="mousepad_double_tap_settings_title">İki parmak dokunma eylemini ayarla</string>
-  <string name="mousepad_triple_tap_settings_title">Üç parmak dokunma eylemini ayarla</string>
   <string name="mousepad_sensitivity_settings_title">Dokunmatik yüzey duyarlılığını ayarla</string>
   <string name="mousepad_mouse_buttons_title">Fare düğmelerini göster</string>
   <string name="mousepad_acceleration_profile_settings_title">İşaretçi ivmesini ayarla</string>
@@ -115,11 +110,7 @@
   <string name="mouse_receiver_plugin_name">Fare alıcısı</string>
   <string name="mouse_receiver_no_permissions">Dokunma girdilerini uzaktan almak için erişilebilirlik izinlerini sağlamanız gerekir.</string>
   <string name="mouse_keyboard_receiver_service_description">Uzak fare hareketlerini ve klavye girişlerini al</string>
-  <string name="battery_status_format">Pil: %%%d</string>
-  <string name="battery_status_low_format">Pil: %%%d Düşük pil</string>
-  <string name="battery_status_charging_format">Pil: %%%d Şarj oluyor</string>
   <string name="category_connected_devices">Bağlı aygıtlar</string>
-  <string name="category_not_paired_devices">Kullanılabilir aygıtlar</string>
   <string name="category_remembered_devices">Anımsanan aygıtlar</string>
   <string name="device_menu_plugins">Eklenti ayarları</string>
   <string name="device_menu_unpair">Ayır</string>
@@ -132,8 +123,6 @@
   <string name="error_canceled_by_user">Kullanıcı tarafından iptal edildi</string>
   <string name="error_canceled_by_other_peer">Diğer eş tarafından iptal edildi</string>
   <string name="encryption_info_title">Şifreleme Bilgisi</string>
-  <string name="my_device_fingerprint">Aygıt sertifikanızın SHA256 parmak izi:</string>
-  <string name="remote_device_fingerprint">Uzak aygıt sertifikanızın SHA256 parmak izi:</string>
   <string name="pair_requested">Eşleşme talep edildi</string>
   <string name="pair_succeeded">Eşleşme başarılı</string>
   <string name="pairing_request_from">“%1s” için eşleşme talebi</string>
@@ -177,13 +166,11 @@
   <string name="middle_click">Orta Tık Gönder</string>
   <string name="show_keyboard">Klavyeyi Göster</string>
   <string name="show_mouse_and_keyboard">Fareyi ve Klavyeyi Göster</string>
-  <string name="device_not_paired">Aygıt eşleşmemiş</string>
   <string name="pairing_missing_local_network_permission">Yakındaki aygıtlara erişmek için gerekli izinler eksik; uygulama çalışmayacaktır.</string>
   <string name="pairing_duplicate_names">Dikkat: Aynı adlı birden çok aygıt var.</string>
   <string name="request_pairing">Eşleşme isteği</string>
   <string name="pairing_accept">Onayla</string>
   <string name="pairing_reject">Reddet</string>
-  <string name="pairing_explanation">İki aygıtı eşleştirmek, onlara birbirlerine erişim hakkını verecektir. Yalnızca kendi aygıtlarınızı eşleştirin.</string>
   <string name="settings">Ayarlar</string>
   <string name="mpris_play">Oynat</string>
   <string name="mpris_pause">Duraklat</string>
@@ -208,14 +195,12 @@
   <string name="mpris_notification_settings_summary">Override Connect’i açmadan ortam oynatıcılarınızı denetlemenize izin verin</string>
   <string name="share_to">Şuraya Paylaş…</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
-  <string name="unreachable_device_url_share_text">Erişilemeyen bir aygıta gönderilen URL’ler, aygıt erişilebilir olduğunda teslim edilir.\n\n</string>
   <string name="unreachable_share_toast">URL, aygıtın bir sonraki bağlanışında paylaşılacak.</string>
   <string name="protocol_version">Protokol sürümü:</string>
   <string name="protocol_version_newer">Bu aygıt, daha yeni bir protokol sürümü kullanıyor</string>
   <string name="plugin_settings_with_name">%s ayarları</string>
   <string name="invalid_device_name">Geçersiz aygıt adı</string>
   <string name="shareplugin_text_saved">Gelen ileti, panoya kaydet</string>
-  <string name="custom_devices_settings">Özel aygıt listesi</string>
   <string name="custom_devices_settings_summary">%d aygıt elle eklendi</string>
   <string name="custom_device_list">IP’ye göre aygıtları ekle</string>
   <string name="custom_device_deleted">Özel aygıt silindi</string>
@@ -223,14 +208,11 @@
   <string name="undo">Geri al</string>
   <string name="share_notification_preference">Sesli bildirimler</string>
   <string name="share_notification_preference_summary">Bir dosya alırken, ses çıkar ve titret</string>
-  <string name="share_destination_customize">Hedef dizini özelleştir</string>
   <string name="share_destination_customize_summary_disabled">Gelen dosyalar İndirilenler’de gözükecektir</string>
   <string name="share_destination_customize_summary_enabled">Dosyalar aşağıdaki dizinden depolanacaktır</string>
-  <string name="share_destination_folder_preference">Hedef dizin</string>
   <string name="share">Paylaş</string>
   <string name="share_received_file">Paylaş: “%s”</string>
   <string name="filter_apps_info">Bildirimler, seçili uygulamalar için eşzamanlanacaktır.</string>
-  <string name="show_notification_if_screen_off">Yalnızca ekran kapalıysa bildirimler gönder</string>
   <string name="add_device_dialog_title">Aygıt ekle</string>
   <string name="add_device_hint">Makine adı veya IP adresi</string>
   <string name="sftp_preference_configured_storage_locations">Yapılandırılmış depolama yerleri</string>
@@ -262,7 +244,6 @@
     <item>Sağ alt</item>
   </string-array>
   <string name="pairing_title">Override Connect Aygıtları</string>
-  <string name="pairing_description">Override Connect’te çalışan, aynı ağdaki diğer aygıtlar burada gözükmelidir.</string>
   <string name="device_rename_title">Aygıtı yeniden adlandır</string>
   <string name="device_rename_confirm">Yeniden adlandır</string>
   <string name="refresh">Yenile</string>
@@ -290,7 +271,6 @@
   <string name="telephony_optional_permission_explanation">Telefon numarası yerine kişi adı görebilmek için telefonun kişilerine erişim gereklidir</string>
   <string name="contacts_permission_explanation">Kişilerinizi masaüstüyle paylaşmak için kişiler izni vermeniz gerekir</string>
   <string name="contacts_per_device_confirmation">Telefondaki kişileriniz bu aygıta kopyalanacak; böylece Override Connect ve başka uygulamalar tarafından kullanılabilecekler.</string>
-  <string name="select_ringtone">Bir zil sesi seç</string>
   <string name="telephony_pref_blocked_title">Engellenen numaralar</string>
   <string name="telephony_pref_blocked_dialog_desc">Bu numaralardan gelen aramaları göstermeyin. Lütfen satır başına bir numara belirtin.</string>
   <string name="presenter_fullscreen">Tam ekran</string>
@@ -326,7 +306,6 @@
   <string name="runcommand_widget_no_device">Bir aygıt seçmek için başlığa tıklayın.</string>
   <string name="runcommand_category_device_controls_title">Aygıt Denetimleri</string>
   <string name="runcommand_device_controls_summary">Aygıtınız Aygıt Denetimleri’ni destekliyorsa yapılandırdığınız komutlar orada görünür.</string>
-  <string name="set_runcommand_name_as_title">çalıştırılacak_komut_adını_başlık_olarak_ayarla</string>
   <string name="runcommand_name_as_title_title">Adı başlık olarak göster</string>
   <string name="pref_plugin_findremotedevice">Uzak aygıtı bul</string>
   <string name="pref_plugin_findremotedevice_desc">Uzak aygıtı çaldır</string>
@@ -334,13 +313,10 @@
   <string name="pref_plugin_systemvolume">Sistem sesi</string>
   <string name="pref_plugin_systemvolume_desc">Uzak aygıtın sistem sesini denetle</string>
   <string name="mute">Sessiz</string>
-  <string name="all">Tümü</string>
   <string name="devices">Aygıtlar</string>
   <string name="settings_rename">Aygıt adı</string>
   <string name="settings_export_logs">Override Connect Günlüklerini Dışa Aktar</string>
   <string name="settings_export_logs_text">Sorun tanılama konusunda yandımcı olabilecek yürütme bilgisini içeren bir dosya üretin.</string>
-  <string name="settings_more_settings_title">Daha fazla ayar</string>
-  <string name="settings_more_settings_text">Aygıt başına ayarlar, bir aygıt içinden “Eklenti Ayarları” altında bulunabilir.</string>
   <string name="setting_persistent_notification">Kalıcı bildirim göster</string>
   <string name="setting_persistent_notification_oreo">Kalıcı bildirim</string>
   <string name="setting_persistent_notification_description">Bildirim ayarlarında etkinleştirmek/devre dışı bırakmak için dokun</string>
@@ -350,15 +326,11 @@
   <string name="block_contents">Bildirimlerin içeriğini engelle</string>
   <string name="block_images">Bildirimlerde görüntüleri engelle</string>
   <string name="notification_channel_receivenotification">Diğer aygıtlardan gelen bildirimler</string>
-  <string name="findmyphone_preference_title_flashlight">Flaşı yak</string>
   <string name="no_app_for_opening">Bu dosyayı açmak için uygun bir uygulama bulunamadı</string>
   <string name="remote_keyboard_service">Override Connect Uzaktan Klavye</string>
-  <string name="presenter_pointer">İşaretçi</string>
   <string name="trusted_networks">Güvenilir ağlar</string>
-  <string name="trusted_networks_desc">Otomatik keşfi bilinen ağlarla kısıtla</string>
   <string name="add_trusted_network">%1s Ekle</string>
   <string name="empty_trusted_networks_list_text">Henüz herhangi bir güvenilen ağ eklemediniz</string>
-  <string name="allow_all_networks_text">Hepsine izin ver</string>
   <string name="location_permission_needed_title">İzin gerekli</string>
   <string name="bluetooth_permission_needed_desc">Override Connect, Bluetooth kullanarak eşleştirilmiş aygıtların Override Connect’te görülebilir olmasını sağlamak için yakındaki aygıtlara bağlanma iznine gereksinim duyar.</string>
   <string name="location_permission_needed_desc">Override Connect, uygulama arka planda olsa bile bağlı olduğunuz Wi-Fi ağını bilmek için arka plan konumu iznine gereksinim duyar. Bunun nedeni, çevrenizdeki Wi-Fi ağlarının adının, Override Connect’in yaptığı bu olmasa bile konumunuzu bulmak için kullanılabilmesidir.</string>
@@ -387,31 +359,13 @@
     <item>Beş iletiden sonra</item>
   </string-array>
   <string name="theme_dialog_title">Tema seçin</string>
-  <string-array name="theme_list">
-    <item>Pil Koruyucu tarafından ayarlandı</item>
-    <item>Açık</item>
-    <item>Koyu</item>
-    <item>Siyah</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>Sistem Varsayılanı</item>
-    <item>Açık</item>
-    <item>Koyu</item>
-    <item>Siyah</item>
-  </string-array>
   <string name="report_bug">Hata Bildir</string>
-  <string name="donate">Bağış yap</string>
   <string name="source_code">Kaynak Kod</string>
   <string name="licenses">Lisanslar</string>
-  <string name="website">Web Sitesi</string>
   <string name="about">Hakkında</string>
   <string name="authors">Yazarlar</string>
-  <string name="easter_egg">Sürpriz Yumurta</string>
-  <string name="version">Sürüm %s</string>
-  <string name="click_here_to_type">Yazmak için buraya dokunun</string>
   <string name="clear_compose">Temiz</string>
   <string name="send_compose">Gönder</string>
-  <string name="compose_send_title">Gönderi oluştur</string>
   <string name="open_compose_send">Metin oluştur</string>
   <string name="double_tap_to_drag">Sürüklemek için çift dokunun</string>
   <string name="hold_to_drag">Sürüklemek için tutun</string>
@@ -449,10 +403,6 @@
   <string name="pref_presenter_enable_volume_keys_title">Ses düzeyi düğmeleri slaydı değiştirir</string>
   <string name="pref_presenter_sensitivity_title">İşaretçi duyarlılığı</string>
   <string name="pref_presenter_enable_volume_keys_summary">Android’in 13. ve 15. sürümleri arasında bekleme durumunda desteklenmez.</string>
-  <string name="presenter_volume_keys_foreground_tip">Bir önceki/bir sonraki slayta geçmek için ekranı açık bırakabilir ve ses düzeyi düğmelerini kullanabilirsiniz.</string>
-  <string name="presenter_volume_keys_tip">Bir önceki/bir sonraki slayta geçmek için ekranı açık bırakabilir/kilitleyebilir ve ses düzeyi düğmelerini kullanabilirsiniz.</string>
-  <string name="runcommand_output_no_output_desc">Komutlardan alınan çıktılar burada görünür.</string>
-  <string name="runcommand_output_no_output">Yürütülen komut yok</string>
   <string name="runcommand_stop">Geçerli komutu durdur</string>
   <string name="runcommand_clear_output">Çıktıyı Temizle</string>
   <string name="pref_mpris_volume_control_title">Donanım ses düğmeleri</string>

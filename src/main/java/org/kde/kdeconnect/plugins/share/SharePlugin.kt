@@ -6,7 +6,6 @@
 package org.kde.kdeconnect.plugins.share
 
 import android.Manifest
-import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -18,22 +17,23 @@ import android.os.Looper
 import android.util.Log
 import android.widget.Toast
 import androidx.core.content.LocusIdCompat
-import androidx.core.content.edit
 import androidx.core.content.getSystemService
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import androidx.core.net.toUri
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.helpers.FilesHelper.uriToNetworkPacket
-import org.kde.kdeconnect.helpers.IntentHelper
-import org.kde.kdeconnect.helpers.IntentHelper.startActivityFromBackgroundOrCreateNotification
-import org.kde.kdeconnect.helpers.ThreadHelper
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
-import org.kde.kdeconnect.ui.MainActivity
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.PluginToolTarget
+import org.kde.kdeconnect.core.device.ToolScreen
+import org.kde.kdeconnect.core.navigation.AppScreens
+import org.kde.kdeconnect.plugins.share.FilePacketReader.uriToNetworkPacket
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
+import org.kde.kdeconnect.core.device.plugin.PluginUiButton
+import org.kde.kdeconnect.core.device.plugin.SettingsScope
 import org.kde.kdeconnect_tp.R
-import org.kde.kdeconnect.ui.compose.icons.AppIcons
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
 /**
  * A Plugin for sharing and receiving files and uris.
@@ -43,10 +43,14 @@ import org.kde.kdeconnect.ui.compose.icons.AppIcons
  *
  */
 @LoadablePlugin
-class SharePlugin : Plugin() {
+class SharePlugin : Plugin(), KoinComponent {
+    private val appScreens: AppScreens by inject()
+    private val backgroundActivityStarter: BackgroundActivityStarter by inject()
+
     private val handler: Handler = Handler(Looper.getMainLooper())
     private var receiveFileJob: CompositeReceiveFileJob? = null
     private var uploadFileJob: CompositeUploadFileJob? = null
+    private val pendingUrls: PendingUrls by lazy { PendingUrls(context) }
 
     override fun onCreate() {
         createOrUpdateDynamicShortcut()
@@ -72,10 +76,7 @@ class SharePlugin : Plugin() {
             context, device.deviceType.toShortcutDrawableId()
         )
         val shortcutIntent: Intent = shortcutToUpdate?.intent
-            ?: Intent(context, MainActivity::class.java).apply {
-                action = Intent.ACTION_VIEW
-                putExtra(MainActivity.EXTRA_DEVICE_ID, device.deviceId)
-            }
+            ?: appScreens.device(device.deviceId).setAction(Intent.ACTION_VIEW)
         val shortcut = ShortcutInfoCompat.Builder(context, device.deviceId)
             .setIntent(shortcutIntent)
             .setIcon(icon)
@@ -110,15 +111,7 @@ class SharePlugin : Plugin() {
         }
     }
 
-    private fun deliverPreviouslySentIntents() {
-        val currentUrlSet = preferences.getStringSet(KEY_UNREACHABLE_URL_LIST + device.deviceId, null)
-        if (currentUrlSet != null) {
-            sendUrls(currentUrlSet.toList())
-            preferences.edit {
-                putStringSet(KEY_UNREACHABLE_URL_LIST + device.deviceId, null)
-            }
-        }
-    }
+    private fun deliverPreviouslySentIntents() = sendUrls(pendingUrls.take(device.deviceId))
 
     override val optionalPermissionExplanation: Int =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -135,18 +128,12 @@ class SharePlugin : Plugin() {
         get() = context.resources
             .getString(R.string.pref_plugin_sharereceiver_desc)
 
-    override fun getUiButtons(): List<PluginUiButton> {
-        return listOf(
-            PluginUiButton(
-                context.getString(R.string.send_files),
-                AppIcons.Share
-            ) { parentActivity: Activity ->
-                val intent = Intent(parentActivity, SendFileActivity::class.java).apply {
-                    putExtra(SendFileActivity.EXTRA_DEVICE_ID, device.deviceId)
-                }
-                parentActivity.startActivity(intent)
-            })
-    }
+    override fun getUiButtons(): List<PluginUiButton> = listOf(
+        PluginUiButton(
+            context.getString(R.string.send_files),
+            PluginToolTarget.Screen(ToolScreen.SendFiles),
+        )
+    )
 
     override val hasSettings: Boolean = true
 
@@ -170,8 +157,8 @@ class SharePlugin : Plugin() {
                 Log.e(TAG, "Error: Nothing attached!")
             }
         } catch (e: Exception) {
-            Log.e(TAG, "Exception")
-            e.printStackTrace()
+            // Whatever a device sends must not stop the app
+            Log.e(TAG, "Could not receive what was shared", e)
         }
         return true
     }
@@ -181,7 +168,7 @@ class SharePlugin : Plugin() {
         Log.i(TAG, "hasUrl: $url")
         val browserIntent = Intent(Intent.ACTION_VIEW, url.toUri())
         browserIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        startActivityFromBackgroundOrCreateNotification(context, browserIntent, url)
+        backgroundActivityStarter.start(browserIntent, url)
     }
 
     private fun receiveText(np: NetworkPacket) {
@@ -233,56 +220,20 @@ class SharePlugin : Plugin() {
         device.sendPacket(np)
     }
 
-    fun sendFiles(uriList: List<Uri>, onComplete: (() -> Unit)? = null) {
+    /** Returns once the files have been opened. They are sent afterwards. */
+    fun sendFiles(uriList: List<Uri>) {
         //Read all the data early, as we only have permissions to do it while the activity is alive
         val packets = uriList.mapNotNull { uriToNetworkPacket(context, it, PACKET_TYPE_SHARE_REQUEST) }
+        if (packets.isEmpty()) return
 
-        try {
-            if (packets.isEmpty()) {
-                return
-            }
+        // If there's an existing batch, try adding the packets to it
+        if (uploadFileJob?.addNetworkPackets(packets) == true) return
 
-            // If there's an existing batch, try adding the packets to it
-            if (uploadFileJob?.addNetworkPackets(packets) == true) {
-                // If the current job can accept the packets, we are done
-                return
-            }
-
-            val job = CompositeUploadFileJob(device, ::jobDone)
-            job.addNetworkPackets(packets)
-            uploadFileJob = job
-            job.start()
-        } finally {
-            onComplete?.invoke()
-        }
+        val job = CompositeUploadFileJob(device, ::jobDone)
+        job.addNetworkPackets(packets)
+        uploadFileJob = job
+        job.start()
     }
-
-    fun share(intent: Intent, onComplete: (() -> Unit)? = null) {
-        val streams = IntentHelper.streamsFromIntent(intent)
-        if (streams.isNotEmpty()) {
-            Log.i(TAG, "Intent contains files to share")
-            ThreadHelper.runOnNewThread { sendFiles(streams, onComplete) }
-            return
-        }
-        try {
-            val urls = IntentHelper.parseIntentUrls(intent)
-            if (urls.isNotEmpty()) {
-                Log.i(TAG, "Intent contains URLs to share")
-                sendUrls(urls)
-                return
-            }
-            val text = intent.extras?.getString(Intent.EXTRA_TEXT)
-            if (!text.isNullOrEmpty()) {
-                Log.i(TAG, "Intent contains text to share")
-                sendText(text)
-                return
-            }
-            Log.e(TAG, "There's nothing we know how to share")
-        } finally {
-            onComplete?.invoke()
-        }
-    }
-
 
     override val supportedPacketTypes= arrayOf(
         PACKET_TYPE_SHARE_REQUEST,
@@ -310,9 +261,7 @@ class SharePlugin : Plugin() {
 
     override fun onDeviceUnpaired(context: Context, deviceId: String) {
         Log.i(TAG, "onDeviceUnpaired deviceId = $deviceId")
-        preferences.edit {
-            remove(KEY_UNREACHABLE_URL_LIST + deviceId)
-        }
+        PendingUrls(context).remove(deviceId)
     }
 
     companion object {
@@ -326,7 +275,5 @@ class SharePlugin : Plugin() {
 
         internal const val KEY_NUMBER_OF_FILES: String = "numberOfFiles"
         internal const val KEY_TOTAL_PAYLOAD_SIZE: String = "totalPayloadSize"
-
-        internal const val KEY_UNREACHABLE_URL_LIST: String = "key_unreachable_url_list"
     }
 }

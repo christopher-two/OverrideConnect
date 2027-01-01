@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 KDE Connect contributors
+ *
+ * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+ */
 package org.kde.kdeconnect.plugins.battery
 
 import android.app.Application
@@ -15,8 +20,8 @@ import org.junit.Assert
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.kde.kdeconnect.Device
-import org.kde.kdeconnect.NetworkPacket
+import org.kde.kdeconnect.core.device.Device
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
 
 @RunWith(AndroidJUnit4::class)
 class BatteryPluginTest {

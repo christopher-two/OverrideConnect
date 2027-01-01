@@ -6,7 +6,6 @@
 
 package org.kde.kdeconnect.plugins.remotekeyboardime
 
-import android.app.Activity
 import android.content.SharedPreferences
 import android.os.SystemClock
 import android.provider.Settings
@@ -19,15 +18,16 @@ import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodInfo
 import android.view.inputmethod.InputMethodManager
 import androidx.core.content.getSystemService
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginDialogSpec
-import org.kde.kdeconnect.plugins.PluginFactory
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.PluginDialogSpec
+import org.kde.kdeconnect.core.device.plugin.SettingsScope
 import org.kde.kdeconnect.plugins.remotekeyboard.RemoteKeyboardPlugin
 import org.kde.kdeconnect_tp.R
 import java.util.concurrent.locks.ReentrantLock
 
-@PluginFactory.LoadablePlugin
+@LoadablePlugin
 class RemoteKeyboardIMEPlugin : Plugin(), SharedPreferences.OnSharedPreferenceChangeListener {
 
     override fun onCreate() {
@@ -129,7 +129,7 @@ class RemoteKeyboardIMEPlugin : Plugin(), SharedPreferences.OnSharedPreferenceCh
         } else if (keyEvent == KeyEvent.KEYCODE_NUMPAD_ENTER || keyEvent == KeyEvent.KEYCODE_ENTER) {
             // Enter key
             val editorInfo: EditorInfo? = RemoteKeyboardService.instance?.currentInputEditorInfo
-            if (editorInfo != null && (((editorInfo.imeOptions and EditorInfo.IME_FLAG_NO_ENTER_ACTION) == 0) || ctrl)) { // Ctrl+Return overrides IME_FLAG_NO_ENTER_ACTION (FIXME: make configurable?)
+            if (editorInfo != null && (((editorInfo.imeOptions and EditorInfo.IME_FLAG_NO_ENTER_ACTION) == 0) || ctrl)) { // Ctrl+Return overrides IME_FLAG_NO_ENTER_ACTION
                 // check for special DONE/GO/etc actions first:
                 val action = editorInfo.imeOptions and EditorInfo.IME_MASK_ACTION
                 return when (action) {
@@ -202,13 +202,8 @@ class RemoteKeyboardIMEPlugin : Plugin(), SharedPreferences.OnSharedPreferenceCh
         )
     }
 
-    enum class MousePadPacketType {
-        Keyboard,
-        Mouse,
-    }
-
     override fun onPacketReceived(np: NetworkPacket): Boolean {
-        if (getMousePadPacketType(np) != MousePadPacketType.Keyboard) {
+        if (getMousePadPacketType(np) != KeyboardPacketType.Keyboard) {
             return false // This packet will be handled by the MouseReceiverPlugin instead, silently ignore
         }
 
@@ -321,11 +316,11 @@ class RemoteKeyboardIMEPlugin : Plugin(), SharedPreferences.OnSharedPreferenceCh
             return instances.isNotEmpty()
         }
 
-        fun getMousePadPacketType(np: NetworkPacket): MousePadPacketType {
+        fun getMousePadPacketType(np: NetworkPacket): KeyboardPacketType {
             return if (np.has("key") || np.has("specialKey")) {
-                MousePadPacketType.Keyboard
+                KeyboardPacketType.Keyboard
             } else {
-                MousePadPacketType.Mouse
+                KeyboardPacketType.Mouse
             }
         }
 

@@ -6,7 +6,7 @@
 
 package org.kde.kdeconnect.plugins.battery
 
-import org.kde.kdeconnect.NetworkPacket
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
 
 /**
  * Specialised data representation of the packets received by [BatteryPlugin].

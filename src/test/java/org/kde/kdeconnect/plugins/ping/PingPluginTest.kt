@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 KDE Connect contributors
+ *
+ * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+ */
 package org.kde.kdeconnect.plugins.ping
 
 import android.app.NotificationManager
@@ -11,12 +16,22 @@ import io.mockk.mockk
 import io.mockk.mockkConstructor
 import io.mockk.mockkStatic
 import io.mockk.verify
+import org.junit.After
 import org.junit.Test
-import org.kde.kdeconnect.Device
+import org.kde.kdeconnect.core.device.Device
 import org.kde.kdeconnect.MockContext
-import org.kde.kdeconnect.NetworkPacket
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.PluginToolTarget
+import org.kde.kdeconnect.core.navigation.AppScreens
+import org.koin.core.context.startKoin
+import org.koin.core.context.stopKoin
+import org.koin.dsl.module
 
 class PingPluginTest {
+
+    @After
+    fun cleanup() = stopKoin()
+
     // Mocks the necessary components to test the PingPlugin
     private fun executeWithMocks(test: (device: Device, plugin: PingPlugin, notificationManager: NotificationManager) -> Unit) {
         val plugin = PingPlugin()
@@ -31,6 +46,10 @@ class PingPluginTest {
             every { name } returns "Test Device"
             every { sendPacket(any()) } returns Unit
         }
+        val appScreens = mockk<AppScreens> {
+            every { app() } answers { Intent() }
+        }
+        startKoin { modules(module { single { appScreens } }) }
         mockkStatic(PendingIntent::class) {
             every<PendingIntent> {
                 PendingIntent.getActivity(any<Context>(), any(), any(), any())
@@ -50,7 +69,7 @@ class PingPluginTest {
     fun startPlugin() {
         executeWithMocks { device, plugin, notificationManager ->
             val entries = plugin.getUiMenuEntries()
-            entries.single().onClick(mockk())
+            (entries.single().target as PluginToolTarget.Action).run()
             verify(exactly = 1) { device.sendPacket(match { np -> np.type == "kdeconnect.ping" && np.payload == null }) }
         }
     }

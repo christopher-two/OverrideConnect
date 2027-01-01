@@ -61,12 +61,7 @@
   <string name="remotekeyboard_multiple_connections">Etänäppäimistöyhteyksiä on useampia: valitse asetettava laite</string>
   <string name="open_mousepad">Kauko-ohjaus</string>
   <string name="open_mousepad_tv">TV-kaukosäädin</string>
-  <string name="mousepad_info">Siirrä hiirikohdistinta liikuttamalla sormea näytöllä. Tee hiirenpainallus napauttamalla, ja käytä kahta tai kolmea sormea oikealle ja keskipainikkeelle. Vieritä kahdella sormella. Pitkällä painalluksella voit vetää ja pudottaa. Gyrohiiritoiminnon voi ottaa käyttää liitännäisen asetuksista</string>
-  <string name="mousepad_info_double_tap">Siirrä hiirikohdistinta liikuttamalla sormea näytöllä. Tee hiirenpainallus napauttamalla, ja käytä kahta tai kolmea sormea oikealle ja keskipainikkeelle. Vieritä kahdella sormella. Vedä ja pudota kaksoisnapauttamalla. Gyrohiiritoiminnon voi ottaa käyttää liitännäisen asetuksista</string>
   <string name="mousepad_keyboard_input_not_supported">Paritettu laite ei tue näppäimistösyötettä</string>
-  <string name="mousepad_single_tap_settings_title">Aseta yhden sormen napautuksen toiminto</string>
-  <string name="mousepad_double_tap_settings_title">Aseta kahden sormen napautuksen toiminto</string>
-  <string name="mousepad_triple_tap_settings_title">Aseta kolmen sormen napautuksen toiminto</string>
   <string name="mousepad_sensitivity_settings_title">Aseta kosketuslevyn herkkyys</string>
   <string name="mousepad_mouse_buttons_title">Näytä hiiripainikkeet</string>
   <string name="mousepad_acceleration_profile_settings_title">Aseta osoittimen kiihdytys</string>
@@ -115,11 +110,7 @@
   <string name="mouse_receiver_plugin_name">Hiirivastaanotin</string>
   <string name="mouse_receiver_no_permissions">Etäkosketussyötteen vastaanottamiseksi on annettava esteettömyyden käyttöoikeus</string>
   <string name="mouse_keyboard_receiver_service_description">Vastaanota etähiiren liike ja etänäppäimistösyöte</string>
-  <string name="battery_status_format">Varaus: %d %%</string>
-  <string name="battery_status_low_format">Varaus: %d %%, vähissä</string>
-  <string name="battery_status_charging_format">Varaus: %d %%, latautuu</string>
   <string name="category_connected_devices">Yhdistetyt laitteet</string>
-  <string name="category_not_paired_devices">Saatavilla olevat laitteet</string>
   <string name="category_remembered_devices">Muistetut laitteet</string>
   <string name="device_menu_plugins">Liitännäisten asetukset</string>
   <string name="device_menu_unpair">Poista laitepari</string>
@@ -132,8 +123,6 @@
   <string name="error_canceled_by_user">Käyttäjä perui</string>
   <string name="error_canceled_by_other_peer">Vertaiskäyttäjä perui</string>
   <string name="encryption_info_title">Salaustiedot</string>
-  <string name="my_device_fingerprint">Laitevarmenteen SHA256-sormenjälki on:</string>
-  <string name="remote_device_fingerprint">Etälaitteen varmenteen SHA256-sormenjälki on:</string>
   <string name="pair_requested">Paripyyntö</string>
   <string name="pair_succeeded">Paritus onnistui</string>
   <string name="pairing_request_from">Parituspyyntö laitteesta ”%1s”</string>
@@ -177,13 +166,11 @@
   <string name="middle_click">Lähetä keskipainikkeen napsautus</string>
   <string name="show_keyboard">Näytä näppäimistö</string>
   <string name="show_mouse_and_keyboard">Näytä hiiri ja näppäimistö</string>
-  <string name="device_not_paired">Laitetta ei ole kytketty pariksi</string>
   <string name="pairing_missing_local_network_permission">Läheisten laitteiden käyttöoikeuksia puuttuu: sovellus ei toimi.</string>
   <string name="pairing_duplicate_names">Varoitus: Useammalla laitteella on sama nimi.</string>
   <string name="request_pairing">Pyydä pariksi kytkemistä</string>
   <string name="pairing_accept">Hyväksy</string>
   <string name="pairing_reject">Hylkää</string>
-  <string name="pairing_explanation">Laitteiden paritus sallii niiden käyttää toisiaan. Parita vain omia laitteitasi.</string>
   <string name="settings">Asetukset</string>
   <string name="mpris_play">Toista</string>
   <string name="mpris_pause">Tauko</string>
@@ -208,14 +195,12 @@
   <string name="mpris_notification_settings_summary">Sallii mediasoitintesi hallinnan Override Connectia avaamatta</string>
   <string name="share_to">Jaa…</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
-  <string name="unreachable_device_url_share_text">Tavoittamattomissa olevalle laitteelle jaetut verkko-osoitteet välitetään heti kun laite tavoitetaan.\n\n</string>
   <string name="unreachable_share_toast">Verkko-osoite jaetaan seuraavan kerran, kun laite kytketään.</string>
   <string name="protocol_version">Yhteyskäytäntöversio:</string>
   <string name="protocol_version_newer">Laite käyttää uudempaa yhteyskäytäntöversiota</string>
   <string name="plugin_settings_with_name">%s-asetukset</string>
   <string name="invalid_device_name">Virheellinen laitenimi</string>
   <string name="shareplugin_text_saved">Vastaanotettiin tekstiä, tallennettiin leikepöydälle</string>
-  <string name="custom_devices_settings">Omien laitteiden luettelo</string>
   <string name="custom_devices_settings_summary">Käyttäjä lisäsi %d laitetta</string>
   <string name="custom_device_list">Lisää laitteita IP:llä</string>
   <string name="custom_device_deleted">Poistettiin mukautettu laite</string>
@@ -223,14 +208,11 @@
   <string name="undo">Kumoa</string>
   <string name="share_notification_preference">Äänekkäät ilmoitukset</string>
   <string name="share_notification_preference_summary">Värise ja soita ääni tiedoston saapuessa</string>
-  <string name="share_destination_customize">Vaihda kohdekansio</string>
   <string name="share_destination_customize_summary_disabled">Vastaanotetut tiedostot näkyvät Latauksissa</string>
   <string name="share_destination_customize_summary_enabled">Tiedostot tallennetaan alla olevaan kansioon</string>
-  <string name="share_destination_folder_preference">Kohdekansio</string>
   <string name="share">Jaa</string>
   <string name="share_received_file">Jaa ”%s”</string>
   <string name="filter_apps_info">Valittujen sovellusten ilmoitukset synkronoidaan.</string>
-  <string name="show_notification_if_screen_off">Lähetä ilmoitukset vain näyttö ei ole käytössä</string>
   <string name="add_device_dialog_title">Lisää laite</string>
   <string name="add_device_hint">Konenimi tai IP-osoite</string>
   <string name="sftp_preference_configured_storage_locations">Asetetut tallennustilat</string>
@@ -262,7 +244,6 @@
     <item>Alaoikea</item>
   </string-array>
   <string name="pairing_title">Override Connect -laitteet</string>
-  <string name="pairing_description">Muiden samassa verkossa olevien Override Connectia käyttävien laitteiden pitäisi ilmestyä tähän.</string>
   <string name="device_rename_title">Muuta laitteen nimeä</string>
   <string name="device_rename_confirm">Muuta nimi</string>
   <string name="refresh">Päivitä</string>
@@ -289,7 +270,6 @@
   <string name="telephony_optional_permission_explanation">Puhelimen yhteystietoihin on annettava käyttöoikeudet, jotta voit nähdä yhteystiedoissa nimet puhelinnumerojen sijaan</string>
   <string name="contacts_permission_explanation">Käyttääksesi yhteystietoja työpöydältä sinun on annettava yhteystietojen käyttöoikeudet</string>
   <string name="contacts_per_device_confirmation">Puhelimen yhteystiedot kopioidaan tälle laitteelle, jotta Override Connectin tekstiviesti- ja muut sovellukset voivat käyttää niitä.</string>
-  <string name="select_ringtone">Valitse soittoääni</string>
   <string name="telephony_pref_blocked_title">Estetyt numerot</string>
   <string name="telephony_pref_blocked_dialog_desc">Älä näytä soittoja näistä numeroista. Anna numero per rivi</string>
   <string name="presenter_fullscreen">Koko näyttö</string>
@@ -322,7 +302,6 @@
   <string name="runcommand_widget_no_device">Valitse laite napsauttamalla otsikkoa.</string>
   <string name="runcommand_category_device_controls_title">Laiteohjaimet</string>
   <string name="runcommand_device_controls_summary">Jos laite tukee laiteohjaimia, määrittämäsi komennot ilmestyvät tähän.</string>
-  <string name="set_runcommand_name_as_title">aseta_komennon_nimi_otsikoksi</string>
   <string name="runcommand_name_as_title_title">Nämä otsikkona nimi</string>
   <string name="pref_plugin_findremotedevice">Etsi etälaite</string>
   <string name="pref_plugin_findremotedevice_desc">Soita etälaitteeseen</string>
@@ -330,13 +309,10 @@
   <string name="pref_plugin_systemvolume">Järjestelmän äänenvoimakkuus</string>
   <string name="pref_plugin_systemvolume_desc">Säädä etälaitteen järjestelmän äänenvoimakkuutta</string>
   <string name="mute">Vaimenna</string>
-  <string name="all">Kaikki</string>
   <string name="devices">Laitteet</string>
   <string name="settings_rename">Laitenimi</string>
   <string name="settings_export_logs">Vie Override Connectin lokit</string>
   <string name="settings_export_logs_text">Luo suoritustietotiedosto, josta voi olla apua ongelmien selvityksessä.</string>
-  <string name="settings_more_settings_title">Lisää asetuksia</string>
-  <string name="settings_more_settings_text">Laitekohtaiset asetukset löytyvät laitteen ”Liitännäisasetuksista”.</string>
   <string name="setting_persistent_notification">Näytä pysyvä ilmoitus</string>
   <string name="setting_persistent_notification_oreo">Pysyvä ilmoitus</string>
   <string name="setting_persistent_notification_description">Ota käyttöön tai poista käyttöön napauttamalla ilmoitusasetuksia</string>
@@ -346,15 +322,11 @@
   <string name="block_contents">Estä ilmoitusten sisältö</string>
   <string name="block_images">Estä ilmoitusten kuvat</string>
   <string name="notification_channel_receivenotification">Muiden laitteiden ilmoitukset</string>
-  <string name="findmyphone_preference_title_flashlight">Väläytä salamaa</string>
   <string name="no_app_for_opening">Tämän tiedoston avaamiseen sopivaa sovellusta ei löytynyt</string>
   <string name="remote_keyboard_service">Override Connect -etänäppäimistö</string>
-  <string name="presenter_pointer">Osoitin</string>
   <string name="trusted_networks">Luotetut verkot</string>
-  <string name="trusted_networks_desc">Rajaa automaattihaku tunnettuihin verkkoihin</string>
   <string name="add_trusted_network">Lisää %1s</string>
   <string name="empty_trusted_networks_list_text">Luotettuja verkkoja ei ole vielä lisätty</string>
-  <string name="allow_all_networks_text">Salli kaikki</string>
   <string name="location_permission_needed_title">Käyttöoikeus vaaditaan</string>
   <string name="bluetooth_permission_needed_desc">Override Connect vaatii oikeuden yhdistää lähellä oleviin laitteisiin, jotta voisi kytkeä niitä Bluetoothilla pariksi.</string>
   <string name="location_permission_needed_desc">Override Connect tarvitsee taustasijaintioikeudet tietääkseen myös sovelluksen olleessa taustalla, mihin langattomaan verkkoon on kirjauduttu. Ympärilläsi olevien langattomien verkkojen nimiä voi käyttää sijaintisi selvittämiseen, vaikka Override Connect ei tietoa siihen käytäkään.</string>
@@ -383,31 +355,13 @@
     <item>Viiden viestin jälkeen</item>
   </string-array>
   <string name="theme_dialog_title">Valitse teema</string>
-  <string-array name="theme_list">
-    <item>Akunsäästäjän asettama</item>
-    <item>Vaalea</item>
-    <item>Tumma</item>
-    <item>Black</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>Järjestelmän oletus</item>
-    <item>Vaalea</item>
-    <item>Tumma</item>
-    <item>Black</item>
-  </string-array>
   <string name="report_bug">Ilmoita ohjelmavirheestä</string>
-  <string name="donate">Lahjoita</string>
   <string name="source_code">Lähdekoodi</string>
   <string name="licenses">Lisenssit</string>
-  <string name="website">Sivusto</string>
   <string name="about">Tietoa</string>
   <string name="authors">Tekijät</string>
-  <string name="easter_egg">Yllätysmuna</string>
-  <string name="version">Versio %s</string>
-  <string name="click_here_to_type">Napauta ja kirjoita</string>
   <string name="clear_compose">Tyhjennä</string>
   <string name="send_compose">Lähetä</string>
-  <string name="compose_send_title">Kirjoita teksti</string>
   <string name="open_compose_send">Kirjoita teksti</string>
   <string name="double_tap_to_drag">Vedä kaksoisnapauttamalla</string>
   <string name="hold_to_drag">Vedä pitämällä pohjassa</string>
@@ -445,10 +399,6 @@
   <string name="pref_presenter_enable_volume_keys_title">Vaihda dioja äänenvoimakkuuspainikkeilla</string>
   <string name="pref_presenter_sensitivity_title">Osoitinherkkyys</string>
   <string name="pref_presenter_enable_volume_keys_summary">Valmiustilassa tätä ei tueta Android-versioissa 13–15</string>
-  <string name="presenter_volume_keys_foreground_tip">Näytön voi jättää käyttöön ja käyttää äänenvoimakkuuspainikkeita edellinen/seuraava dia -painikkeina</string>
-  <string name="presenter_volume_keys_tip">Näytön voi jättää käyttöön tai laitteen lukita ja käyttää äänenvoimakkuuspainikkeita edellinen/seuraava dia -painikkeina</string>
-  <string name="runcommand_output_no_output_desc">Komentojen tuloste ilmestyy tähän.</string>
-  <string name="runcommand_output_no_output">Ei suoritettuja komentoja</string>
   <string name="runcommand_stop">Pysäytä nykyinen komento</string>
   <string name="runcommand_clear_output">Tyhjennä tuloste</string>
   <string name="pref_mpris_volume_control_title">Äänenvoimakkuuden laitepainikkeet</string>

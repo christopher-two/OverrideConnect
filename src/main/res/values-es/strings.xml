@@ -61,12 +61,7 @@
   <string name="remotekeyboard_multiple_connections">Hay más de un teclado remoto conectado, seleccione el dispositivo a configurar</string>
   <string name="open_mousepad">Entrada remota</string>
   <string name="open_mousepad_tv">Control remoto TV</string>
-  <string name="mousepad_info">Mueva un dedo sobre la pantalla para mover el cursor del ratón. Pulse para realizar un clic y use dos o tres dedos para emular los botones derecho y central. Use 2 dedos para desplazarse. Mantenga el dedo pulsado para arrastrar y soltar. El ratón giroscópico puede ser activado desde las preferencias del complemento.</string>
-  <string name="mousepad_info_double_tap">Mueva un dedo sobre la pantalla para mover el cursor del ratón. Pulse para realizar un clic y use dos o tres dedos para emular los botones derecho y central. Use 2 dedos para desplazarse. Una doble pulsación para arrastrar y soltar. El ratón giroscópico puede ser activado desde las preferencias del complemento.</string>
   <string name="mousepad_keyboard_input_not_supported">Entrada de teclado no soportada por el dispositivo vinculado.</string>
-  <string name="mousepad_single_tap_settings_title">Establecer la acción al pulsar con un dedo</string>
-  <string name="mousepad_double_tap_settings_title">Establecer la acción al pulsar con dos dedos</string>
-  <string name="mousepad_triple_tap_settings_title">Establecer la acción al pulsar con tres dedos</string>
   <string name="mousepad_sensitivity_settings_title">Establecer sensibilidad del panel táctil</string>
   <string name="mousepad_mouse_buttons_title">Mostrar botones del ratón</string>
   <string name="mousepad_acceleration_profile_settings_title">Establecer la aceleración del puntero</string>
@@ -115,11 +110,7 @@
   <string name="mouse_receiver_plugin_name">Recibir movimiento del ratón</string>
   <string name="mouse_receiver_no_permissions">Para recibir entradas táctiles de manera remota necesita conceder permisos de accesibilidad</string>
   <string name="mouse_keyboard_receiver_service_description">Recibir movimiento de ratón y entrada de teclado remotos</string>
-  <string name="battery_status_format">Batería: %d%%</string>
-  <string name="battery_status_low_format">Batería: %d%% batería baja</string>
-  <string name="battery_status_charging_format">Batería: %d%% cargando</string>
   <string name="category_connected_devices">Dispositivos conectados</string>
-  <string name="category_not_paired_devices">Dispositivos disponibles</string>
   <string name="category_remembered_devices">Dispositivos recordados</string>
   <string name="device_menu_plugins">Preferencias del complemento</string>
   <string name="device_menu_unpair">Desvincular</string>
@@ -132,8 +123,6 @@
   <string name="error_canceled_by_user">Cancelado por el usuario</string>
   <string name="error_canceled_by_other_peer">Cancelado por la otra parte</string>
   <string name="encryption_info_title">Información de cifrado</string>
-  <string name="my_device_fingerprint">La huella digital SHA256 del certificado de su dispositivo es:</string>
-  <string name="remote_device_fingerprint">La huella digital SHA256 del certificado del dispositivo remoto es:</string>
   <string name="pair_requested">Vinculación solicitada</string>
   <string name="pair_succeeded">Se vinculó correctamente</string>
   <string name="pairing_request_from">Solicitud de vinculación de «%1s»</string>
@@ -177,13 +166,11 @@
   <string name="middle_click">Enviar clic central</string>
   <string name="show_keyboard">Mostrar teclado</string>
   <string name="show_mouse_and_keyboard">Mostrar ratón y teclado</string>
-  <string name="device_not_paired">Dispositivo no vinculado</string>
   <string name="pairing_missing_local_network_permission">Faltan permisos para acceder a dispositivos cercanos, la aplicación no funcionará.</string>
   <string name="pairing_duplicate_names">Precaución: Hay varios dispositivos con el mismo nombre.</string>
   <string name="request_pairing">Vincular</string>
   <string name="pairing_accept">Aceptar</string>
   <string name="pairing_reject">Rechazar</string>
-  <string name="pairing_explanation">Vincular dos dispositivos les dará acceso recíproco. Vincule solo dispositivos que le pertenezcan.</string>
   <string name="settings">Preferencias</string>
   <string name="mpris_play">Reproducir</string>
   <string name="mpris_pause">Pausar</string>
@@ -208,14 +195,12 @@
   <string name="mpris_notification_settings_summary">Permite controlar sus reproductores de medios sin abrir Override Connect</string>
   <string name="share_to">Enviar a…</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
-  <string name="unreachable_device_url_share_text">Las URLs compartidas con dispositivos no accesibles se entregarán una vez que vuelvan a estar accesibles.\n\n</string>
   <string name="unreachable_share_toast">Se enviará la URL la próxima vez que el dispositivo esté conectado.</string>
   <string name="protocol_version">Versión del protocolo:</string>
   <string name="protocol_version_newer">Este dispositivo usa una versión más reciente del protocolo</string>
   <string name="plugin_settings_with_name">Preferencias de %s</string>
   <string name="invalid_device_name">Nombre de dispositivo no válido</string>
   <string name="shareplugin_text_saved">Texto recibido y copiado al portapapeles</string>
-  <string name="custom_devices_settings">Lista de dispositivos personalizados</string>
   <string name="custom_devices_settings_summary">%d dispositivos añadidos manualmente</string>
   <string name="custom_device_list">Añadir dispositivos por IP</string>
   <string name="custom_device_deleted">Se quitó un dispositivo añadido manualmente</string>
@@ -223,14 +208,11 @@
   <string name="undo">Deshacer</string>
   <string name="share_notification_preference">Notificaciones ruidosas</string>
   <string name="share_notification_preference_summary">Vibrar y reproducir un sonido cuando se reciba un archivo</string>
-  <string name="share_destination_customize">Elegir la carpeta donde se guardarán los archivos</string>
   <string name="share_destination_customize_summary_disabled">Los archivos recibidos se guardarán en Descargas</string>
   <string name="share_destination_customize_summary_enabled">Los archivos se guardarán en la carpeta indicada a continuación</string>
-  <string name="share_destination_folder_preference">Carpeta de guardado</string>
   <string name="share">Compartir</string>
   <string name="share_received_file">Compartir «%s»</string>
   <string name="filter_apps_info">Las notificaciones se sincronizarán en las aplicaciones seleccionadas.</string>
-  <string name="show_notification_if_screen_off">Enviar notificaciones solo si la pantalla está apagada</string>
   <string name="add_device_dialog_title">Añadir dispositivo</string>
   <string name="add_device_hint">Nombre o dirección IP</string>
   <string name="sftp_preference_configured_storage_locations">Rutas de almacenamiento configuradas</string>
@@ -262,7 +244,6 @@
     <item>Abajo a la derecha</item>
   </string-array>
   <string name="pairing_title">Dispositivos de Override Connect</string>
-  <string name="pairing_description">Cualquier otro dispositivo ejecutando Override Connect en su misma red debería aparecer aquí.</string>
   <string name="device_rename_title">Renombrar dispositivo</string>
   <string name="device_rename_confirm">Renombrar</string>
   <string name="refresh">Actualizar</string>
@@ -290,7 +271,6 @@
   <string name="telephony_optional_permission_explanation">Para ver el nombre de un contacto en lugar de un número telefónico, necesita dar acceso a los contactos de su teléfono</string>
   <string name="contacts_permission_explanation">Para compartir sus contactos con el escritorio, necesita dar permisos de acceso a los mismos</string>
   <string name="contacts_per_device_confirmation">Sus contactos telefónicos serán copiados a este dispositivo y así podrán ser usados por la aplicación de SMS de Override Connect y por otras aplicaciones.</string>
-  <string name="select_ringtone">Seleccionar tono</string>
   <string name="telephony_pref_blocked_title">Números bloqueados</string>
   <string name="telephony_pref_blocked_dialog_desc">No mostrar llamadas de estos números. Por favor, especifique solo un número por línea</string>
   <string name="presenter_fullscreen">Pantalla completa</string>
@@ -326,7 +306,6 @@
   <string name="runcommand_widget_no_device">Pulse el título para seleccionar un dispositivo.</string>
   <string name="runcommand_category_device_controls_title">Controles del dispositivo</string>
   <string name="runcommand_device_controls_summary">Si su dispositivo reconoce los controles de dispositivo, las órdenes que haya configurado aparecerán aquí.</string>
-  <string name="set_runcommand_name_as_title">mostrar_nombre_de_la_orden_como_título</string>
   <string name="runcommand_name_as_title_title">Mostrar nombre como título</string>
   <string name="pref_plugin_findremotedevice">Encontrar dispositivo remoto</string>
   <string name="pref_plugin_findremotedevice_desc">Hacer sonar el dispositivo remoto</string>
@@ -334,13 +313,10 @@
   <string name="pref_plugin_systemvolume">Volumen del sistema</string>
   <string name="pref_plugin_systemvolume_desc">Controle el volumen del sistema del dispositivo remoto</string>
   <string name="mute">Silenciar</string>
-  <string name="all">Todo</string>
   <string name="devices">Dispositivos</string>
   <string name="settings_rename">Nombre del dispositivo</string>
   <string name="settings_export_logs">Exportar registros de Override Connect</string>
   <string name="settings_export_logs_text">Generar un archivo con la información de ejecución que puede ayudar a resolver problemas.</string>
-  <string name="settings_more_settings_title">Más preferencias</string>
-  <string name="settings_more_settings_text">Las preferencias por dispositivo se pueden encontrar en «Preferencias del complemento» dentro de cada dispositivo.</string>
   <string name="setting_persistent_notification">Mostrar notificación persistente</string>
   <string name="setting_persistent_notification_oreo">Notificación persistente</string>
   <string name="setting_persistent_notification_description">Pulse para activar/desactivar en las preferencias de notificaciones</string>
@@ -350,15 +326,11 @@
   <string name="block_contents">No mostrar el contenido de las notificaciones</string>
   <string name="block_images">No mostrar las imágenes en las notificaciones</string>
   <string name="notification_channel_receivenotification">Notificaciones desde otros dispositivos</string>
-  <string name="findmyphone_preference_title_flashlight">Encender linterna</string>
   <string name="no_app_for_opening">No se encontró ninguna aplicación adecuada para abrir este archivo</string>
   <string name="remote_keyboard_service">Teclado remoto de Override Connect</string>
-  <string name="presenter_pointer">Puntero</string>
   <string name="trusted_networks">Redes confiables</string>
-  <string name="trusted_networks_desc">Solo buscar dispositivos nuevos automáticamente en redes de confianza</string>
   <string name="add_trusted_network">Añadir %1s</string>
   <string name="empty_trusted_networks_list_text">No ha añadido ninguna red confiable aún</string>
-  <string name="allow_all_networks_text">Permitir todas</string>
   <string name="location_permission_needed_title">Permisos requeridos</string>
   <string name="bluetooth_permission_needed_desc">Override Connect necesita permiso para conectarse a dispositivos cercanos para mostrar dispositivos vinculados por Bluetooth como disponibles en Override Connect.</string>
   <string name="location_permission_needed_desc">Override Connect requiere permisos de ubicación para saber a que red está conectado incluso cuando la aplicación está en segundo plano. Esto es así porque el nombre de las redes WiFi a su alrededor se pueden usar para encontrar su ubicación, aunque Override Connect no utiliza este permiso para eso.</string>
@@ -387,18 +359,6 @@
     <item>Tras cinco mensajes</item>
   </string-array>
   <string name="theme_dialog_title">Elegir tema</string>
-  <string-array name="theme_list">
-    <item>Activar ahorro de batería</item>
-    <item>Claro</item>
-    <item>Oscuro</item>
-    <item>Negro</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>Predeterminado del sistema</item>
-    <item>Claro</item>
-    <item>Oscuro</item>
-    <item>Negro</item>
-  </string-array>
   <string name="theme_appearance_title">Apariencia</string>
   <string name="theme_color_source_title">Origen del color</string>
   <string name="theme_color_source_wallpaper">Fondo de pantalla</string>
@@ -425,12 +385,6 @@
     <item>Alto</item>
     <item>Reducido</item>
   </string-array>
-  <string-array name="theme_contrast_list_values" translatable="false">
-    <item>Default</item>
-    <item>Medium</item>
-    <item>High</item>
-    <item>Reduced</item>
-  </string-array>
   <string-array name="theme_palette_style_list">
     <item>Tonal</item>
     <item>Neutro</item>
@@ -442,30 +396,13 @@
     <item>Fidelidad</item>
     <item>Contenido</item>
   </string-array>
-  <string-array name="theme_palette_style_list_values" translatable="false">
-    <item>TonalSpot</item>
-    <item>Neutral</item>
-    <item>Vibrant</item>
-    <item>Expressive</item>
-    <item>Rainbow</item>
-    <item>FruitSalad</item>
-    <item>Monochrome</item>
-    <item>Fidelity</item>
-    <item>Content</item>
-  </string-array>
   <string name="report_bug">Informar de fallo</string>
-  <string name="donate">Hacer un donativo</string>
   <string name="source_code">Código fuente</string>
   <string name="licenses">Licencias</string>
-  <string name="website">Sitio web</string>
   <string name="about">Acerca de</string>
   <string name="authors">Autores</string>
-  <string name="easter_egg">Huevo de Pascua</string>
-  <string name="version">Versión %s</string>
-  <string name="click_here_to_type">Pulse para escribir</string>
   <string name="clear_compose">Borrar</string>
   <string name="send_compose">Enviar</string>
-  <string name="compose_send_title">Enviar texto</string>
   <string name="open_compose_send">Introducir texto</string>
   <string name="double_tap_to_drag">Doble clic para arrastrar</string>
   <string name="hold_to_drag">Mantener para arrastrar</string>
@@ -505,10 +442,6 @@
   <string name="pref_presenter_enable_volume_keys_title">Las teclas de volumen cambian las diapositivas</string>
   <string name="pref_presenter_sensitivity_title">Sensibilidad del puntero</string>
   <string name="pref_presenter_enable_volume_keys_summary">«En espera» no está implementado en Android entre las versiones 13 y 15</string>
-  <string name="presenter_volume_keys_foreground_tip">Puede dejar la pantalla activada y usar las teclas de volumen para ir a la diapositiva previa/siguiente</string>
-  <string name="presenter_volume_keys_tip">Puede dejar la pantalla activada o bloquear su dispositivo y usar las teclas de volumen para ir a la diapositiva previa/siguiente</string>
-  <string name="runcommand_output_no_output_desc">La salida de las órdenes aparecerá aquí.</string>
-  <string name="runcommand_output_no_output">No se ejecutó ninguna orden</string>
   <string name="runcommand_stop">Detener la orden actual</string>
   <string name="runcommand_clear_output">Limpiar salida</string>
   <string name="pref_mpris_volume_control_title">Teclas de volumen hardware</string>
@@ -539,7 +472,6 @@
   <string name="device_pair_explanation">Ambos dispositivos podrán acceder el uno al otro. Empareja solo dispositivos que sean tuyos.</string>
   <string name="device_ring_summary">Haz que el ordenador emita un pitido</string>
   <string name="device_encryption">Cifrado</string>
-  <string name="mpris_tab_playing">Reproduciendo</string>
   <string name="mpris_tab_volume">Volumen</string>
   <string name="mousepad_hint_pointer">Deslice para mover el puntero</string>
   <string name="mousepad_hint_tap">Pulse para clic · 2 dedos clic derecho</string>
@@ -609,6 +541,8 @@
     <string name="trusted_hero_only_title">Solo redes de confianza</string>
     <string name="trusted_hero_only_desc">Los dispositivos solo te encuentran en las redes de la lista.</string>
     <string name="allow_all_networks_row">Permitir todas las redes</string>
+    <string name="trusted_network_delete_message">¿Eliminar %1$s?</string>
+    <string name="trusted_network_delete_confirm">Eliminar</string>
     <string name="custom_devices_title">Dispositivos por IP</string>
     <string name="custom_devices_subtitle">Para dispositivos que no aparecen solos</string>
     <string name="add_device_placeholder">192.168.1.20</string>
@@ -696,4 +630,6 @@
     <string name="mpris_catalog_settings_summary">Se envían a TMDB los títulos de los videos que ves.</string>
     <string name="tmdb_notice">Esta app usa TMDB y las API de TMDB, pero no está avalada, certificada ni aprobada de ninguna otra forma por TMDB.</string>
     <string name="mpris_catalog_seasons">%1$d temporadas</string>
+    <string name="scroll_to_top">Ir al principio</string>
+    <string name="scroll_to_bottom">Ir al final</string>
 </resources>

@@ -8,31 +8,17 @@ package org.kde.kdeconnect.plugins.systemvolume
 
 import android.media.AudioManager
 import androidx.media.VolumeProviderCompat
-import org.kde.kdeconnect.helpers.DEFAULT_MAX_VOLUME
-import org.kde.kdeconnect.helpers.DEFAULT_VOLUME_STEP
-import org.kde.kdeconnect.helpers.calculateNewVolume
-import org.kde.kdeconnect.plugins.systemvolume.Sink.UpdateListener
-import org.kde.kdeconnect.plugins.systemvolume.SystemVolumePlugin.SinkListener
 import kotlin.math.ceil
 import kotlin.math.floor
+import org.kde.kdeconnect.core.common.volume.DEFAULT_MAX_VOLUME
+import org.kde.kdeconnect.core.common.volume.DEFAULT_VOLUME_STEP
+import org.kde.kdeconnect.core.common.volume.calculateNewVolume
 
 class SystemVolumeProvider :
         VolumeProviderCompat(VOLUME_CONTROL_ABSOLUTE, DEFAULT_MAX_VOLUME, 0),
         SinkListener,
-        UpdateListener {
-
-    interface ProviderStateListener {
-        fun onProviderStateChanged(systemVolumeProvider: SystemVolumeProvider, isActive: Boolean)
-    }
-
+        SinkUpdateListener {
     companion object {
-        var currentProvider: SystemVolumeProvider? = null
-            private set
-
-        fun getInstance(): SystemVolumeProvider {
-            return currentProvider ?: SystemVolumeProvider().also { currentProvider = it }
-        }
-
         private fun scale(value: Int, maxValue: Int, maxScaled: Int): Int {
             val floatingResult = value * maxScaled / maxValue.toDouble()
             return if (maxScaled > maxValue) {
@@ -68,7 +54,7 @@ class SystemVolumeProvider :
             sink.addListener(this)
         }
 
-        val newDefaultSink = getDefaultSink(systemVolumePlugin)
+        val newDefaultSink = systemVolumePlugin.defaultSink
 
         newDefaultSink?.also {
             updateLocalVolume(it)
@@ -159,7 +145,6 @@ class SystemVolumeProvider :
     fun release() {
         stopListeningForSinks()
         stateListeners.clear()
-        currentProvider = null
     }
 
     private fun stopListeningForSinks() {

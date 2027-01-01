@@ -14,7 +14,8 @@ import android.database.sqlite.SQLiteOpenHelper
 import android.util.Log
 import androidx.core.content.edit
 
-internal class AppDatabase private constructor(context: Context) {
+/** What the user chose about the notifications of each app. */
+class AppDatabase(context: Context) {
 
     private val ourHelper: DbHelper = DbHelper(context)
     private val prefs: SharedPreferences = context.getSharedPreferences(SETTINGS_NAME, Context.MODE_PRIVATE)
@@ -82,11 +83,6 @@ internal class AppDatabase private constructor(context: Context) {
         return allEnabled
     }
 
-    enum class PrivacyOptions {
-        BLOCK_CONTENTS,
-        BLOCK_IMAGES,
-    }
-
     private fun getPrivacyOptionsValue(packageName: String): Int {
         val columns = arrayOf(KEY_PRIVACY_OPTIONS)
         val ourDatabase = ourHelper.readableDatabase
@@ -120,10 +116,10 @@ internal class AppDatabase private constructor(context: Context) {
     /**
      * Set privacy option of an app.
      * @param packageName name of the app
-     * @param option option of PrivacyOptions enum, that we set the value of.
+     * @param option option of PrivacyOption enum, that we set the value of.
      * @param isBlocked boolean, if user wants to block an option.
      */
-    fun setPrivacy(packageName: String, option: PrivacyOptions, isBlocked: Boolean) {
+    fun setPrivacy(packageName: String, option: PrivacyOption, isBlocked: Boolean) {
         // Bit, that we want to change
         val curBit = option.ordinal
         // Current value of privacy options
@@ -139,10 +135,10 @@ internal class AppDatabase private constructor(context: Context) {
     /**
      * Get privacy option of an app.
      * @param packageName name of the app
-     * @param option option of PrivacyOptions enum, that we set the value of.
+     * @param option option of PrivacyOption enum, that we set the value of.
      * @return returns true if the option is blocking.
      */
-    fun getPrivacy(packageName: String, option: PrivacyOptions): Boolean {
+    fun getPrivacy(packageName: String, option: PrivacyOption): Boolean {
         // Bit, that we want to change
         val curBit = option.ordinal
         // Current value of privacy options
@@ -175,11 +171,5 @@ internal class AppDatabase private constructor(context: Context) {
         private const val DATABASE_CREATE_PRIVACY_OPTS = "CREATE TABLE " +
             TABLE_PRIVACY + "(" + KEY_PACKAGE_NAME + " TEXT PRIMARY KEY NOT NULL, " +
             KEY_PRIVACY_OPTIONS + " INTEGER NOT NULL); "
-
-        private var instance: AppDatabase? = null
-
-        fun getInstance(context: Context): AppDatabase {
-            return instance ?: AppDatabase(context.applicationContext).also { instance = it }
-        }
     }
 }

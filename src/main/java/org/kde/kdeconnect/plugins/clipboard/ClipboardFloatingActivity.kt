@@ -14,6 +14,7 @@ import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import org.kde.kdeconnect_tp.R
+import org.koin.android.ext.android.inject
 
 /*
     An activity to access the clipboard on Android 10 and later by raising over other apps.
@@ -36,12 +37,13 @@ import org.kde.kdeconnect_tp.R
     Currently this activity is being triggered from a button in Foreground Notification or quick settings tile.
  */
 class ClipboardFloatingActivity : ComponentActivity() {
+    private val clipboardListener: ClipboardListener by inject()
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) {
             // We are now sure that clipboard can be accessed from here.
-            ClipboardListener.instance(this).onClipboardChanged()
+            clipboardListener.onClipboardChanged()
             if (shouldShowToast()) {
                 Toast.makeText(this, R.string.pref_plugin_clipboard_sent, Toast.LENGTH_SHORT).show()
             }

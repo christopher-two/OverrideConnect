@@ -61,12 +61,7 @@
   <string name="remotekeyboard_multiple_connections">Er is meer dan een verbinding met een toetsenbord op afstand, selecteer het te configureren apparaat</string>
   <string name="open_mousepad">Invoer op afstand</string>
   <string name="open_mousepad_tv">TV op afstand</string>
-  <string name="mousepad_info">Veeg met een vinger op het scherm om de muiscursor te verplaatsen. Tik om te klikken en gebruik twee/drie vingers voor rechter en middelste knop. Twee vingers gebruiken voor schuiven. Druk lang voor slepen en loslaten. Functionaliteit van gyro-muis kan ingeschakeld worden vanuit voorkeuren in plug-in</string>
-  <string name="mousepad_info_double_tap">Veeg met een vinger op het scherm om de muiscursor te verplaatsen. Tik om te klikken en gebruik twee/drie vingers voor rechter en middelste knop. Twee vingers gebruiken voor schuiven. tik tweemaal voor slepen en loslaten. Functionaliteit van gyro-muis kan ingeschakeld worden vanuit voorkeuren in plug-in</string>
   <string name="mousepad_keyboard_input_not_supported">Toetsenbordinvoer wordt niet ondersteund door het gepaarde apparaat</string>
-  <string name="mousepad_single_tap_settings_title">Tikactie met één vinger instellen</string>
-  <string name="mousepad_double_tap_settings_title">Tikactie met twee vingers instellen</string>
-  <string name="mousepad_triple_tap_settings_title">Tikactie met drie vingers instellen</string>
   <string name="mousepad_sensitivity_settings_title">Gevoeligheid van touchpad instellen</string>
   <string name="mousepad_mouse_buttons_title">Muisknoppen tonen</string>
   <string name="mousepad_acceleration_profile_settings_title">Aanwijzerversnelling instellen</string>
@@ -115,11 +110,7 @@
   <string name="mouse_receiver_plugin_name">Muisontvanger</string>
   <string name="mouse_receiver_no_permissions">Om aanraakinvoer op afstand te ontvangen moet u toegangsrechten toekennen</string>
   <string name="mouse_keyboard_receiver_service_description">Muisbewegingen en toetsenbordinvoer van afstand ontvangen</string>
-  <string name="battery_status_format">Batterij: %d%%</string>
-  <string name="battery_status_low_format">Batterij: %d%% lage batterij</string>
-  <string name="battery_status_charging_format">Batterij: %d%% opladen</string>
   <string name="category_connected_devices">Verbonden apparaten</string>
-  <string name="category_not_paired_devices">Beschikbare apparaten</string>
   <string name="category_remembered_devices">Onthouden apparaten</string>
   <string name="device_menu_plugins">Plugin-instellingen</string>
   <string name="device_menu_unpair">Paar uit elkaar halen</string>
@@ -132,8 +123,6 @@
   <string name="error_canceled_by_user">Geannuleerd door gebruiker</string>
   <string name="error_canceled_by_other_peer">Geannuleerd door andere kant</string>
   <string name="encryption_info_title">Versleutelde informatie</string>
-  <string name="my_device_fingerprint">De SHA256 vingerafdruk van het certificaat van uw apparaat is:</string>
-  <string name="remote_device_fingerprint">De SHA256 vingerafdruk van het certificaat van het apparaat op afstand is:</string>
   <string name="pair_requested">Paarvorming gevraagd</string>
   <string name="pair_succeeded">Paarvorming is gelukt</string>
   <string name="pairing_request_from">Verzoek om een paar te maken van \'%1s\'</string>
@@ -177,13 +166,11 @@
   <string name="middle_click">Verstuur een middelste muisklik</string>
   <string name="show_keyboard">Toetsenbord tonen</string>
   <string name="show_mouse_and_keyboard">Muis en toetsenbord tonen</string>
-  <string name="device_not_paired">Apparaat is niet gepaard</string>
   <string name="pairing_missing_local_network_permission">Ontbrekende rechten voor toegang tot dicht nabij zijnde apparaten, de toepassing zal niet werken.</string>
   <string name="pairing_duplicate_names">Voorzichtig: er zijn meerdere apparaten met dezelfde naam.</string>
   <string name="request_pairing">Verzoek voor maken van paar</string>
   <string name="pairing_accept">Accepteren</string>
   <string name="pairing_reject">Afwijzen</string>
-  <string name="pairing_explanation">Twee apparaten paren zal ze toegang geven tot elkaar. Paar alleen uw eigen apparaten.</string>
   <string name="settings">Instellingen</string>
   <string name="mpris_play">Afspelen</string>
   <string name="mpris_pause">Pauzeren</string>
@@ -208,14 +195,12 @@
   <string name="mpris_notification_settings_summary">Staat besturing van uw mediaspelers toe zonder Override Connect te openen</string>
   <string name="share_to">Delen met…</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
-  <string name="unreachable_device_url_share_text">URL\'s gedeeld met een niet bereikbaar apparaat zullen er afgeleverd worden wanneer deze bereikbaar wordt.\n\n</string>
   <string name="unreachable_share_toast">De URL zal gedeeld worden de volgende keer dat het apparaat wordt verbonden.</string>
   <string name="protocol_version">Protocolversie:</string>
   <string name="protocol_version_newer">Dit apparaat gebruikt een nieuwere protocolversie</string>
   <string name="plugin_settings_with_name">Instellingen van %s</string>
   <string name="invalid_device_name">Ongeldige apparaatnaam</string>
   <string name="shareplugin_text_saved">Oontvangen tekst, opgeslagen op klembord</string>
-  <string name="custom_devices_settings">Aangepaste lijst apparaten</string>
   <string name="custom_devices_settings_summary">%d apparaten handmatig toegevoegd</string>
   <string name="custom_device_list">Voeg apparaten toe per IP-adres</string>
   <string name="custom_device_deleted">Aangepaste apparaat verwijderd</string>
@@ -223,14 +208,11 @@
   <string name="undo">Ongedaan maken</string>
   <string name="share_notification_preference">Luidruchtige meldingen</string>
   <string name="share_notification_preference_summary">Vibreer en speel een geluidje bij ontvangen van een bestand</string>
-  <string name="share_destination_customize">De bestemmingsmap aanpassen</string>
   <string name="share_destination_customize_summary_disabled">Ontvangen bestanden zullen in Downloads verschijnen</string>
   <string name="share_destination_customize_summary_enabled">Bestanden zullen opgeslagen worden in de onderstaande map</string>
-  <string name="share_destination_folder_preference">Bestemmingsmap</string>
   <string name="share">Delen</string>
   <string name="share_received_file">\"%s\" delen</string>
   <string name="filter_apps_info">Meldingen zullen gesynchroniseerd worden voor de geselecteerde apps.</string>
-  <string name="show_notification_if_screen_off">Meldingen alleen sturen als het scherm uit staat</string>
   <string name="add_device_dialog_title">Apparaat toevoegen</string>
   <string name="add_device_hint">Hostnaam of IP-adres</string>
   <string name="sftp_preference_configured_storage_locations">Opslaglocaties geconfigureerd</string>
@@ -262,7 +244,6 @@
     <item>Rechtsonder</item>
   </string-array>
   <string name="pairing_title">Apparaten van Override Connect</string>
-  <string name="pairing_description">Andere apparaten met Override Connect in uw zelfde netwerk zouden hier moeten verschijnen.</string>
   <string name="device_rename_title">Apparaat hernoemen</string>
   <string name="device_rename_confirm">Hernoemen</string>
   <string name="refresh">Vernieuwen</string>
@@ -290,7 +271,6 @@
   <string name="telephony_optional_permission_explanation">Om een naam van een contactpersoon te zien in plaats van een telefoonnummer moet u toegang geven tot de contacten in uw telefoon</string>
   <string name="contacts_permission_explanation">Om uw contactpersoennboek te delen met het bureaublad moet u contacten rechten geven</string>
   <string name="contacts_per_device_confirmation">Uw telefooncontacten zullen gekopieerd worden naar dit apparaat, ze kunnen dus gebruikt worden door de toepassing Override Connect SMS en andere toepassingen.</string>
-  <string name="select_ringtone">Selecteer een ringtone</string>
   <string name="telephony_pref_blocked_title">Geblokkeerde nummers</string>
   <string name="telephony_pref_blocked_dialog_desc">Geen oproepen vanaf deze nummers tonen. Specificeer één nummer per regel</string>
   <string name="presenter_fullscreen">Volledig scherm</string>
@@ -326,7 +306,6 @@
   <string name="runcommand_widget_no_device">Klik op de titel om een apparaat te selecteren.</string>
   <string name="runcommand_category_device_controls_title">Besturing van apparaat</string>
   <string name="runcommand_device_controls_summary">Als uw apparaat besturing ondersteunt, zullen commando\'s die u hebt geconfigureerd daar verschijnen.</string>
-  <string name="set_runcommand_name_as_title">set_runcommand_name_as_title</string>
   <string name="runcommand_name_as_title_title">Naam als titel tonen</string>
   <string name="pref_plugin_findremotedevice">Apparaat op afstand zoeken</string>
   <string name="pref_plugin_findremotedevice_desc">Maak een oproep naar uw apparaat op afstand</string>
@@ -334,13 +313,10 @@
   <string name="pref_plugin_systemvolume">Systeemvolume</string>
   <string name="pref_plugin_systemvolume_desc">Bestuur het systeemvolume vanaf uw apparaat op afstand</string>
   <string name="mute">Dempen</string>
-  <string name="all">Alles</string>
   <string name="devices">Apparaten</string>
   <string name="settings_rename">Apparaatnaam</string>
   <string name="settings_export_logs">Logs van Override Connect exporteren</string>
   <string name="settings_export_logs_text">Genereert een bestand met uitvoeringsinformatie die kan helpen problemen op te lossen.</string>
-  <string name="settings_more_settings_title">Meer instellingen</string>
-  <string name="settings_more_settings_text">Instellingen per apparaat kunnen gevonden worden onder \'Plug-in-instellingen\' vanuit een apparaat.</string>
   <string name="setting_persistent_notification">Blijvende melding tonen</string>
   <string name="setting_persistent_notification_oreo">Blijvende melding</string>
   <string name="setting_persistent_notification_description">Tik om instellingen van meldingen in/uit te schakelen</string>
@@ -350,15 +326,11 @@
   <string name="block_contents">Inhoud van meldingen blokkeren</string>
   <string name="block_images">Afbeeldingen in meldingen blokkeren</string>
   <string name="notification_channel_receivenotification">Meldingen van andere apparaten</string>
-  <string name="findmyphone_preference_title_flashlight">Flitslamp laten flitsen</string>
   <string name="no_app_for_opening">Geen geschikte toepassing gevonden om dit bestand te openen</string>
   <string name="remote_keyboard_service">Override Connect Toetsenbord op afstand</string>
-  <string name="presenter_pointer">Aanwijzer</string>
   <string name="trusted_networks">Vertrouwde netwerken</string>
-  <string name="trusted_networks_desc">Automatisch ontdekken beperken tot bekende netwerken</string>
   <string name="add_trusted_network">%1s toevoegen</string>
   <string name="empty_trusted_networks_list_text">U hebt nog geen vertrouwd netwerk toegevoegd</string>
-  <string name="allow_all_networks_text">Allen toestaan</string>
   <string name="location_permission_needed_title">Toestemming vereist</string>
   <string name="bluetooth_permission_needed_desc">Override Connect heeft rechten nodig om te verbinden met apparaten dichtbij om apparaten te laten paren met Bluetooth beschikbaar in Override Connect.</string>
   <string name="location_permission_needed_desc">Override Connect heeft de permissie achtergrondlocatie nodig om het WiFi-netwerk te weten waarmee u bent verbonden zelfs wanneer de toepassing in de achtergrond is. Dit vanwege dat de naam van de WiFi-netwerken om u heen gebruikt zouden kunnen worden om uw locatie te vinden, zelfs wanneer dit niet is wat Override Connect doet.</string>
@@ -387,31 +359,13 @@
     <item>Na vijf berichten</item>
   </string-array>
   <string name="theme_dialog_title">Thema kiezen</string>
-  <string-array name="theme_list">
-    <item>Op batterijbesparing instellen</item>
-    <item>Licht</item>
-    <item>Donker</item>
-    <item>Zwart</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>Systeemstandaard</item>
-    <item>Licht</item>
-    <item>Donker</item>
-    <item>Zwart</item>
-  </string-array>
   <string name="report_bug">Bug rapporteren</string>
-  <string name="donate">Doneren</string>
   <string name="source_code">Broncode</string>
   <string name="licenses">Licenties</string>
-  <string name="website">Website</string>
   <string name="about">Info over</string>
   <string name="authors">Auteurs</string>
-  <string name="easter_egg">Paasei</string>
-  <string name="version">Versie %s</string>
-  <string name="click_here_to_type">Tik hier om te typen</string>
   <string name="clear_compose">Wissen</string>
   <string name="send_compose">Verzenden</string>
-  <string name="compose_send_title">Opstellen van verzending</string>
   <string name="open_compose_send">Tekst opstellen</string>
   <string name="double_tap_to_drag">Dubbel tikken om te slepen</string>
   <string name="hold_to_drag">Ingedrukt houden om te slepen</string>
@@ -449,10 +403,6 @@
   <string name="pref_presenter_enable_volume_keys_title">Volumetoetsen wijzigen schuifregelaars</string>
   <string name="pref_presenter_sensitivity_title">Gevoeligheid van aanwijzer</string>
   <string name="pref_presenter_enable_volume_keys_summary">Bij standby niet ondersteund op Android versie tussen 13 en 15</string>
-  <string name="presenter_volume_keys_foreground_tip">U kunt het scherm aan laten om de volumetoetsen te gebruiken om naar de vorige/volgende dia te gaan</string>
-  <string name="presenter_volume_keys_tip">U kunt het scherm aan laten of uw apparaat vergrendelen om de volumetoetsen te gebruiken om naar de vorige/volgende dia te gaan</string>
-  <string name="runcommand_output_no_output_desc">De uitvoer van de opdrachten zal hier verschijnen.</string>
-  <string name="runcommand_output_no_output">Geen opdrachten uitgevoerd</string>
   <string name="runcommand_stop">De huidige opdracht stoppen</string>
   <string name="runcommand_clear_output">Uitvoer wissen</string>
   <string name="pref_mpris_volume_control_title">Sleutels van hardwarevolumes</string>

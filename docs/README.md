@@ -11,11 +11,13 @@ Esta carpeta reúne la documentación técnica del proyecto tras la migración c
 | [screens-and-navigation.md](screens-and-navigation.md) | Rutas, pantallas, ViewModels, actividades independientes, flujos principales e intents/deep links. |
 | [plugins.md](plugins.md) | Arquitectura de plugins, descubrimiento KSP, ciclo de vida, permisos, ajustes Compose e inventario completo de plugins. |
 | [development.md](development.md) | Build, Gradle/AGP/Kotlin, dependencias, tests, lint, convenciones y guías para añadir pantallas/plugins/componentes. |
+| [plans/refactorizacion-arquitectura.md](plans/refactorizacion-arquitectura.md) | Diagnóstico, estructura objetivo, patrón de una feature y etapas de la refactorización. |
+| [decisions/](decisions) | Decisiones de arquitectura, sus motivos y excepciones. |
 
 ## Estado de la migración
 
 - **UI de pantallas**: 100% Jetpack Compose (`@Composable`).
-- **Navegación**: AndroidX Navigation 3 con bottom navigation (`Dispositivos`, `Preferencias`, `Acerca de`) y FAB menu contextual para acciones; sin navigation drawer.
+- **Navegación**: AndroidX Navigation 3 con tres pestañas (`Dispositivos`, `Ajustes`, `Acerca de`): barra flotante en pantallas estrechas y panel lateral en las anchas. Las acciones contextuales van en el menú del botón.
 - **Iconografía**: todos los iconos Compose provienen de `com.composables:icons-material-icons-*` a través de `AppIcons` (`MaterialIcons.Filled`), la misma librería de iconos usada en Jukskani.
 - **Sin** `Fragment`, `DialogFragment`, `PreferenceFragmentCompat`, `ViewBinding`, `setContentView(...)` ni layouts XML de pantallas.
 - **Sin** `AndroidView` ni `View` personalizadas en las pantallas de la app: el teclado remoto y el digitizer también son Compose puro (`KeyCaptureField`, `DrawingPad`). La única vista de sistema fuera de pantalla es el `ImageView` superpuesto que usa `KdeConnectAccessibilityService` como cursor de accesibilidad (`TYPE_ACCESSIBILITY_OVERLAY`).

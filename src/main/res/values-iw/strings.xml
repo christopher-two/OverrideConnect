@@ -61,12 +61,7 @@
   <string name="remotekeyboard_multiple_connections">ישנן כמה מקלדות מרוחקות מחוברות, נא לבחור את המכשיר להגדרה</string>
   <string name="open_mousepad">שליטה מרחוק</string>
   <string name="open_mousepad_tv">שלט לטלוויזיה</string>
-  <string name="mousepad_info">החלקת האצבע על המסך תזיז את סמן העכבר. נקישה תלחץ, שימוש ב־2/3 אצבעות לכפתורים הימני והאמצעי. 2 אצבעות משמשות לגלילה. לחיצה ארוכה כדי לגרור ולהשליך. אפשר להפעיל יכולת עכבר גירוסקופי מהעדפות התוסף</string>
-  <string name="mousepad_info_double_tap">החלקת האצבע על המסך תזיז את סמן העכבר. נקישה תלחץ, שימוש ב־2/3 אצבעות לכפתורים הימני והאמצעי. 2 אצבעות משמשות לגלילה. נגיעה כפולה כדי לגרור ולהשליך. אפשר להפעיל יכולת עכבר גירוסקופי מהעדפות התוסף</string>
   <string name="mousepad_keyboard_input_not_supported">אין תמיכה בקלט מקלדת במכשיר המצומד</string>
-  <string name="mousepad_single_tap_settings_title">הגדרת פעולת נקישה באצבע אחת</string>
-  <string name="mousepad_double_tap_settings_title">הגדרת פעולה לנקישת שתי אצבעות</string>
-  <string name="mousepad_triple_tap_settings_title">הגדרת פעולה לנקישת שלוש אצבעות</string>
   <string name="mousepad_sensitivity_settings_title">הגדרת רגישות משטח המגע</string>
   <string name="mousepad_mouse_buttons_title">הצגת כפתורי עכבר</string>
   <string name="mousepad_acceleration_profile_settings_title">הגדרת האצת סמן</string>
@@ -115,11 +110,7 @@
   <string name="mouse_receiver_plugin_name">מקלט עכבר</string>
   <string name="mouse_receiver_no_permissions">כדי לקבל קלט מגע מרחוק יש להעניק הרשאות נגישות</string>
   <string name="mouse_keyboard_receiver_service_description">קבלת קלט תנועות עכבר ומקלדת מרוחק</string>
-  <string name="battery_status_format">סוללה: %d%%</string>
-  <string name="battery_status_low_format">סוללה: %d%% סוללה חלשה</string>
-  <string name="battery_status_charging_format">סוללה: %d%% נטענת</string>
   <string name="category_connected_devices">מכשירים מחוברים</string>
-  <string name="category_not_paired_devices">מכשירים זמינים</string>
   <string name="category_remembered_devices">מכשירים שמורים</string>
   <string name="device_menu_plugins">הגדרות תוספים</string>
   <string name="device_menu_unpair">הפרדה</string>
@@ -132,8 +123,6 @@
   <string name="error_canceled_by_user">בוטל על ידי המשתמש</string>
   <string name="error_canceled_by_other_peer">בוטל מהצד השני</string>
   <string name="encryption_info_title">פרטי הצפנה</string>
-  <string name="my_device_fingerprint">טביעת אצבע ב־SHA256 של אישור המכשיר שלך היא:</string>
-  <string name="remote_device_fingerprint">טביעת אצבע ב־SHA256 של אישור המכשיר המרוחק היא:</string>
   <string name="pair_requested">התקבלה בקשת צימוד</string>
   <string name="pair_succeeded">הצימוד הצליח</string>
   <string name="pairing_request_from">בקשת צימוד מאת ‚%1s’</string>
@@ -193,13 +182,11 @@
   <string name="middle_click">שליחת לחיצה אמצעית (גלגלת)</string>
   <string name="show_keyboard">הצגת מקלדת</string>
   <string name="show_mouse_and_keyboard">הצגת עכבר ומקלדת</string>
-  <string name="device_not_paired">המכשיר לא מצומד</string>
   <string name="pairing_missing_local_network_permission">חסרה הרשאה לגשת למכשירים קרובים, היישומון לא יעבוד.</string>
   <string name="pairing_duplicate_names">אזהרה: יש כמה מכשירים שונים באותו השם.</string>
   <string name="request_pairing">בקשת צימוד</string>
   <string name="pairing_accept">אישור</string>
   <string name="pairing_reject">דחייה</string>
-  <string name="pairing_explanation">צימוד שני מכשירים יעניק להם גישה מאחד לשני ולהפך. יש לצמד רק אם המכשירים הם שלך.</string>
   <string name="settings">הגדרות</string>
   <string name="mpris_play">נגינה</string>
   <string name="mpris_pause">השהיה</string>
@@ -224,14 +211,12 @@
   <string name="mpris_notification_settings_summary">לאפשר שליטה בנגני המדיה שלך מבלי לפתוח את Override Connect</string>
   <string name="share_to">שיתוף אל…</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
-  <string name="unreachable_device_url_share_text">כתובות שותפו להתקן בלתי נגיש והן תועברנה אליו ברגע שישוב להיות נגיש.\n\n</string>
   <string name="unreachable_share_toast">הכתובת תשותף בפעם הבאה שהמכשיר יהיה מחובר.</string>
   <string name="protocol_version">גרסת פרוטוקול:</string>
   <string name="protocol_version_newer">המכשיר משתמש בגרסה חדשה יותר</string>
   <string name="plugin_settings_with_name">הגדרות %s</string>
   <string name="invalid_device_name">שם המכשיר שגוי</string>
   <string name="shareplugin_text_saved">התקבל טקסט, נשמר ללוח הגזירים</string>
-  <string name="custom_devices_settings">רשימת מכשירים מותאמת אישית</string>
   <string name="custom_devices_settings_summary">%d התקנים נוספו ידנית</string>
   <string name="custom_device_list">הוספת מכשירים לפי IP</string>
   <string name="custom_device_deleted">מכשיר מותאם אישית נמחק</string>
@@ -239,14 +224,11 @@
   <string name="undo">החזרה</string>
   <string name="share_notification_preference">התראות רועשות</string>
   <string name="share_notification_preference_summary">להפעיל רטט וצלצול בעת קבלת קובץ</string>
-  <string name="share_destination_customize">תיקיית יעד מותאמת אישית</string>
   <string name="share_destination_customize_summary_disabled">קבצים שהתקבלו יופיעו בהורדות</string>
   <string name="share_destination_customize_summary_enabled">קבצים יאוחסנו בתיקייה שלהלן</string>
-  <string name="share_destination_folder_preference">תיקיית יעד</string>
   <string name="share">שיתוף</string>
   <string name="share_received_file">שיתוף „%s”</string>
   <string name="filter_apps_info">התראות יסונכרנו רק מול יישומונים נבחרים.</string>
-  <string name="show_notification_if_screen_off">לשלוח התראות רק אם המסך כבוי</string>
   <string name="add_device_dialog_title">הוספת מכשיר</string>
   <string name="add_device_hint">שם מארח או כתובת IP</string>
   <string name="sftp_preference_configured_storage_locations">מקומות אחסון מוגדרים</string>
@@ -278,7 +260,6 @@
     <item>ימין למטה</item>
   </string-array>
   <string name="pairing_title">מכשירי Override Connect</string>
-  <string name="pairing_description">מכשירים אחרים שמריצים Override Connect ברשת הנוכחית צריכים להופיע פה.</string>
   <string name="device_rename_title">שינוי שם מכשיר</string>
   <string name="device_rename_confirm">שינוי שם</string>
   <string name="refresh">ריענון</string>
@@ -306,7 +287,6 @@
   <string name="telephony_optional_permission_explanation">כדי לצפות בשם של איש קשר במקום מספר טלפון צריך לתת גישה לאנשי הקשר של הטלפון</string>
   <string name="contacts_permission_explanation">כדי לשתף את ספר הכתובות שלך עם שולחן העבודה, צריך להעניק הרשאה לאנשי הקשר</string>
   <string name="contacts_per_device_confirmation">אנשי הקשר בטלפון שלך יועתקו למכשיר הזה, כדי שאפשר יהיה להשתמש בהם ביישום המסרונים של Override Connect וביישומים אחרים.</string>
-  <string name="select_ringtone">בחירת צלצול</string>
   <string name="telephony_pref_blocked_title">מספרים חסומים</string>
   <string name="telephony_pref_blocked_dialog_desc">לא להציג שיחות מהמספרים האלה. נא לציין מספר טלפון אחד בכל שורה</string>
   <string name="presenter_fullscreen">מסך מלא</string>
@@ -342,7 +322,6 @@
   <string name="runcommand_widget_no_device">יש ללחוץ על הכותרת כדי לבחור מכשיר.</string>
   <string name="runcommand_category_device_controls_title">שליטה במכשירים</string>
   <string name="runcommand_device_controls_summary">אם המכשיר שלך תומך בשליטה בהתקנים, הפקודות שהוגדרת תופענה כאן.</string>
-  <string name="set_runcommand_name_as_title">הגדרת_שם_פקודת_ההרצה_ככותרת</string>
   <string name="runcommand_name_as_title_title">הצגת השם ככותרת</string>
   <string name="pref_plugin_findremotedevice">איתור מכשיר מרוחק</string>
   <string name="pref_plugin_findremotedevice_desc">צלצול המכשיר המרוחק שלך</string>
@@ -350,13 +329,10 @@
   <string name="pref_plugin_systemvolume">עוצמת השמע של המערכת</string>
   <string name="pref_plugin_systemvolume_desc">שליטה בעוצמת השמע של המכשיר המרוחק</string>
   <string name="mute">השתקה</string>
-  <string name="all">הכול</string>
   <string name="devices">מכשירים</string>
   <string name="settings_rename">שם המכשיר</string>
   <string name="settings_export_logs">ייצוא היומנים של Override Connect</string>
   <string name="settings_export_logs_text">ליצור קובץ עם פרטי הפעלה שיכול לסייע בפתרון תקלות.</string>
-  <string name="settings_more_settings_title">הגדרות נוספות</string>
-  <string name="settings_more_settings_text">אפשר למצוא הגדרות נקודתיות למכשיר תחת ‚הגדרות תוסף’ מתוך המכשיר.</string>
   <string name="setting_persistent_notification">הצגת התראה קבועה</string>
   <string name="setting_persistent_notification_oreo">התראה קבועה</string>
   <string name="setting_persistent_notification_description">יש להקיש כדי להפעיל/להשבית בהגדרות ההתראות</string>
@@ -366,15 +342,11 @@
   <string name="block_contents">חסימת תוכן של התראות</string>
   <string name="block_images">חסימת תמונות בהתראות</string>
   <string name="notification_channel_receivenotification">התראות ממכשירים אחרים</string>
-  <string name="findmyphone_preference_title_flashlight">הבהוב במבזק</string>
   <string name="no_app_for_opening">לא נמצא יישומון מתאים לפתיחת הקובץ הזה</string>
   <string name="remote_keyboard_service">מקלדת מרוחקת של Override Connect</string>
-  <string name="presenter_pointer">מצביע</string>
   <string name="trusted_networks">רשתות מהימנות</string>
-  <string name="trusted_networks_desc">הגבלת גילוי אוטומטי לרשתות מוכרות</string>
   <string name="add_trusted_network">הוספת %1s</string>
   <string name="empty_trusted_networks_list_text">עדיין לא הוספת רשתות מהימנות</string>
-  <string name="allow_all_networks_text">לאפשר הכול</string>
   <string name="location_permission_needed_title">נדרשת הרשאה</string>
   <string name="bluetooth_permission_needed_desc">Override Connect זקוק להרשאה להתחבר להתקנים קרובים כדי שהתקנים שצומדו עם בלוטות׳ יהיו זמינים ב־Override Connect.</string>
   <string name="location_permission_needed_desc">Override Connect צריך הרשאת איתור מקום ברקע כדי לדעת לאיזו רשת אלחוטית התחברת, אפילו אם היישום ברקע. מצב זה נחוץ כיוון ששם הרשתות האלחוטיות מסביבך יכולים לשמש לאיתור המקום שלך, אפילו אם זה לא מה ש־Override Connect תוכנן לעשות.</string>
@@ -403,31 +375,13 @@
     <item>אחרי חמש הודעות</item>
   </string-array>
   <string name="theme_dialog_title">בחירת ערכת עיצוב</string>
-  <string-array name="theme_list">
-    <item>הגדרה על ידי חוסך בסוללה</item>
-    <item>בהיר</item>
-    <item>כהה</item>
-    <item>Black</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>ברירת מחדל המערכת</item>
-    <item>בהיר</item>
-    <item>כהה</item>
-    <item>Black</item>
-  </string-array>
   <string name="report_bug">דיווח על תקלה</string>
-  <string name="donate">תרומה</string>
   <string name="source_code">קוד מקור</string>
   <string name="licenses">רישיונות</string>
-  <string name="website">אתר</string>
   <string name="about">על אודות</string>
   <string name="authors">יוצרים</string>
-  <string name="easter_egg">ביצת פסחא</string>
-  <string name="version">גרסה %s</string>
-  <string name="click_here_to_type">יש לגעת כדי להקליד</string>
   <string name="clear_compose">פינוי</string>
   <string name="send_compose">שליחה</string>
-  <string name="compose_send_title">שליחה מחיבור</string>
   <string name="open_compose_send">טקסט חיבור</string>
   <string name="double_tap_to_drag">נקישה כפולה לגרירה</string>
   <string name="hold_to_drag">החזקה לגרירה</string>
@@ -465,10 +419,6 @@
   <string name="pref_presenter_enable_volume_keys_title">מקשי שינוי עוצמת שמע מעבירים שקופיות</string>
   <string name="pref_presenter_sensitivity_title">רגישות סמן</string>
   <string name="pref_presenter_enable_volume_keys_summary">במצב המתנה לא זמין ב־Android בגרסאות בין 13 ל־15</string>
-  <string name="presenter_volume_keys_foreground_tip">אפשר להשאיר את המסך פעיל כדי להשתמש במקשי עוצמת השמע כדי לעבור לשקופית הקודמת/הבאה</string>
-  <string name="presenter_volume_keys_tip">אפשר להשאיר את המסך פעיל או לנעול את המכשיר שלך ולהשתמש במקשי עוצמת השמע כדי לעבור לשקופית הקודמת/הבאה</string>
-  <string name="runcommand_output_no_output_desc">הפלט מהפקודות יופיע כאן.</string>
-  <string name="runcommand_output_no_output">לא רצו פקודות</string>
   <string name="runcommand_stop">עצירת הפקודה הנוכחית</string>
   <string name="runcommand_clear_output">איפוס הפלט</string>
   <string name="pref_mpris_volume_control_title">מקשי עוצמת שמע חומרתיים</string>

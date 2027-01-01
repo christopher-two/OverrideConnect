@@ -6,7 +6,6 @@
 package org.kde.kdeconnect.plugins.telephony
 
 import android.Manifest
-import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -17,13 +16,15 @@ import android.telephony.PhoneNumberUtils
 import android.telephony.TelephonyManager
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.helpers.ContactsHelper
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
+import org.kde.kdeconnect.core.device.plugin.SettingsScope
+import org.kde.kdeconnect.plugins.contacts.ContactLookup
 import org.kde.kdeconnect_tp.R
-import java.util.Timer
-import java.util.TimerTask
 
 @LoadablePlugin
 class TelephonyPlugin : Plugin() {
@@ -68,7 +69,7 @@ class TelephonyPlugin : Plugin() {
         val permissionCheck = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS)
 
         if (permissionCheck == PackageManager.PERMISSION_GRANTED && phoneNumber != null) {
-            val result = ContactsHelper.phoneNumberLookup(context, phoneNumber)
+            val result = ContactLookup.phoneNumberLookup(context, phoneNumber)
 
             val name = result.name
             if (name != null) {
@@ -77,7 +78,7 @@ class TelephonyPlugin : Plugin() {
 
             val photoId = result.photoId
             if (photoId != null) {
-                val base64photo = ContactsHelper.photoId64Encoded(context, photoId)
+                val base64photo = ContactLookup.photoId64Encoded(context, photoId)
                 if (!base64photo.isNullOrEmpty()) {
                     np["phoneThumbnail"] = base64photo
                 }
@@ -107,12 +108,10 @@ class TelephonyPlugin : Plugin() {
                 device.sendPacket(lastPacket)
 
                 if (isMuted) {
-                    val timer = Timer()
-                    timer.schedule(object : TimerTask() {
-                        override fun run() {
-                            unmuteRinger()
-                        }
-                    }, 500)
+                    CoroutineScope(device.dispatchers.io).launch {
+                        delay(UNMUTE_DELAY_MS) // The ringtone goes on for a moment after the call ends
+                        unmuteRinger()
+                    }
                 }
 
                 // Emit a missed call notification if needed
@@ -215,6 +214,8 @@ class TelephonyPlugin : Plugin() {
          */
         private const val PACKET_TYPE_TELEPHONY_REQUEST_MUTE = "kdeconnect.telephony.request_mute"
 
-        private const val KEY_PREF_BLOCKED_NUMBERS = "telephony_blocked_numbers"
+        private const val UNMUTE_DELAY_MS = 500L
+
+        const val KEY_PREF_BLOCKED_NUMBERS = "telephony_blocked_numbers"
     }
 }

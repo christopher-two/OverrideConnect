@@ -42,8 +42,6 @@
   <string name="remotekeyboard_connected">Kaugklaviatuuri ühendus on aktiivne</string>
   <string name="remotekeyboard_multiple_connections">Kaugklaviatuuri ühendusi on üle ühe, palun vali seade, mida seadistada</string>
   <string name="open_mousepad">Kaugsisestus</string>
-  <string name="mousepad_double_tap_settings_title">Kahe sõrmega koputamise toimingu määramine</string>
-  <string name="mousepad_triple_tap_settings_title">Kolme sõrmega koputamise toimingu määramine</string>
   <string name="mousepad_sensitivity_settings_title">Puutepadja tundlikkuse määramine</string>
   <string name="mousepad_acceleration_profile_settings_title">Osutusseadme kiirenduse määramine</string>
   <string name="mousepad_scroll_direction_title">Vastupidi kerimise suund</string>
@@ -69,7 +67,6 @@
     <item>Kõige tugevam</item>
   </string-array>
   <string name="category_connected_devices">Ühendatud seadmed</string>
-  <string name="category_not_paired_devices">Saadaolevad seadmed</string>
   <string name="category_remembered_devices">Meeldejäetud seadmed</string>
   <string name="device_menu_plugins">Plugina seadistused</string>
   <string name="device_menu_unpair">Eemalda paardumine</string>
@@ -118,7 +115,6 @@
   <string name="right_click">Saada paremklõps</string>
   <string name="middle_click">Saada keskklõps</string>
   <string name="show_keyboard">Näita klaviatuuri</string>
-  <string name="device_not_paired">Seadmed pole paaritatud</string>
   <string name="request_pairing">Soovi paardumist</string>
   <string name="pairing_accept">Nõustu</string>
   <string name="pairing_reject">Keeldu</string>
@@ -145,16 +141,13 @@
   <string name="plugin_settings_with_name">%s seadistused</string>
   <string name="invalid_device_name">Vigane seadme nimi</string>
   <string name="shareplugin_text_saved">Saadi tekst, salvestati lõikepuhvrisse</string>
-  <string name="custom_devices_settings">Kohandatud seadmete loend</string>
   <string name="custom_device_list">Lisa seadmeid IP järgi</string>
   <string name="custom_device_deleted">Kohandatud seade kustutati</string>
   <string name="undo">Võta tagasi</string>
   <string name="share_notification_preference">Mürarikkad märguanded</string>
   <string name="share_notification_preference_summary">Vibreerimine ja heli esitamine faili saamisel</string>
-  <string name="share_destination_customize">Sihtkataloogi kohandamine</string>
   <string name="share_destination_customize_summary_disabled">Saadud failid salvestatakse kataloogi Allalaaditud</string>
   <string name="share_destination_customize_summary_enabled">Failid salvestatakse allmääratud kataloogi</string>
-  <string name="share_destination_folder_preference">Sihtkataloog</string>
   <string name="share">Jaga</string>
   <string name="share_received_file">Jaga \"%s\"</string>
   <string name="filter_apps_info">Valitud rakenduste märguanded sünkroonitakse</string>
@@ -181,7 +174,6 @@
     <item>Bottom right</item>
   </string-array>
   <string name="pairing_title">Override Connecti seadmed</string>
-  <string name="pairing_description">Siin näeb teisi seadmeid samas võrgus, kus töötab Override Connect</string>
   <string name="device_rename_title">Seadme nime muutmine</string>
   <string name="device_rename_confirm">Nime muutmine</string>
   <string name="refresh">Värskenda</string>
@@ -205,7 +197,6 @@
   <string name="telephony_permission_explanation">Kõnede nägemiseks töölaual tuleb anda õigused telefonikõnede logile ja telefoni olekule</string>
   <string name="telephony_optional_permission_explanation">Telefoninumbri asemel kontakti nime nägemiseks tuleb anda õigused telefoni kontaktidele</string>
   <string name="contacts_permission_explanation">Oma kontaktide jagamiseks töölauaga tuleb anda õigused kontaktidele</string>
-  <string name="select_ringtone">Vali helin</string>
   <string name="telephony_pref_blocked_title">Blokitud numbrid</string>
   <string name="presenter_fullscreen">Täisekraan</string>
   <string name="presenter_exit">Välju esitlusest</string>
@@ -231,11 +222,8 @@
   <string name="pref_plugin_systemvolume">Süsteemi helitugevus</string>
   <string name="pref_plugin_systemvolume_desc">Kaugseadme helitugevuse juhtimine</string>
   <string name="mute">Tumm</string>
-  <string name="all">Kõik</string>
   <string name="devices">Seadmed</string>
   <string name="settings_rename">Seadme nimi</string>
-  <string name="settings_more_settings_title">Rohkem seadistusi</string>
-  <string name="settings_more_settings_text">Seadmekaupa seadistusi leiab seadme \"Pluginate seadistuste \" all.</string>
   <string name="setting_persistent_notification">Püsimärguannete näitamine</string>
   <string name="setting_persistent_notification_oreo">Püsimärguanded</string>
   <string name="setting_persistent_notification_description">Koputa märguannete seadistuste lubamiseks/keelamiseks</string>
@@ -247,12 +235,9 @@
   <string name="notification_channel_receivenotification">Märguanded teistest seadmetest</string>
   <string name="no_app_for_opening">Selle faili avamiseks ei leitud sobivat rakendust</string>
   <string name="remote_keyboard_service">Override Connecti kaugklaviatuur</string>
-  <string name="presenter_pointer">Osutusseade</string>
   <string name="trusted_networks">Usaldusväärsed võrgud</string>
-  <string name="trusted_networks_desc">Automaatset tuvastamist kasutatakse ainult tuntud võrkudes</string>
   <string name="add_trusted_network">Lisa %1s</string>
   <string name="empty_trusted_networks_list_text">Sa ei ole veel lisanud ühtegi usaldusväärset võrku</string>
-  <string name="allow_all_networks_text">Luba kõik</string>
   <string name="location_permission_needed_title">Õigusenõue</string>
   <string name="mpris_open_url">Jätka esitamist siin</string>
   <string name="cant_open_url">URL-i avamine esitamise jätkamiseks nurjus</string>
@@ -273,16 +258,4 @@
     <item>After five messages</item>
   </string-array>
   <string name="theme_dialog_title">Teema valimine</string>
-  <string-array name="theme_list">
-    <item>Määratud akusäästja poolt</item>
-    <item>Hele</item>
-    <item>Tume</item>
-    <item>Black</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>Süsteemi vaikeväärtus</item>
-    <item>Hele</item>
-    <item>Tume</item>
-    <item>Black</item>
-  </string-array>
 </resources>

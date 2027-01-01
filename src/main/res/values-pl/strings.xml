@@ -61,11 +61,7 @@
   <string name="remotekeyboard_multiple_connections">Nawiązano więcej niż jedno połączenie zdalnej klawiatury, wybierz urządzenie do ustawienia</string>
   <string name="open_mousepad">Zdalne sterowanie</string>
   <string name="open_mousepad_tv">Pilot do TV</string>
-  <string name="mousepad_info">Przesuwanie palcem po ekranie przesuwa wskaźnik myszy. Stuknięcie jednym, dwoma i trzema palcami wywołuje odpowiednio naciśnięcie lewym, prawym i środkowym przyciskiem myszy. Dwa palce przewijają. Długie naciśnięcie rozpoczyna czynność przeciągania i upuszczania. Zachowania żyroskopowe myszy mogą być włączone z poziomu ustawień wtyczki.</string>
   <string name="mousepad_keyboard_input_not_supported">Wpisywanie z klawiatury jest nieobsługiwane przez sparowane urządzenie</string>
-  <string name="mousepad_single_tap_settings_title">Ustaw działanie po stuknięciu jednym palcem</string>
-  <string name="mousepad_double_tap_settings_title">Ustaw działanie po stuknięciu dwoma palcami</string>
-  <string name="mousepad_triple_tap_settings_title">Ustaw działanie po stuknięciu trzema palcami</string>
   <string name="mousepad_sensitivity_settings_title">Ustaw czułość gładzika</string>
   <string name="mousepad_mouse_buttons_title">Pokaż przyciski myszy</string>
   <string name="mousepad_acceleration_profile_settings_title">Ustaw przyspieszenie wskaźnika</string>
@@ -114,11 +110,7 @@
   <string name="mouse_receiver_plugin_name">Odbieranie myszy</string>
   <string name="mouse_receiver_no_permissions">Aby móc odbierać dotknięcia musisz udzielić uprawnień Dostępności</string>
   <string name="mouse_keyboard_receiver_service_description">Odbiera ruchy myszy i naciśnięcia na klawiaturze z innego urządzenia do sterowania tym urządzeniem</string>
-  <string name="battery_status_format">Bateria: %d%%</string>
-  <string name="battery_status_low_format">Bateria: %d%% niski poziom</string>
-  <string name="battery_status_charging_format">Bateria: %d%% ładowanie</string>
   <string name="category_connected_devices">Podłączone urządzenia</string>
-  <string name="category_not_paired_devices">Dostępne urządzenia</string>
   <string name="category_remembered_devices">Zapamiętane urządzenia</string>
   <string name="device_menu_plugins">Ustawienia wtyczek</string>
   <string name="device_menu_unpair">Odparuj</string>
@@ -131,8 +123,6 @@
   <string name="error_canceled_by_user">Użytkownik zaniechał</string>
   <string name="error_canceled_by_other_peer">Inny uczestnik zaniechał</string>
   <string name="encryption_info_title">Dane o szyfrowaniu</string>
-  <string name="my_device_fingerprint">Odcisk palca SHA256 certyfikatu twojego urządzenia to:</string>
-  <string name="remote_device_fingerprint">Odcisk palca SHA256 certyfikatu twojego zdalnego urządzenia to:</string>
   <string name="pair_requested">Poproszono o sparowanie</string>
   <string name="pair_succeeded">Parowanie udane</string>
   <string name="pairing_request_from">Prośba o sparowanie od \'%1s\'</string>
@@ -192,13 +182,11 @@
   <string name="middle_click">Wyślij kliknięcie środkowym</string>
   <string name="show_keyboard">Pokaż klawiaturę</string>
   <string name="show_mouse_and_keyboard">Pokaż mysz i klawiaturę</string>
-  <string name="device_not_paired">Urządzenie niesparowane</string>
   <string name="pairing_missing_local_network_permission">Brakuje uprawnień do uzyskania dostępu do pobliskich urządzeń, wiec aplikacja nie będzie działać.</string>
   <string name="pairing_duplicate_names">Uwaga: Istnieje wiele urządzeń o tej samej nazwie.</string>
   <string name="request_pairing">Prośba o sparowanie</string>
   <string name="pairing_accept">Przyjmij</string>
   <string name="pairing_reject">Odrzuć</string>
-  <string name="pairing_explanation">Sparowanie dwóch urządzeń da im dostęp do siebie nawzajem. Paruj tylko swoje własne urządzenia.</string>
   <string name="settings">Ustawienia</string>
   <string name="mpris_play">Odtwórz</string>
   <string name="mpris_pause">Wstrzymaj</string>
@@ -223,14 +211,12 @@
   <string name="mpris_notification_settings_summary">Steruje odtwarzaczami bez otwierania Override Connect</string>
   <string name="share_to">Udostępnij urządzeniu...</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
-  <string name="unreachable_device_url_share_text">Adres URL udostępniony nieosiągalnemu urządzeniu zostanie do niego dostarczony zaraz po tym jak stanie się osiągalne.\n\n</string>
   <string name="unreachable_share_toast">Adres URL zostanie udostępniony podczas kolejnego podłączenia urządzenia.</string>
   <string name="protocol_version">Wersja protokołu:</string>
   <string name="protocol_version_newer">Urządzenie to używa nowszej wersji protokołu</string>
   <string name="plugin_settings_with_name">Ustawienia %s</string>
   <string name="invalid_device_name">Nieprawidłowa nazwa urządzenia</string>
   <string name="shareplugin_text_saved">Otrzymano tekst, zapisano do schowka</string>
-  <string name="custom_devices_settings">Lista własnych urządzeń</string>
   <string name="custom_devices_settings_summary">%d urządzeń dodanych ręcznie</string>
   <string name="custom_device_list">Dodaj urządzenie po adresie IP</string>
   <string name="custom_device_deleted">Usunięto własne urządzenie</string>
@@ -238,14 +224,11 @@
   <string name="undo">Cofnij</string>
   <string name="share_notification_preference">Hałaśliwe powiadomienia</string>
   <string name="share_notification_preference_summary">Zadrżyj i odegraj dźwięk przy odebraniu pliku</string>
-  <string name="share_destination_customize">Własny katalog docelowy</string>
   <string name="share_destination_customize_summary_disabled">Pobrane pliki ukażą się w Pobranych</string>
   <string name="share_destination_customize_summary_enabled">Pliki zostaną zapisane w poniższym katalogu</string>
-  <string name="share_destination_folder_preference">Katalog docelowy</string>
   <string name="share">Udostępnij</string>
   <string name="share_received_file">Udostępnij \"%s\"</string>
   <string name="filter_apps_info">Współdzieli powiadomienia wybranych programów między urządzeniami.</string>
-  <string name="show_notification_if_screen_off">Wyślij powiadomienia tylko gdy ekran jest wyłączony</string>
   <string name="add_device_dialog_title">Dodawanie urządzenia</string>
   <string name="add_device_hint">Nazwa gospodarza lub adres IP</string>
   <string name="sftp_preference_configured_storage_locations">Wybrane miejsca w pamięci</string>
@@ -276,7 +259,6 @@
     <item>Prawy dolny</item>
   </string-array>
   <string name="pairing_title">Urządzenia Override Connect</string>
-  <string name="pairing_description">Tu powinny pojawić się urządzenia podłączone do tej samej sieci i które także mają uruchomione Override Connect.</string>
   <string name="device_rename_title">Zmień nazwę urządzenia</string>
   <string name="device_rename_confirm">Zmień nazwę</string>
   <string name="refresh">Odśwież</string>
@@ -303,7 +285,6 @@
   <string name="telephony_optional_permission_explanation">Aby widzieć nazwę kontaktu zamiast numeru telefonu, należy zezwolić na dostęp do kontaktów telefonu</string>
   <string name="contacts_permission_explanation">Aby współdzielić swoją książkę adresową z innym urządzeniem, musisz nadać uprawnienia do kontaktów</string>
   <string name="contacts_per_device_confirmation">Twoje kontakty telefoniczne zostaną skopiowane na to urządzenie, aby aplikacja do SMSów Override Connect i inne mogły ich używać.</string>
-  <string name="select_ringtone">Wybierz dzwonek</string>
   <string name="telephony_pref_blocked_title">Zablokowane numery</string>
   <string name="presenter_fullscreen">Pełny ekran</string>
   <string name="presenter_exit">Zakończ prezentację</string>
@@ -330,7 +311,6 @@
   <string name="runcommand_noruncommandplugin">To urządzenie nie ma włączonej wtyczki wykonywania poleceń</string>
   <string name="runcommand_category_device_controls_title">Sterowanie urządzeniem</string>
   <string name="runcommand_device_controls_summary">Jeśli twoje urządzeni obsługuje sterowanie nim, to polecenia, które ustawiłeś, pojawią się tutaj.</string>
-  <string name="set_runcommand_name_as_title">ustaw_nazwę_polecenia_jako_tytuł</string>
   <string name="runcommand_name_as_title_title">Pokaż nazwę jako tytuł</string>
   <string name="pref_plugin_findremotedevice">Poszukiwania innego urządzenia</string>
   <string name="pref_plugin_findremotedevice_desc">Dzwoni z tego urządzenia na inne urządzenie</string>
@@ -338,13 +318,10 @@
   <string name="pref_plugin_systemvolume">Głośność innego urządzenia</string>
   <string name="pref_plugin_systemvolume_desc">Steruje głośnością innego urządzenia z tego urządzenia</string>
   <string name="mute">Wycisz</string>
-  <string name="all">Wszystkie</string>
   <string name="devices">Urządzenia</string>
   <string name="settings_rename">Nazwa urządzenia</string>
   <string name="settings_export_logs">Wyeksportuj dziennik Override Connect</string>
   <string name="settings_export_logs_text">Utwórz plik zawierający ślad wykonywania, który może pomóc w rozwiązywaniu błędów.</string>
-  <string name="settings_more_settings_title">Więcej ustawień</string>
-  <string name="settings_more_settings_text">Dodatkowe ustawienia, dotyczące danego urządzenia, można znaleźć po wejściu na nie i wybranie „Ustawienia wtyczek”.</string>
   <string name="setting_persistent_notification">Pokaż nieznikające powiadomienia</string>
   <string name="setting_persistent_notification_oreo">Nieznikające powiadomienia</string>
   <string name="setting_persistent_notification_description">Stuknij, aby je ustawić w ustawieniach powiadomień</string>
@@ -354,15 +331,11 @@
   <string name="block_contents">Blokuj treści w powiadomieniach</string>
   <string name="block_images">Blokuj obrazy w powiadomieniach</string>
   <string name="notification_channel_receivenotification">Powiadomienia z innych urządzeń</string>
-  <string name="findmyphone_preference_title_flashlight">Błyśnij latarką</string>
   <string name="no_app_for_opening">Nie znaleziono aplikacji do otwarcia tego pliku</string>
   <string name="remote_keyboard_service">Zdalna klawiatura Override Connect</string>
-  <string name="presenter_pointer">Wskaźnik</string>
   <string name="trusted_networks">Sieci zaufane</string>
-  <string name="trusted_networks_desc">Ogranicz samowykrywanie do znanych sieci</string>
   <string name="add_trusted_network">Dodaj %1s</string>
   <string name="empty_trusted_networks_list_text">Nie dodałeś jeszcze żadnej zaufanej sieci</string>
-  <string name="allow_all_networks_text">Zezwól wszystkim</string>
   <string name="location_permission_needed_title">Wymagana zgoda</string>
   <string name="bluetooth_permission_needed_desc">Override Connect wymaga pozwolenia na łączenie do sąsiednich urządzeń, aby urządzenia sparowane przy pomocy Bluetooth były widoczne w Override Connect.</string>
   <string name="location_permission_needed_desc">Override Connect potrzebuje uprawnień do sprawdzania twojego położenia w tle, aby móc poznać sieć WiFi, do której jesteś podłączony także wtedy, gdy aplikacja działa w tle. Jest tak dlatego, że nazwy sieci WiFi wokół ciebie mogą zostać użyte do ustalenia twojego położenia, mimo że Override Connect nie robi tego w ten sposób.</string>
@@ -391,31 +364,13 @@
     <item>Po pięciu wiadomościach</item>
   </string-array>
   <string name="theme_dialog_title">Obowiązujący wygląd</string>
-  <string-array name="theme_list">
-    <item>Ustaw przy oszczędzaniu energii</item>
-    <item>Jasny</item>
-    <item>Ciemny</item>
-    <item>Black</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>Zgodny z systemowym</item>
-    <item>Jasny</item>
-    <item>Ciemny</item>
-    <item>Black</item>
-  </string-array>
   <string name="report_bug">Zgłoś błąd</string>
-  <string name="donate">Darowizna</string>
   <string name="source_code">Kod źródłowy</string>
   <string name="licenses">Licencje</string>
-  <string name="website">Strona sieciowa</string>
   <string name="about">O programie</string>
   <string name="authors">Autorzy</string>
-  <string name="easter_egg">Jajka wielkanocne</string>
-  <string name="version">Wersja %s</string>
-  <string name="click_here_to_type">Stuknij tutaj, aby wpisać</string>
   <string name="clear_compose">Wyczyść</string>
   <string name="send_compose">Wyślij</string>
-  <string name="compose_send_title">Napisz do wysłania</string>
   <string name="open_compose_send">Napisz tekst</string>
   <string name="double_tap_to_drag">Stuknij dwukrotnie, aby przeciągnąć</string>
   <string name="hold_to_drag">Przytrzymaj, aby przeciągnąć</string>
@@ -453,10 +408,6 @@
   <string name="pref_presenter_enable_volume_keys_title">Przyciski głośności zmieniają strony</string>
   <string name="pref_presenter_sensitivity_title">Czułość wskaźnika</string>
   <string name="pref_presenter_enable_volume_keys_summary">W stanie czuwania nieobsługiwane na Androidzie w wersji od 13 do 15</string>
-  <string name="presenter_volume_keys_foreground_tip">Możesz pozostawić ekran włączonym, aby używać przycisków głośności, aby przejść do kolejnej/poprzedniej strony</string>
-  <string name="presenter_volume_keys_tip">Możesz pozostawić ekran włączonym lub zablokować swoje urządzenie, aby używać przycisków głośności, aby przejść do kolejnej/poprzedniej strony</string>
-  <string name="runcommand_output_no_output_desc">Wyniki z poleceń będą pojawiać się tutaj.</string>
-  <string name="runcommand_output_no_output">Nie wykonano żadnych poleceń</string>
   <string name="runcommand_stop">Zatrzymaj bieżące polecenie</string>
   <string name="runcommand_clear_output">Wyczyść wynik</string>
   <string name="pref_mpris_volume_control_title">Sprzętowe przyciski głośności</string>

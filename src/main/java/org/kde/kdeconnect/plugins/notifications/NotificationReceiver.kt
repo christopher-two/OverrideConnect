@@ -21,12 +21,6 @@ class NotificationReceiver : NotificationListenerService() {
     var isConnected: Boolean = false
         private set
 
-    interface NotificationListener {
-        fun onNotificationPosted(statusBarNotification: StatusBarNotification)
-        fun onNotificationRemoved(statusBarNotification: StatusBarNotification)
-        fun onListenerConnected(service: NotificationReceiver)
-    }
-
     private val listeners = mutableListOf<NotificationListener>()
 
     fun addListener(listener: NotificationListener) {
@@ -105,16 +99,12 @@ class NotificationReceiver : NotificationListenerService() {
 
     // To use the service from the outer (name)space
 
-    fun interface InstanceCallback {
-        fun onServiceStart(service: NotificationReceiver)
-    }
-
     // This will be called for each intent launch, even if the service is already started and is reused
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         // Log.e("NotificationReceiver", "onStartCommand")
         // Drain a snapshot so callbacks can call RunCommand() without modifying the list while we iterate it.
         // Callbacks added during dispatch are handled by the onStartCommand triggered by their own startService().
-        val pending: List<InstanceCallback>
+        val pending: List<NotificationReceiverCallback>
         mutex.lock()
         try {
             pending = callbacks.toList()
@@ -138,14 +128,14 @@ class NotificationReceiver : NotificationListenerService() {
             return notificationListenerList.contains(thisComponentName)
         }
 
-        private val callbacks = ArrayList<InstanceCallback>()
+        private val callbacks = ArrayList<NotificationReceiverCallback>()
         private val mutex: Lock = ReentrantLock(true)
 
         fun Start(c: Context) {
             RunCommand(c, null)
         }
 
-        fun RunCommand(c: Context, callback: InstanceCallback?) {
+        fun RunCommand(c: Context, callback: NotificationReceiverCallback?) {
             if (callback != null) {
                 mutex.lock()
                 try {

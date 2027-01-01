@@ -5,13 +5,14 @@
  */
 package org.kde.kdeconnect.plugins.share
 
-import org.kde.kdeconnect.Device
-import org.kde.kdeconnect.helpers.ThreadHelper
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+import org.kde.kdeconnect.core.device.Device
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
 
 /**
- * A file transfer that runs on its own thread. [onFinished] is called on that thread once [run] returns,
+ * A file transfer that runs in the background. [onFinished] is called there once [run] returns,
  * whether it succeeded, failed or was cancelled.
  */
 abstract class ShareJob(protected val device: Device, private val onFinished: (ShareJob) -> Unit) : Runnable {
@@ -27,12 +28,12 @@ abstract class ShareJob(protected val device: Device, private val onFinished: (S
 
     fun start() {
         runningJobs[id] = this
-        ThreadHelper.runOnNewThread {
+        CoroutineScope(device.dispatchers.io).launch {
             try {
                 run()
             } finally {
                 runningJobs.remove(id)
-                onFinished(this)
+                onFinished(this@ShareJob)
             }
         }
     }

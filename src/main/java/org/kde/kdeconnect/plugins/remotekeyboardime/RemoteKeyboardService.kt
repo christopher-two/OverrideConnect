@@ -19,17 +19,18 @@ import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
-import androidx.annotation.VisibleForTesting
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
-import org.kde.kdeconnect.extensions.setupBottomPadding
-import org.kde.kdeconnect.ui.MainActivity
-import org.kde.kdeconnect.ui.PluginSettingsActivity
+import org.kde.kdeconnect.core.navigation.AppScreens
+import org.kde.kdeconnect.core.ui.window.setupBottomPadding
 import org.kde.kdeconnect_tp.R
+import org.koin.android.ext.android.inject
 
 open class RemoteKeyboardService :
     InputMethodService(),
     OnKeyboardActionListener {
+
+    private val appScreens: AppScreens by inject()
 
     /**
      * Whether this InputMethod is currently visible.
@@ -125,15 +126,12 @@ open class RemoteKeyboardService :
                 try {
                     if (instances.size == 1) { // single instance of RemoteKeyboardPlugin -> access its settings
                         val plugin = instances[0]
-                        val intent = PluginSettingsActivity.createIntent(this, plugin.deviceId, plugin.pluginKey).apply {
-                            flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                        }
+                        val intent = appScreens.pluginSettings(plugin.deviceId, plugin.pluginKey)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                         startActivity(intent)
                     } else { // != 1 instance of plugin -> show main activity view
-                        val intent = Intent(this, MainActivity::class.java).apply {
-                            putExtra(MainActivity.FLAG_FORCE_OVERVIEW, true)
-                            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-                        }
+                        val intent = appScreens.devices()
+                            .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
                         startActivity(intent)
                         if (instances.isEmpty()) {
                             Toast.makeText(this, R.string.remotekeyboard_not_connected, Toast.LENGTH_SHORT).show()

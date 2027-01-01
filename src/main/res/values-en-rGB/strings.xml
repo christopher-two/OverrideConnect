@@ -46,11 +46,7 @@
   <string name="remotekeyboard_connected">Remote keyboard connection is active</string>
   <string name="remotekeyboard_multiple_connections">There is more than one remote keyboard connection, select the device to configure</string>
   <string name="open_mousepad">Remote input</string>
-  <string name="mousepad_info">Move a finger on the screen to move the mouse cursor. Tap for a click, and use two/three fingers for right and middle buttons. Use 2 fingers to scroll. Use a long press to drag and drop. Gyro mouse functionality can be enabled from plugin preferences</string>
   <string name="mousepad_keyboard_input_not_supported">Keyboard input not supported by the paired device</string>
-  <string name="mousepad_single_tap_settings_title">Set one finger tap action</string>
-  <string name="mousepad_double_tap_settings_title">Set two finger tap action</string>
-  <string name="mousepad_triple_tap_settings_title">Set three finger tap action</string>
   <string name="mousepad_sensitivity_settings_title">Set touchpad sensitivity</string>
   <string name="mousepad_mouse_buttons_title">Show mouse buttons</string>
   <string name="mousepad_acceleration_profile_settings_title">Set pointer acceleration</string>
@@ -93,11 +89,7 @@
   <string name="pref_plugin_mousepad_send_keystrokes">Send as keystrokes</string>
   <string name="mouse_receiver_plugin_description">Receive remote mouse movement</string>
   <string name="mouse_receiver_plugin_name">Mouse receiver</string>
-  <string name="battery_status_format">Battery: %d%%</string>
-  <string name="battery_status_low_format">Battery: %d%% Low Battery</string>
-  <string name="battery_status_charging_format">Battery: %d%% charging</string>
   <string name="category_connected_devices">Connected devices</string>
-  <string name="category_not_paired_devices">Available devices</string>
   <string name="category_remembered_devices">Remembered devices</string>
   <string name="device_menu_plugins">Plugin settings</string>
   <string name="device_menu_unpair">Unpair</string>
@@ -108,8 +100,6 @@
   <string name="error_canceled_by_user">Cancelled by user</string>
   <string name="error_canceled_by_other_peer">Cancelled by other peer</string>
   <string name="encryption_info_title">Encryption Info</string>
-  <string name="my_device_fingerprint">SHA256 fingerprint of your device certificate is:</string>
-  <string name="remote_device_fingerprint">SHA256 fingerprint of remote device certificate is:</string>
   <string name="pair_requested">Pair requested</string>
   <string name="pair_succeeded">Pair succeeded</string>
   <string name="pairing_request_from">Pairing request from \'%1s\'</string>
@@ -152,7 +142,6 @@
   <string name="right_click">Send Right Click</string>
   <string name="middle_click">Send Middle Click</string>
   <string name="show_keyboard">Show Keyboard</string>
-  <string name="device_not_paired">Device not paired</string>
   <string name="request_pairing">Request pairing</string>
   <string name="pairing_accept">Accept</string>
   <string name="pairing_reject">Reject</string>
@@ -179,25 +168,20 @@
   <string name="mpris_notification_settings_title">Show media control notification</string>
   <string name="mpris_notification_settings_summary">Allow controlling your media players without opening Override Connect</string>
   <string name="share_to">Share to…</string>
-  <string name="unreachable_device_url_share_text">URLs shared to an unreachable device will be delivered to it once it becomes reachable.\n\n</string>
   <string name="protocol_version_newer">This device uses a newer protocol version</string>
   <string name="plugin_settings_with_name">%s settings</string>
   <string name="invalid_device_name">Invalid device name</string>
   <string name="shareplugin_text_saved">Received text, saved to clipboard</string>
-  <string name="custom_devices_settings">Custom device list</string>
   <string name="custom_device_list">Add devices by IP</string>
   <string name="custom_device_deleted">Custom device deleted</string>
   <string name="undo">Undo</string>
   <string name="share_notification_preference">Noisy notifications</string>
   <string name="share_notification_preference_summary">Vibrate and play a sound when receiving a file</string>
-  <string name="share_destination_customize">Customise destination directory</string>
   <string name="share_destination_customize_summary_disabled">Received files will appear in Downloads</string>
   <string name="share_destination_customize_summary_enabled">Files will be stored in the directory below</string>
-  <string name="share_destination_folder_preference">Destination directory</string>
   <string name="share">Share</string>
   <string name="share_received_file">Share \"%s\"</string>
   <string name="filter_apps_info">Notifications will be synchronised for the selected apps.</string>
-  <string name="show_notification_if_screen_off">Send notifications only if the screen is off</string>
   <string name="add_device_dialog_title">Add device</string>
   <string name="add_device_hint">Hostname or IP address</string>
   <string name="sftp_preference_configured_storage_locations">Configured storage locations</string>
@@ -222,7 +206,6 @@
     <item>Bottom right</item>
   </string-array>
   <string name="pairing_title">Override Connect Devices</string>
-  <string name="pairing_description">Other devices running Override Connect in your same network should appear here.</string>
   <string name="device_rename_title">Rename device</string>
   <string name="device_rename_confirm">Rename</string>
   <string name="refresh">Refresh</string>
@@ -249,7 +232,6 @@
   <string name="telephony_optional_permission_explanation">To see a contact name instead of a phone number you need to give access to the phone\'s contacts</string>
   <string name="contacts_permission_explanation">To share your contacts book with the desktop, you need to give contacts permission</string>
   <string name="contacts_per_device_confirmation">Your phone contacts will be copied over to this device, so they can be used by the Override Connect SMS app and other apps.</string>
-  <string name="select_ringtone">Select a ringtone</string>
   <string name="telephony_pref_blocked_title">Blocked numbers</string>
   <string name="presenter_fullscreen">Full-screen</string>
   <string name="presenter_exit">Exit presentation</string>
@@ -275,7 +257,6 @@
   <string name="runcommand_noruncommandplugin">This device does not have the Run Command Plugin enabled</string>
   <string name="runcommand_category_device_controls_title">Device Controls</string>
   <string name="runcommand_device_controls_summary">If your device supports Device Controls, commands you have configured will appear there.</string>
-  <string name="set_runcommand_name_as_title">set_runcommand_name_as_title</string>
   <string name="runcommand_name_as_title_title">Show name as title</string>
   <string name="pref_plugin_findremotedevice">Find remote device</string>
   <string name="pref_plugin_findremotedevice_desc">Ring your remote device</string>
@@ -283,11 +264,8 @@
   <string name="pref_plugin_systemvolume">System volume</string>
   <string name="pref_plugin_systemvolume_desc">Control the system volume of the remote device</string>
   <string name="mute">Mute</string>
-  <string name="all">All</string>
   <string name="devices">Devices</string>
   <string name="settings_rename">Device name</string>
-  <string name="settings_more_settings_title">More settings</string>
-  <string name="settings_more_settings_text">Per-device settings can be found under \'Plugin settings\' from within a device.</string>
   <string name="setting_persistent_notification">Show persistent notification</string>
   <string name="setting_persistent_notification_oreo">Persistent notification</string>
   <string name="setting_persistent_notification_description">Tap to enable/disable in Notification settings</string>
@@ -299,12 +277,9 @@
   <string name="notification_channel_receivenotification">Notifications from other devices</string>
   <string name="no_app_for_opening">No suitable app found to open this file</string>
   <string name="remote_keyboard_service">Override Connect Remote Keyboard</string>
-  <string name="presenter_pointer">Pointer</string>
   <string name="trusted_networks">Trusted networks</string>
-  <string name="trusted_networks_desc">Restrict autodiscovery to known networks</string>
   <string name="add_trusted_network">Add %1s</string>
   <string name="empty_trusted_networks_list_text">You have not added any trusted network yet</string>
-  <string name="allow_all_networks_text">Allow all</string>
   <string name="location_permission_needed_title">Permission required</string>
   <string name="bluetooth_permission_needed_desc">Override Connect needs permission to connect to nearby devices to make devices paired using Bluetooth available in Override Connect.</string>
   <string name="location_permission_needed_desc">Override Connect needs the background location permission to know the WiFi network you are connected to even when the app is in the background. This is because the name of the WiFi networks around you could be used to find your location, even when this is not what Override Connect does.</string>
@@ -330,31 +305,13 @@
     <item>After five messages</item>
   </string-array>
   <string name="theme_dialog_title">Choose theme</string>
-  <string-array name="theme_list">
-    <item>Set by Battery Saver</item>
-    <item>Light</item>
-    <item>Dark</item>
-    <item>Black</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>System Default</item>
-    <item>Light</item>
-    <item>Dark</item>
-    <item>Black</item>
-  </string-array>
   <string name="report_bug">Report Bug</string>
-  <string name="donate">Donate</string>
   <string name="source_code">Source Code</string>
   <string name="licenses">Licences</string>
-  <string name="website">Website</string>
   <string name="about">About</string>
   <string name="authors">Authors</string>
-  <string name="easter_egg">Easter Egg</string>
-  <string name="version">Version %s</string>
-  <string name="click_here_to_type">Tap here to type</string>
   <string name="clear_compose">Clear</string>
   <string name="send_compose">Send</string>
-  <string name="compose_send_title">Compose send</string>
   <string name="open_compose_send">Compose text</string>
   <string name="double_tap_to_drag">Double tap to drag</string>
   <string name="hold_to_drag">Hold to drag</string>

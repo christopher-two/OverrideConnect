@@ -61,12 +61,7 @@
   <string name="remotekeyboard_multiple_connections">Je k dispozici více než jedno připojení klávesnice. Vyberte zařízení pro jeho nastavení</string>
   <string name="open_mousepad">Vzdálený vstup</string>
   <string name="open_mousepad_tv">Ovladač TV</string>
-  <string name="mousepad_info">Pohybujte prstem po obrazovce pro pohybování kurzorem myši. Ťukněte pro kliknutí a použijte dva/tři prsty jako pravé a prostřední tlačítko. Použijte 2 prsty pro posunování. Pro přetažení dlouze podržte. Funkčnost gyro myš lze povolit v předvolbách modulu</string>
-  <string name="mousepad_info_double_tap">Pohybem prstu po obrazovce můžete pohybovat kurzorem myši. Klepnutím provedete kliknutí a dvěma či třemi prsty ovládáte pravé a střední tlačítko. Pro posouvání použijte dva prsty. Dvojitým klepnutím provedete přetažení. Funkci gyroskopické myši lze zapnout v nastavení modulu</string>
   <string name="mousepad_keyboard_input_not_supported">Vstup pomocí klávesnice není spárovaným zařízením podporován</string>
-  <string name="mousepad_single_tap_settings_title">Nastavit činnost pro ťuknutí prstem</string>
-  <string name="mousepad_double_tap_settings_title">Nastavit činnost pro ťuknutí dvěma prsty</string>
-  <string name="mousepad_triple_tap_settings_title">Nastavit činnost pro ťuknutí třemi prsty</string>
   <string name="mousepad_sensitivity_settings_title">Nastavit citlivost touchpadu</string>
   <string name="mousepad_mouse_buttons_title">Zobrazit tlačítka myši</string>
   <string name="mousepad_acceleration_profile_settings_title">Nastavit akceleraci ukazatele</string>
@@ -115,11 +110,7 @@
   <string name="mouse_receiver_plugin_name">Příjemce myši</string>
   <string name="mouse_receiver_no_permissions">Chcete-li přijímat dotykové vstupy na dálku, musíte udělit oprávnění pro usnadnění přístupu</string>
   <string name="mouse_keyboard_receiver_service_description">Přijímání pohybů myši a vstupů z klávesnice ze vzdáleného zařízení</string>
-  <string name="battery_status_format">Baterie: %d%%</string>
-  <string name="battery_status_low_format">Baterie: %d%% Téměř vybitá baterie</string>
-  <string name="battery_status_charging_format">Baterie: %d%% nabíjí se</string>
   <string name="category_connected_devices">Připojená zařízení</string>
-  <string name="category_not_paired_devices">Dostupná zařízení</string>
   <string name="category_remembered_devices">Zapamatovaná zařízení</string>
   <string name="device_menu_plugins">Nastavení modulů</string>
   <string name="device_menu_unpair">Zrušit párování</string>
@@ -132,8 +123,6 @@
   <string name="error_canceled_by_user">Přerušeno uživatelem</string>
   <string name="error_canceled_by_other_peer">Přerušeno druhým uživatelem</string>
   <string name="encryption_info_title">Informace o šifrování</string>
-  <string name="my_device_fingerprint">Otisk SHA256 certifikátu vašeho zařízení je:</string>
-  <string name="remote_device_fingerprint">Otisk certifikátu SHA256 vzdáleného zařízení je:</string>
   <string name="pair_requested">Bylo vyžádáno párování</string>
   <string name="pair_succeeded">Párování bylo úspěšné</string>
   <string name="pairing_request_from">Požadavek o párování z \'%1s\'</string>
@@ -193,13 +182,11 @@
   <string name="middle_click">Poslat kliknutí prostředním tlačítkem</string>
   <string name="show_keyboard">Zobrazit klávesnici</string>
   <string name="show_mouse_and_keyboard">Zobrazit myš a klávesnici</string>
-  <string name="device_not_paired">Zařízení není spárováno</string>
   <string name="pairing_missing_local_network_permission">Bez oprávnění k přístupu k okolním zařízením nebude aplikace fungovat.</string>
   <string name="pairing_duplicate_names">"Upozorněné:  Nalezeno více zařízení se stejným názvem."</string>
   <string name="request_pairing">Vyžádat párování</string>
   <string name="pairing_accept">Přijmout</string>
   <string name="pairing_reject">Odmítnout</string>
-  <string name="pairing_explanation">Párování dvou zařízení jim navzájem umožní oboustranný přístup. Ujistěte se, že párujete pouze svá zařízení.</string>
   <string name="settings">Nastavení</string>
   <string name="mpris_play">Přehrát</string>
   <string name="mpris_pause">Pozastavit</string>
@@ -224,14 +211,12 @@
   <string name="mpris_notification_settings_summary">Umožnit ovládání přehrávače médií bez otevření Override Connect</string>
   <string name="share_to">Sdílet s…</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
-  <string name="unreachable_device_url_share_text">URL sdílená s nedostupným zařízením budou zaslána jakmile se stane dostupným.\n\n</string>
   <string name="unreachable_share_toast">URL bude sdílena při příštím připojení zařízení.</string>
   <string name="protocol_version">Verze protokolu:</string>
   <string name="protocol_version_newer">Toto zařízení používá novější verzi protokolu</string>
   <string name="plugin_settings_with_name">Nastavení %s</string>
   <string name="invalid_device_name">Neplatný název zařízení</string>
   <string name="shareplugin_text_saved">Přijatý text byl uložen do schránky</string>
-  <string name="custom_devices_settings">Seznam vlastních zařízení</string>
   <string name="custom_devices_settings_summary">%d ručně přidaných zařízení</string>
   <string name="custom_device_list">Přidat zařízení podle IP</string>
   <string name="custom_device_deleted">Vlastní zařízení bylo smazáno</string>
@@ -239,14 +224,11 @@
   <string name="undo">Zpět</string>
   <string name="share_notification_preference">Hlasitá oznámení</string>
   <string name="share_notification_preference_summary">Vibrovat a přehrát melodii při přijímání souboru</string>
-  <string name="share_destination_customize">Přizpůsobte si cílový adresář</string>
   <string name="share_destination_customize_summary_disabled">Přijaté soubory se objeví v Downloads</string>
   <string name="share_destination_customize_summary_enabled">Soubory budou ukládány v adresáři níže</string>
-  <string name="share_destination_folder_preference">Cílový adresář</string>
   <string name="share">Sdílet</string>
   <string name="share_received_file">Sdílet \"%s\"</string>
   <string name="filter_apps_info">Oznámení vybraných aplikací bude synchronizováno.</string>
-  <string name="show_notification_if_screen_off">Poslat upozornění pouze při uzamčené obrazovce</string>
   <string name="add_device_dialog_title">Přidat zařízení</string>
   <string name="add_device_hint">Název hostitele nebo IP adresa</string>
   <string name="sftp_preference_configured_storage_locations">Nastavená umístění úložiště</string>
@@ -278,7 +260,6 @@
     <item>Vpravo dole</item>
   </string-array>
   <string name="pairing_title">Zařízení Override Connect</string>
-  <string name="pairing_description">Zde by se měla zobrazit další zařízení, na kterých běží Override Connect ve stejné síti.</string>
   <string name="device_rename_title">Přejmenovat zařízení</string>
   <string name="device_rename_confirm">Přejmenovat</string>
   <string name="refresh">Obnovit</string>
@@ -306,7 +287,6 @@
   <string name="telephony_optional_permission_explanation">Pro zobrazení jména kontaktu u telefonního čísla je potřeba udělit oprávnění ke kontaktům v telefonu</string>
   <string name="contacts_permission_explanation">Pro sdílení knihy kontaktů s pracovním prostředím, musíte udělit přístup ke kontaktům</string>
   <string name="contacts_per_device_confirmation">Kontakty vašeho zařízení budou zkopírovány do tohoto zařízení aby je bylo možné použít pro připojení aplikací pro SMS a dalších.</string>
-  <string name="select_ringtone">Vybrat vyzváněcí tón</string>
   <string name="telephony_pref_blocked_title">Blokovaná čísla</string>
   <string name="telephony_pref_blocked_dialog_desc">Nezobrazovat hovory z těchto čísel. Uveďte prosím jedno číslo na řádek</string>
   <string name="presenter_fullscreen">Celá obrazovka</string>
@@ -342,7 +322,6 @@
   <string name="runcommand_widget_no_device">Kliknutím na název vyberte zařízení.</string>
   <string name="runcommand_category_device_controls_title">Ovládání zařízení</string>
   <string name="runcommand_device_controls_summary">Pokud vaše zařízení podporuje Ovládání zařízení, zobrazí se zde příkazy, které jste nastavili.</string>
-  <string name="set_runcommand_name_as_title">set_runcommand_name_as_title</string>
   <string name="runcommand_name_as_title_title">Zobrazit název jako popisek</string>
   <string name="pref_plugin_findremotedevice">Najít vzdálené zařízení</string>
   <string name="pref_plugin_findremotedevice_desc">Prozvonit vzdálené zařízení</string>
@@ -350,13 +329,10 @@
   <string name="pref_plugin_systemvolume">Hlasitost systému</string>
   <string name="pref_plugin_systemvolume_desc">Ovládejte hlasitost systému vzdáleného zařízení</string>
   <string name="mute">Ztlumit</string>
-  <string name="all">Vše</string>
   <string name="devices">Zařízení</string>
   <string name="settings_rename">Název zařízení</string>
   <string name="settings_export_logs">Exportovat záznamy Override Connect</string>
   <string name="settings_export_logs_text">Vygenerovat soubor s informacemi o spuštění, které mohou pomoci ladit problémy.</string>
-  <string name="settings_more_settings_title">Více nastavení</string>
-  <string name="settings_more_settings_text">Nastavení \"pro každé zařízení\" lze najít v \'Nastavení modulu\' v zařízení.</string>
   <string name="setting_persistent_notification">Ukázat stálé upozornění</string>
   <string name="setting_persistent_notification_oreo">Stálé upozornění</string>
   <string name="setting_persistent_notification_description">Ťuknutím povolíte/zakážete v nastavení oznámení</string>
@@ -366,15 +342,11 @@
   <string name="block_contents">Blokovat obsah oznámení</string>
   <string name="block_images">Blokovat obrázky v oznámení</string>
   <string name="notification_channel_receivenotification">Oznámení z ostatních zařízení</string>
-  <string name="findmyphone_preference_title_flashlight">Broblesknout svítilnu</string>
   <string name="no_app_for_opening">Pro otevření tohoto souboru nebyla nalezena vhodná aplikace</string>
   <string name="remote_keyboard_service">Vzdálená klávesnice pro Override Connect</string>
-  <string name="presenter_pointer">Ukazatel</string>
   <string name="trusted_networks">Důvěryhodné sítě</string>
-  <string name="trusted_networks_desc">Omezit automatické hledání na známé sítě</string>
   <string name="add_trusted_network">Přidat %1s</string>
   <string name="empty_trusted_networks_list_text">Nepřidali jste žádné důvěryhodné sítě</string>
-  <string name="allow_all_networks_text">Povolit všechny</string>
   <string name="location_permission_needed_title">Získán přístup</string>
   <string name="bluetooth_permission_needed_desc">Override Connect vyžaduje oprávnění na připojení nedalekých zařízení, aby bylo možné párovat zařízení pomocí Bluetooth, které je dostupné v Override Connect.</string>
   <string name="location_permission_needed_desc">Override Connect vyžaduje oprávnění o poloze na pozadí aby poznal WiFi, ke které jste připojeni i když je aplikace samotná na pozadí. To je kvůli tomu, že názvy sítí WiFi okolo vás by mohly být použity pro nalezení vaší polohy i když to není to, co Override Connect dělá.</string>
@@ -403,31 +375,13 @@
     <item>Po pěti zprávách</item>
   </string-array>
   <string name="theme_dialog_title">Vyberte motiv</string>
-  <string-array name="theme_list">
-    <item>Nastaveno spořičem baterie</item>
-    <item>Světlý</item>
-    <item>Tmavý</item>
-    <item>Černý</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>Výchozí systémový</item>
-    <item>Světlý</item>
-    <item>Tmavý</item>
-    <item>Černý</item>
-  </string-array>
   <string name="report_bug">Nahlásit chybu</string>
-  <string name="donate">Přispět</string>
   <string name="source_code">Zdrojový kód</string>
   <string name="licenses">Licence</string>
-  <string name="website">Webová stránka</string>
   <string name="about">O aplikaci</string>
   <string name="authors">Autoři</string>
-  <string name="easter_egg">Skrytý vtípek</string>
-  <string name="version">Verze %s</string>
-  <string name="click_here_to_type">Pro psaní ťukněte sem</string>
   <string name="clear_compose">Vymazat</string>
   <string name="send_compose">Odeslat</string>
-  <string name="compose_send_title">Odeslat</string>
   <string name="open_compose_send">Napsat text</string>
   <string name="double_tap_to_drag">Přetáhnout dvojitým ťuknutím</string>
   <string name="hold_to_drag">Přetáhnout podržením</string>
@@ -465,10 +419,6 @@
   <string name="pref_presenter_enable_volume_keys_title">Tlačítka změny hlasitosti mění snímky</string>
   <string name="pref_presenter_sensitivity_title">Citlivost ukazatele</string>
   <string name="pref_presenter_enable_volume_keys_summary">Ve standby není podporováno mezi verzemi Androidu 13 a 15</string>
-  <string name="presenter_volume_keys_foreground_tip">Můžete nechat obrazovku zapnutou a použít klávesy pro ovládání hlasitosti pro posun na předchozí/další snímek</string>
-  <string name="presenter_volume_keys_tip">Můžete nechat obrazovku zapnutou nebo zamknout zařízení a použít klávesy pro ovládání hlasitosti pro posun na předchozí/další snímek</string>
-  <string name="runcommand_output_no_output_desc">Zde se zobrazí výstup z příkazů.</string>
-  <string name="runcommand_output_no_output">Nebyly spuštěny žádné příkazy</string>
   <string name="runcommand_stop">Zastavit aktuální příkaz</string>
   <string name="runcommand_clear_output">Vymazat výstup</string>
   <string name="pref_mpris_volume_control_title">Hardwarová tlačítka hlasitosti</string>

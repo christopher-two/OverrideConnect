@@ -10,10 +10,10 @@ import android.os.Build
 import android.provider.Settings
 import androidx.annotation.RequiresApi
 import org.kde.kdeconnect.KdeConnectAccessibilityService
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginDialogSpec
-import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.PluginDialogSpec
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
 import org.kde.kdeconnect_tp.R
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -37,7 +37,7 @@ class MouseReceiverPlugin : Plugin() {
         )
 
     override fun onPacketReceived(np: NetworkPacket): Boolean {
-        if (getMousePadPacketType(np) != MousePadPacketType.Mouse) {
+        if (getMousePadPacketType(np) != MousePacketType.Mouse) {
             return false // This packet will be handled by the remotekeyboard instead, silently ignore
         }
 
@@ -110,16 +110,11 @@ class MouseReceiverPlugin : Plugin() {
         return true
     }
 
-    enum class MousePadPacketType {
-        Keyboard,
-        Mouse,
-    }
-
-    fun getMousePadPacketType(np: NetworkPacket): MousePadPacketType {
+    fun getMousePadPacketType(np: NetworkPacket): MousePacketType {
         return if (np.has("key") || np.has("specialKey")) {
-            MousePadPacketType.Keyboard
+            MousePacketType.Keyboard
         } else {
-            MousePadPacketType.Mouse
+            MousePacketType.Mouse
         }
     }
 

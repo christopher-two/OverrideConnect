@@ -16,10 +16,9 @@ import androidx.annotation.GuardedBy
 import androidx.core.content.FileProvider
 import androidx.core.content.getSystemService
 import androidx.documentfile.provider.DocumentFile
-import org.kde.kdeconnect.Device
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.helpers.FilesHelper
-import org.kde.kdeconnect.helpers.MediaStoreHelper
+import org.kde.kdeconnect.core.device.Device
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.common.files.MediaScanner
 import org.kde.kdeconnect_tp.BuildConfig
 import org.kde.kdeconnect_tp.R
 import java.io.BufferedOutputStream
@@ -162,8 +161,7 @@ class CompositeReceiveFileJob(device: Device, onFinished: (ShareJob) -> Unit)
                             val lastModified = packet.getLong("lastModified")
                             Files.setLastModifiedTime(Paths.get(fileDocument.uri.path!!), FileTime.fromMillis(lastModified))
                         } catch (e: Exception) {
-                            Log.e(TAG, "Can't set date on file")
-                            e.printStackTrace()
+                            Log.e(TAG, "Can't set date on file", e)
                         }
                     }
                 }
@@ -293,12 +291,8 @@ class CompositeReceiveFileJob(device: Device, onFinished: (ShareJob) -> Unit)
             destinationFolderDocument = ShareDestination.getDestinationDirectory(device.context)
         }
 
-        val filenameToUse = FilesHelper.findValidNonExistingFileName(destinationFolderDocument, filename)
-
-        val fileDocument = destinationFolderDocument.createFile("*/*", filenameToUse)
-            ?: throw RuntimeException(device.context.getString(R.string.cannot_create_file, filenameToUse))
-
-        return fileDocument
+        return FileNames.createFile(destinationFolderDocument, filename)
+            ?: throw RuntimeException(device.context.getString(R.string.cannot_create_file, filename))
     }
 
     private fun receiveFile(input: InputStream, output: OutputStream): Long {
@@ -364,11 +358,11 @@ class CompositeReceiveFileJob(device: Device, onFinished: (ShareJob) -> Unit)
 
         // Index the file in the MediaStore so system scanners (gallery, downloads, file managers) detect it immediately
         Log.i(TAG, "Indexing file in MediaStore")
-        MediaStoreHelper.indexFile(device.context, fileDocument.uri)
+        MediaScanner.indexFile(device.context, fileDocument.uri)
     }
 
     private fun openFile(fileDocument: DocumentFile) {
-        val mimeType = FilesHelper.getMimeTypeFromFile(fileDocument.name)
+        val mimeType = FileNames.getMimeTypeFromFile(fileDocument.name)
         // Nougat and later require "content://" uris instead of "file://" uris
         val file = File(fileDocument.uri.path ?: "")
         val contentUri = FileProvider.getUriForFile(device.context, BuildConfig.APPLICATION_ID + ".fileprovider", file)

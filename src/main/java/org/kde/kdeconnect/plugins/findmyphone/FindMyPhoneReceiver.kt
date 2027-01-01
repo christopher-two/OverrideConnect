@@ -9,9 +9,13 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.util.Log
-import org.kde.kdeconnect.KdeConnect
+import org.kde.kdeconnect.core.device.DeviceRepository
+import org.kde.kdeconnect.core.device.getPlugin
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
-class FindMyPhoneReceiver : BroadcastReceiver() {
+class FindMyPhoneReceiver : BroadcastReceiver(), KoinComponent {
+    private val deviceRepository: DeviceRepository by inject()
     companion object {
         const val ACTION_FOUND_IT: String = "org.kde.kdeconnect.plugins.findmyphone.foundIt"
         const val EXTRA_DEVICE_ID: String = "deviceId"
@@ -30,7 +34,7 @@ class FindMyPhoneReceiver : BroadcastReceiver() {
             return
         }
         val deviceId = intent.getStringExtra(EXTRA_DEVICE_ID)
-        val plugin = KdeConnect.getInstance().getDevicePlugin<FindMyPhonePlugin>(deviceId) ?: return
+        val plugin = deviceRepository.getPlugin<FindMyPhonePlugin>(deviceId) ?: return
         plugin.stopPlaying()
         plugin.stopFlashing()
     }

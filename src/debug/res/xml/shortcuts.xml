@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
-    <share-target android:targetClass="org.kde.kdeconnect.plugins.share.ShareActivity">
+    <share-target android:targetClass="org.kde.kdeconnect.feature.share.presentation.ShareActivity">
         <data android:mimeType="*/*" />
         <category android:name="org.kde.kdeconnect.category.SHARE_TARGET" />
     </share-target>
@@ -12,6 +12,6 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:targetPackage="org.kde.kdeconnect_tp.debug"
-            android:targetClass="org.kde.kdeconnect.QuitActivity" />
+            android:targetClass="org.kde.kdeconnect.app.QuitActivity" />
     </shortcut>
 </shortcuts>

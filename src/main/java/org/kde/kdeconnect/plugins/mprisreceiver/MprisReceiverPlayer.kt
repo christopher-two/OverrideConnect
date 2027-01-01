@@ -14,36 +14,14 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Pair
 import androidx.core.net.toUri
-import java.io.ByteArrayOutputStream
 
 internal class MprisReceiverPlayer(
     private val controller: MediaController,
     val name: String,
     private val onChanged: (MprisReceiverPlayer) -> Unit,
 ) {
-    /**
-     * Immutable snapshot of the current album art. Updated on the main thread but read from
-     * other threads, so it is swapped as a whole to keep the url and bitmap consistent.
-     */
-    class AlbumArt(
-        val hash: Long,
-        val bitmap: Bitmap,
-        val url: String,
-        val album: String?,
-        val artist: String?,
-    ) {
-        /**
-         * Get the art as a JPG image serialized into a bytearray.
-         */
-        fun toJpeg(): ByteArray {
-            val stream = ByteArrayOutputStream()
-            bitmap.compress(Bitmap.CompressFormat.JPEG, 90, stream)
-            return stream.toByteArray()
-        }
-    }
-
     @Volatile
-    var art: AlbumArt? = null
+    var art: SharedAlbumArt? = null
         private set
 
     private val callback = object : MediaController.Callback() {
@@ -66,7 +44,7 @@ internal class MprisReceiverPlayer(
         val artAndUri: Pair<Bitmap, String>? = getArtAndUri(metadata)
         if (artAndUri != null) {
             val hash = hashBitmap(artAndUri.first)
-            art = AlbumArt(hash, artAndUri.first, makeArtUrl(hash, artAndUri.second), album, artist)
+            art = SharedAlbumArt(hash, artAndUri.first, makeArtUrl(hash, artAndUri.second), album, artist)
         }
         controller.registerCallback(callback, Handler(Looper.getMainLooper()))
     }
@@ -97,7 +75,7 @@ internal class MprisReceiverPlayer(
             val newHash: Long = hashBitmap(artAndUri.first)
             // In case the hashes are equal, we do a full comparison to protect against collisions
             if (newHash != currentArt?.hash || !artAndUri.first.sameAs(currentArt.bitmap)) {
-                art = AlbumArt(newHash, artAndUri.first, makeArtUrl(newHash, artAndUri.second), newAlbum, newArtist)
+                art = SharedAlbumArt(newHash, artAndUri.first, makeArtUrl(newHash, artAndUri.second), newAlbum, newArtist)
             }
         }
     }
@@ -260,8 +238,7 @@ internal class MprisReceiverPlayer(
         )
 
         private fun encodeAsUri(kind: String?, data: String?): String {
-            // there's probably a better way to do this, but meh
-            // TODO: do we want to include the player name?
+            // The name of the player is left out, so two of them that play the same share the art
             return Uri.Builder()
                 .scheme("kdeconnect")
                 .path("/artUri")

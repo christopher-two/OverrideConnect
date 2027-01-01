@@ -26,9 +26,5 @@ object RootFileAttributes : PosixFileAttributes {
 
     override fun group(): GroupPrincipal? = null
 
-    override fun permissions(): Set<PosixFilePermission> = // 660 for SAF
-        setOf(
-            PosixFilePermission.OWNER_READ, PosixFilePermission.OWNER_WRITE,
-            PosixFilePermission.GROUP_READ, PosixFilePermission.GROUP_WRITE,
-        )
+    override fun permissions(): Set<PosixFilePermission> = SAF_PERMISSIONS
 }

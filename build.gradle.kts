@@ -56,7 +56,9 @@ kotlin {
 
 android {
     namespace = "org.kde.kdeconnect_tp"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     defaultConfig {
         applicationId = "org.kde.kdeconnect_tp"
         minSdk = 24 // https://apilevels.com/
@@ -209,7 +211,7 @@ abstract class FixCollectionsClassVisitorFactory :
                         descriptor: String?,
                         isInterface: Boolean
                     ) {
-                        val backportClass = "org/kde/kdeconnect/helpers/CollectionsBackport"
+                        val backportClass = "org/kde/kdeconnect/core/common/collections/CollectionsBackport"
 
                         if (opcode == INVOKESTATIC && type == "java/util/Collections") {
                             val replaceRules = mapOf(
@@ -239,7 +241,7 @@ abstract class FixCollectionsClassVisitorFactory :
 }
 
 ksp {
-    arg("com.albertvaka.classindexksp.annotations", "org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin")
+    arg("com.albertvaka.classindexksp.annotations", "org.kde.kdeconnect.core.device.plugin.LoadablePlugin")
 }
 
 androidComponents {
@@ -288,6 +290,7 @@ dependencies {
 
     // Compose
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.foundation) // Material 3 would bring an older one than that of the UI
     implementation(libs.material.kolor)
     implementation(libs.material.icons.cmp)
     implementation(libs.material.icons.filled)
@@ -304,10 +307,11 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.documentfile)
     implementation(libs.androidx.lifecycle.viewmodel.ktx) // For ViewModel
-    implementation(libs.androidx.lifecycle.livedata.ktx) // For LiveData
     implementation(libs.androidx.lifecycle.process) // For ProcessLifecycleOwner
     implementation(libs.coil.core) //For loading and caching album art
     implementation(libs.coil.network.okhttp)
+    implementation(libs.ktor.client.core)
+    implementation(libs.ktor.client.okhttp) // The same engine that Coil uses
     implementation(libs.slf4j.api)
     implementation(libs.slf4j.handroid)
 
@@ -336,11 +340,19 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
 
+    // Dependency injection
+    implementation(platform(libs.koin.bom))
+    implementation(libs.koin.core)
+    implementation(libs.koin.android)
+    implementation(libs.koin.compose)
+    implementation(libs.koin.compose.viewmodel)
+
     // Testing
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.ktor.client.mock)
     testImplementation(libs.mockk)
     testImplementation(libs.slf4j.simple) // do not try to use the Android logger backend in tests
-    testImplementation(libs.jsonassert)
     testImplementation(libs.robolectric) {
         exclude(group = "org.robolectric", module = "nativeruntime-dist-compat")
     }
@@ -376,6 +388,10 @@ tasks.named("preBuild") {
 }
 
 tasks.withType<Test>().configureEach {
+    // The tests in `architecture` read the sources themselves, so a change in any of them runs the tests again
+    inputs.dir("src/main").withPropertyName("mainSources").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.file("build.gradle.kts").withPropertyName("buildScript").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir("src/debug").withPropertyName("debugSources").withPathSensitivity(PathSensitivity.RELATIVE)
     testLogging {
         exceptionFormat = TestExceptionFormat.FULL
     }

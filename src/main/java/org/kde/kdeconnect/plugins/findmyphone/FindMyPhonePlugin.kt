@@ -7,7 +7,6 @@
 package org.kde.kdeconnect.plugins.findmyphone
 
 import android.Manifest
-import android.app.Activity
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Intent
@@ -23,28 +22,36 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.getSystemService
 import androidx.core.net.toUri
-import org.kde.kdeconnect.DeviceType
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.helpers.DeviceHelper
-import org.kde.kdeconnect.helpers.LifecycleHelper
-import org.kde.kdeconnect.helpers.NotificationHelper
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
+import org.kde.kdeconnect.core.common.notifications.NotificationChannels
+import org.kde.kdeconnect.core.device.DeviceType
+import org.kde.kdeconnect.core.device.LocalDeviceType
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.common.lifecycle.AppForeground
+import org.kde.kdeconnect.core.common.notifications.NotificationChannelIds
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
+import org.kde.kdeconnect.core.device.plugin.SettingsScope
+import org.kde.kdeconnect.core.navigation.AppScreens
 import org.kde.kdeconnect_tp.R
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
 @LoadablePlugin
-class FindMyPhonePlugin : Plugin() {
+class FindMyPhonePlugin : Plugin(), KoinComponent {
+    private val appScreens: AppScreens by inject()
+    private val appForeground: AppForeground by inject()
+    private val localDeviceType: LocalDeviceType by inject()
 
     private lateinit var notificationManager: NotificationManager
     private lateinit var audioManager: AudioManager
     private lateinit var powerManager: PowerManager
-    private lateinit var flashlightManager: FlashlightManager
+    private lateinit var flashlightManager: FlashlightBlinker
     private var mediaPlayer: MediaPlayer? = null
     private var previousVolume: Int = -1
     private val notificationId: Int = SystemClock.elapsedRealtime().toInt()
 
     override val displayName: String
-        get() = when (DeviceHelper.deviceType) {
+        get() = when (localDeviceType.type) {
             DeviceType.TV -> context.getString(R.string.findmyphone_title_tv)
             DeviceType.TABLET -> context.getString(R.string.findmyphone_title_tablet)
             DeviceType.PHONE -> context.getString(R.string.findmyphone_title)
@@ -58,7 +65,7 @@ class FindMyPhonePlugin : Plugin() {
         notificationManager = context.getSystemService<NotificationManager>()!!
         audioManager = context.getSystemService<AudioManager>()!!
         powerManager = context.getSystemService<PowerManager>()!!
-        flashlightManager = FlashlightManager(context)
+        flashlightManager = FlashlightBlinker(context)
     }
 
     private fun createMediaPlayer(): MediaPlayer? {
@@ -112,12 +119,10 @@ class FindMyPhonePlugin : Plugin() {
     }
 
     override fun onPacketReceived(np: NetworkPacket): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || LifecycleHelper.isInForeground) {
-            val intent = Intent(context, FindMyPhoneActivity::class.java).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                putExtra(FindMyPhoneActivity.EXTRA_DEVICE_ID, device.deviceId)
-            }
-            context.startActivity(intent)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || appForeground.isInForeground) {
+            context.startActivity(
+                appScreens.ringing(device.deviceId).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
         } else {
             if (powerManager.isInteractive) {
                 startPlaying()
@@ -148,21 +153,17 @@ class FindMyPhonePlugin : Plugin() {
     }
 
     private fun showActivityNotification() {
-        val intent = Intent(context, FindMyPhoneActivity::class.java).apply {
-            putExtra(FindMyPhoneActivity.EXTRA_DEVICE_ID, device.deviceId)
-        }
-
         val pi = PendingIntent.getActivity(
             context,
             notificationId,
-            intent,
+            appScreens.ringing(device.deviceId),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         createNotification(pi)
     }
 
     private fun createNotification(pendingIntent: PendingIntent) {
-        val notification = NotificationCompat.Builder(context, NotificationHelper.Channels.HIGHPRIORITY)
+        val notification = NotificationCompat.Builder(context, NotificationChannelIds.HIGHPRIORITY)
             .setSmallIcon(R.drawable.ic_notification)
             .setOngoing(true)
             .setFullScreenIntent(pendingIntent, true)
@@ -170,7 +171,7 @@ class FindMyPhonePlugin : Plugin() {
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
             .setContentTitle(context.getString(R.string.findmyphone_found))
-            .setGroup("BackgroundService")
+            .setGroup(NotificationChannels.SERVICE_GROUP)
 
         notificationManager.notify(notificationId, notification.build())
     }

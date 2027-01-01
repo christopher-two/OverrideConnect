@@ -11,30 +11,22 @@ import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
 import android.os.Build
-import android.os.Handler
-import android.os.Looper
+import android.util.Log
 import androidx.core.content.getSystemService
-import org.kde.kdeconnect.helpers.ThreadHelper
-import org.kde.kdeconnect_tp.BuildConfig
-import java.io.BufferedReader
-import java.io.InputStreamReader
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import java.util.concurrent.CopyOnWriteArraySet
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+import org.kde.kdeconnect.core.common.dispatchers.AppDispatchers
 
-class ClipboardListener {
-    enum class ClipboardContentType {
-        Text,
-        Password,
-    }
+/** The clipboard of the phone, which all the devices share. */
+class ClipboardListener(private val context: Context, dispatchers: AppDispatchers) {
 
-    interface ClipboardObserver {
-        fun clipboardChanged(content: String, contentType: ClipboardContentType)
-    }
+    private val observers = CopyOnWriteArraySet<ClipboardObserver>()
 
-    private val observers: HashSet<ClipboardObserver> = HashSet()
+    /** Null until the main thread gets it, as some versions of Android only give it there. */
+    @Volatile
+    private var clipboardManager: ClipboardManager? = null
 
-    private val context: Context
     var currentContent: String? = null
         private set
     var currentContentType: ClipboardContentType = ClipboardContentType.Text
@@ -42,28 +34,17 @@ class ClipboardListener {
     var updateTimestamp: Long = 0
         private set
 
-    private lateinit var cm: ClipboardManager
-
-    private constructor(ctx: Context) {
-        context = ctx.applicationContext
-        Handler(Looper.getMainLooper()).post {
-            cm = context.getSystemService<ClipboardManager>()!!
-            cm.addPrimaryClipChangedListener { this.onClipboardChanged() }
+    init {
+        CoroutineScope(dispatchers.main).launch {
+            clipboardManager = context.getSystemService<ClipboardManager>()?.also {
+                it.addPrimaryClipChangedListener(::onClipboardChanged)
+            }
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && ClipboardPlugin.canSyncAutomatically(context)) {
-            ThreadHelper.runOnNewThread {
-                try {
-                    val timeStamp = SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.US).format(Date())
-                    // Listen only ClipboardService errors after now
-                    val logcatFilter = if (Build.VERSION.SDK_INT > Build.VERSION_CODES.VANILLA_ICE_CREAM) { "E ClipboardService" } else { "ClipboardService:E" }
-                    val process = Runtime.getRuntime().exec(arrayOf<String>("logcat", "-T", timeStamp, logcatFilter, "*:S"))
-                    val bufferedReader = BufferedReader(InputStreamReader(process.inputStream))
-                    bufferedReader.forEachLine { line ->
-                        if (line.contains(BuildConfig.APPLICATION_ID)) {
-                            context.startActivity(ClipboardFloatingActivity.getIntent(context, false))
-                        }
-                    }
-                } catch (_: Exception) { }
+            CoroutineScope(dispatchers.connections).launch {
+                ClipboardLogWatcher {
+                    context.startActivity(ClipboardFloatingActivity.getIntent(context, false))
+                }.watch()
             }
         }
     }
@@ -77,57 +58,47 @@ class ClipboardListener {
     }
 
     fun onClipboardChanged() {
-        try {
-            val clip = cm.primaryClip!!
-            val item = clip.getItemAt(0)
-            val content = item.coerceToText(context).toString()
-            val contentType = detectContentType(clip)
-
-            if (content == currentContent && contentType == currentContentType) {
-                return
-            }
-            updateTimestamp = System.currentTimeMillis()
-            currentContent = content
-            currentContentType = contentType
-
-            for (observer in observers) {
-                observer.clipboardChanged(content, contentType)
-            }
-        } catch (_: Exception) {
-            //Probably clipboard was not text
+        val clip = readClip() ?: return
+        val content = clip.getItemAt(0).coerceToText(context).toString()
+        val contentType = detectContentType(clip)
+        if (content == currentContent && contentType == currentContentType) {
+            return
         }
+        setCurrent(content, contentType)
+        observers.forEach { it.clipboardChanged(content, contentType) }
+    }
+
+    /** Null if the clipboard is empty, or if Android doesn't let it be read now. */
+    private fun readClip(): ClipData? = try {
+        clipboardManager?.primaryClip?.takeIf { it.itemCount > 0 }
+    } catch (e: RuntimeException) {
+        // Some manufacturers throw instead of returning null, and the content may be too big for a transaction
+        Log.w(TAG, "Couldn't read the clipboard", e)
+        null
     }
 
     fun setText(text: String?) {
-        if (this::cm.isInitialized) {
-            if (text == currentContent) {
-                return
-            }
-            updateTimestamp = System.currentTimeMillis()
-            currentContent = text
-            currentContentType = ClipboardContentType.Text
-            cm.setPrimaryClip(ClipData.newPlainText(null, text))
+        val clipboardManager = clipboardManager ?: return
+        if (text == currentContent) {
+            return
         }
+        setCurrent(text, ClipboardContentType.Text)
+        clipboardManager.setPrimaryClip(ClipData.newPlainText(null, text))
     }
 
-    companion object {
-        private var _instance: ClipboardListener? = null
+    private fun setCurrent(content: String?, contentType: ClipboardContentType) {
+        updateTimestamp = System.currentTimeMillis()
+        currentContent = content
+        currentContentType = contentType
+    }
 
-        fun instance(context: Context): ClipboardListener {
-            // FIXME: The _instance we return won't be completely initialized yet since initialization happens on a new thread (why?)
-            return _instance ?: ClipboardListener(context).also { _instance = it }
-        }
+    private fun detectContentType(clip: ClipData): ClipboardContentType {
+        val isSensitive = Build.VERSION.SDK_INT >= Build.VERSION_CODES.N &&
+            clip.description?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE, false) == true
+        return if (isSensitive) ClipboardContentType.Password else ClipboardContentType.Text
+    }
 
-        fun detectContentType(clip: ClipData?): ClipboardContentType {
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
-                return ClipboardContentType.Text
-            }
-            if (clip?.description?.extras
-                    ?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE, false) == true
-            ) {
-                return ClipboardContentType.Password
-            }
-            return ClipboardContentType.Text
-        }
+    private companion object {
+        const val TAG = "ClipboardListener"
     }
 }

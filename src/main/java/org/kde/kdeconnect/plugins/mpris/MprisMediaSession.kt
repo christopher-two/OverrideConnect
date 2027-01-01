@@ -8,9 +8,7 @@ package org.kde.kdeconnect.plugins.mpris
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.NotificationManager
-import android.app.PendingIntent
 import android.content.Context
-import android.content.Intent
 import android.content.SharedPreferences
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.content.pm.PackageManager
@@ -21,21 +19,19 @@ import android.support.v4.media.MediaMetadataCompat
 import android.support.v4.media.session.MediaSessionCompat
 import android.support.v4.media.session.PlaybackStateCompat
 import android.util.Log
-import androidx.core.app.NotificationCompat
-import androidx.core.app.TaskStackBuilder
+import android.view.KeyEvent
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import androidx.media.VolumeProviderCompat
-import org.kde.kdeconnect.Device
-import org.kde.kdeconnect.KdeConnect
-import org.kde.kdeconnect.helpers.NotificationHelper
-import org.kde.kdeconnect.plugins.mpris.MprisPlugin.MprisPlayer
+import org.kde.kdeconnect.core.device.Device
+import org.kde.kdeconnect.core.device.DeviceRepository
+import org.kde.kdeconnect.plugins.notifications.NotificationListener
 import org.kde.kdeconnect.plugins.notifications.NotificationReceiver
 import org.kde.kdeconnect.plugins.systemvolume.SystemVolumePlugin
 import org.kde.kdeconnect.plugins.systemvolume.SystemVolumeProvider
-import org.kde.kdeconnect.plugins.systemvolume.SystemVolumeProvider.ProviderStateListener
+import org.kde.kdeconnect.plugins.systemvolume.ProviderStateListener
 import org.kde.kdeconnect_tp.R
-import org.kde.kdeconnect.helpers.DefaultPreferences
+import org.kde.kdeconnect.core.common.preferences.DefaultPreferences
 
 /**
  * Controls the mpris media control notification
@@ -45,8 +41,12 @@ import org.kde.kdeconnect.helpers.DefaultPreferences
  * - The media session (via MediaSessionCompat; for lock screen control on
  * older Android version. And in the future for lock screen album covers)
  */
-class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver.NotificationListener,
-    ProviderStateListener {
+class MprisMediaSession(
+    private val context: Context,
+    private val deviceRepository: DeviceRepository,
+    private val notificationFactory: MprisNotificationFactory,
+) : OnSharedPreferenceChangeListener, NotificationListener, ProviderStateListener {
+
     private var spotifyRunning = false
 
     // Holds the player displayed in the notification
@@ -58,8 +58,10 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
     // Holds the device ids for which we can display a notification
     private val mprisDevices = HashSet<String>()
 
-    private lateinit var context: Context
     private var mediaSession: MediaSessionCompat? = null
+
+    /** Created with the first player, and thrown away with the notification. */
+    private var volumeProvider: SystemVolumeProvider? = null
     private var activeVolumeProvider: SystemVolumeProvider? = null
     private val fixedVolumeProvider = object : VolumeProviderCompat(VOLUME_CONTROL_FIXED, 0, 0) {}
 
@@ -91,13 +93,10 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
      *
      * Can be called multiple times, once for each device
      *
-     * @param context The context
      * @param plugin  The mpris plugin
      * @param device  The device id
      */
-    fun addDevice(context: Context, plugin: MprisPlugin, device: String) {
-        this.context = context
-
+    fun addDevice(plugin: MprisPlugin, device: String) {
         val wasEmpty = mprisDevices.isEmpty()
         mprisDevices.add(device)
         if (wasEmpty) {
@@ -133,9 +132,8 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
         }
         updateMediaNotification()
 
-        val systemVolumeProvider = SystemVolumeProvider.getInstance()
-        systemVolumeProvider.setPlugin(null)
-        systemVolumeProvider.removeStateListener( this)
+        volumeProvider?.setPlugin(null)
+        volumeProvider?.removeStateListener(this)
 
         if (mprisDevices.isEmpty()) {
             val prefs = DefaultPreferences.get(context)
@@ -157,7 +155,7 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
         val currentPlayer = currentShowingPlayer
         val currentDevice = currentPlayer?.device ?: lastShowingDeviceId
             ?.takeIf(mprisDevices::contains)
-            ?.let(KdeConnect.getInstance()::getDevice)
+            ?.let(deviceRepository::getDevice)
 
         // First try the previously displayed player (if still playing) or the previous displayed device (otherwise)
         if (currentDevice != null) {
@@ -169,7 +167,7 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
         }
 
         // Try a different player from another device
-        for (otherDevice in KdeConnect.getInstance().devices.values) {
+        for (otherDevice in deviceRepository.getDevices()) {
             val player = getPlayerFromDevice(otherDevice, null)
             if (player != null) {
                 return player
@@ -206,9 +204,9 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
 
     private fun updateRemoteDeviceVolumeControl(device: Device) {
         val plugin = device.getPlugin<SystemVolumePlugin>()
-        val systemVolumeProvider = SystemVolumeProvider.getInstance()
-        systemVolumeProvider.setPlugin(plugin)
-        systemVolumeProvider.addStateListener( this)
+        val provider = volumeProvider ?: SystemVolumeProvider().also { volumeProvider = it }
+        provider.setPlugin(plugin)
+        provider.addStateListener(this)
     }
 
     /**
@@ -238,219 +236,36 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
             return
         }
 
-        val device = player.device
-        val deviceId = device.deviceId
+        updateRemoteDeviceVolumeControl(player.device)
+        val cover = player.getAlbumArt()
 
-        updateRemoteDeviceVolumeControl(device)
-
-        val metadata = MediaMetadataCompat.Builder()
-
-        metadata.putString(MediaMetadataCompat.METADATA_KEY_TITLE, player.title)
-
-        if (player.artist.isNotEmpty()) {
-            metadata.putString(MediaMetadataCompat.METADATA_KEY_AUTHOR, player.artist)
-            metadata.putString(MediaMetadataCompat.METADATA_KEY_ARTIST, player.artist)
-        }
-        if (player.album.isNotEmpty()) {
-            metadata.putString(MediaMetadataCompat.METADATA_KEY_ALBUM, player.album)
-        }
-        if (player.length > 0) {
-            metadata.putLong(MediaMetadataCompat.METADATA_KEY_DURATION, player.length)
-        }
-
-        val albumArt = player.getAlbumArt()
-        if (albumArt != null) {
-            metadata.putBitmap(MediaMetadataCompat.METADATA_KEY_ALBUM_ART, albumArt)
-        }
-
-        val playbackState = PlaybackStateCompat.Builder()
-
-        if (player.isPlaying) {
-            playbackState.setState(PlaybackStateCompat.STATE_PLAYING, player.position, 1.0f)
-        } else {
-            playbackState.setState(PlaybackStateCompat.STATE_PAUSED, player.position, 0.0f)
-        }
-
-        // Create all actions (previous/play/pause/next)
-        val iPlay = Intent(context, MprisMediaNotificationReceiver::class.java).apply {
-            action = MprisMediaNotificationReceiver.ACTION_PLAY
-            putExtra(MprisMediaNotificationReceiver.EXTRA_DEVICE_ID, deviceId)
-            putExtra(MprisMediaNotificationReceiver.EXTRA_MPRIS_PLAYER, player.playerName)
-        }
-        val piPlay = PendingIntent.getBroadcast(
-            context,
-            0,
-            iPlay,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
-        val aPlay = NotificationCompat.Action.Builder(
-            R.drawable.ic_play_white, context.getString(R.string.mpris_play), piPlay
-        )
-
-        val iPause = Intent(context, MprisMediaNotificationReceiver::class.java).apply {
-            action = MprisMediaNotificationReceiver.ACTION_PAUSE
-            putExtra(MprisMediaNotificationReceiver.EXTRA_DEVICE_ID, deviceId)
-            putExtra(MprisMediaNotificationReceiver.EXTRA_MPRIS_PLAYER, player.playerName)
-        }
-        val piPause = PendingIntent.getBroadcast(
-            context,
-            0,
-            iPause,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
-        val aPause = NotificationCompat.Action.Builder(
-            R.drawable.ic_pause_white, context.getString(R.string.mpris_pause), piPause
-        )
-
-        val iPrevious = Intent(context, MprisMediaNotificationReceiver::class.java).apply {
-            action = MprisMediaNotificationReceiver.ACTION_PREVIOUS
-            putExtra(MprisMediaNotificationReceiver.EXTRA_DEVICE_ID, deviceId)
-            putExtra(MprisMediaNotificationReceiver.EXTRA_MPRIS_PLAYER, player.playerName)
-        }
-        val piPrevious = PendingIntent.getBroadcast(
-            context,
-            0,
-            iPrevious,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
-        val aPrevious = NotificationCompat.Action.Builder(
-            R.drawable.ic_previous_white, context.getString(R.string.mpris_previous), piPrevious
-        )
-
-        val iNext = Intent(context, MprisMediaNotificationReceiver::class.java).apply {
-            action = MprisMediaNotificationReceiver.ACTION_NEXT
-            putExtra(MprisMediaNotificationReceiver.EXTRA_DEVICE_ID, deviceId)
-            putExtra(MprisMediaNotificationReceiver.EXTRA_MPRIS_PLAYER, player.playerName)
-        }
-        val piNext = PendingIntent.getBroadcast(
-            context,
-            0,
-            iNext,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
-        val aNext = NotificationCompat.Action.Builder(
-            R.drawable.ic_next_white, context.getString(R.string.mpris_next), piNext
-        )
-
-        val iOpenActivity = Intent(context, MprisActivity::class.java).apply {
-            putExtra(MprisActivity.EXTRA_DEVICE_ID, deviceId)
-            putExtra(MprisActivity.EXTRA_PLAYER, player.playerName)
-        }
-
-        val piOpenActivity = TaskStackBuilder.create(context)
-            .addNextIntentWithParentStack(iOpenActivity)
-            .getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-
-        val notification = NotificationCompat.Builder(context, NotificationHelper.Channels.MEDIA_CONTROL)
-
-        notification
-            .setAutoCancel(false)
-            .setContentIntent(piOpenActivity)
-            .setSmallIcon(R.drawable.ic_play_white)
-            .setShowWhen(false)
-            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-            .setSubText(device.name)
-
-        notification.setContentTitle(player.title)
-
-        // Only set the notification body text if we have an author and/or album
-        if (player.artist.isNotEmpty() && player.album.isNotEmpty()) {
-            notification.setContentText("${player.artist} - ${player.album} (${player.playerName})")
-        } else if (player.artist.isNotEmpty()) {
-            notification.setContentText("${player.artist} (${player.playerName})")
-        } else if (player.album.isNotEmpty()) {
-            notification.setContentText("${player.album} (${player.playerName})")
-        } else {
-            notification.setContentText(player.playerName)
-        }
-
-        if (albumArt != null) {
-            notification.setLargeIcon(albumArt)
-        }
-
-        if (!player.isPlaying) {
-            val iCloseNotification = Intent(context, MprisMediaNotificationReceiver::class.java).apply {
-                action = MprisMediaNotificationReceiver.ACTION_CLOSE_NOTIFICATION
-                putExtra(MprisMediaNotificationReceiver.EXTRA_DEVICE_ID, deviceId)
-                putExtra(MprisMediaNotificationReceiver.EXTRA_MPRIS_PLAYER, player.playerName)
-            }
-            val piCloseNotification = PendingIntent.getBroadcast(
-                context,
-                0,
-                iCloseNotification,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            )
-            notification.setDeleteIntent(piCloseNotification)
-        }
-
-        // Add media control actions
-        var numActions = 0
-        var playbackActions: Long = 0
-        if (player.isGoPreviousAllowed) {
-            notification.addAction(aPrevious.build())
-            playbackActions = playbackActions or PlaybackStateCompat.ACTION_SKIP_TO_PREVIOUS
-            ++numActions
-        }
-        if (player.isPlaying && player.isPauseAllowed) {
-            notification.addAction(aPause.build())
-            playbackActions = playbackActions or PlaybackStateCompat.ACTION_PAUSE
-            ++numActions
-        }
-        if (!player.isPlaying && player.isPlayAllowed) {
-            notification.addAction(aPlay.build())
-            playbackActions = playbackActions or PlaybackStateCompat.ACTION_PLAY
-            ++numActions
-        }
-        if (player.isGoNextAllowed) {
-            notification.addAction(aNext.build())
-            playbackActions = playbackActions or PlaybackStateCompat.ACTION_SKIP_TO_NEXT
-            ++numActions
-        }
-        // Documentation says that this was added in Lollipop (21) but it seems to cause crashes on < Pie (28)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            if (player.isSeekAllowed) {
-                playbackActions = playbackActions or PlaybackStateCompat.ACTION_SEEK_TO
-            }
-        }
-        playbackState.setActions(playbackActions)
-
-        // Only allow deletion if no music is player
-        notification.setOngoing(player.isPlaying)
-
-        // Use the MediaStyle notification, so it feels like other media players. That also allows adding actions
-        val mediaStyle = androidx.media.app.NotificationCompat.MediaStyle()
-        if (numActions == 1) {
-            mediaStyle.setShowActionsInCompactView(0)
-        } else if (numActions == 2) {
-            mediaStyle.setShowActionsInCompactView(0, 1)
-        } else if (numActions >= 3) {
-            mediaStyle.setShowActionsInCompactView(0, 1, 2)
-        }
-        notification.setGroup("MprisMediaSession")
-
-        // Display the notification
-        synchronized(instance) {
+        synchronized(this) {
             val mediaSession = mediaSession ?: MediaSessionCompat(context, MPRIS_MEDIA_SESSION_TAG).apply {
                 setCallback(mediaSessionCallback, Handler(context.mainLooper))
             }
             configureRemotePlayback(mediaSession)
             // HyperOS 2 pauses our session when another app starts playing, unless it has no metadata. The system
             // media controls will use the title, text and icon of the notification instead, but won't have a seek bar.
-            // TODO: Remove when Xiaomi fixes it. See https://bugs.kde.org/530731
-            mediaSession.setMetadata(if (isHyperOs) MediaMetadataCompat.Builder().build() else metadata.build())
-            mediaSession.setPlaybackState(playbackState.build())
-            mediaStyle.setMediaSession(mediaSession.sessionToken)
-            notification.setStyle(mediaStyle)
+            // It can go when Xiaomi fixes it. See https://bugs.kde.org/530731
+            mediaSession.setMetadata(
+                if (isHyperOs) MediaMetadataCompat.Builder().build() else player.toMediaMetadata(cover)
+            )
+            mediaSession.setPlaybackState(player.toPlaybackState())
             mediaSession.isActive = true
-            if (this.mediaSession == null) {
-                this.mediaSession = mediaSession
-            }
-            context.getSystemService<NotificationManager>()
-                ?.notify(MPRIS_MEDIA_NOTIFICATION_ID, notification.build())
+            this.mediaSession = mediaSession
+            context.getSystemService<NotificationManager>()?.notify(
+                MPRIS_MEDIA_NOTIFICATION_ID,
+                notificationFactory.create(player, cover, mediaSession.sessionToken),
+            )
         }
 
         currentShowingPlayer = player
-        lastShowingDeviceId = deviceId
+        lastShowingDeviceId = player.device.deviceId
+    }
+
+    /** For the buttons that other apps or a headset press, which aren't meant for a device. */
+    fun dispatchMediaButton(event: KeyEvent?) {
+        mediaSession?.controller?.dispatchMediaButtonEvent(event)
     }
 
     fun closeMediaNotification() {
@@ -460,7 +275,7 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
 
         // Clear the current player and media session
         currentShowingPlayer = null
-        synchronized(instance) {
+        synchronized(this) {
             mediaSession?.apply {
                 setPlaybackState(PlaybackStateCompat.Builder().build())
                 setMetadata(MediaMetadataCompat.Builder().build())
@@ -468,7 +283,8 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
                 release()
             }
             mediaSession = null
-            SystemVolumeProvider.currentProvider?.release()
+            volumeProvider?.release()
+            volumeProvider = null
         }
     }
 
@@ -534,12 +350,6 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
                 val getProperty = Class.forName("android.os.SystemProperties").getMethod("get", String::class.java)
                 (getProperty.invoke(null, "ro.mi.os.version.name") as String).startsWith("OS")
             }.getOrDefault(false)
-        }
-
-        val instance: MprisMediaSession by lazy { MprisMediaSession() }
-
-        fun getMediaSession(): MediaSessionCompat? {
-            return instance.mediaSession
         }
     }
 }

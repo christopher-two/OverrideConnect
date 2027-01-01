@@ -46,9 +46,6 @@
   <string name="remotekeyboard_multiple_connections">Yra daugiau nei vienas nuotolinės klaviatūros ryšys, pasirinkite kurį įrenginį konfigūruoti</string>
   <string name="open_mousepad">Nuotolinis įvedimas</string>
   <string name="mousepad_keyboard_input_not_supported">Suporuotas įrenginys nepalaiko įvedimo klaviatūra</string>
-  <string name="mousepad_single_tap_settings_title">Nustatyti bakstelėjimo vienu pirštu veiksmą</string>
-  <string name="mousepad_double_tap_settings_title">Nustatyti bakstelėjimo dviem pirštais veiksmą</string>
-  <string name="mousepad_triple_tap_settings_title">Nustatyti bakstelėjimo trimis pirštais veiksmą</string>
   <string name="mousepad_sensitivity_settings_title">Nustatyti jutiklinio kilimėlio jautrumą</string>
   <string name="mousepad_acceleration_profile_settings_title">Nustatyti rodyklės pagreitį</string>
   <string name="mousepad_scroll_direction_title">Apversti slinkimo kryptį</string>
@@ -87,11 +84,7 @@
   <string name="pref_plugin_mousepad_send_keystrokes">Siųsti kaip klavišų paspaudimus</string>
   <string name="mouse_receiver_plugin_description">Gauti nuotolinius pelės judesius</string>
   <string name="mouse_receiver_plugin_name">Pelės gavėjas</string>
-  <string name="battery_status_format">Akumuliatorius: %d%%</string>
-  <string name="battery_status_low_format">Akumuliatorius: %d%% baigia išsikrauti</string>
-  <string name="battery_status_charging_format">Akumuliatorius: %d%% įkraunamas</string>
   <string name="category_connected_devices">Prijungti įrenginiai</string>
-  <string name="category_not_paired_devices">Prieinami įrenginiai</string>
   <string name="category_remembered_devices">Įsiminti įrenginiai</string>
   <string name="device_menu_plugins">Papildinio nuostatos</string>
   <string name="device_menu_unpair">Panaikinti suporavimą</string>
@@ -101,8 +94,6 @@
   <string name="error_canceled_by_user">Naudotojas atsisakė</string>
   <string name="error_canceled_by_other_peer">Lygiarangis atsisakė</string>
   <string name="encryption_info_title">Šifravimo informacija</string>
-  <string name="my_device_fingerprint">Jūsų įrenginio liudijimo SHA256 kontrolinis kodas yra:</string>
-  <string name="remote_device_fingerprint">Nuotolinio įrenginio liudijimo SHA256 kontrolinis kodas yra:</string>
   <string name="pair_requested">Užklaustas suporavimas</string>
   <plurals name="incoming_file_title">
     <item quantity="one">Gaunamas %1$d failas iš %2$s</item>
@@ -158,7 +149,6 @@
   <string name="right_click">Siųsti dešinįjį spustelėjimą</string>
   <string name="middle_click">Siųsti vidurinįjį spustelėjimą</string>
   <string name="show_keyboard">Rodyti klaviatūrą</string>
-  <string name="device_not_paired">Įrenginys nesuporuotas</string>
   <string name="request_pairing">Užklausti suporuoti</string>
   <string name="pairing_accept">Priimti</string>
   <string name="pairing_reject">Atmesti</string>
@@ -187,20 +177,16 @@
   <string name="plugin_settings_with_name">%s nuostatos</string>
   <string name="invalid_device_name">Netinkamas įrenginio pavadinimas</string>
   <string name="shareplugin_text_saved">Gautas tekstas, įrašytas į iškarpinę</string>
-  <string name="custom_devices_settings">Tinkintų įrenginių sąrašas</string>
   <string name="custom_device_list">Pridėti įrenginius pagal IP</string>
   <string name="custom_device_deleted">Tinkintas įrenginys ištrintas</string>
   <string name="undo">Atšaukti</string>
   <string name="share_notification_preference">Triukšmingi pranešimai</string>
   <string name="share_notification_preference_summary">Gaunant failą, vibruoti ir atkurti garsą</string>
-  <string name="share_destination_customize">Tinkinti paskirties katalogą</string>
   <string name="share_destination_customize_summary_disabled">Gauti failai atsiras Atsiuntimų aplanke</string>
   <string name="share_destination_customize_summary_enabled">Failai bus saugomi žemiau esančiame kataloge</string>
-  <string name="share_destination_folder_preference">Paskirties katalogas</string>
   <string name="share">Bendrinti</string>
   <string name="share_received_file">Bendrinti \"%s\"</string>
   <string name="filter_apps_info">Pranešimai bus sinchronizuojami pasirinktoms programėlėms.</string>
-  <string name="show_notification_if_screen_off">Siųsti pranešimus tik tuo atveju, jei ekranas yra išjungtas</string>
   <string name="add_device_dialog_title">Pridėti įrenginį</string>
   <string name="add_device_hint">Mazgo pavadinimas arba IP adresas</string>
   <string name="sftp_preference_configured_storage_locations">Sukonfigūruotos saugyklų vietos</string>
@@ -224,7 +210,6 @@
     <item>Bottom right</item>
   </string-array>
   <string name="pairing_title">Override Connect įrenginiai</string>
-  <string name="pairing_description">Čia turėtų atsirasti kiti to paties tinklo įrenginiai, naudojantys Override Connect.</string>
   <string name="device_rename_title">Pervadinti įrenginį</string>
   <string name="device_rename_confirm">Pervadinti</string>
   <string name="refresh">Įkelti iš naujo</string>
@@ -248,7 +233,6 @@
   <string name="telephony_permission_explanation">Norėdami matyti telefono skambučius darbalaukyje, turite suteikti prieigą prie telefono skambučių žurnalo ir telefono būsenos</string>
   <string name="telephony_optional_permission_explanation">Norėdami vietoj adresato numerio matyti adresato vardą, turite suteikti priegą prie telefono adresatų</string>
   <string name="contacts_permission_explanation">Norėdami bendrinti savo adresatų knygą su darbalaukiu, turite suteikti adresatų leidimą</string>
-  <string name="select_ringtone">Pasirinkti skambučio melodiją</string>
   <string name="telephony_pref_blocked_title">Užblokuoti numeriai</string>
   <string name="presenter_fullscreen">Visas ekranas</string>
   <string name="presenter_exit">Išeiti iš pristatymo</string>
@@ -275,11 +259,8 @@
   <string name="pref_plugin_systemvolume">Sistemos garsumas</string>
   <string name="pref_plugin_systemvolume_desc">Valdyti nuotolinio įrenginio sistemos garsumą</string>
   <string name="mute">Nutildyti</string>
-  <string name="all">Visi</string>
   <string name="devices">Įrenginiai</string>
   <string name="settings_rename">Įrenginio pavadinimas</string>
-  <string name="settings_more_settings_title">Daugiau nuostatų</string>
-  <string name="settings_more_settings_text">Nuostatas kiekvienam atskiram įrenginiui galima rasti įrenginyje \"Papildinio nuostatose\".</string>
   <string name="setting_persistent_notification">Rodyti pastovų pranešimą</string>
   <string name="setting_persistent_notification_oreo">Pastovus pranešimas</string>
   <string name="setting_persistent_notification_description">Bakstelėkite, norėdami įjungti/išjungti Pranešimų nuostatose</string>
@@ -291,12 +272,9 @@
   <string name="notification_channel_receivenotification">Pranešimai iš kitų įrenginių</string>
   <string name="no_app_for_opening">Šio failo atvėrimui nerasta jokios tinkamos programėlės</string>
   <string name="remote_keyboard_service">Override Connect nuotolinė klaviatūra</string>
-  <string name="presenter_pointer">Rodyklė</string>
   <string name="trusted_networks">Patikimi tinklai</string>
-  <string name="trusted_networks_desc">Apriboti automatinį aptikimą iki žinomų tinklų</string>
   <string name="add_trusted_network">Pridėti %1s</string>
   <string name="empty_trusted_networks_list_text">Kol kas nesate pridėję jokių patikimų tinklų</string>
-  <string name="allow_all_networks_text">Leisti visus</string>
   <string name="location_permission_needed_title">Reikalingas leidimas</string>
   <string name="location_permission_needed_desc">Override Connect reikia foninio vietovės leidimo, kad, netgi tuomet, kai programėlė veikia fone, ji žinotų belaidžio (WiFi) tinklo ryšius, prie kurių esate prisijungę. Taip yra todėl, kad aplink jus esančių belaidžių tinklų pavadinimai gali būti naudojami, siekiant geriau nustatyti jūsų buvimo vietą, nors Override Connect to ir nedaro.</string>
   <string name="mpris_open_url">Tęsti atkūrimą čia</string>
@@ -321,28 +299,11 @@
     <item>Po penkių žinučių</item>
   </string-array>
   <string name="theme_dialog_title">Pasirinkite apipavidalinimą</string>
-  <string-array name="theme_list">
-    <item>Nustatytas akumuliatoriaus energijos taupymo</item>
-    <item>Šviesus</item>
-    <item>Tamsus</item>
-    <item>Black</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>Sistemos numatytasis</item>
-    <item>Šviesus</item>
-    <item>Tamsus</item>
-    <item>Black</item>
-  </string-array>
   <string name="report_bug">Pranešti apie programos klaidą</string>
-  <string name="donate">Paaukoti</string>
   <string name="source_code">Pradinis kodas</string>
   <string name="licenses">Licencijos</string>
-  <string name="website">Internetinė svetainė</string>
   <string name="about">Apie</string>
   <string name="authors">Autoriai</string>
-  <string name="easter_egg">Velykų kiaušinis</string>
-  <string name="version">Versija %s</string>
-  <string name="click_here_to_type">Bakstelėkite čia, norėdami rašyti</string>
   <string name="clear_compose">Išvalyti</string>
   <string name="send_compose">Siųsti</string>
   <string name="open_compose_send">Rašyti tekstą</string>
