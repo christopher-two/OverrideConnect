@@ -523,6 +523,60 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
       <item>dark</item>
       <item>black</item>
     </string-array>
+    <string name="theme_appearance_title">Appearance</string>
+    <string name="theme_color_source_title">Color source</string>
+    <string name="theme_color_source_wallpaper">Wallpaper</string>
+    <string name="theme_color_source_custom">Custom color</string>
+    <string name="theme_seed_color_title">Seed color</string>
+    <string name="theme_palette_style_title">Palette style</string>
+    <string name="theme_contrast_title">Contrast</string>
+    <string name="theme_spec_title">Color spec</string>
+    <string name="theme_spec_2021">2021</string>
+    <string name="theme_spec_2025">2025</string>
+    <string name="theme_seed_kde_blue">KDE blue</string>
+    <string name="theme_seed_purple">Purple</string>
+    <string name="theme_seed_blue">Blue</string>
+    <string name="theme_seed_teal">Teal</string>
+    <string name="theme_seed_green">Green</string>
+    <string name="theme_seed_orange">Orange</string>
+    <string name="theme_seed_red">Red</string>
+    <string name="theme_seed_pink">Pink</string>
+    <string name="theme_seed_indigo">Indigo</string>
+    <string name="theme_seed_brown">Brown</string>
+    <string-array name="theme_contrast_list">
+      <item>Default</item>
+      <item>Medium</item>
+      <item>High</item>
+      <item>Reduced</item>
+    </string-array>
+    <string-array name="theme_contrast_list_values" translatable="false">
+      <item>Default</item>
+      <item>Medium</item>
+      <item>High</item>
+      <item>Reduced</item>
+    </string-array>
+    <string-array name="theme_palette_style_list">
+      <item>Tonal spot</item>
+      <item>Neutral</item>
+      <item>Vibrant</item>
+      <item>Expressive</item>
+      <item>Rainbow</item>
+      <item>Fruit salad</item>
+      <item>Monochrome</item>
+      <item>Fidelity</item>
+      <item>Content</item>
+    </string-array>
+    <string-array name="theme_palette_style_list_values" translatable="false">
+      <item>TonalSpot</item>
+      <item>Neutral</item>
+      <item>Vibrant</item>
+      <item>Expressive</item>
+      <item>Rainbow</item>
+      <item>FruitSalad</item>
+      <item>Monochrome</item>
+      <item>Fidelity</item>
+      <item>Content</item>
+    </string-array>
     <string name="report_bug">Report Bug</string>
     <string name="donate">Donate</string>
     <string name="source_code">Source Code</string>
@@ -544,6 +598,8 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <!-- Authors tasks -->
     <string name="maintainer_and_developer">Maintainer and developer</string>
     <string name="developer">Developer</string>
+    <string name="main_developer">Main developer</string>
+    <string name="development_company">Development company</string>
     <string name="apple_support">macOS support. Working on iOS support</string>
     <string name="bug_fixes_and_general_improvements">Bug fixes and general improvements</string>
     <string name="samoilenko_yuri_task">SFTP implementation, bug fixes and general improvements</string>
@@ -602,4 +658,187 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="pref_notification_screen_off_key" translatable="false">pref_notification_screen_off</string>
     <string name="navigate_up">Navigate up</string>
     <string name="overflow_menu">More options</string>
+    <string name="pairing_visible_as">Visible as %1$s</string>
+    <string name="pairing_connected_battery">Connected · %1$d%%</string>
+    <string name="pairing_connected">Connected</string>
+    <string name="pairing_open">Open</string>
+    <string name="pairing_pair">Pair</string>
+    <string name="pairing_nearby">Nearby</string>
+    <string name="pairing_nearby_not_paired">Nearby · not paired</string>
+    <string name="pairing_looking_wifi">Looking for devices on this Wi-Fi</string>
+    <string name="pairing_looking_around">Looking around...</string>
+    <string name="pairing_empty_explanation">Open Override Connect on your computer, on the same Wi-Fi.</string>
+    <string name="pairing_add_by_ip">Add device by IP</string>
+    <string name="device_battery">%1$d%%</string>
+    <string name="device_battery_charging">%1$d%% charging</string>
+    <string name="device_allow_more_features">Allow more features</string>
+    <string name="device_all_devices">All devices</string>
+    <string name="device_done">Done</string>
+    <string name="device_not_now">Not now</string>
+    <string name="device_pair_with_name">Pair with %1$s?</string>
+    <string name="device_pairing_check_code">Check that this code matches</string>
+    <string name="device_encryption_this_device">This device · SHA-256</string>
+    <string name="device_encryption_remote_device">%1$s · SHA-256</string>
+    <string name="device_out_of_reach">Out of reach</string>
+    <string name="device_make_sure_awake">Make sure %1$s is awake and on the same network.</string>
+    <string name="device_pair_explanation">Both devices will be able to access each other. Only pair devices you own.</string>
+    <string name="device_ring_summary">Make the computer beep</string>
+    <string name="device_encryption">Encryption</string>
+  <string name="mpris_tab_playing">Playing</string>
+  <string name="mpris_tab_volume">Volume</string>
+  <string name="mousepad_hint_pointer">Slide to move the pointer</string>
+  <string name="mousepad_hint_tap">Tap to click · 2 fingers right click</string>
+  <string name="mousepad_hint_tap_drag">3 fingers middle click · double tap to drag</string>
+  <string name="mousepad_hint_tap_no_drag">3 fingers middle click</string>
+  <string name="mousepad_button_left">Left</string>
+  <string name="mousepad_button_right">Right</string>
+  <string name="compose_title">Compose</string>
+  <string name="compose_subtitle">Type here, send it all at once</string>
+  <string name="compose_placeholder">Start typing...</string>
+  <string name="volume_in_use">In use</string>
+  <string name="volume_use">Use</string>
+  <string name="presenter_title">Presentation</string>
+  <string name="presenter_volume_keys_subtitle">Volume keys also change slides</string>
+  <string name="presenter_next_slide">Next slide</string>
+  <string name="presenter_back">Back</string>
+  <string name="presenter_hold_to_point">Hold to point</string>
+  <string name="runcommand_output_hint">Command output appears here after you run one.</string>
+  <string name="runcommand_run_named">Run %1$s</string>
+  <string name="runcommand_add_command_fab">Add command</string>
+  <string name="share_device_ready">Ready</string>
+  <string name="share_offline_note">Links sent to an offline device are delivered when it\'s back.</string>
+  <plurals name="share_files_count">
+    <item quantity="one">%1$d file</item>
+    <item quantity="other">%1$d files</item>
+  </plurals>
+  <string name="findmyphone_right_here">I\'m right here</string>
+  <string name="findmyphone_ringing_this_phone">%1$s is ringing this phone</string>
+    <string name="plugins_title">Plugins</string>
+    <string name="plugins_subtitle">%1$s · tap a row to configure</string>
+    <string name="plugins_section_control">Control the computer</string>
+    <string name="plugins_section_sync">Sync</string>
+    <string name="plugins_section_reach">Reach this phone</string>
+    <string name="plugins_section_other">Other</string>
+    <string name="plugin_sub_mousepad">Touchpad and keyboard</string>
+    <string name="plugin_sub_mpris">Players and volume</string>
+    <string name="plugin_sub_notifications">Send this phone\'s alerts</string>
+    <string name="plugin_sub_share">Files and links</string>
+    <string name="plugin_sub_findmyphone">Ring it from the computer</string>
+    <string name="plugin_sub_sftp">Browse files remotely</string>
+    <string name="plugin_touchpad_title">Touchpad</string>
+    <string name="mousepad_plugin_subtitle">Remote input settings</string>
+    <string name="notifications_plugin_subtitle">Choose what reaches your computer</string>
+    <string name="notifications_only_screen_off">Only when screen is off</string>
+    <string name="notifications_search_apps">Search apps</string>
+    <string name="notifications_all_apps">All apps</string>
+    <string name="share_destination_custom_title">Custom destination</string>
+    <string name="share_destination_folder_title">Destination folder</string>
+    <string name="findmyphone_ringtone_title">Ringtone</string>
+    <string name="findmyphone_flash_title">Flash the flashlight</string>
+    <string name="mousepad_taps_section">Taps</string>
+    <string name="mousepad_tap_fingers_1">1 finger</string>
+    <string name="mousepad_tap_fingers_2">2 fingers</string>
+    <string name="mousepad_tap_fingers_3">3 fingers</string>
+    <string name="mousepad_more_section">More</string>
+    <string name="gyro_mouse_enabled_summary">Move the phone to move the pointer</string>
+    <string name="theme_label_auto">Auto</string>
+    <string name="theme_label_light">Light</string>
+    <string name="theme_label_dark">Dark</string>
+    <string name="theme_label_black">Black</string>
+    <string name="settings_this_phone_section">This phone</string>
+    <string name="settings_connection_section">Connection</string>
+    <string name="settings_help_section">Help</string>
+    <string name="settings_per_device_footer">Per-device options live in each device\'s Plugins.</string>
+    <string name="trusted_hero_any_title">Any network</string>
+    <string name="trusted_hero_any_desc">Turn this off to let devices find you only on networks you trust.</string>
+    <string name="trusted_hero_only_title">Trusted networks only</string>
+    <string name="trusted_hero_only_desc">Devices can find you only on the networks listed below.</string>
+    <string name="allow_all_networks_row">Allow all networks</string>
+    <string name="custom_devices_title">Devices by IP</string>
+    <string name="custom_devices_subtitle">For devices that don\'t show up on their own</string>
+    <string name="add_device_placeholder">192.168.1.20</string>
+    <string name="custom_device_delete">Delete device</string>
+    <string name="about_version_line">Version %1$s · based on KDE Connect</string>
+    <string name="bluetooth_beta_summary">Beta</string>
+    <string name="trusted_networks_summary_all">All networks allowed</string>
+    <string name="trusted_networks_summary_some">Only trusted networks</string>
+  <string name="mpris_lyrics_settings_title">Song lyrics</string>
+  <string name="mpris_lyrics_settings_summary">Look up lyrics on LRCLIB. The song\'s title, artist, album and duration are sent to that service.</string>
+  <string name="mpris_lyrics_show">Show lyrics</string>
+  <string name="mpris_lyrics_consent">They are looked up on LRCLIB, a free online service. We send it the title, artist, album and duration of each song.</string>
+  <string name="mpris_lyrics_enable">Turn lyrics on</string>
+  <string name="mpris_lyrics_not_now">Not now</string>
+  <string name="mpris_lyrics_peek_off">Turn lyrics on</string>
+  <string name="mpris_lyrics_searching">Searching…</string>
+  <string name="mpris_lyrics_none">No lyrics for this song</string>
+  <string name="mpris_lyrics_none_hint">LRCLIB doesn\'t have it. Enjoy the music.</string>
+  <string name="mpris_lyrics_instrumental">Instrumental song</string>
+  <string name="mpris_lyrics_failed">Couldn\'t look up the lyrics</string>
+  <string name="mpris_lyrics_retry">Try again</string>
+  <string name="mpris_lyrics_nothing_playing">Nothing is playing</string>
+  <string name="mpris_lyrics_open">Open lyrics</string>
+  <string name="mpris_lyrics_close">Close lyrics</string>
+  <string name="mpris_position">Position</string>
+  <string name="mpris_choose_player">Choose player</string>
+  <string name="mpris_computer_volume">Computer audio outputs</string>
+  <string name="mpris_lyrics_view">View the lyrics</string>
+  <string name="mpris_share_lyrics">Share the lyrics</string>
+  <string name="mpris_share_song">Share the song</string>
+    <string name="mpris_video_mode">Switch to video mode</string>
+    <string name="mpris_music_mode">Switch to music mode</string>
+    <string name="mpris_time_left">Left</string>
+    <string name="mpris_ends_at">Ends at</string>
+    <string name="mpris_subtitles">Subtitles (sends the key to your computer)</string>
+    <string name="mpris_fullscreen">Full screen (sends the key to your computer)</string>
+    <string name="mpris_cinema_mode">Cinema mode</string>
+    <string name="mpris_cinema_exit">Leave cinema mode</string>
+    <string name="mpris_cinema_screen_on">The screen stays on</string>
+    <string name="mpris_cinema_tap">Tap to see the controls</string>
+    <string name="mpris_gesture_area">Video picture. Double tap a side to jump, drag to seek or change the volume</string>
+    <string name="mpris_gesture_hint">Double tap: ±%1$d s · Drag: seek and volume</string>
+    <string name="mpris_gesture_hint_seek">Double tap: ±%1$d s · Drag: seek</string>
+    <string name="mpris_gesture_hint_volume">Drag up or down: volume</string>
+    <string name="mpris_previous_video">Previous video</string>
+    <string name="mpris_next_video">Next video</string>
+    <string name="mpris_file_in">File in %1$s</string>
+    <string name="mpris_seconds">%1$d s</string>
+    <string name="mpris_step_back">Back %1$d seconds</string>
+    <string name="mpris_step_forward">Forward %1$d seconds</string>
+    <string name="mpris_fix_mark">Correct the mark without sending the key</string>
+    <string name="mpris_fullscreen_exit">Leave full screen (sends the key to your computer)</string>
+    <string name="mpris_catalog_short_episode">S%1$d · E%2$d</string>
+    <string name="mpris_catalog_episode">Season %1$d · Episode %2$d</string>
+    <string name="mpris_catalog_left">Still to watch</string>
+    <string name="mpris_catalog_left_detail">in this season · %1$d in the series</string>
+    <string name="mpris_catalog_next">Up next · Episode %1$d</string>
+    <string name="mpris_catalog_advance">I am on this one now</string>
+    <string name="mpris_catalog_source">Data from TMDB</string>
+    <string name="mpris_catalog_recommended">Recommended</string>
+    <string name="mpris_catalog_recommended_why">Because of this one</string>
+    <string name="mpris_catalog_watched">Before this one</string>
+    <string name="mpris_catalog_watching">Now</string>
+    <string name="mpris_catalog_wrong_episode">Not this episode?</string>
+    <string name="mpris_catalog_wrong_film">Not this film?</string>
+    <string name="mpris_catalog_identify">What are you watching?</string>
+    <string name="mpris_catalog_identify_site">The computer only says “%1$s”. Choose it once and the app remembers it.</string>
+    <string name="mpris_catalog_identify_hint">Choose it once and the app remembers it for this title.</string>
+    <string name="mpris_catalog_search">Film or series</string>
+    <string name="mpris_catalog_series">Series</string>
+    <string name="mpris_catalog_film">Film</string>
+    <string name="mpris_catalog_season">Season %1$d</string>
+    <string name="mpris_catalog_use_episode">Use this episode</string>
+    <string name="mpris_catalog_use_film">Use this film</string>
+    <string name="mpris_catalog_failed">Could not reach TMDB. Change the search to try again.</string>
+    <string name="mpris_catalog_no_results">Nothing found</string>
+    <string name="mpris_catalog_consent_title">Posters and details</string>
+    <string name="mpris_catalog_consent_text">Shows the poster, how many episodes you have left and films like the one you are watching. For that, the title of what you watch is sent to TMDB, an external service.</string>
+    <string name="mpris_catalog_enable">Turn on</string>
+    <string name="mpris_catalog_not_now">Not now</string>
+    <string name="mpris_catalog_because">Because you are watching %1$s</string>
+    <string name="mpris_catalog_open_on_computer">Open its page on the computer</string>
+    <string name="mpris_catalog_open_note">It does not start playing: its page opens in the browser.</string>
+    <string name="mpris_catalog_settings_title">Posters and details of films and series</string>
+    <string name="mpris_catalog_settings_summary">The titles of the videos you watch are sent to TMDB.</string>
+    <string name="tmdb_notice">This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</string>
+    <string name="mpris_catalog_seasons">%1$d seasons</string>
 </resources>

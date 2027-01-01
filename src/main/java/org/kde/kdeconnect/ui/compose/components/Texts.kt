@@ -141,7 +141,7 @@ private fun KdeTextsPreview() {
         Column(modifier = Modifier.fillMaxWidth()) {
             KdeBodySmallText(
                 text = "KdeBodySmallText",
-                color = Color(0xFFCC2222),
+                color = MaterialTheme.colorScheme.error,
                 fontSize = 14.sp,
                 maxLines = 1,
                 modifier = Modifier.padding(all = 16.dp),

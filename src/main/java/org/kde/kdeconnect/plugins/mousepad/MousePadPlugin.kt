@@ -164,6 +164,24 @@ class MousePadPlugin : Plugin() {
         device.sendPacket(np)
     }
 
+    fun sendShowDesktop() {
+        val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
+        np["super"] = true
+        np["key"] = "d"
+        sendPacket(np)
+    }
+
+    fun sendWorkspaceLeft() = sendSuperShortcut(KeyEvent.KEYCODE_PAGE_UP)
+
+    fun sendWorkspaceRight() = sendSuperShortcut(KeyEvent.KEYCODE_PAGE_DOWN)
+
+    private fun sendSuperShortcut(keyCode: Int) {
+        val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
+        np["super"] = true
+        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(keyCode)
+        sendPacket(np)
+    }
+
     fun sendBack() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
         np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_ESCAPE)

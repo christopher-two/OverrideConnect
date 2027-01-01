@@ -19,7 +19,8 @@ kotlinxSerializationJson = "1.13.0"
 lifecycle = "2.11.1"
 navigation3 = "1.1.7"
 logger = "1.0.3"
-composeMaterial3 = "1.4.0"
+composeMaterial3 = "1.5.0"
+materialKolor = "5.0.1"
 materialIconsComposables = "2.2.1"
 media = "1.8.0"
 minaCore = "2.2.10"
@@ -37,6 +38,7 @@ univocityParsers = "2.9.1"
 android-desugarJdkLibsNio = { module = "com.android.tools:desugar_jdk_libs_nio", version.ref = "androidDesugarJdkLibs" }
 android-smsmms = { module = "org.kde.invent.sredman:android-smsmms", version.ref = "androidSmsmms" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+material-kolor = { module = "com.materialkolor:material-kolor", version.ref = "materialKolor" }
 androidx-compose-material3 = { module = "androidx.compose.material3:material3", version.ref = "composeMaterial3" }
 material-icons-cmp = { module = "com.composables:icons-material-icons-cmp", version.ref = "materialIconsComposables" }
 material-icons-filled = { module = "com.composables:icons-material-icons-filled-cmp", version.ref = "materialIconsComposables" }

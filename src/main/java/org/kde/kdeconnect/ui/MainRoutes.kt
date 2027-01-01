@@ -25,6 +25,10 @@ data object AboutDestination : MainDestination
 @Serializable
 data class DeviceDestination(val deviceId: String) : MainDestination
 
+/** The media player of a device, on top of its screen. */
+@Serializable
+data class PlayerDestination(val deviceId: String, val playerName: String) : MainDestination
+
 fun NavBackStack<NavKey>.navigateOverview() {
     clear()
     add(OverviewDestination)

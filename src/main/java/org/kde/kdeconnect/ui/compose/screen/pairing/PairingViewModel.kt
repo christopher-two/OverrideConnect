@@ -18,6 +18,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.kde.kdeconnect.BackgroundService
 import org.kde.kdeconnect.Device
+import org.kde.kdeconnect.plugins.battery.BatteryPlugin
+import org.kde.kdeconnect.plugins.mpris.MprisPlugin
+import org.kde.kdeconnect.plugins.share.SharePlugin
 import org.kde.kdeconnect.ui.compose.extensions.device.toUiModel
 import org.kde.kdeconnect.ui.compose.model.device.DeviceUiModel
 
@@ -74,6 +77,7 @@ class PairingViewModel(application: Application) : AndroidViewModel(application)
             val connected = mutableListOf<DeviceUiModel>()
             val available = mutableListOf<DeviceUiModel>()
             val remembered = mutableListOf<DeviceUiModel>()
+            val extras = HashMap<String, ConnectedDeviceExtras>()
             val names = HashSet<String>()
             var hasDuplicateNames = false
 
@@ -82,7 +86,14 @@ class PairingViewModel(application: Application) : AndroidViewModel(application)
                     if (!names.add(device.name)) hasDuplicateNames = true
                     val uiModel = device.toUiModel()
                     when {
-                        device.isReachable && device.isPaired -> connected.add(uiModel)
+                        device.isReachable && device.isPaired -> {
+                            connected.add(uiModel)
+                            extras[device.deviceId] = ConnectedDeviceExtras(
+                                batteryPercent = device.getPlugin<BatteryPlugin>()?.remoteBatteryInfo?.currentCharge,
+                                hasShare = device.getPlugin<SharePlugin>() != null,
+                                hasMpris = device.getPlugin<MprisPlugin>() != null,
+                            )
+                        }
                         device.isReachable && !device.isPaired -> available.add(uiModel)
                         !device.isReachable && device.isPaired -> remembered.add(uiModel)
                     }
@@ -94,7 +105,8 @@ class PairingViewModel(application: Application) : AndroidViewModel(application)
                     hasDuplicateNames = hasDuplicateNames,
                     connected = connected,
                     available = available,
-                    remembered = remembered
+                    remembered = remembered,
+                    connectedExtras = extras,
                 )
             }
         }

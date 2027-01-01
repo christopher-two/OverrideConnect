@@ -6,104 +6,131 @@
 
 package org.kde.kdeconnect.ui.compose.screen.share
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
-import androidx.compose.material3.Icon
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.kde.kdeconnect.extensions.safeDrawingBottomPadding
+import org.kde.kdeconnect.ui.compose.KdeRowIcon
+import org.kde.kdeconnect.ui.compose.KdeShapeBadge
 import org.kde.kdeconnect.ui.compose.KdeTheme
-import org.kde.kdeconnect.ui.compose.icons.AppIcons
-import org.kde.kdeconnect.ui.compose.components.KdeCard
 import org.kde.kdeconnect.ui.compose.components.KdeThemePreviews
-import org.kde.kdeconnect.ui.compose.components.SectionHeader
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 import org.kde.kdeconnect.ui.compose.model.device.DeviceUiModel
 import org.kde.kdeconnect_tp.R
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** What is being shared, read from the incoming intent: [title] is a host or file name, [subtitle] a url, text or file count. */
+data class SharedContent(
+    val icon: ImageVector,
+    val title: String,
+    val subtitle: String,
+)
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ShareScreen(
     devices: List<DeviceUiModel>,
+    sharedContent: SharedContent?,
     intentHasUrl: Boolean,
     isRefreshing: Boolean,
     onDeviceClick: (String) -> Unit,
     onRefresh: () -> Unit
 ) {
-    val state = rememberLazyListState()
-    val sectionTitle = if (intentHasUrl) {
-        "${stringResource(id = R.string.unreachable_device_url_share_text)} ${stringResource(id = R.string.share_to)}"
-    } else {
-        stringResource(id = R.string.share_to)
-    }
+    val state = rememberScrollState()
 
     ShareScreenContent(
         state = state,
         isRefreshing = isRefreshing,
-        sectionTitle = sectionTitle,
+        sharedContent = sharedContent,
+        intentHasUrl = intentHasUrl,
         devices = devices,
         onDeviceClick = onDeviceClick,
         onRefresh = onRefresh
     )
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun ShareScreenContent(
-    state: LazyListState,
+    state: ScrollState,
     isRefreshing: Boolean,
-    sectionTitle: String,
+    sharedContent: SharedContent?,
+    intentHasUrl: Boolean,
     devices: List<DeviceUiModel>,
     onDeviceClick: (String) -> Unit,
     onRefresh: () -> Unit
 ) {
+    val pullToRefreshState = rememberPullToRefreshState()
     PullToRefreshBox(
         isRefreshing = isRefreshing,
         onRefresh = onRefresh,
+        state = pullToRefreshState,
+        // Expressive LoadingIndicator shown while searching for devices.
+        indicator = {
+            PullToRefreshDefaults.LoadingIndicator(
+                state = pullToRefreshState,
+                isRefreshing = isRefreshing,
+                modifier = Modifier.align(Alignment.TopCenter),
+            )
+        },
     ) {
-        LazyColumn(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(
-                    top = 4.dp,
-                    start = 8.dp,
-                    end = 8.dp
-                ),
-            contentPadding = safeDrawingBottomPadding(),
-            state = state
+                .verticalScroll(state)
+                .padding(safeDrawingBottomPadding())
+                .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            item {
-                SectionHeader(title = sectionTitle)
+            if (sharedContent != null) {
+                SharedContentCard(content = sharedContent)
             }
-            items(
-                items = devices,
-                key = { device -> device.id }
-            ) { device ->
-                KdeCard(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 8.dp),
-                    content = { ShareScreenCardContent(device = device) },
-                    onClick = { onDeviceClick(device.id) }
+
+            Text(
+                text = stringResource(id = R.string.devices),
+                modifier = Modifier.padding(start = 8.dp, top = 8.dp),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            devices.forEach { device ->
+                ShareDeviceCard(device = device, onClick = { onDeviceClick(device.id) })
+            }
+
+            if (intentHasUrl) {
+                Text(
+                    text = stringResource(id = R.string.share_offline_note),
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
@@ -111,43 +138,110 @@ private fun ShareScreenContent(
 }
 
 @Composable
-private fun ShareScreenCardContent(device: DeviceUiModel) {
+private fun SharedContentCard(content: SharedContent) {
     Row(
         modifier = Modifier
-            .wrapContentSize()
-            .defaultMinSize(minHeight = 48.dp)
-            .padding(all = 32.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(28.dp))
+            .background(MaterialTheme.colorScheme.surfaceBright)
+            .padding(horizontal = 18.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Icon(
-            imageVector = device.icon,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier
-                .padding(start = 12.dp)
-                .size(32.dp)
-                .wrapContentHeight(),
+        KdeRowIcon(
+            icon = content.icon,
+            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
         )
-        Column(
-            modifier = Modifier
-                .padding(start = 8.dp)
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = content.title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = content.subtitle,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ShareDeviceCard(device: DeviceUiModel, onClick: () -> Unit) {
+    // Reachable devices get the large primaryContainer card; unreachable ones a quieter surfaceBright card with the warning.
+    val cardColor = if (device.isReachable) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceBright
+    val contentColor = if (device.isReachable) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(36.dp))
+            .background(cardColor)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(20.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        KdeShapeBadge(
+            size = 64.dp,
+            containerColor = if (device.isReachable) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest,
         ) {
+            Icon(
+                imageVector = device.icon,
+                contentDescription = null,
+                tint = if (device.isReachable) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(30.dp),
+            )
+        }
+        Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = device.name,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 18.sp
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.ExtraBold,
+                color = contentColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
-            if (!device.isReachable) {
+            if (device.isReachable) {
                 Text(
-                    text = stringResource(id = R.string.runcommand_notreachable),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFFCC2222),
-                    fontSize = 14.sp,
-                    maxLines = 1
+                    text = stringResource(id = R.string.share_device_ready),
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = contentColor,
                 )
+            } else {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Icon(
+                        imageVector = AppIcons.Warning,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Text(
+                        text = stringResource(id = R.string.runcommand_notreachable),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
+        Icon(
+            imageVector = AppIcons.Upload,
+            contentDescription = null,
+            tint = contentColor,
+            modifier = Modifier.size(26.dp),
+        )
     }
 }
 
@@ -156,9 +250,14 @@ private fun ShareScreenCardContent(device: DeviceUiModel) {
 private fun ShareScreenPreview() {
     KdeTheme(context = LocalContext.current) {
         ShareScreenContent(
-            state = rememberLazyListState(),
+            state = rememberScrollState(),
             isRefreshing = false,
-            sectionTitle = stringResource(id = R.string.share_to),
+            sharedContent = SharedContent(
+                icon = AppIcons.Language,
+                title = "kde.org",
+                subtitle = "https://kde.org",
+            ),
+            intentHasUrl = true,
             devices = listOf(
                 DeviceUiModel(
                     id = "_2504584b_6aa2_3cd6_bd1b_5e958aa6cd23_",
@@ -173,7 +272,7 @@ private fun ShareScreenPreview() {
                     icon = AppIcons.PhoneAndroid,
                     name = "Device 2",
                     summaryRes = 0,
-                    isReachable = true,
+                    isReachable = false,
                     isPaired = true,
                 )
             ),

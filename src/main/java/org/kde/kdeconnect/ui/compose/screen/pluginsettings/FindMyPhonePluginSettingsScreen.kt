@@ -5,6 +5,8 @@
  */
 package org.kde.kdeconnect.ui.compose.screen.pluginsettings
 
+import org.kde.kdeconnect.ui.compose.KdeGroup
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 import android.Manifest
 import android.app.Activity
 import android.content.Context
@@ -125,49 +127,53 @@ fun FindMyPhonePluginSettingsScreen(plugin: Plugin) {
         }
     }
 
-    LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
+    LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 120.dp)) {
         item {
-            PreferenceRow(
-                title = stringResource(R.string.select_ringtone),
-                summary = ringtoneSummary,
-                onClick = {
-                    val existingValue = prefs.getString(ringtoneKey, null)
-                    val intent = Intent(RingtoneManager.ACTION_RINGTONE_PICKER).apply {
-                        putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_NOTIFICATION)
-                        putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
-                        putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
-                        putExtra(
-                            RingtoneManager.EXTRA_RINGTONE_DEFAULT_URI,
-                            Settings.System.DEFAULT_NOTIFICATION_URI
-                        )
-                        if (existingValue != null) {
-                            putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, existingValue.toUri())
-                        } else {
+            KdeGroup {
+                PreferenceRow(
+                    title = stringResource(R.string.findmyphone_ringtone_title),
+                    summary = ringtoneSummary,
+                    icon = AppIcons.MusicNote,
+                    onClick = {
+                        val existingValue = prefs.getString(ringtoneKey, null)
+                        val intent = Intent(RingtoneManager.ACTION_RINGTONE_PICKER).apply {
+                            putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_NOTIFICATION)
+                            putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
+                            putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
                             putExtra(
-                                RingtoneManager.EXTRA_RINGTONE_EXISTING_URI,
-                                Settings.System.DEFAULT_RINGTONE_URI
+                                RingtoneManager.EXTRA_RINGTONE_DEFAULT_URI,
+                                Settings.System.DEFAULT_NOTIFICATION_URI
                             )
+                            if (existingValue != null) {
+                                putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, existingValue.toUri())
+                            } else {
+                                putExtra(
+                                    RingtoneManager.EXTRA_RINGTONE_EXISTING_URI,
+                                    Settings.System.DEFAULT_RINGTONE_URI
+                                )
+                            }
                         }
-                    }
-                    ringtonePickerLauncher.launch(intent)
-                },
-            )
-            SwitchPreferenceRow(
-                title = stringResource(R.string.findmyphone_preference_title_flashlight),
-                summary = stringResource(R.string.findmyphone_camera_explanation),
-                checked = flashlight,
-                onCheckedChange = { checked ->
-                    if (checked) {
-                        if (hasCameraPermission(context)) {
-                            prefs.edit { putBoolean(flashlightKey, true) }
+                        ringtonePickerLauncher.launch(intent)
+                    },
+                )
+                SwitchPreferenceRow(
+                    title = stringResource(R.string.findmyphone_flash_title),
+                    summary = stringResource(R.string.findmyphone_camera_explanation),
+                    icon = AppIcons.Bolt,
+                    checked = flashlight,
+                    onCheckedChange = { checked ->
+                        if (checked) {
+                            if (hasCameraPermission(context)) {
+                                prefs.edit { putBoolean(flashlightKey, true) }
+                            } else {
+                                cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+                            }
                         } else {
-                            cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+                            prefs.edit { putBoolean(flashlightKey, false) }
                         }
-                    } else {
-                        prefs.edit { putBoolean(flashlightKey, false) }
-                    }
-                },
-            )
+                    },
+                )
+            }
         }
     }
 }

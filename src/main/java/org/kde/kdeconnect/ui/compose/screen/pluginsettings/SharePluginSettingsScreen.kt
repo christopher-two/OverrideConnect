@@ -5,10 +5,14 @@
  */
 package org.kde.kdeconnect.ui.compose.screen.pluginsettings
 
+import org.kde.kdeconnect.ui.compose.KdeGroup
+import org.kde.kdeconnect.ui.compose.icons.AppIcons
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
@@ -63,38 +67,46 @@ fun SharePluginSettingsScreen(plugin: Plugin) {
         ShareDestination.getDefaultDestinationDirectory().absolutePath
     }
 
-    LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
+    LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 120.dp)) {
         item {
-            SwitchPreferenceRow(
-                title = stringResource(R.string.share_destination_customize),
-                summary = stringResource(
-                    if (customized) {
-                        R.string.share_destination_customize_summary_enabled
-                    } else {
-                        R.string.share_destination_customize_summary_disabled
-                    }
-                ),
-                checked = customized,
-                onCheckedChange = { checked ->
-                    prefs.edit { putBoolean(ShareDestination.PREFERENCE_CUSTOMIZE_DESTINATION, checked) }
-                },
-            )
-            PreferenceRow(
-                title = stringResource(R.string.share_destination_folder_preference),
-                summary = folderSummary,
-                enabled = customized,
-                onClick = {
-                    openDocumentTreeLauncher.launch(null)
-                },
-            )
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            KdeGroup {
                 SwitchPreferenceRow(
-                    title = stringResource(R.string.share_notification_preference),
-                    summary = stringResource(R.string.share_notification_preference_summary),
-                    checked = notificationPref,
+                    title = stringResource(R.string.share_destination_custom_title),
+                    summary = stringResource(
+                        if (customized) {
+                            R.string.share_destination_customize_summary_enabled
+                        } else {
+                            R.string.share_destination_customize_summary_disabled
+                        }
+                    ),
+                    checked = customized,
+                    icon = AppIcons.Folder,
                     onCheckedChange = { checked ->
-                        prefs.edit { putBoolean("share_notification_preference", checked) }
+                        prefs.edit { putBoolean(ShareDestination.PREFERENCE_CUSTOMIZE_DESTINATION, checked) }
                     },
+                )
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+                    SwitchPreferenceRow(
+                        title = stringResource(R.string.share_notification_preference),
+                        summary = stringResource(R.string.share_notification_preference_summary),
+                        checked = notificationPref,
+                        onCheckedChange = { checked ->
+                            prefs.edit { putBoolean("share_notification_preference", checked) }
+                        },
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            KdeGroup {
+                PreferenceRow(
+                    title = stringResource(R.string.share_destination_folder_title),
+                    summary = folderSummary,
+                    enabled = customized,
+                    onClick = {
+                        openDocumentTreeLauncher.launch(null)
+                    },
+                    // The mockup shows this row without an action circle; the row stays clickable.
+                    trailing = {},
                 )
             }
         }

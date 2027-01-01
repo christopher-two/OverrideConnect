@@ -7,8 +7,10 @@
 package org.kde.kdeconnect.plugins.share
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.OpenableColumns
 import android.widget.Toast
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.core.content.IntentCompat
 import androidx.core.content.edit
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.delay
@@ -36,6 +39,7 @@ import org.kde.kdeconnect.ui.compose.KdeTopAppBar
 import org.kde.kdeconnect.ui.compose.extensions.device.toUiModel
 import org.kde.kdeconnect.ui.compose.model.device.DeviceUiModel
 import org.kde.kdeconnect.ui.compose.screen.share.ShareScreen
+import org.kde.kdeconnect.ui.compose.screen.share.SharedContent
 import org.kde.kdeconnect_tp.R
 import org.kde.kdeconnect.helpers.DefaultPreferences
 import org.kde.kdeconnect.ui.compose.icons.AppIcons
@@ -45,6 +49,7 @@ class ShareActivity : ComposeActivity() {
     private var isRefreshing by mutableStateOf(value = false)
     private var uiDevices by mutableStateOf<List<DeviceUiModel>>(value = emptyList())
     private var intentHasUrl by mutableStateOf(value = false)
+    private var sharedContent by mutableStateOf<SharedContent?>(value = null)
     private var shareStarted = false
 
     private fun refreshDevicesAction() {
@@ -112,9 +117,53 @@ class ShareActivity : ComposeActivity() {
         Toast.makeText(this, getString(R.string.unreachable_share_toast), Toast.LENGTH_LONG).show()
     }
 
+    /** Describes the incoming URL, text or files for the "what is being shared" card. */
+    private fun readSharedContent(intent: Intent): SharedContent? {
+        val urls = IntentHelper.parseIntentUrls(intent)
+        if (urls.isNotEmpty()) {
+            val first = urls.first()
+            return SharedContent(
+                icon = AppIcons.Language,
+                title = Uri.parse(first).host ?: first,
+                subtitle = urls.joinToString(" "),
+            )
+        }
+
+        val uris = if (Intent.ACTION_SEND_MULTIPLE == intent.action) {
+            IntentCompat.getParcelableArrayListExtra(intent, Intent.EXTRA_STREAM, Uri::class.java).orEmpty()
+        } else {
+            listOfNotNull(IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java))
+        }
+        if (uris.isNotEmpty()) {
+            val firstName = displayName(uris.first()) ?: uris.first().lastPathSegment ?: ""
+            return SharedContent(
+                icon = AppIcons.Upload,
+                title = firstName,
+                subtitle = resources.getQuantityString(R.plurals.share_files_count, uris.size, uris.size),
+            )
+        }
+
+        val text = intent.getStringExtra(Intent.EXTRA_TEXT)?.trim()
+        if (!text.isNullOrEmpty()) {
+            return SharedContent(
+                icon = AppIcons.EditNote,
+                title = text.lineSequence().first(),
+                subtitle = text.replace('\n', ' '),
+            )
+        }
+        return null
+    }
+
+    private fun displayName(uri: Uri): String? = runCatching {
+        contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+            if (cursor.moveToFirst()) cursor.getString(0) else null
+        }
+    }.getOrNull()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        sharedContent = readSharedContent(intent)
         shareStarted = savedInstanceState?.getBoolean(KEY_SHARE_STARTED) ?: false
 
         setComposeContent {
@@ -143,6 +192,7 @@ class ShareActivity : ComposeActivity() {
                 ) {
                     ShareScreen(
                         devices = uiDevices,
+                        sharedContent = sharedContent,
                         intentHasUrl = intentHasUrl,
                         isRefreshing = isRefreshing,
                         onDeviceClick = { deviceId ->

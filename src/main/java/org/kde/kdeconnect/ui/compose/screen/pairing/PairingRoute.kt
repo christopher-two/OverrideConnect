@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -40,12 +41,15 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.kde.kdeconnect.BackgroundService
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.KdeConnect
+import org.kde.kdeconnect.helpers.DeviceHelper
 import org.kde.kdeconnect.helpers.TrustedNetworkHelper
+import org.kde.kdeconnect.plugins.mpris.MprisPlugin
+import org.kde.kdeconnect.plugins.share.SharePlugin
 import org.kde.kdeconnect.ui.CustomDevicesActivity
 import org.kde.kdeconnect.ui.TrustedNetworksActivity
 import org.kde.kdeconnect.ui.compose.KdeTopAppBar
-import org.kde.kdeconnect.ui.compose.components.KdeFabMenu
 import org.kde.kdeconnect.ui.compose.components.KdeFabMenuItem
+import org.kde.kdeconnect.ui.compose.components.KdeFabMenuState
 import org.kde.kdeconnect.ui.compose.icons.AppIcons
 import org.kde.kdeconnect_tp.R
 
@@ -94,6 +98,7 @@ private fun updateConnectivityState(context: Context, viewModel: PairingViewMode
 @Composable
 fun PairingRoute(
     onDeviceClick: (Device) -> Unit,
+    fabMenuState: KdeFabMenuState,
     permissionsVersion: Int = 0,
     viewModel: PairingViewModel = viewModel(),
 ) {
@@ -101,6 +106,20 @@ fun PairingRoute(
     val activity = context as? android.app.Activity
     val lifecycleOwner = LocalLifecycleOwner.current
     val uiState by viewModel.pairingUiState.collectAsStateWithLifecycle()
+    val deviceName = DeviceHelper.getDeviceName(context)
+
+    // Battery level and plugin availability change without the device list changing: refresh on plugin updates.
+    val pluginsChangedListener = remember(viewModel) {
+        Device.PluginsChangedListener { _ -> updateDevicesState(viewModel) }
+    }
+    val connectedIds = uiState.connected.map { it.id }
+    DisposableEffect(pluginsChangedListener, connectedIds) {
+        val devices = KdeConnect.getInstance().devices.values.filter { it.isReachable && it.isPaired }
+        devices.forEach { it.addPluginsChangedListener(pluginsChangedListener) }
+        onDispose {
+            devices.forEach { it.removePluginsChangedListener(pluginsChangedListener) }
+        }
+    }
 
     // Launchers must live in the composition; use latest context reference inside callbacks.
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
@@ -211,36 +230,47 @@ fun PairingRoute(
         appSettingsLauncher.launch(intent)
     }
 
-    val fabMenuItems = listOf(
-        KdeFabMenuItem(
-            label = stringResource(R.string.refresh),
-            icon = AppIcons.Refresh,
-            onClick = { viewModel.onRefresh() },
-        ),
-        KdeFabMenuItem(
-            label = stringResource(R.string.custom_device_list),
-            icon = AppIcons.AddCircleOutline,
-            onClick = {
-                context.startActivity(Intent(context, CustomDevicesActivity::class.java))
-            },
-        ),
-        KdeFabMenuItem(
-            label = stringResource(R.string.trusted_networks),
-            icon = AppIcons.Wifi,
-            onClick = {
-                trustedNetworksLauncher.launch(
-                    Intent(context, TrustedNetworksActivity::class.java)
-                )
-            },
-        ),
-    )
+    val refreshLabel = stringResource(R.string.refresh)
+    val customDeviceListLabel = stringResource(R.string.pairing_add_by_ip)
+    val trustedNetworksLabel = stringResource(R.string.trusted_networks)
+    val fabMenuItems = remember(viewModel, context, trustedNetworksLauncher, refreshLabel, customDeviceListLabel, trustedNetworksLabel) {
+        listOf(
+            KdeFabMenuItem(
+                label = refreshLabel,
+                icon = AppIcons.Refresh,
+                onClick = { viewModel.onRefresh() },
+            ),
+            KdeFabMenuItem(
+                label = customDeviceListLabel,
+                icon = AppIcons.AddCircleOutline,
+                onClick = {
+                    context.startActivity(Intent(context, CustomDevicesActivity::class.java))
+                },
+            ),
+            KdeFabMenuItem(
+                label = trustedNetworksLabel,
+                icon = AppIcons.Wifi,
+                onClick = {
+                    trustedNetworksLauncher.launch(
+                        Intent(context, TrustedNetworksActivity::class.java)
+                    )
+                },
+            ),
+        )
+    }
+    // The FAB menu is drawn by the app overlay next to the navigation toolbar; hand it our items.
+    DisposableEffect(fabMenuState, fabMenuItems) {
+        fabMenuState.items = fabMenuItems
+        onDispose { fabMenuState.items = emptyList() }
+    }
 
     Scaffold(
         topBar = {
             KdeTopAppBar(
-                title = stringResource(R.string.pairing_title),
+                title = stringResource(R.string.devices),
+                subTitle = stringResource(R.string.pairing_visible_as, deviceName),
             )
-        }
+        },
     ) { padding ->
         Box(
             modifier = Modifier
@@ -293,9 +323,23 @@ fun PairingRoute(
                         localNetworkPermissionLauncher.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
                     }
                 },
-                onRefresh = { viewModel.onRefresh() }
+                onRefresh = { viewModel.onRefresh() },
+                onSendFilesClick = { deviceId ->
+                    // Same action as the Share plugin's button on the device screen.
+                    val device = viewModel.getDeviceById(deviceId)
+                    val button = device?.getPlugin<SharePlugin>()?.getUiButtons()?.firstOrNull()
+                    if (activity != null && button != null) button.onClick(activity)
+                },
+                onMediaClick = { deviceId ->
+                    // Same action as the MPRIS plugin's button on the device screen.
+                    val device = viewModel.getDeviceById(deviceId)
+                    val button = device?.getPlugin<MprisPlugin>()?.getUiButtons()?.firstOrNull()
+                    if (activity != null && button != null) button.onClick(activity)
+                },
+                onAddDeviceByIpClick = {
+                    context.startActivity(Intent(context, CustomDevicesActivity::class.java))
+                },
             )
-            KdeFabMenu(items = fabMenuItems)
         }
     }
 }

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Android-API%2023%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android API 23+" />
+  <img src="https://img.shields.io/badge/Android-API%2024%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android API 24+" />
   <img src="https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
   <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
   <img src="https://img.shields.io/badge/Dise%C3%B1o-Material%203%20Expressive-111111?style=for-the-badge&logo=materialdesign&logoColor=white" alt="Material 3 Expressive" />
@@ -73,7 +73,7 @@ No se trata solo de cambiar el tema o los iconos: la experiencia completa se est
 | **Navegación** | AndroidX Navigation 3 con destinos tipados (`NavKey`), `NavBackStack` y decoradores de estado/ViewModel. |
 | **Tema** | `KdeTheme` con modos claro, oscuro, negro y colores dinámicos; estilos mínimos en XML. |
 | **Arquitectura** | Actividad principal única, ViewModels con `StateFlow`, callbacks de dispositivo/plugins y servicio en segundo plano. |
-| **Plataforma** | Kotlin, corrutinas, Gradle 9.9.3, AGP 9.5.3, `compileSdk`/`targetSdk` 37 y `minSdk` 23. |
+| **Plataforma** | Kotlin, corrutinas, Gradle 9.9.3, AGP 9.5.3, `compileSdk`/`targetSdk` 37 y `minSdk` 24. |
 | **Widgets** | `RemoteViews` mínimo para el widget de comandos; el resto de la UI es Compose. |
 
 ## 📚 Documentación

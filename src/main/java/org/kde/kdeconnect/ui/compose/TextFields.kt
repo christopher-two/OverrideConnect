@@ -7,7 +7,7 @@
 package org.kde.kdeconnect.ui.compose
 
 import android.annotation.SuppressLint
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
@@ -23,7 +23,7 @@ import org.kde.kdeconnect_tp.R
 @Composable
 fun KdeTextField(modifier: Modifier = Modifier, input: MutableState<String>, label: String) {
     var value by rememberSaveable { input }
-    OutlinedTextField(
+    TextField(
         modifier = modifier,
         value = value,
         onValueChange = { userInput -> value = userInput },

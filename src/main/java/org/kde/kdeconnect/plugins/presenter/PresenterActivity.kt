@@ -6,6 +6,7 @@
 
 package org.kde.kdeconnect.plugins.presenter
 
+import org.kde.kdeconnect.ui.compose.KdeMenuItem
 import android.content.SharedPreferences
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.hardware.Sensor
@@ -25,12 +26,16 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -56,6 +61,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
@@ -63,8 +69,6 @@ import androidx.media.VolumeProviderCompat
 import kotlinx.coroutines.delay
 import org.kde.kdeconnect.KdeConnect
 import org.kde.kdeconnect.base.ComposeActivity
-import org.kde.kdeconnect.ui.compose.KdeButton
-import org.kde.kdeconnect.ui.compose.KdeDropdownMenuItem
 import org.kde.kdeconnect.ui.compose.KdeOverflowMenu
 import org.kde.kdeconnect.ui.compose.KdeTheme
 import org.kde.kdeconnect.ui.compose.KdeTopAppBar
@@ -202,82 +206,118 @@ class PresenterActivity : ComposeActivity(), SensorEventListener, OnSharedPrefer
 
         KdeTheme(this) {
             Scaffold(
-                modifier = Modifier.safeDrawingPadding(),
-                topBar = { PresenterAppBar(deviceName) }
+                topBar = {
+                    PresenterAppBar(
+                        subTitle = if (volumeKeys) stringResource(R.string.presenter_volume_keys_subtitle) else deviceName
+                    )
+                }
             ) {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(it)
-                        .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(20.dp),
+                        .padding(16.dp)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    if (volumeKeys) Text(
-                        text = stringResource(if (offScreenControlsSupported) R.string.presenter_volume_keys_tip else R.string.presenter_volume_keys_foreground_tip),
-                        modifier = Modifier
-                            .padding(bottom = 8.dp)
-                            .padding(horizontal = 16.dp),
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
                     if (timerVisible) PresentationTimer(onClose = { timerVisible = false })
                     if (zoomControlsVisible) ZoomControls(onClose = { zoomControlsVisible = false })
-                    Row(
+                    // Huge primary "Next slide" button: 320dp tall, 64dp corners.
+                    Button(
+                        onClick = {
+                            plugin.sendNext()
+                            haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+                        },
                         modifier = Modifier
-                            .fillMaxSize()
-                            .weight(3f),
-                        horizontalArrangement = Arrangement.spacedBy(20.dp),
+                            .fillMaxWidth()
+                            .height(320.dp),
+                        shape = RoundedCornerShape(64.dp),
                     ) {
-                        KdeButton(
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(
+                                imageVector = AppIcons.ChevronRight,
+                                contentDescription = null,
+                                modifier = Modifier.size(72.dp),
+                            )
+                            Text(
+                                text = stringResource(R.string.presenter_next_slide),
+                                style = MaterialTheme.typography.headlineSmall,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Button(
                             onClick = {
                                 plugin.sendPrevious()
                                 haptics.performHapticFeedback(HapticFeedbackType.Confirm)
                             },
                             modifier = Modifier
-                                .fillMaxSize()
-                                .weight(1f),
-                            contentDescription = getString(R.string.mpris_previous),
-                            icon = AppIcons.ArrowBack,
-                        )
-                        KdeButton(
-                            onClick = {
-                                plugin.sendNext()
-                                haptics.performHapticFeedback(HapticFeedbackType.Confirm)
-                            },
-                            contentDescription = getString(R.string.mpris_next),
+                                .weight(1f)
+                                .height(112.dp),
+                            shape = RoundedCornerShape(40.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                            ),
+                        ) {
+                            Icon(
+                                imageVector = AppIcons.ArrowBack,
+                                contentDescription = null,
+                                modifier = Modifier.size(28.dp),
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                text = stringResource(R.string.presenter_back),
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                        }
+                        if (sensorManager != null) Button(
+                            onClick = {},
                             modifier = Modifier
-                                .fillMaxSize()
-                                .weight(1f),
-                            icon = AppIcons.ArrowForward,
-                        )
-                    }
-                    if (sensorManager != null) KdeButton(
-                        onClick = {},
-                        colors = ButtonDefaults.filledTonalButtonColors(),
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .weight(1f)
-                            .pointerInteropFilter { event ->
-                                when (event.action) {
-                                    MotionEvent.ACTION_DOWN -> {
-                                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                        sensorManager.registerListener(
-                                            this@PresenterActivity,
-                                            sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE),
-                                            SensorManager.SENSOR_DELAY_GAME
-                                        )
-                                    }
+                                .weight(1f)
+                                .height(112.dp)
+                                .pointerInteropFilter { event ->
+                                    when (event.action) {
+                                        MotionEvent.ACTION_DOWN -> {
+                                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                            sensorManager.registerListener(
+                                                this@PresenterActivity,
+                                                sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE),
+                                                SensorManager.SENSOR_DELAY_GAME
+                                            )
+                                        }
 
-                                    MotionEvent.ACTION_UP -> {
-                                        haptics.performHapticFeedback(HapticFeedbackType.GestureEnd)
-                                        sensorManager.unregisterListener(this@PresenterActivity)
-                                        plugin.stopPointer()
-                                        false
+                                        MotionEvent.ACTION_UP -> {
+                                            haptics.performHapticFeedback(HapticFeedbackType.GestureEnd)
+                                            sensorManager.unregisterListener(this@PresenterActivity)
+                                            plugin.stopPointer()
+                                            false
+                                        }
+                                        else -> false
                                     }
-                                    else -> false
-                                }
-                            },
-                        text = stringResource(R.string.presenter_pointer),
-                    )
+                                },
+                            shape = RoundedCornerShape(40.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                                contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                            ),
+                        ) {
+                            Icon(
+                                imageVector = AppIcons.Mouse,
+                                contentDescription = null,
+                                modifier = Modifier.size(28.dp),
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                text = stringResource(R.string.presenter_hold_to_point),
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                        }
+                    }
                 }
 
                 DeviceDisconnectedOverlay(isReachable, Modifier.padding(it))
@@ -288,29 +328,19 @@ class PresenterActivity : ComposeActivity(), SensorEventListener, OnSharedPrefer
     @Composable
     private fun PresenterAppBar(subTitle: String) {
         KdeTopAppBar(
-            title = stringResource(R.string.pref_plugin_presenter),
+            title = stringResource(R.string.presenter_title),
             subTitle = subTitle,
             navIconOnClick = { onBackPressedDispatcher.onBackPressed() },
             navIconDescription = getString(R.string.navigate_up),
             actions = {
-                KdeOverflowMenu { dismiss ->
-                    KdeDropdownMenuItem(stringResource(R.string.presenter_fullscreen)) {
-                        dismiss()
-                        plugin.sendFullscreen()
-                    }
-                    KdeDropdownMenuItem(stringResource(R.string.presenter_exit)) {
-                        dismiss()
-                        plugin.sendEsc()
-                    }
-                    KdeDropdownMenuItem(stringResource(R.string.presenter_show_timer)) {
-                        dismiss()
-                        timerVisible = true
-                    }
-                    KdeDropdownMenuItem(stringResource(R.string.presenter_change_zoom)) {
-                        dismiss()
-                        zoomControlsVisible = true
-                    }
-                }
+                KdeOverflowMenu(
+                    items = listOf(
+                        KdeMenuItem(stringResource(R.string.presenter_fullscreen)) { plugin.sendFullscreen() },
+                        KdeMenuItem(stringResource(R.string.presenter_exit)) { plugin.sendEsc() },
+                        KdeMenuItem(stringResource(R.string.presenter_show_timer)) { timerVisible = true },
+                        KdeMenuItem(stringResource(R.string.presenter_change_zoom)) { zoomControlsVisible = true },
+                    ),
+                )
             }
         )
     }

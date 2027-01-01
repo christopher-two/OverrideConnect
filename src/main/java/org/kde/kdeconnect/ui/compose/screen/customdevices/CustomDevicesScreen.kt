@@ -6,27 +6,39 @@
 
 package org.kde.kdeconnect.ui.compose.screen.customdevices
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
@@ -46,6 +58,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -55,6 +69,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.kde.kdeconnect.DeviceHost
 import org.kde.kdeconnect.ui.compose.KdeTheme
 import org.kde.kdeconnect.ui.compose.KdeTopAppBar
+import org.kde.kdeconnect.ui.compose.KdeRowAction
+import org.kde.kdeconnect.ui.compose.KdeRowIcon
+import org.kde.kdeconnect.ui.compose.segmentShape
 import org.kde.kdeconnect.ui.compose.components.KdeThemePreviews
 import org.kde.kdeconnect_tp.R
 import org.kde.kdeconnect.ui.compose.icons.AppIcons
@@ -99,7 +116,7 @@ fun CustomDevicesRoute(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun CustomDevicesScreen(
     uiState: CustomDevicesUiState,
@@ -111,67 +128,137 @@ private fun CustomDevicesScreen(
     onDialogConfirm: (String) -> SaveResult,
     onDialogDismiss: () -> Unit
 ) {
+    val invalidLabel = stringResource(R.string.device_host_invalid)
+    val duplicateLabel = stringResource(R.string.device_host_duplicate)
+    var newHost by rememberSaveable { mutableStateOf("") }
+    var addError by remember { mutableStateOf<String?>(null) }
+
     Scaffold(
         topBar = {
             KdeTopAppBar(
-                title = stringResource(R.string.custom_devices_settings),
+                title = stringResource(R.string.custom_devices_title),
+                subTitle = stringResource(R.string.custom_devices_subtitle),
                 navIconDescription = stringResource(
                     R.string.navigate_up
                 ),
                 navIconOnClick = onNavigateUp
             )
         },
-        floatingActionButton = {
-            FloatingActionButton(onClick = onAddClicked) {
-                Icon(
-                    AppIcons.Add,
-                    contentDescription = stringResource(R.string.add_device_dialog_title)
-                )
-            }
-        },
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { innerPadding ->
-
-        Box(
-            modifier = Modifier.fillMaxSize()
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(top = innerPadding.calculateTopPadding())
         ) {
-            AnimatedVisibility(
-                visible = uiState.devices.isEmpty(),
-                enter = fadeIn(tween(300)),
-                exit = fadeOut(tween(150)),
+            Box(
                 modifier = Modifier
-                    .padding(innerPadding)
-                    .align(Alignment.Center)
+                    .weight(1f)
+                    .fillMaxWidth()
             ) {
-                Text(
-                    text = stringResource(R.string.custom_device_list_help),
-                    style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(horizontal = 24.dp)
-                )
+                if (uiState.devices.isEmpty()) {
+                    Text(
+                        text = stringResource(R.string.custom_device_list_help),
+                        style = MaterialTheme.typography.bodyMedium,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .padding(horizontal = 24.dp)
+                    )
+                }
+
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(3.dp),
+                ) {
+                    itemsIndexed(
+                        items = uiState.devices,
+                        key = { _, model -> model.id }
+                    ) { index, model ->
+                        CustomDeviceItem(
+                            model = model,
+                            shape = segmentShape(index, uiState.devices.size),
+                            onClick = { onDeviceClicked(model.id) },
+                            onDismissed = { onDeviceDismissed(model.id) }
+                        )
+                    }
+                }
             }
 
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = innerPadding
+            // Add section: filled host field and a large button. Adds directly, same validation as before.
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .imePadding()
+                    .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                items(
-                    items = uiState.devices,
-                    key = { model -> model.id }
-                ) { model ->
-                    CustomDeviceItem(
-                        model = model,
-                        onClick = { onDeviceClicked(model.id) },
-                        onDismissed = { onDeviceDismissed(model.id) }
+                TextField(
+                    value = newHost,
+                    onValueChange = {
+                        newHost = it
+                        addError = null
+                    },
+                    label = { Text(stringResource(R.string.add_device_hint)) },
+                    placeholder = { Text(stringResource(R.string.add_device_placeholder)) },
+                    isError = addError != null,
+                    supportingText = addError?.let { msg ->
+                        { Text(msg, color = MaterialTheme.colorScheme.error) }
+                    },
+                    singleLine = true,
+                    shape = MaterialTheme.shapes.extraLarge,
+                    colors = TextFieldDefaults.colors(
+                        focusedIndicatorColor = Color.Transparent,
+                        unfocusedIndicatorColor = Color.Transparent,
+                        errorIndicatorColor = Color.Transparent,
+                    ),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = {}),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Button(
+                    onClick = {
+                        // Sets the add state in the view model, then saves; on failure the state is reset.
+                        onAddClicked()
+                        when (onDialogConfirm(newHost)) {
+                            SaveResult.Success -> {
+                                newHost = ""
+                                addError = null
+                            }
+                            SaveResult.InvalidHost -> {
+                                onDialogDismiss()
+                                addError = invalidLabel
+                            }
+                            SaveResult.Duplicate -> {
+                                onDialogDismiss()
+                                addError = duplicateLabel
+                            }
+                        }
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(ButtonDefaults.LargeContainerHeight),
+                    contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.LargeContainerHeight),
+                ) {
+                    Icon(
+                        imageVector = AppIcons.Add,
+                        contentDescription = null,
+                        modifier = Modifier.size(ButtonDefaults.LargeIconSize),
                     )
-                    HorizontalDivider()
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = stringResource(R.string.add_device_dialog_title),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
                 }
             }
         }
     }
 
     val dialogState = uiState.dialogState
-    if (dialogState !is DialogState.Hidden) {
+    if (dialogState is DialogState.Editing) {
         AddEditDeviceDialog(
             dialogState = dialogState,
             onConfirm = onDialogConfirm,
@@ -184,6 +271,7 @@ private fun CustomDevicesScreen(
 @Composable
 private fun CustomDeviceItem(
     model: DeviceHostUiModel,
+    shape: Shape,
     onClick: () -> Unit,
     onDismissed: () -> Unit
 ) {
@@ -191,6 +279,7 @@ private fun CustomDeviceItem(
 
     SwipeToDismissBox(
         state = dismissState,
+        modifier = Modifier.clip(shape),
         backgroundContent = {
             Box(
                 modifier = Modifier
@@ -211,28 +300,41 @@ private fun CustomDeviceItem(
         },
         onDismiss = { onDismissed() }
     ) {
-        Column(
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surface)
+                .background(MaterialTheme.colorScheme.surfaceBright)
                 .clickable(onClick = onClick)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                text = model.host.toString(),
-                style = MaterialTheme.typography.bodyLarge
-            )
+            KdeRowIcon(icon = AppIcons.Monitor)
+            Spacer(modifier = Modifier.width(14.dp))
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    text = model.host.toString(),
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.SemiBold,
+                )
 
-            val statusText = when (val ping = model.pingState) {
-                is PingState.InProgress -> stringResource(R.string.ping_in_progress)
-                is PingState.Success -> stringResource(R.string.ping_result, ping.latencyMs)
-                is PingState.Failed -> stringResource(R.string.ping_failed)
+                val statusText = when (val ping = model.pingState) {
+                    is PingState.InProgress -> stringResource(R.string.ping_in_progress)
+                    is PingState.Success -> stringResource(R.string.ping_result, ping.latencyMs)
+                    is PingState.Failed -> stringResource(R.string.ping_failed)
+                }
+                Text(
+                    text = statusText,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
-            Text(
-                text = statusText,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+            KdeRowAction(
+                icon = AppIcons.Delete,
+                contentDescription = stringResource(R.string.custom_device_delete),
+                modifier = Modifier.clickable(onClick = onDismissed),
             )
         }
     }
@@ -260,7 +362,7 @@ private fun AddEditDeviceDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.add_device_dialog_title)) },
         text = {
-            OutlinedTextField(
+            TextField(
                 value = text,
                 onValueChange = {
                     text = it
