@@ -20,15 +20,21 @@ import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.helpers.NotificationHelper
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
-import org.kde.kdeconnect.ui.MainActivity
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.PluginToolTarget
+import org.kde.kdeconnect.core.common.notifications.NotificationChannelIds
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
+import org.kde.kdeconnect.core.device.plugin.PluginUiMenuEntry
+import org.kde.kdeconnect.core.navigation.AppScreens
 import org.kde.kdeconnect_tp.R
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
 @LoadablePlugin
-class PingPlugin : Plugin() {
+class PingPlugin : Plugin(), KoinComponent {
+    private val appScreens: AppScreens by inject()
+
     override val displayName: String
         get() = context.resources.getString(R.string.pref_plugin_ping)
 
@@ -41,7 +47,7 @@ class PingPlugin : Plugin() {
             return false
         }
 
-        val resultPendingIntent = PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java).setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        val resultPendingIntent = PendingIntent.getActivity(context, 0, appScreens.app().setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
         val (id: Int, message: String) = if (np.has("message")) {
             val id = SystemClock.elapsedRealtime().toInt()
@@ -64,7 +70,7 @@ class PingPlugin : Plugin() {
 
         val notificationManager = context.getSystemService<NotificationManager>()!!
 
-        val notification = NotificationCompat.Builder(context, NotificationHelper.Channels.DEFAULT)
+        val notification = NotificationCompat.Builder(context, NotificationChannelIds.DEFAULT)
             .setContentTitle(device.name)
             .setContentText(message)
             .setContentIntent(resultPendingIntent)
@@ -81,11 +87,14 @@ class PingPlugin : Plugin() {
     }
 
     override fun getUiMenuEntries(): List<PluginUiMenuEntry> = listOf(
-        PluginUiMenuEntry(context.getString(R.string.send_ping)) {
-            if (isDeviceInitialized) {
-                device.sendPacket(NetworkPacket(PACKET_TYPE_PING))
-            }
-        }
+        PluginUiMenuEntry(
+            context.getString(R.string.send_ping),
+            PluginToolTarget.Action {
+                if (isDeviceInitialized) {
+                    device.sendPacket(NetworkPacket(PACKET_TYPE_PING))
+                }
+            },
+        )
     )
 
     override val supportedPacketTypes: Array<String> = arrayOf(PACKET_TYPE_PING)

@@ -46,9 +46,6 @@
   <string name="remotekeyboard_multiple_connections">Ada lebih dari satu koneksi keyboard jarak jauh, pilih peranti untuk diatur</string>
   <string name="open_mousepad">Masukan jarak jauh</string>
   <string name="mousepad_keyboard_input_not_supported">Masukan papan tik tidak didukung oleh perangkat tersanding.</string>
-  <string name="mousepad_single_tap_settings_title">Setel aksi ketuk satu jari</string>
-  <string name="mousepad_double_tap_settings_title">Setel aksi ketuk dua jari</string>
-  <string name="mousepad_triple_tap_settings_title">Setel aksi ketuk tiga jari</string>
   <string name="mousepad_sensitivity_settings_title">Setel kepekaan touchpad</string>
   <string name="mousepad_mouse_buttons_title">Tampilkan tombol tetikus</string>
   <string name="mousepad_acceleration_profile_settings_title">Setel akselerasi pointer</string>
@@ -89,11 +86,7 @@
   <string name="pref_plugin_mousepad_send_keystrokes">Kirim sebagai penekanan tombol</string>
   <string name="mouse_receiver_plugin_description">Terima penggerakan mouse jarak jauh</string>
   <string name="mouse_receiver_plugin_name">Penerima mouse</string>
-  <string name="battery_status_format">Baterai: %d%%</string>
-  <string name="battery_status_low_format">Baterai: %d%% Baterai Lemah</string>
-  <string name="battery_status_charging_format">Baterai %d%% mengisi</string>
   <string name="category_connected_devices">Perangkat terhubung</string>
-  <string name="category_not_paired_devices">Perangkat tersedia</string>
   <string name="category_remembered_devices">Perangkat teringat</string>
   <string name="device_menu_plugins">Pengesetan plugin</string>
   <string name="device_menu_unpair">Leraikan</string>
@@ -103,8 +96,6 @@
   <string name="error_canceled_by_user">Dibatalkan oleh pengguna</string>
   <string name="error_canceled_by_other_peer">Dibatalkan oleh kawan lain</string>
   <string name="encryption_info_title">Info Enkripsi</string>
-  <string name="my_device_fingerprint">Sidik jari SHA256 pada sertifikat peranti adalah:</string>
-  <string name="remote_device_fingerprint">Sidik jari SHA256 pada sertifikat peranti jarak jauh adalah:</string>
   <string name="pair_requested">Meminta sanding</string>
   <plurals name="incoming_file_title">
     <item quantity="other">Menerima %1$d file dari %2$s</item>
@@ -136,7 +127,6 @@
   <string name="right_click">Kirim Klik Kanan</string>
   <string name="middle_click">Kirim Klik Tengah</string>
   <string name="show_keyboard">Tampilkan Papan Tik</string>
-  <string name="device_not_paired">Peranti tidak disandingkan</string>
   <string name="request_pairing">Minta penyandingan</string>
   <string name="pairing_accept">Setujui</string>
   <string name="pairing_reject">Tolak</string>
@@ -167,20 +157,16 @@
   <string name="plugin_settings_with_name">Pengaturan %s</string>
   <string name="invalid_device_name">Nama peranti tidak valid</string>
   <string name="shareplugin_text_saved">Teks diterima, tersimpan ke papan klip</string>
-  <string name="custom_devices_settings">Kustom daftar peranti</string>
   <string name="custom_device_list">Tambahkan peranti dengan IP</string>
   <string name="custom_device_deleted">Perangkat kustom yang dihapus</string>
   <string name="undo">Urungkan</string>
   <string name="share_notification_preference">Notifikasi bising</string>
   <string name="share_notification_preference_summary">Getar dan putarkan suara ketika menerima sebuah file</string>
-  <string name="share_destination_customize">Menyesuaikan tujuan direktori</string>
   <string name="share_destination_customize_summary_disabled">Berkas yang diterima akan muncul di Unduhan</string>
   <string name="share_destination_customize_summary_enabled">File akan disimpan di dalam direktori di bawah ini</string>
-  <string name="share_destination_folder_preference">Direktori tujuan</string>
   <string name="share">Bagikan</string>
   <string name="share_received_file">Bagikan \"%s\"</string>
   <string name="filter_apps_info">Notifikasi akan disinkronkan terhadap apl terpilih.</string>
-  <string name="show_notification_if_screen_off">Hanya kirimkan notifikasi saja ketika layarnya mati</string>
   <string name="add_device_dialog_title">Tambahkan peranti</string>
   <string name="add_device_hint">Alamat IP atau hostname</string>
   <string name="sftp_preference_configured_storage_locations">Lokasi penyimpanan terkonfigurasi</string>
@@ -204,7 +190,6 @@
     <item>Bottom right</item>
   </string-array>
   <string name="pairing_title">Peranti Override Connect</string>
-  <string name="pairing_description">Perangkat lain yang menjalankan Override Connect dalam jaringan Anda yang sama seharusnya muncul di sini.</string>
   <string name="device_rename_title">Ubah nama peranti</string>
   <string name="device_rename_confirm">Ubah Nama</string>
   <string name="refresh">Segarkan</string>
@@ -228,7 +213,6 @@
   <string name="telephony_permission_explanation">Untuk melihat panggilan ponsel pada desktop Anda harus memberikan perizinan untuk catatan panggilan ponsel dan keadaan ponsel</string>
   <string name="telephony_optional_permission_explanation">Untuk melihat nama kontak daripada nomor ponsel, Anda harus memberikan akses ke kontak ponsel</string>
   <string name="contacts_permission_explanation">Untuk membagikan buku kontak dengan desktop, Anda harus memberikan perizinan kontak</string>
-  <string name="select_ringtone">Pilih sebuah ringtone</string>
   <string name="telephony_pref_blocked_title">Nomor yang diblokir</string>
   <string name="presenter_fullscreen">Layar penuh</string>
   <string name="presenter_exit">Keluarkan presentasi</string>
@@ -254,11 +238,8 @@
   <string name="pref_plugin_systemvolume">System volume</string>
   <string name="pref_plugin_systemvolume_desc">Kendalikan volume sistem pada peranti remot</string>
   <string name="mute">Bungkam</string>
-  <string name="all">Semua</string>
   <string name="devices">Peranti</string>
   <string name="settings_rename">Nama perangkat</string>
-  <string name="settings_more_settings_title">Pengaturan selebihnya</string>
-  <string name="settings_more_settings_text">Tiap pengaturan peranti bisa ditemukan di bawah \'Pengaturan plugin\' dari setiap sebuah peranti.</string>
   <string name="setting_persistent_notification">Tampilkan notifikasi kukuh</string>
   <string name="setting_persistent_notification_oreo">Notifikasi kukuh</string>
   <string name="setting_persistent_notification_description">Ketuk untuk memfungsikan/menonfungsikan dalam pengaturan Notifikasi</string>
@@ -270,12 +251,9 @@
   <string name="notification_channel_receivenotification">Notifikasi dari peranti lainnya</string>
   <string name="no_app_for_opening">Tidak menemukan aplikasi yang dapat membuka berkas ini</string>
   <string name="remote_keyboard_service">Keyboard Remote Override Connect</string>
-  <string name="presenter_pointer">Penunjuk</string>
   <string name="trusted_networks">Jaringan terpercaya</string>
-  <string name="trusted_networks_desc">Membatasi autodiscovery untuk mengetahui jaringan</string>
   <string name="add_trusted_network">Tambahkan %1s</string>
   <string name="empty_trusted_networks_list_text">Anda belum memiliki jaringan terpercaya apa pun yang ditambahkan</string>
-  <string name="allow_all_networks_text">Perbolehkan semua</string>
   <string name="location_permission_needed_title">Diperlukan perizinan</string>
   <string name="mpris_open_url">Lanjut putar di sini</string>
   <string name="cant_open_url">Tidak bisa membuka URL untuk melanjutkan pemutaran</string>
@@ -299,28 +277,11 @@
     <item>Setelah lima pesan</item>
   </string-array>
   <string name="theme_dialog_title">Pilih tema</string>
-  <string-array name="theme_list">
-    <item>Atur berdasarkan Hemat Baterai</item>
-    <item>Terang</item>
-    <item>Gelap</item>
-    <item>Black</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>Sistem Default</item>
-    <item>Terang</item>
-    <item>Gelap</item>
-    <item>Black</item>
-  </string-array>
   <string name="report_bug">Laporkan Kutu</string>
-  <string name="donate">Donasi</string>
   <string name="source_code">Kode Sumber</string>
   <string name="licenses">Lisensi</string>
-  <string name="website">Situs</string>
   <string name="about">Tentang</string>
   <string name="authors">Penulis</string>
-  <string name="easter_egg">Easter Egg</string>
-  <string name="version">Versi %s</string>
-  <string name="click_here_to_type">Ketuk di sini untuk mengetik</string>
   <string name="clear_compose">Hapus</string>
   <string name="send_compose">Kirim</string>
   <string name="open_compose_send">Komposisikan teks</string>

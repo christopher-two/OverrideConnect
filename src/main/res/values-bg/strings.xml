@@ -47,11 +47,7 @@
   <string name="remotekeyboard_connected">Отдалечената връзка с клавиатурата е активна</string>
   <string name="remotekeyboard_multiple_connections">Има повече от една отдалечена връзка за клавиатура, изберете устройството за конфигуриране</string>
   <string name="open_mousepad">Отдалечен вход</string>
-  <string name="mousepad_info">Преместете пръст на екрана, за да преместите курсора на мишката. Докоснете за щракване и използвайте два/три пръста за десни и средни бутони. Използвайте 2 пръста за превъртане.Използвайте дълго натискане за влачене. Функцията на жироскопската мишка може да бъде активирана в настройките на плъгина</string>
   <string name="mousepad_keyboard_input_not_supported">Въвеждането от клавиатурата не се поддържа от сдвоеното устройство</string>
-  <string name="mousepad_single_tap_settings_title">Задаване на действие с натискане с един пръст</string>
-  <string name="mousepad_double_tap_settings_title">Задаване на действие за докосване с два пръста</string>
-  <string name="mousepad_triple_tap_settings_title">Задаване на действие с докосване с три пръста</string>
   <string name="mousepad_sensitivity_settings_title">Настройка на чувствителността на тъчпада</string>
   <string name="mousepad_mouse_buttons_title">Показване на бутони на мишката</string>
   <string name="mousepad_acceleration_profile_settings_title">Задаване на ускорение на показалеца</string>
@@ -94,11 +90,7 @@
   <string name="pref_plugin_mousepad_send_keystrokes">Изпращане като клавишни комбинации</string>
   <string name="mouse_receiver_plugin_description">Получаване на дистанционно движение на мишката</string>
   <string name="mouse_receiver_plugin_name">Приемане на движение на мишката</string>
-  <string name="battery_status_format">Батерия: %d%%</string>
-  <string name="battery_status_low_format">Батерия: %d%% Ниско ниво на батерията</string>
-  <string name="battery_status_charging_format">Батерия: %d%% зареждане</string>
   <string name="category_connected_devices">Свързани устройства</string>
-  <string name="category_not_paired_devices">Налични устройства</string>
   <string name="category_remembered_devices">Запомнени устройства</string>
   <string name="device_menu_plugins">Настройки на приставки</string>
   <string name="device_menu_unpair">Разкачване</string>
@@ -110,8 +102,6 @@
   <string name="error_canceled_by_user">Отхвърлена от потребителя</string>
   <string name="error_canceled_by_other_peer">Отказана от другата страна</string>
   <string name="encryption_info_title">Информация за криптиране</string>
-  <string name="my_device_fingerprint">SHA256 отпечатък на сертификата на вашето устройство е:</string>
-  <string name="remote_device_fingerprint">SHA256 отпечатък на сертификата на отдалеченото устройство е:</string>
   <string name="pair_requested">Заявено е сдвояване</string>
   <string name="pair_succeeded">Сдвояването е успешно</string>
   <string name="pairing_request_from">Заявено е сдвояване от %1s</string>
@@ -155,12 +145,10 @@
   <string name="middle_click">Изпращане на средно щракване</string>
   <string name="show_keyboard">Показване на клавиатурата</string>
   <string name="show_mouse_and_keyboard">Показване на мишката и клавиатурата</string>
-  <string name="device_not_paired">Устройството не е сдвоено</string>
   <string name="pairing_duplicate_names">Внимание: Има няколко устройства с едно и също име.</string>
   <string name="request_pairing">Заявка за сдвояване</string>
   <string name="pairing_accept">Приемане</string>
   <string name="pairing_reject">Отхвърляне</string>
-  <string name="pairing_explanation">Сдвояването на две устройства ще им осигури достъп едно до друго. Сдвоявайте само собствените си устройства.</string>
   <string name="settings">Настройки</string>
   <string name="mpris_play">Възпроизвеждане</string>
   <string name="mpris_pause">Пауза</string>
@@ -185,27 +173,22 @@
   <string name="mpris_notification_settings_summary">Разрешаване на управлението на медийните плейъри, без да отваряте Override Connect</string>
   <string name="share_to">Споделяне към...</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
-  <string name="unreachable_device_url_share_text">URL адресите, споделени към недостъпно устройство, ще бъдат доставени до него, когато то стане достъпно.\n\n</string>
   <string name="protocol_version">Версия на протокол:</string>
   <string name="protocol_version_newer">Това устройство използва по-нова версия на протокола</string>
   <string name="plugin_settings_with_name">%s настройки</string>
   <string name="invalid_device_name">Невалидно име на устройство</string>
   <string name="shareplugin_text_saved">Получен текст, запазен в клипборда</string>
-  <string name="custom_devices_settings">Списък с потребителски устройства</string>
   <string name="custom_devices_settings_summary">%d устройства, добавени ръчно</string>
   <string name="custom_device_list">Добавяне на устройства по IP адрес</string>
   <string name="custom_device_deleted">Изтрито потребителско устройство</string>
   <string name="undo">Отмяна</string>
   <string name="share_notification_preference">Шумни известия</string>
   <string name="share_notification_preference_summary">Вибриране и възпроизвеждане на звук при получаване на файл</string>
-  <string name="share_destination_customize">Персонализиране на директорията на местоназначението</string>
   <string name="share_destination_customize_summary_disabled">Получените файлове ще се появят в Download</string>
   <string name="share_destination_customize_summary_enabled">Файловете ще се съхраняват в директорията по-долу</string>
-  <string name="share_destination_folder_preference">Директория на местоназначението</string>
   <string name="share">Споделяне</string>
   <string name="share_received_file">Споделяне на \"%s\"</string>
   <string name="filter_apps_info">Известията ще се синхронизират за избраните приложения.</string>
-  <string name="show_notification_if_screen_off">Изпращане на известия само ако екранът е изключен</string>
   <string name="add_device_dialog_title">Добавяне на устройство</string>
   <string name="add_device_hint">Име на хост или IP адрес</string>
   <string name="sftp_preference_configured_storage_locations">Конфигурирани места за съхранение</string>
@@ -230,7 +213,6 @@
     <item>Bottom right</item>
   </string-array>
   <string name="pairing_title">Устройства на Override Connect</string>
-  <string name="pairing_description">Тук трябва да се появят други устройства, работещи с Override Connect в същата мрежа.</string>
   <string name="device_rename_title">Преименуване на устройство</string>
   <string name="device_rename_confirm">Преименуване</string>
   <string name="refresh">Презареждане</string>
@@ -257,7 +239,6 @@
   <string name="telephony_optional_permission_explanation">За да видите име на контакт вместо телефонен номер, трябва да дадете достъп до контактите на телефона</string>
   <string name="contacts_permission_explanation">За да споделите книгата си с контакти с десктопа, трябва да дадете разрешение за контакти разрешение</string>
   <string name="contacts_per_device_confirmation">Телефонните ви контакти ще бъдат копирани на това устройство, така че те могат да бъдат използвани от приложението за SMS на Override Connect и от други програми.</string>
-  <string name="select_ringtone">Избор на мелодия на звънене</string>
   <string name="telephony_pref_blocked_title">Блокирани номера</string>
   <string name="presenter_fullscreen">Цял екран</string>
   <string name="presenter_exit">Изход от презентацията</string>
@@ -283,7 +264,6 @@
   <string name="runcommand_noruncommandplugin">Това устройство няма активиран плъгин за изпълнение на команди</string>
   <string name="runcommand_category_device_controls_title">Контроли на устройство</string>
   <string name="runcommand_device_controls_summary">Ако устройството ви поддържа Контроли, конфигурираните от вас команди ще се появяват там.</string>
-  <string name="set_runcommand_name_as_title">set_runcommand_name_as_title</string>
   <string name="runcommand_name_as_title_title">Показване на името като заглавие</string>
   <string name="pref_plugin_findremotedevice">Намиране на отдалечено устройство</string>
   <string name="pref_plugin_findremotedevice_desc">Позвъняване на отдалеченото устройство</string>
@@ -291,13 +271,10 @@
   <string name="pref_plugin_systemvolume">Сила на звука на системта</string>
   <string name="pref_plugin_systemvolume_desc">Управление на системната сила на звука на отдалеченото устройство</string>
   <string name="mute">Заглушаване</string>
-  <string name="all">Всички</string>
   <string name="devices">Устройства</string>
   <string name="settings_rename">Име на устройство</string>
   <string name="settings_export_logs">Експортиране на дневниците на Override Connect</string>
   <string name="settings_export_logs_text">Генерирайте файл с информация за изпълнени команди, която може да помогне за отстраняването на проблеми.</string>
-  <string name="settings_more_settings_title">Още настройки</string>
-  <string name="settings_more_settings_text">Настройките за всяко устройство могат да бъдат намерени в раздел \"Настройки на плъгина\" в рамките на устройство.</string>
   <string name="setting_persistent_notification">Показване на постоянна нотификация</string>
   <string name="setting_persistent_notification_oreo">Постоянна нотификация</string>
   <string name="setting_persistent_notification_description">Докоснете, за да разрешите/забраните в настройките за известия</string>
@@ -309,12 +286,9 @@
   <string name="notification_channel_receivenotification">Известия от други устройства</string>
   <string name="no_app_for_opening">Не е намерено подходящо приложение за отваряне на този файл</string>
   <string name="remote_keyboard_service">Отдалечена клавиатура Override Connect</string>
-  <string name="presenter_pointer">Показалец</string>
   <string name="trusted_networks">Доверени мрежи</string>
-  <string name="trusted_networks_desc">Ограничаване на автоматичното откриване до познати мрежи</string>
   <string name="add_trusted_network">Добавяне на %1s</string>
   <string name="empty_trusted_networks_list_text">Все още не сте добавили надеждна мрежа</string>
-  <string name="allow_all_networks_text">Allow all</string>
   <string name="location_permission_needed_title">Изисква се разрешение</string>
   <string name="bluetooth_permission_needed_desc">Override Connect се нуждае от разрешение за свързване с устройства наблизо, за да направи устройства, сдвоени чрез Bluetooth, достъпни в Override Connect.</string>
   <string name="location_permission_needed_desc">Override Connect се нуждае от разрешение за местоположението във фонов режим, за да познава WiFi към която сте свързани, дори когато приложението е във фонов режим. Това е така, защото имената на WiFi мрежите около вас могат да бъдат използвани за намиране на вашето местоположение, дори когато Override Connect не прави това.</string>
@@ -340,31 +314,13 @@
     <item>След пет съобщения</item>
   </string-array>
   <string name="theme_dialog_title">Изберете тема</string>
-  <string-array name="theme_list">
-    <item>Зададено от Пестене на батерията</item>
-    <item>Лек</item>
-    <item>Тъмно</item>
-    <item>Black</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>Системни настройки по подразбиране</item>
-    <item>Слаб</item>
-    <item>Тъмна</item>
-    <item>Black</item>
-  </string-array>
   <string name="report_bug">Подаване на сигнал за грешка</string>
-  <string name="donate">Дарение</string>
   <string name="source_code">Изходен код</string>
   <string name="licenses">Лицензи</string>
-  <string name="website">Уебсайт</string>
   <string name="about">За програмата</string>
   <string name="authors">Автори</string>
-  <string name="easter_egg">Великденско яйце</string>
-  <string name="version">Версия %s</string>
-  <string name="click_here_to_type">Докоснете тук, за да въведете</string>
   <string name="clear_compose">Изчистване</string>
   <string name="send_compose">Изпращане</string>
-  <string name="compose_send_title">Текстът е изпратен</string>
   <string name="open_compose_send">Съставяне на текст</string>
   <string name="double_tap_to_drag">Двойно докосване за влачене</string>
   <string name="hold_to_drag">Задържане за влачене</string>

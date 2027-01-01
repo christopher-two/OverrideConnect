@@ -5,7 +5,6 @@
  */
 package org.kde.kdeconnect.plugins.notifications
 
-import android.app.Activity
 import android.app.KeyguardManager
 import android.app.Notification
 import android.app.PendingIntent
@@ -34,21 +33,24 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.addJsonObject
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.put
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.helpers.AppsHelper.appNameLookup
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginDialogSpec
-import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.protocol.PacketPayload
+import org.kde.kdeconnect.core.common.apps.AppNames.appNameLookup
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.PluginDialogSpec
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
 import org.kde.kdeconnect_tp.R
 import java.io.ByteArrayOutputStream
 import java.security.MessageDigest
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
 @LoadablePlugin
-class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener {
-    private lateinit var appDatabase: AppDatabase
+class NotificationsPlugin : Plugin(), NotificationListener, KoinComponent {
+    private val appDatabase: AppDatabase by inject()
     private val currentNotifications = HashSet<String>()
     // Here we will map every notification to it's icon(hash)
     private val notificationsIcons = HashMap<String, String>()
@@ -77,7 +79,6 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
     }
 
     override fun onCreate() {
-        appDatabase = AppDatabase.getInstance(context)
         keyguardManager = context.getSystemService<KeyguardManager>()!!
         mainHandler = Handler(Looper.getMainLooper())
         NotificationReceiver.RunCommand(context) { service ->
@@ -236,13 +237,13 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
 
         val appIcon = extractIcon(statusBarNotification, notification)
 
-        if (appIcon != null && !appDatabase.getPrivacy(packageName, AppDatabase.PrivacyOptions.BLOCK_IMAGES)) {
+        if (appIcon != null && !appDatabase.getPrivacy(packageName, PrivacyOption.BLOCK_IMAGES)) {
             val iconBytes = getIconBytes(appIcon)
             val iconHash = getIconHash(iconBytes)
 
             // If it's the same icon, the other end should have it already, so there's no need to send it again.
             if (iconHash != notificationsIcons[key]) {
-                np.payload = NetworkPacket.Payload(iconBytes)
+                np.payload = PacketPayload(iconBytes)
                 notificationsIcons[key] = iconHash
             }
             // We should always send the icon's hash so the other end can know which icon to use.
@@ -267,7 +268,7 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
         np["time"] = statusBarNotification.postTime.toString()
         np["silent"] = isSilent
 
-        if (!appDatabase.getPrivacy(packageName, AppDatabase.PrivacyOptions.BLOCK_CONTENTS)) {
+        if (!appDatabase.getPrivacy(packageName, PrivacyOption.BLOCK_CONTENTS)) {
             val rn = extractRepliableNotification(statusBarNotification)
             if (rn != null) {
                 np["requestReplyId"] = key
@@ -290,7 +291,7 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
             // even if it's a conversation, we set `title` and `text` for compatibility.
             if (isGroupConversation) {
                 val groupName = messagingStyle.conversationTitle.toString()
-                // FIXME: When there're more than one message in group conversation and the user didn't reply, the number of messages appears between "()" next to the name of the group
+                // Known limitation: When there're more than one message in group conversation and the user didn't reply, the number of messages appears between "()" next to the name of the group
                 // We don't want to show them because Android doesn't show them.
                 np["groupName"] = groupName
                 // HACK: To differentiate between groups messages and DMs, we set `title` to be the group name and `text` to be `<sender>: <message>`.

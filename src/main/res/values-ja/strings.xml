@@ -51,11 +51,7 @@
   <string name="remotekeyboard_multiple_connections">複数のリモートキーボード接続があります。設定するデバイスを選択してください</string>
   <string name="open_mousepad">リモート入力</string>
   <string name="open_mousepad_tv">テレビリモコン</string>
-  <string name="mousepad_info">スクリーン上で指を動かすとマウスカーソルが移動します。タップは左クリックになり、2本指タップは右クリック、3本指タップは中クリックになります。2本指でスクロール、長押しでドラッグ&amp;ドロップできます。プラグイン設定からジャイロマウス機能を有効化できます。</string>
   <string name="mousepad_keyboard_input_not_supported">ペアリングされたデバイスはキーボード入力をサポートしていません</string>
-  <string name="mousepad_single_tap_settings_title">1本指タップのアクションを設定</string>
-  <string name="mousepad_double_tap_settings_title">2本指タップのアクションを設定</string>
-  <string name="mousepad_triple_tap_settings_title">3本指タップのアクションを設定</string>
   <string name="mousepad_sensitivity_settings_title">タッチパッドの感度を設定</string>
   <string name="mousepad_mouse_buttons_title">マウスボタンを表示</string>
   <string name="mousepad_acceleration_profile_settings_title">ポインタの速度を設定</string>
@@ -98,11 +94,7 @@
   <string name="pref_plugin_mousepad_send_keystrokes">キー入力として送信</string>
   <string name="mouse_receiver_plugin_description">リモートからマウスの動きを受信</string>
   <string name="mouse_receiver_plugin_name">マウスレシーバ</string>
-  <string name="battery_status_format">バッテリ: %d%%</string>
-  <string name="battery_status_low_format">バッテリ: %d%% 残量低下</string>
-  <string name="battery_status_charging_format">バッテリ: %d%% 充電中</string>
   <string name="category_connected_devices">接続済みのデバイス</string>
-  <string name="category_not_paired_devices">利用可能なデバイス</string>
   <string name="category_remembered_devices">ペアリング済みのデバイス</string>
   <string name="device_menu_plugins">プラグイン設定</string>
   <string name="device_menu_unpair">ペアリング解除</string>
@@ -114,8 +106,6 @@
   <string name="error_canceled_by_user">ユーザにキャンセルされました</string>
   <string name="error_canceled_by_other_peer">接続先がキャンセルしました</string>
   <string name="encryption_info_title">暗号化情報</string>
-  <string name="my_device_fingerprint">このデバイスの証明書の SHA256 フィンガープリント:</string>
-  <string name="remote_device_fingerprint">リモートデバイスの証明書の SHA256 フィンガープリント:</string>
   <string name="pair_requested">ペアリング要求済み</string>
   <string name="pair_succeeded">ペアリングが成功しました</string>
   <string name="pairing_request_from">\'%1s\' からペアリングを要求されました</string>
@@ -150,12 +140,10 @@
   <string name="right_click">右クリックを送信</string>
   <string name="middle_click">中クリックを送信</string>
   <string name="show_keyboard">キーボードを表示</string>
-  <string name="device_not_paired">デバイスはペアリングされていません</string>
   <string name="pairing_duplicate_names">警告: 同じ名前の複数のデバイスがあります。</string>
   <string name="request_pairing">ペアリングを要求</string>
   <string name="pairing_accept">許可</string>
   <string name="pairing_reject">拒否</string>
-  <string name="pairing_explanation">ペアリングすると、デバイス同士がお互いにアクセスできるようになります。かならず自分が持っているデバイスのみペアリングしてください。</string>
   <string name="settings">設定</string>
   <string name="mpris_play">再生</string>
   <string name="mpris_pause">一時停止</string>
@@ -179,14 +167,12 @@
   <string name="mpris_notification_settings_title">メディア操作の通知を表示</string>
   <string name="mpris_notification_settings_summary">Override Connect を開かずにメディアプレーヤーをコントロール可能にします</string>
   <string name="share_to">共有先...</string>
-  <string name="unreachable_device_url_share_text">到達できないデバイスと共有された URL はデバイスが到達可能になったときに送信されます。\n\n</string>
   <string name="unreachable_share_toast">URL は次回デバイスに接続された際に共有されます。</string>
   <string name="protocol_version">プロトコルバージョン:</string>
   <string name="protocol_version_newer">このデバイスはより新しいプロトコルバージョンを使用しています</string>
   <string name="plugin_settings_with_name">%s 設定</string>
   <string name="invalid_device_name">不正なデバイス名</string>
   <string name="shareplugin_text_saved">テキストを受信し、クリップボードに保存しました</string>
-  <string name="custom_devices_settings">カスタムデバイスリスト</string>
   <string name="custom_devices_settings_summary">%d 個のデバイスを手動で追加済み</string>
   <string name="custom_device_list">IP アドレスでデバイスを追加</string>
   <string name="custom_device_deleted">カスタムデバイスが削除されました</string>
@@ -194,14 +180,11 @@
   <string name="undo">元に戻す</string>
   <string name="share_notification_preference">音声付きの通知</string>
   <string name="share_notification_preference_summary">ファイル受信時に振動し、音声を再生します</string>
-  <string name="share_destination_customize">受信先ディレクトリをカスタマイズ</string>
   <string name="share_destination_customize_summary_disabled">受信したファイルは Downloads に保存されます</string>
   <string name="share_destination_customize_summary_enabled">ファイルは以下のディレクトリに保存されます</string>
-  <string name="share_destination_folder_preference">受信先ディレクトリ</string>
   <string name="share">共有</string>
   <string name="share_received_file">\"%s\" を共有</string>
   <string name="filter_apps_info">選択されたアプリケーションの通知が同期されます。</string>
-  <string name="show_notification_if_screen_off">スクリーンがオフのときのみ通知を送信</string>
   <string name="add_device_dialog_title">デバイスを追加</string>
   <string name="add_device_hint">ホスト名/IP アドレス</string>
   <string name="sftp_preference_configured_storage_locations">設定されたストレージの場所</string>
@@ -231,7 +214,6 @@
     <item>右下</item>
   </string-array>
   <string name="pairing_title">Override Connect デバイス</string>
-  <string name="pairing_description">同じネットワーク内で Override Connect を実行しているデバイスがここに表示されます</string>
   <string name="device_rename_title">デバイス名を変更</string>
   <string name="device_rename_confirm">名前変更</string>
   <string name="refresh">更新</string>
@@ -258,7 +240,6 @@
   <string name="telephony_optional_permission_explanation">電話番号の代わりに連絡先名を見るには、端末の連絡先へのアクセスを許可する必要があります</string>
   <string name="contacts_permission_explanation">連絡先をデスクトップと共有するには、連絡先の権限を付与する必要があります</string>
   <string name="contacts_per_device_confirmation">携帯電話に保存されている連絡先はこのデバイスにコピーされ、Override Connect SMS App などのアプリで使用できるようになります。</string>
-  <string name="select_ringtone">着信音を選択</string>
   <string name="telephony_pref_blocked_title">ブロックされた番号</string>
   <string name="presenter_fullscreen">フルスクリーン</string>
   <string name="presenter_exit">プレゼンテーションを終了</string>
@@ -285,7 +266,6 @@
   <string name="runcommand_noruncommandplugin">このデバイスは「コマンドを実行」プラグインを有効にしていません</string>
   <string name="runcommand_category_device_controls_title">デバイスの操作</string>
   <string name="runcommand_device_controls_summary">あなたのデバイスが「デバイスの操作」をサポートする場合、設定したコマンドがそこに表示されます。</string>
-  <string name="set_runcommand_name_as_title">set_runcommand_name_as_title</string>
   <string name="runcommand_name_as_title_title">名前をタイトルとして表示</string>
   <string name="pref_plugin_findremotedevice">リモートデバイスを探す</string>
   <string name="pref_plugin_findremotedevice_desc">リモートデバイスを鳴動させる</string>
@@ -293,13 +273,10 @@
   <string name="pref_plugin_systemvolume">システム音量</string>
   <string name="pref_plugin_systemvolume_desc">リモートデバイスのシステム音量を操作</string>
   <string name="mute">ミュート</string>
-  <string name="all">すべて</string>
   <string name="devices">デバイス</string>
   <string name="settings_rename">デバイス名</string>
   <string name="settings_export_logs">Override Connect のログをエクスポート</string>
   <string name="settings_export_logs_text">問題のトラブルシューティングに役立つアプリの実行情報ファイルを生成します。</string>
-  <string name="settings_more_settings_title">その他の設定</string>
-  <string name="settings_more_settings_text">デバイスごとの設定はデバイス内の「プラグイン設定」にあります</string>
   <string name="setting_persistent_notification_oreo">常駐の通知</string>
   <string name="setting_persistent_notification_description">タップして通知設定内で有効化/無効化</string>
   <string name="extra_options">追加オプション</string>
@@ -308,15 +285,11 @@
   <string name="block_contents">通知の内容をブロック</string>
   <string name="block_images">通知の画像をブロック</string>
   <string name="notification_channel_receivenotification">他のデバイスからの通知</string>
-  <string name="findmyphone_preference_title_flashlight">フラッシュライトを点滅</string>
   <string name="no_app_for_opening">このファイルを開くための適切なアプリが見つかりません</string>
   <string name="remote_keyboard_service">Override Connect リモートキーボード</string>
-  <string name="presenter_pointer">ポインタ</string>
   <string name="trusted_networks">信頼済みネットワーク</string>
-  <string name="trusted_networks_desc">自動検出を既知のネットワークでのみに制限する</string>
   <string name="add_trusted_network">%1s を追加</string>
   <string name="empty_trusted_networks_list_text">設定した信頼済みネットワークがありません</string>
-  <string name="allow_all_networks_text">すべて許可</string>
   <string name="location_permission_needed_title">許可が必要です</string>
   <string name="bluetooth_permission_needed_desc">Bluetooth でデバイスをペアリングするには、付近のデバイスの接続の権限が必要です。</string>
   <string name="location_permission_needed_desc">Override Connect がバックグラウンドの間でも接続している WiFi ネットワークを識別できるよう、バックグラウンドでの位置情報へのアクセスの許可が必要です。WiFi ネットワーク名は位置情報としても使われることがあるため、この権限が必要です。(Override Connect が位置情報を収集することはありません)</string>
@@ -342,31 +315,13 @@
     <item>5 つのメッセージの後</item>
   </string-array>
   <string name="theme_dialog_title">テーマを選択</string>
-  <string-array name="theme_list">
-    <item>バッテリセーバによる設定</item>
-    <item>ライト</item>
-    <item>ダーク</item>
-    <item>Black</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>デフォルト</item>
-    <item>ライト</item>
-    <item>ダーク</item>
-    <item>Black</item>
-  </string-array>
   <string name="report_bug">バグを報告</string>
-  <string name="donate">寄付</string>
   <string name="source_code">ソースコード</string>
   <string name="licenses">ライセンス</string>
-  <string name="website">ウェブサイト</string>
   <string name="about">情報</string>
   <string name="authors">作者</string>
-  <string name="easter_egg">イースターエッグ</string>
-  <string name="version">バージョン %s</string>
-  <string name="click_here_to_type">タップしてタイプ</string>
   <string name="clear_compose">クリア</string>
   <string name="send_compose">送信</string>
-  <string name="compose_send_title">送信するテキストを作成する</string>
   <string name="open_compose_send">テキストを作成する</string>
   <string name="double_tap_to_drag">タブルタップしてドラッグ</string>
   <string name="hold_to_drag">長押ししてドラッグ</string>
@@ -402,6 +357,4 @@
   <string name="pref_presenter_enable_volume_keys_title">音量キーでスライドを移動</string>
   <string name="pref_presenter_sensitivity_title">ポインタ感度</string>
   <string name="pref_presenter_enable_volume_keys_summary">Android 13 ~ 15 では画面ロック中の操作に対応していません。</string>
-  <string name="presenter_volume_keys_foreground_tip">この画面を閉じている間も、音量キーでスライドの戻る/進む操作を行うことができます。</string>
-  <string name="presenter_volume_keys_tip">この画面を閉じたりデバイスをロックしている間も、音量キーでスライドの戻る/進む操作を行うことができます。</string>
 </resources>

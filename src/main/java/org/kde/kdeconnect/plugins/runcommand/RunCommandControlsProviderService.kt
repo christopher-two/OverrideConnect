@@ -21,21 +21,24 @@ import android.util.Log
 import androidx.annotation.RequiresApi
 import io.reactivex.Flowable
 import io.reactivex.processors.ReplayProcessor
-import kotlinx.serialization.SerializationException
-import org.kde.kdeconnect.Device
-import org.kde.kdeconnect.KdeConnect
-import org.kde.kdeconnect.helpers.JsonHelper.json
-import org.kde.kdeconnect.ui.MainActivity
-import org.kde.kdeconnect_tp.R
-import org.reactivestreams.FlowAdapters
 import java.util.concurrent.Flow
 import java.util.function.Consumer
-import org.kde.kdeconnect.helpers.DefaultPreferences
-
-private class CommandWithDevice(val info: CommandInfo, val device: Device)
+import kotlinx.serialization.SerializationException
+import org.kde.kdeconnect.core.device.Device
+import org.kde.kdeconnect.core.device.DeviceRepository
+import org.kde.kdeconnect.core.device.ToolScreen
+import org.kde.kdeconnect.core.device.getPlugin
+import org.kde.kdeconnect.core.common.preferences.DefaultPreferences
+import org.kde.kdeconnect.core.device.protocol.ProtocolJson.json
+import org.kde.kdeconnect.core.navigation.AppScreens
+import org.kde.kdeconnect_tp.R
+import org.koin.android.ext.android.inject
+import org.reactivestreams.FlowAdapters
 
 @RequiresApi(Build.VERSION_CODES.R)
 class RunCommandControlsProviderService : ControlsProviderService() {
+    private val deviceRepository: DeviceRepository by inject()
+    private val appScreens: AppScreens by inject()
     private lateinit var updatePublisher: ReplayProcessor<Control>
     private lateinit var sharedPreferences: SharedPreferences
 
@@ -83,7 +86,7 @@ class RunCommandControlsProviderService : ControlsProviderService() {
             val commandEntry = getCommandByControlId(controlId)
             if (commandEntry != null) {
                 val deviceId = controlId.split(":")[0]
-                val plugin = KdeConnect.getInstance().getDevicePlugin<RunCommandPlugin>(deviceId)
+                val plugin = deviceRepository.getPlugin<RunCommandPlugin>(deviceId)
                 // The plugin is kept while the device is unreachable, but we can't run commands then
                 if (plugin != null && commandEntry.device.isReachable) {
                     plugin.runCommand(commandEntry.info.key)
@@ -118,7 +121,7 @@ class RunCommandControlsProviderService : ControlsProviderService() {
     private fun getAllCommandsList(): List<CommandWithDevice> {
         val commandList = mutableListOf<CommandWithDevice>()
 
-        for (device in KdeConnect.getInstance().devices.values) {
+        for (device in deviceRepository.getDevices()) {
             if (!device.isReachable) {
                 commandList.addAll(getSavedCommandsList(device))
                 continue
@@ -140,7 +143,7 @@ class RunCommandControlsProviderService : ControlsProviderService() {
     private fun getCommandByControlId(controlId: String): CommandWithDevice? {
         val controlIdParts = controlId.split(":")
 
-        val device = KdeConnect.getInstance().getDevice(controlIdParts[0])
+        val device = deviceRepository.getDevice(controlIdParts[0])
 
         if (device == null || !device.isPaired) return null
 
@@ -161,7 +164,7 @@ class RunCommandControlsProviderService : ControlsProviderService() {
         if (!this::sharedPreferences.isInitialized) {
             sharedPreferences = DefaultPreferences.get(this)
         }
-        val useNameForTitle = sharedPreferences.getBoolean(getString(R.string.set_runcommand_name_as_title), true)
+        val useNameForTitle = sharedPreferences.getBoolean(CommandTitlePreference.KEY, true)
 
         return Control.StatefulBuilder(controlId, getIntent(commandEntry.device))
                 .setTitle(if (useNameForTitle) commandEntry.info.name else commandEntry.info.command)
@@ -173,12 +176,11 @@ class RunCommandControlsProviderService : ControlsProviderService() {
     }
 
     private fun getIntent(device: Device?): PendingIntent {
-        val target = if (device?.isReachable == true) RunCommandActivity::class else MainActivity::class
-
-        val intent = Intent(Intent.ACTION_MAIN)
-                .setClass(this, target.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                .putExtra(MainActivity.EXTRA_DEVICE_ID, device?.deviceId)
+        val intent = if (device?.isReachable == true) {
+            appScreens.tool(device.deviceId, ToolScreen.RunCommand)
+        } else {
+            appScreens.device(device?.deviceId).setAction(Intent.ACTION_MAIN)
+        }.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
         // Use a request code unique to the device: extras are ignored when matching PendingIntents, so with a
         // fixed one the controls of all devices would share the device id of the latest one

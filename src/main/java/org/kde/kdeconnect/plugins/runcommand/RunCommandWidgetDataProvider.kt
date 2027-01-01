@@ -13,12 +13,17 @@ import android.content.Intent
 import android.util.Log
 import android.view.View
 import android.widget.RemoteViews
-import android.widget.RemoteViewsService
 import android.widget.RemoteViewsService.RemoteViewsFactory
-import org.kde.kdeconnect.KdeConnect
+import org.kde.kdeconnect.core.device.DeviceRepository
+import org.kde.kdeconnect.core.device.getPlugin
 import org.kde.kdeconnect_tp.R
 
-internal class RunCommandWidgetDataProvider(private val context: Context, val intent: Intent?) : RemoteViewsFactory {
+internal class RunCommandWidgetDataProvider(
+    private val context: Context,
+    private val deviceRepository: DeviceRepository,
+    private val widgetDevicePreferences: WidgetDevicePreferences,
+    val intent: Intent?,
+) : RemoteViewsFactory {
 
     private var deviceId : String? = null
     private var widgetId : Int = AppWidgetManager.INVALID_APPWIDGET_ID
@@ -29,17 +34,17 @@ internal class RunCommandWidgetDataProvider(private val context: Context, val in
             Log.e("KDEConnect/Widget", "RunCommandWidgetDataProvider: No widget id extra was set")
             return
         }
-        deviceId = loadWidgetDeviceIdPref(context, widgetId)
+        deviceId = widgetDevicePreferences.getDeviceId(widgetId)
     }
 
     override fun onDataSetChanged() {
-        deviceId = loadWidgetDeviceIdPref(context, widgetId)
+        deviceId = widgetDevicePreferences.getDeviceId(widgetId)
     }
 
     override fun onDestroy() {}
 
     private fun getPlugin(): RunCommandPlugin? {
-        return KdeConnect.getInstance().getDevicePlugin<RunCommandPlugin>(deviceId)
+        return deviceRepository.getPlugin<RunCommandPlugin>(deviceId)
     }
 
     override fun getCount(): Int {
@@ -92,10 +97,3 @@ internal class RunCommandWidgetDataProvider(private val context: Context, val in
         return false
     }
 }
-
-class CommandsRemoteViewsService : RemoteViewsService() {
-    override fun onGetViewFactory(intent: Intent): RemoteViewsFactory {
-        return RunCommandWidgetDataProvider(this.applicationContext, intent)
-    }
-}
-

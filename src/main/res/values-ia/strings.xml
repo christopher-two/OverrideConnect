@@ -58,7 +58,6 @@
   </string-array>
   <string name="sendkeystrokes_sent_text">"Inviate %1$s   a  dispositivo %2$s"</string>
   <string name="category_connected_devices">Dispositivos connectite</string>
-  <string name="category_not_paired_devices">Dispositivos disponibile</string>
   <string name="device_menu_plugins">"Preferentias de plugin "</string>
   <string name="device_menu_unpair">De-Associa</string>
   <string name="unknown_device">Dispositivo incognite</string>
@@ -104,7 +103,6 @@
   <string name="protocol_version">Version de protocollo :</string>
   <string name="undo">Annulla</string>
   <string name="share">Comparti</string>
-  <string name="show_notification_if_screen_off">Invia notificationes si le schermo es extinguite</string>
   <string name="add_device_dialog_title">Adde dispositivo</string>
   <string name="add_device_hint">Nomine de hospite o adresse IP</string>
   <string name="sftp_storage_preference_click_to_select">pulsa pro seliger</string>
@@ -133,17 +131,13 @@
   <string name="runcommand_category_device_controls_title">Controlos de dispositivo</string>
   <string name="pref_plugin_systemvolume">Volumine de systema</string>
   <string name="mute">Surdina</string>
-  <string name="all">Omne</string>
   <string name="devices">Dispositivos</string>
   <string name="settings_rename">Nomine de dispositivo</string>
   <string name="settings_export_logs">Exporta registros (log) de Override Connect</string>
-  <string name="settings_more_settings_title">Altere preferentias</string>
   <string name="extra_options">Optiones extra</string>
   <string name="privacy_options">Optiones de confidentialitate</string>
-  <string name="presenter_pointer">Punctator</string>
   <string name="trusted_networks">Retes digne de fide</string>
   <string name="add_trusted_network">Adde %1s</string>
-  <string name="allow_all_networks_text">Permitte toto</string>
   <string name="location_permission_needed_title">Permission requirite</string>
   <string name="mpris_open_url">Continua a executar hic</string>
   <string name="cant_open_url">Non pote aperir URL per continuar a executar</string>
@@ -166,31 +160,13 @@
     <item>POst cinque messages</item>
   </string-array>
   <string name="theme_dialog_title">Selige thema</string>
-  <string-array name="theme_list">
-    <item>Fixate per le sparnio de batteria</item>
-    <item>Legier</item>
-    <item>Obscur</item>
-    <item>Black</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>Predefinite de systema</item>
-    <item>Legier</item>
-    <item>Obscur</item>
-    <item>Black</item>
-  </string-array>
   <string name="report_bug">Reporta Bug</string>
-  <string name="donate">Dona</string>
   <string name="source_code">Codice fonte</string>
   <string name="licenses">Licentias</string>
-  <string name="website">Sito Web</string>
   <string name="about">A proposito</string>
   <string name="authors">Autores</string>
-  <string name="easter_egg">Ovo de Pascha</string>
-  <string name="version">Version %s</string>
-  <string name="click_here_to_type">Tocca hic pro typar</string>
   <string name="clear_compose">Clara</string>
   <string name="send_compose">Invia</string>
-  <string name="compose_send_title">Compone invia</string>
   <string name="open_compose_send">Compone texto</string>
   <string name="maintainer_and_developer">Mantenitor e developpator</string>
   <string name="developer">Disveloppator</string>

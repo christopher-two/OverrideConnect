@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 KDE Connect contributors
+ *
+ * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+ */
 package org.kde.kdeconnect
 
 import android.content.SharedPreferences
@@ -12,7 +17,10 @@ import android.content.SharedPreferences.OnSharedPreferenceChangeListener
  */
 internal class MockSharedPreference : SharedPreferences {
     private val preferenceMap = HashMap<String, Any?>()
-    private val preferenceEditor = MockSharedPreferenceEditor(preferenceMap)
+    private val listeners = LinkedHashSet<OnSharedPreferenceChangeListener>()
+    private val preferenceEditor = MockSharedPreferenceEditor(preferenceMap) { key ->
+        listeners.toList().forEach { it.onSharedPreferenceChanged(this, key) }
+    }
 
     override fun getAll(): Map<String, *> = preferenceMap
     override fun getString(s: String, def: String?): String? = preferenceMap.getOrDefault(s, def) as String?
@@ -24,47 +32,63 @@ internal class MockSharedPreference : SharedPreferences {
     override fun contains(s: String): Boolean = preferenceMap.containsKey(s)
     override fun edit(): SharedPreferences.Editor = preferenceEditor
 
-    override fun registerOnSharedPreferenceChangeListener(onSharedPreferenceChangeListener: OnSharedPreferenceChangeListener) {}
-    override fun unregisterOnSharedPreferenceChangeListener(onSharedPreferenceChangeListener: OnSharedPreferenceChangeListener) {}
+    override fun registerOnSharedPreferenceChangeListener(onSharedPreferenceChangeListener: OnSharedPreferenceChangeListener) {
+        listeners.add(onSharedPreferenceChangeListener)
+    }
 
-    internal class MockSharedPreferenceEditor(private val preferenceMap: MutableMap<String, Any?>) : SharedPreferences.Editor {
+    override fun unregisterOnSharedPreferenceChangeListener(onSharedPreferenceChangeListener: OnSharedPreferenceChangeListener) {
+        listeners.remove(onSharedPreferenceChangeListener)
+    }
+
+    internal class MockSharedPreferenceEditor(
+        private val preferenceMap: MutableMap<String, Any?>,
+        private val onChange: (key: String?) -> Unit,
+    ) : SharedPreferences.Editor {
         override fun putString(s: String, s1: String?): SharedPreferences.Editor {
             preferenceMap[s] = s1
+            onChange(s)
             return this
         }
 
         override fun putStringSet(s: String, set: Set<String>?): SharedPreferences.Editor {
             preferenceMap[s] = set
+            onChange(s)
             return this
         }
 
         override fun putInt(s: String, i: Int): SharedPreferences.Editor {
             preferenceMap[s] = i
+            onChange(s)
             return this
         }
 
         override fun putLong(s: String, l: Long): SharedPreferences.Editor {
             preferenceMap[s] = l
+            onChange(s)
             return this
         }
 
         override fun putFloat(s: String, v: Float): SharedPreferences.Editor {
             preferenceMap[s] = v
+            onChange(s)
             return this
         }
 
         override fun putBoolean(s: String, b: Boolean): SharedPreferences.Editor {
             preferenceMap[s] = b
+            onChange(s)
             return this
         }
 
         override fun remove(s: String): SharedPreferences.Editor {
             preferenceMap.remove(s)
+            onChange(s)
             return this
         }
 
         override fun clear(): SharedPreferences.Editor {
             preferenceMap.clear()
+            onChange(null)
             return this
         }
 

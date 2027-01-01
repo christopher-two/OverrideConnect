@@ -1,0 +1,58 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Override
+ *
+ * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+ */
+package org.kde.kdeconnect.feature.media.presentation.player.components
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
+import org.kde.kdeconnect.core.designsystem.theme.ShapeTokens
+
+/** Icon buttons joined as one connected group, a pill split between them. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun ConnectedIconButtons(actions: List<ConnectedAction>, buttonSize: DpSize, modifier: Modifier = Modifier) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
+        actions.forEachIndexed { index, action ->
+            val shapes = when {
+                // A button on its own stays round
+                actions.size == 1 -> IconButtonDefaults.shapes()
+                index == 0 -> IconButtonDefaults.shapes(
+                    shape = ButtonGroupDefaults.connectedLeadingButtonShape,
+                    pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape,
+                )
+
+                index == actions.lastIndex -> IconButtonDefaults.shapes(
+                    shape = ButtonGroupDefaults.connectedTrailingButtonShape,
+                    pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape,
+                )
+
+                else -> IconButtonDefaults.shapes(
+                    shape = ShapeTokens.compact,
+                    pressedShape = ButtonGroupDefaults.connectedMiddleButtonPressShape,
+                )
+            }
+            FilledTonalIconButton(
+                onClick = action.onClick,
+                shapes = shapes,
+                modifier = Modifier.size(
+                    width = if (actions.size == 1) buttonSize.height else buttonSize.width,
+                    height = buttonSize.height,
+                ),
+            ) {
+                Icon(action.icon, action.label, Modifier.size(22.dp))
+            }
+        }
+    }
+}

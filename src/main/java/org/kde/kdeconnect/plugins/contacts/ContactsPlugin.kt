@@ -12,14 +12,11 @@ import android.Manifest
 import android.util.Log
 import androidx.annotation.WorkerThread
 import androidx.core.content.edit
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.helpers.ContactsHelper
-import org.kde.kdeconnect.helpers.ContactsHelper.VCardBuilder
-import org.kde.kdeconnect.helpers.ContactsHelper.uID
-import org.kde.kdeconnect.helpers.ThreadHelper
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginDialogSpec
-import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.PluginDialogSpec
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
+import org.kde.kdeconnect.core.device.plugin.SettingsScope
 import org.kde.kdeconnect_tp.R
 
 @LoadablePlugin
@@ -71,20 +68,20 @@ class ContactsPlugin : Plugin() {
      * Add custom fields to the vcard to keep track of KDE Connect-specific fields
      *
      *
-     * These include the local device's uID as well as last-changed timestamp
+     * These include the local device's ContactId as well as last-changed timestamp
      *
      *
      * This might be extended in the future to include more fields
      *
      * @param vcard vcard to apply metadata to
-     * @param uID   uID to which the vcard corresponds
+     * @param ContactId   ContactId to which the vcard corresponds
      * @param timestamp last-changed timestamp of the contact
      * @return The same VCard as was passed in, but now with KDE Connect-specific fields
      */
-    private fun addVCardMetadata(vcard: VCardBuilder, uID: uID, timestamp: Long): VCardBuilder {
+    private fun addVCardMetadata(vcard: VCardBuilder, ContactId: ContactId, timestamp: Long): VCardBuilder {
         // Append the device ID line
         // Unclear if the deviceID forms a valid name per the vcard spec. Worry about that later..
-        vcard.appendLine("X-KDECONNECT-ID-DEV-${device.deviceId}", uID.toString())
+        vcard.appendLine("X-KDECONNECT-ID-DEV-${device.deviceId}", ContactId.toString())
 
         // Not REV: that must be a date-time per the vCard spec, and the desktop and GSConnect read this field
         vcard.appendLine("X-KDECONNECT-TIMESTAMP", timestamp.toString())
@@ -102,10 +99,10 @@ class ContactsPlugin : Plugin() {
      */
     @WorkerThread
     private fun handleRequestAllUIDsTimestamps(np: NetworkPacket) {
-        val uIDsToTimestamps: Map<uID, Long> = ContactsHelper.getAllContactTimestamps(context)
+        val uIDsToTimestamps: Map<ContactId, Long> = ContactReader.getAllContactTimestamps(context)
         val reply = NetworkPacket(PACKET_TYPE_CONTACTS_RESPONSE_UIDS_TIMESTAMPS).apply {
             val uIDsAsString = mutableListOf<String>()
-            for ((contactID: uID, timestamp: Long) in uIDsToTimestamps) {
+            for ((contactID: ContactId, timestamp: Long) in uIDsToTimestamps) {
                 set(contactID.toString(), timestamp)
                 uIDsAsString.add(contactID.toString())
             }
@@ -122,17 +119,17 @@ class ContactsPlugin : Plugin() {
             return
         }
 
-        val storedUIDs: List<uID>? = np.getStringList("uids")?.distinct()?.map { uID(it) }
+        val storedUIDs: List<ContactId>? = np.getStringList("uids")?.distinct()?.map { ContactId(it) }
         if (storedUIDs == null) {
             Log.e("ContactsPlugin", "handleRequestNamesByUIDs received a malformed packet with no uids")
             return
         }
 
         // Fetch all timestamps with a single query instead of one query per contact
-        val uIDsToTimestamps: Map<uID, Long> = ContactsHelper.getAllContactTimestamps(context)
-        val uIDsToVCards: Sequence<Pair<uID, VCardBuilder>> = ContactsHelper.getVCardsForContactIDs(context, storedUIDs)
+        val uIDsToTimestamps: Map<ContactId, Long> = ContactReader.getAllContactTimestamps(context)
+        val uIDsToVCards: Sequence<Pair<ContactId, VCardBuilder>> = ContactReader.getVCardsForContactIDs(context, storedUIDs)
 
-        // ContactsHelper.getVCardsForContactIDs(..) is allowed to reply without some of the requested uIDs if they were not in the database,
+        // ContactReader.getVCardsForContactIDs(..) is allowed to reply without some of the requested uIDs if they were not in the database,
         // so we build our own list of the uIDs actually sent.
         // The sequence is lazy: each VCardBuilder becomes garbage as soon as it's been turned into a String, so only one is alive at a time.
         // To bound memory use (and stay below the receiver's maximum packet size), the reply is split into several packets when needed.
@@ -146,18 +143,18 @@ class ContactsPlugin : Plugin() {
             return device.sendPacketBlocking(reply)
         }
 
-        for ((uID: uID, vcard: VCardBuilder) in uIDsToVCards) {
-            val timestamp = uIDsToTimestamps[uID]
+        for ((ContactId: ContactId, vcard: VCardBuilder) in uIDsToVCards) {
+            val timestamp = uIDsToTimestamps[ContactId]
             if (timestamp == null) {
-                Log.e("ContactsPlugin", "handleRequestVCardsByUIDs failed to find contact with uID $uID")
+                Log.e("ContactsPlugin", "handleRequestVCardsByUIDs failed to find contact with ContactId $ContactId")
                 continue
             }
-            val uIDString = uID.toString()
-            val vcardString = addVCardMetadata(vcard, uID, timestamp).toString()
+            val uIDString = ContactId.toString()
+            val vcardString = addVCardMetadata(vcard, ContactId, timestamp).toString()
 
             // Rough estimate of the serialized size: vCards are mostly ASCII (photos are base64), and
             // the margin below the desktop's limit absorbs JSON escaping and multibyte characters.
-            // The uID appears twice: as the key and in the uids list.
+            // The ContactId appears twice: as the key and in the uids list.
             val entrySize = vcardString.length + 2 * uIDString.length
             if (uIDsAsStrings.isNotEmpty() && replySize + entrySize > MAX_VCARDS_PACKET_SIZE) {
                 if (!sendReply()) {
@@ -181,14 +178,14 @@ class ContactsPlugin : Plugin() {
 
     override fun onPacketReceived(np: NetworkPacket): Boolean = when (np.type) {
         PACKET_TYPE_CONTACTS_REQUEST_ALL_UIDS_TIMESTAMPS -> {
-            ThreadHelper.runOnNewThread {
-                this.handleRequestAllUIDsTimestamps(np)
+            launchInBackground {
+                handleRequestAllUIDsTimestamps(np)
             }
             true
         }
         PACKET_TYPE_CONTACTS_REQUEST_VCARDS_BY_UIDS -> {
-            ThreadHelper.runOnNewThread {
-                this.handleRequestVCardsByUIDs(np)
+            launchInBackground {
+                handleRequestVCardsByUIDs(np)
             }
             true
         }

@@ -48,11 +48,7 @@
   <string name="remotekeyboard_connected">Fjartenging lyklaborðs er virk</string>
   <string name="remotekeyboard_multiple_connections">Það eru fleiri en ein tenging fjartengds lyklaborðs, veldu það tæki sem á að stilla</string>
   <string name="open_mousepad">Fjartengd ritun</string>
-  <string name="mousepad_info">Færðu fingur á skjánum til að færa bendilinn. Pikkaðu til að smella og notaðu tvo/þrjá fingur sem hægri- og miðjuhnappa. Notaðu tvo fingur til að skruna. Ýttu lengi til að draga-sleppa. Snúningsskynjaraeiginleika músar er hægt að virkja í stillingum viðbótarinnar</string>
   <string name="mousepad_keyboard_input_not_supported">Lyklaborðsinnsláttur er ekki studdur af paraða tækinu</string>
-  <string name="mousepad_single_tap_settings_title">Stilla aðgerð við pikk með einum fingri</string>
-  <string name="mousepad_double_tap_settings_title">Stilla aðgerð við pikk með tveimur fingrum</string>
-  <string name="mousepad_triple_tap_settings_title">Stilla aðgerð við pikk með þremur fingrum</string>
   <string name="mousepad_sensitivity_settings_title">Stilla næmni snertiplatta</string>
   <string name="mousepad_mouse_buttons_title">Birta músarhnappa</string>
   <string name="mousepad_acceleration_profile_settings_title">Stilla hröðun bendils</string>
@@ -96,11 +92,7 @@
   <string name="pref_plugin_mousepad_send_keystrokes">Senda sem lyklaáslátt</string>
   <string name="mouse_receiver_plugin_description">"Taka á móti  fjartengdum músarhreyfingum"</string>
   <string name="mouse_receiver_plugin_name">Móttakari músarmerkja</string>
-  <string name="battery_status_format">Rafhlaða: %d%%</string>
-  <string name="battery_status_low_format">Rafhlaða: %d%% lítil hleðsla</string>
-  <string name="battery_status_charging_format">Rafhlaða: %d%% í hleðslu</string>
   <string name="category_connected_devices">Tengd tæki</string>
-  <string name="category_not_paired_devices">Tiltæk tæki</string>
   <string name="category_remembered_devices">Munuð tæki</string>
   <string name="device_menu_plugins">Stillingar á forritsviðbót</string>
   <string name="device_menu_unpair">Afpara</string>
@@ -112,8 +104,6 @@
   <string name="error_canceled_by_user">Hætt við af notanda</string>
   <string name="error_canceled_by_other_peer">Hætt við af hinum notandanum</string>
   <string name="encryption_info_title">Upplýsingar um dulritun</string>
-  <string name="my_device_fingerprint">SHA256-fingrafar af skilríki tækisins þíns er:</string>
-  <string name="remote_device_fingerprint">SHA256-fingrafar af skilríki fjartengda tækisins er:</string>
   <string name="pair_requested">Beðið um pörun</string>
   <string name="pair_succeeded">Pörun tókst</string>
   <string name="pairing_request_from">Beiðni um pörun frá \'%1s\'</string>
@@ -157,7 +147,6 @@
   <string name="middle_click">Senda miðjumúsarsmell</string>
   <string name="show_keyboard">Birta lyklaborð</string>
   <string name="show_mouse_and_keyboard">Birta mús og lyklaborð</string>
-  <string name="device_not_paired">Tæki er ekki parað</string>
   <string name="pairing_duplicate_names">Varúð: Það eru mörg tæki með sama heiti</string>
   <string name="request_pairing">Biðja um pörun</string>
   <string name="pairing_accept">Samþykkja</string>
@@ -190,21 +179,17 @@
   <string name="plugin_settings_with_name">Stillingar %s</string>
   <string name="invalid_device_name">Ógilt heiti tækis</string>
   <string name="shareplugin_text_saved">Tók við texta, vistaði á klippispjald</string>
-  <string name="custom_devices_settings">Listi yfir sérsniðin tæki</string>
   <string name="custom_devices_settings_summary">%d tækjum bætt við handvirkt</string>
   <string name="custom_device_list">Bæta við tækjum eftir auðkennum</string>
   <string name="custom_device_deleted">Sérsniðnu tæki eytt</string>
   <string name="undo">Afturkalla</string>
   <string name="share_notification_preference">Háværar tilkynningar</string>
   <string name="share_notification_preference_summary">Titra og spila hljóð þegar tekið er á móti skrá</string>
-  <string name="share_destination_customize">Sérsníða móttökumöppu</string>
   <string name="share_destination_customize_summary_disabled">Mótteknar skrár munu birtast í niðurhalsmöppu</string>
   <string name="share_destination_customize_summary_enabled">Skrár verða geymdar í möppunni hér fyrir neðan</string>
-  <string name="share_destination_folder_preference">Móttökumappa</string>
   <string name="share">Deila</string>
   <string name="share_received_file">Deila \"%s\"</string>
   <string name="filter_apps_info">Tilkynningar verða samstilltar fyrir völdu forritin.</string>
-  <string name="show_notification_if_screen_off">Senda tilkynningar einungis ef slökkt er á skjánum</string>
   <string name="add_device_dialog_title">Bæta við tæki</string>
   <string name="add_device_hint">Vélarheiti eða IP vistfang</string>
   <string name="sftp_preference_configured_storage_locations">Stilltar geymslustaðsetningar</string>
@@ -228,7 +213,6 @@
     <item>Bottom right</item>
   </string-array>
   <string name="pairing_title">Override Connect tæki</string>
-  <string name="pairing_description">Önnur tæki sem keyra Override Connect á sama netkerfi ættu að birtast hér.</string>
   <string name="device_rename_title">Endurnefna tæki</string>
   <string name="device_rename_confirm">Endurnefna</string>
   <string name="refresh">Endurlesa</string>
@@ -251,7 +235,6 @@
   <string name="telepathy_permission_explanation">Til að geta lesið og skrifað SMS á vinnutölvunni, þarft þú að gefa heimild til að nota SMS</string>
   <string name="telephony_permission_explanation">Til að geta skoðað símtöl á vinnutölvunni, þarft þú að gefa heimild til að nota atvikaskrá símtala og stöðu síma</string>
   <string name="telephony_optional_permission_explanation">Til að sjá nafn tengiliðar í stað símanúmers þarftu að leyfa aðgang að tengiliðaskrá símans</string>
-  <string name="select_ringtone">Veldu hringitón</string>
   <string name="telephony_pref_blocked_title">Útilokuð símanúmer</string>
   <string name="presenter_fullscreen">Skjáfylli</string>
   <string name="presenter_exit">Fara úr kynningu</string>
@@ -275,7 +258,6 @@
   <string name="runcommand_notpaired">Tækið er ekki parað</string>
   <string name="runcommand_nosuchdevice">Það er ekkert slíkt tæki</string>
   <string name="runcommand_category_device_controls_title">Stýringar tækis</string>
-  <string name="set_runcommand_name_as_title">set_runcommand_name_as_title</string>
   <string name="runcommand_name_as_title_title">Sýna nafn sem titil</string>
   <string name="pref_plugin_findremotedevice">Finna fjartengt tæki</string>
   <string name="pref_plugin_findremotedevice_desc">Hringdu fjartengda tækinu</string>
@@ -283,11 +265,9 @@
   <string name="pref_plugin_systemvolume">Hljóðstyrkur kerfis</string>
   <string name="pref_plugin_systemvolume_desc">Stýrðu hljóðstyrk fjartengda tækisins</string>
   <string name="mute">Hljóð af</string>
-  <string name="all">Allt</string>
   <string name="devices">Tæki</string>
   <string name="settings_rename">Heiti tækis</string>
   <string name="settings_export_logs">Flytja út atvikaskrár Override Connect</string>
-  <string name="settings_more_settings_title">Fleiri stillingar</string>
   <string name="setting_persistent_notification">Birta viðvarandi tilkynningu</string>
   <string name="setting_persistent_notification_oreo">Viðvarandi tilkynning</string>
   <string name="setting_persistent_notification_description">Ýttu til að gera virkt/óvirkt í stillingum tilkynninga</string>
@@ -299,12 +279,9 @@
   <string name="notification_channel_receivenotification">Tilkynningar frá öðrum tækjum</string>
   <string name="no_app_for_opening">Ekkert hentugt forrit fannst til að opna þessa skrá</string>
   <string name="remote_keyboard_service">Fjartengt lyklaborð Override Connect</string>
-  <string name="presenter_pointer">Bendill</string>
   <string name="trusted_networks">Treyst netkerfi</string>
-  <string name="trusted_networks_desc">Takmarka sjálfvirka uppgötvun við þekkt netkerfi</string>
   <string name="add_trusted_network">Bæta við %1s</string>
   <string name="empty_trusted_networks_list_text">Þú hefur ekki ennþá bætt við neinum treystum netkerfum</string>
-  <string name="allow_all_networks_text">Leyfa allt</string>
   <string name="location_permission_needed_title">Krafist er heimildar</string>
   <string name="mpris_open_url">Halda áfram spilun hér</string>
   <string name="cant_open_url">Næ ekki að opna slóð til að halda áfram spilun</string>
@@ -328,31 +305,13 @@
     <item>Eftir fimm skilaboð</item>
   </string-array>
   <string name="theme_dialog_title">Veldu þema</string>
-  <string-array name="theme_list">
-    <item>Stillt af rafhlöðusparnaðarkerfi</item>
-    <item>Ljóst</item>
-    <item>Dökkt</item>
-    <item>Black</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>Sjálfgefið í kerfinu</item>
-    <item>Ljóst</item>
-    <item>Dökkt</item>
-    <item>Black</item>
-  </string-array>
   <string name="report_bug">Tilkynna galla</string>
-  <string name="donate">Styrkja</string>
   <string name="source_code">Grunnkóði</string>
   <string name="licenses">Notkunarleyfi</string>
-  <string name="website">Vefsvæði</string>
   <string name="about">Um hugbúnaðinn</string>
   <string name="authors">Höfundar</string>
-  <string name="easter_egg">Páskaegg</string>
-  <string name="version">Útgáfa %s</string>
-  <string name="click_here_to_type">Ýttu hér til að skrifa</string>
   <string name="clear_compose">Hreinsa</string>
   <string name="send_compose">Senda</string>
-  <string name="compose_send_title">Semja og senda</string>
   <string name="open_compose_send">Semja texta</string>
   <string name="double_tap_to_drag">Ýta tvisvar til að draga</string>
   <string name="hold_to_drag">Halda til að draga</string>

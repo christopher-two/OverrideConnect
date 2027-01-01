@@ -9,8 +9,9 @@ package org.kde.kdeconnect.plugins.share
 import android.os.Handler
 import android.os.Looper
 import androidx.annotation.GuardedBy
-import org.kde.kdeconnect.Device
-import org.kde.kdeconnect.NetworkPacket
+import org.kde.kdeconnect.core.device.Device
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.SendPacketStatusCallback
 import org.kde.kdeconnect.plugins.share.SharePlugin.Companion.KEY_NUMBER_OF_FILES
 import org.kde.kdeconnect.plugins.share.SharePlugin.Companion.KEY_TOTAL_PAYLOAD_SIZE
 import org.kde.kdeconnect_tp.R
@@ -28,7 +29,7 @@ import org.kde.kdeconnect_tp.R
  * [Device.sendPacketBlocking].
  *
  * @see CompositeReceiveFileJob
- * @see Device.SendPacketStatusCallback
+ * @see SendPacketStatusCallback
  */
 class CompositeUploadFileJob(device: Device, onFinished: (ShareJob) -> Unit)
     : ShareJob(device, onFinished)
@@ -50,7 +51,7 @@ class CompositeUploadFileJob(device: Device, onFinished: (ShareJob) -> Unit)
     private val networkPacketList = mutableListOf<NetworkPacket>()
 
     private var currentNetworkPacket: NetworkPacket? = null
-    private val sendPacketStatusCallback: SendPacketStatusCallback = SendPacketStatusCallback()
+    private val progressCallback = ProgressCallback()
 
     @GuardedBy("lock")
     private var totalNumFiles: Int = 0
@@ -86,7 +87,7 @@ class CompositeUploadFileJob(device: Device, onFinished: (ShareJob) -> Unit)
 
                 // We set sendPayloadFromSameThread to true so this call blocks until the payload
                 // has been received by the other end, so payloads are sent one by one.
-                if (!device.sendPacketBlocking(packet, sendPacketStatusCallback, true)) {
+                if (!device.sendPacketBlocking(packet, progressCallback, true)) {
                     throw RuntimeException("Sending packet failed")
                 }
             }
@@ -221,7 +222,7 @@ class CompositeUploadFileJob(device: Device, onFinished: (ShareJob) -> Unit)
         currentNetworkPacket?.cancel()
     }
 
-    private inner class SendPacketStatusCallback : Device.SendPacketStatusCallback() {
+    private inner class ProgressCallback : SendPacketStatusCallback() {
         override fun onPayloadProgressChanged(percent: Int) {
             val payloadSize = currentNetworkPacket?.payloadSize ?: return
             val send = totalSend + (payloadSize * (percent / 100f))

@@ -44,8 +44,6 @@
   <string name="remotekeyboard_connected">Η σύνδεση με απομακρυσμένο πληκτρολόγιο είναι ενεργή</string>
   <string name="remotekeyboard_multiple_connections">Υπάρχουν περισσότερες της μίας συνδέσεις με απομακρυσμένο πληκτρολόγιο, επιλέξτε ποια συσκευή θα διαμορφώσετε</string>
   <string name="open_mousepad">Απομακρυσμένη είσοδος στοιχείων</string>
-  <string name="mousepad_double_tap_settings_title">Ρύθμιση δύο δακτύλων για την ενέργεια χτυπήματος</string>
-  <string name="mousepad_triple_tap_settings_title">Ρύθμιση τριών δακτύλων για την ενέργεια χτυπήματος</string>
   <string name="mousepad_sensitivity_settings_title">Ρύθμιση ευαισθησίας της οθόνης αφής</string>
   <string name="mousepad_acceleration_profile_settings_title">Ρύθμιση επιτάχυνσης δείκτη</string>
   <string name="mousepad_scroll_direction_title">Κατεύθυνση ανάστροφης κύλησης</string>
@@ -84,11 +82,7 @@
   <string name="pref_plugin_mousepad_send_keystrokes">Αποστολή ως πληκτρολογήσεις</string>
   <string name="mouse_receiver_plugin_description">Λήψη απομακρυσμένων κινήσεων του ποντικιού</string>
   <string name="mouse_receiver_plugin_name">Δέκτης ποντικιού</string>
-  <string name="battery_status_format">Μπαταρία: %d%%</string>
-  <string name="battery_status_low_format">Μπαταρία: %d%% Χαμηλή συάθμη</string>
-  <string name="battery_status_charging_format">Μπαταρία: %d%% φόρτιση</string>
   <string name="category_connected_devices">Συνδεδεμένες συσκευές</string>
-  <string name="category_not_paired_devices">Διαθέσιμες συσκευές</string>
   <string name="category_remembered_devices">Συσκευές στη μνήμη</string>
   <string name="device_menu_plugins">Ρυθμίσεις προσθέτων</string>
   <string name="device_menu_unpair">Διαχωρισμός</string>
@@ -98,8 +92,6 @@
   <string name="error_canceled_by_user">Ακυρώθηκε από τον χρήστη</string>
   <string name="error_canceled_by_other_peer">Ακυρώθηκε από άλλον χρήστη</string>
   <string name="encryption_info_title">Πληροφορίες κρυπτογράφησης</string>
-  <string name="my_device_fingerprint">Το ίχνος SHA256 του πιστοποιητικού της συσκευής σας είναι:</string>
-  <string name="remote_device_fingerprint">Το ίχνος SHA256 του πιστοποιητικού της απομακρυσμένης συσκευής είναι:</string>
   <string name="pair_requested">Ζητήθηκε σύζευξη</string>
   <plurals name="incoming_file_title">
     <item quantity="one">Ελήφθη %1$d αρχείο από %2$s`</item>
@@ -139,7 +131,6 @@
   <string name="right_click">Αποστολή δεξιού κλικ</string>
   <string name="middle_click">Αποστολή μεσαίου κλικ</string>
   <string name="show_keyboard">Εμφάνιση πληκτρολογίου</string>
-  <string name="device_not_paired">Η συσκευή δεν συζεύχθηκε</string>
   <string name="request_pairing">Αίτημα σύζευξης</string>
   <string name="pairing_accept">Αποδοχή</string>
   <string name="pairing_reject">Απόρριψη</string>
@@ -168,16 +159,13 @@
   <string name="plugin_settings_with_name">%s ρυθμίσεις</string>
   <string name="invalid_device_name">Μη έγκυρο όνομα συσκευής</string>
   <string name="shareplugin_text_saved">Ελήφθη κείμενο, αποθηκεύτηκε στο πρόχειρο</string>
-  <string name="custom_devices_settings">Προσαρμοσμένη λίστα συσκευών</string>
   <string name="custom_device_list">Προσθήκη συσκευών ανά IP</string>
   <string name="custom_device_deleted">Η προσαρμοσμένη λίστα διαγράφηκε</string>
   <string name="undo">Αναίρεση</string>
   <string name="share_notification_preference">Θορυβώδεις ειδοποιήσεις</string>
   <string name="share_notification_preference_summary">Δόνηση και ηχητική ένδειξη με τη λήψη αρχείου</string>
-  <string name="share_destination_customize">Προσαρμογή καταλόγου προορισμού</string>
   <string name="share_destination_customize_summary_disabled">Τα ληφθέντα αρχεία θα εμφανίζονται στις Λήψεις</string>
   <string name="share_destination_customize_summary_enabled">Τα αρχεία θα αποθηκεύονται στον παρακάτω κατάλογο</string>
-  <string name="share_destination_folder_preference">Κατάλογος προορισμού</string>
   <string name="share">Διαμοιρασμός</string>
   <string name="share_received_file">Διαμοιρασμός «%s»</string>
   <string name="filter_apps_info">Οι ειδοποιήσεις θα συγχρονίζονται για επιλεγμένες εφαρμογές.</string>
@@ -204,7 +192,6 @@
     <item>Bottom right</item>
   </string-array>
   <string name="pairing_title">Συσκευές Override Connect</string>
-  <string name="pairing_description">Άλλες συσκευές με Override Connect στο ίδιο δίκτυο θα εμφανίζονται εδώ.</string>
   <string name="device_rename_title">Μετονομασία συσκευής</string>
   <string name="device_rename_confirm">Μετονομασία</string>
   <string name="refresh">Ανανέωση</string>
@@ -228,7 +215,6 @@
   <string name="telephony_permission_explanation">Για να δείτε τηλεφωνικές κλήσεις στην επιφάνεια εργασίας απαιτείται να παραχωρήσετε δικαιώματα σε καταγραφές τηλεφωνικών κλήσεων και στην κατάσταση του τηλεφώνου</string>
   <string name="telephony_optional_permission_explanation">Για να δείτε το όνομα επαφής αντί για τον αριθμό κλήσης χρειάζεται να παραχωρήσετε πρόσβαση στις επαφές στο τηλέφωνο</string>
   <string name="contacts_permission_explanation">Για να μοιραστείτε το βιβλίο επαφών σας με την επιφάνεια εργασίας, απαιτείται να δώσετε δικαιώματα στις επαφές</string>
-  <string name="select_ringtone">Επιλογή ήχου κλήσης</string>
   <string name="telephony_pref_blocked_title">Αριθμοί σε φραγή</string>
   <string name="presenter_fullscreen">Πλήρης οθόνη</string>
   <string name="presenter_exit">Έξοδος από την παρουσίαση</string>
@@ -254,11 +240,8 @@
   <string name="pref_plugin_systemvolume">Ένταση συστήματος</string>
   <string name="pref_plugin_systemvolume_desc">Ελέγξτε την ένταση του συστήματος της απομακρυσμένης συσκευής</string>
   <string name="mute">Σίγαση</string>
-  <string name="all">Όλα</string>
   <string name="devices">Συσκευές</string>
   <string name="settings_rename">Όνομα συσκευής</string>
-  <string name="settings_more_settings_title">Περισσότερες ρυθμίσεις</string>
-  <string name="settings_more_settings_text">Ρυθμίσεις ανά συσκευή είναι στο \'Ρυθμίσεις προσθέτων\' μέσα από τη συσκευή.</string>
   <string name="setting_persistent_notification">Εμφάνιση μόνιμων ειδοποιήσεων</string>
   <string name="setting_persistent_notification_oreo">Μόνιμες ειδοποιήσεις</string>
   <string name="setting_persistent_notification_description">Χτύπημα για (απ)ενεργοποίηση στις ρυμίσεις ειδοποιήσεων</string>
@@ -270,12 +253,9 @@
   <string name="notification_channel_receivenotification">Ειδοποιήσεις από άλλες συσκευές</string>
   <string name="no_app_for_opening">Δεν βρέθηκε κατάλληλη εφαρμογή για το άνοιγμα αυτού του αρχείου</string>
   <string name="remote_keyboard_service">Απομακρυσμένο πληκτρολόγιο Override Connect</string>
-  <string name="presenter_pointer">Δείκτης</string>
   <string name="trusted_networks">Έμπιστα δίκτυα</string>
-  <string name="trusted_networks_desc">Να περιοριστεί η αυτόματη ανακάλυψη σε γνωστά δίκτυα</string>
   <string name="add_trusted_network">Προσθήκη %1s</string>
   <string name="empty_trusted_networks_list_text">Δεν έχετε προσθέσει ακόμη κάποιο έμπιστο δίκτυο</string>
-  <string name="allow_all_networks_text">Να επιτρέπονται όλα</string>
   <string name="location_permission_needed_title">Απαιτείται πρόσβαση</string>
   <string name="mpris_open_url">Συνεχίστε να παίζετε εδώ</string>
   <string name="cant_open_url">Αδυναμία ανοίγματος URL για να συνεχίσετε να παίζετε</string>
@@ -299,27 +279,11 @@
     <item>Μετά από πέντε μηνύματα</item>
   </string-array>
   <string name="theme_dialog_title">Επιλογή θέματος</string>
-  <string-array name="theme_list">
-    <item>Ρύθμιση με την εξοικονόμηση μπαταρίας</item>
-    <item>Φωτεινό</item>
-    <item>Σκούρο</item>
-    <item>Black</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>Προκαθορισμένο συστήματος</item>
-    <item>Φωτεινό</item>
-    <item>Σκούρο</item>
-    <item>Black</item>
-  </string-array>
   <string name="report_bug">Αναφορά σφάλματος</string>
-  <string name="donate">Δωρεές</string>
   <string name="source_code">Πηγαίος κώδικας</string>
   <string name="licenses">Άδειες χρήσης</string>
-  <string name="website">Ιστότοπος</string>
   <string name="about">Σχετικά</string>
   <string name="authors">Συγγραφείς</string>
-  <string name="easter_egg">Πασχαλινό αυγό</string>
-  <string name="version">Έκδοση %s</string>
   <string name="maintainer_and_developer">Συντηρητής και προγραμματιστής</string>
   <string name="developer">Προγραμματιστής</string>
   <string name="apple_support">Υποστήριξη macos. Εργασία υποστήριξης iOS</string>

@@ -1,10 +1,14 @@
+/*
+ * SPDX-FileCopyrightText: 2026 KDE Connect contributors
+ *
+ * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+ */
 package org.kde.kdeconnect.plugins.connectivityreport
 
 import android.content.Context
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.slot
-import io.mockk.unmockkObject
 import io.mockk.verify
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
@@ -17,9 +21,12 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
-import org.kde.kdeconnect.Device
+import org.kde.kdeconnect.core.device.Device
 import org.kde.kdeconnect.MockContext
-import org.kde.kdeconnect.NetworkPacket
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.koin.core.context.startKoin
+import org.koin.core.context.stopKoin
+import org.koin.dsl.module
 
 class ConnectivityReportPluginTest {
 
@@ -47,7 +54,7 @@ class ConnectivityReportPluginTest {
     @After
     fun cleanup() {
         packet = null
-        unmockkObject(ConnectivityListener.Companion)
+        stopKoin()
     }
 
     // LOCAL -> REMOTE
@@ -62,7 +69,7 @@ class ConnectivityReportPluginTest {
 
     @Test
     fun testSendsConnectivityStateSingle() {
-        val subState = ConnectivityListener.SubscriptionState(signalStrength = 3, networkType = "4G")
+        val subState = SubscriptionState(signalStrength = 3, networkType = "4G")
 
         plugin.listener.statesChanged(mapOf(6 to subState))
 
@@ -80,10 +87,10 @@ class ConnectivityReportPluginTest {
 
     @Test
     fun testSendsConnectivityStateMultiple() {
-        val subState1 = ConnectivityListener.SubscriptionState(
+        val subState1 = SubscriptionState(
             signalStrength = 4, networkType = "5G", name = "Vodafone", slot = 1
         )
-        val subState2 = ConnectivityListener.SubscriptionState(
+        val subState2 = SubscriptionState(
             signalStrength = 2, networkType = "HSPA", name = "Telekom", slot = 2
         )
 
@@ -108,7 +115,7 @@ class ConnectivityReportPluginTest {
 
     @Test
     fun testSendsEmptyReportWhenAllSubscriptionsOff() {
-        plugin.listener.statesChanged(mapOf(6 to ConnectivityListener.SubscriptionState(isOff = true)))
+        plugin.listener.statesChanged(mapOf(6 to SubscriptionState(isOff = true)))
 
         val signalStrengths = checkNotNull(packet).getJsonObject("signalStrengths")!!
         assertTrue(signalStrengths.isEmpty())
@@ -117,8 +124,8 @@ class ConnectivityReportPluginTest {
 
     @Test
     fun testOmitsPoweredOffSubscriptions() {
-        val activeState = ConnectivityListener.SubscriptionState(signalStrength = 3, networkType = "4G")
-        val offState = ConnectivityListener.SubscriptionState(isOff = true)
+        val activeState = SubscriptionState(signalStrength = 3, networkType = "4G")
+        val offState = SubscriptionState(isOff = true)
 
         plugin.listener.statesChanged(mapOf(6 to activeState, 17 to offState))
 
@@ -171,9 +178,7 @@ class ConnectivityReportPluginTest {
     @Test
     fun testRegistersAndUnregistersStateListener() {
         val connectivityListener = mockk<ConnectivityListener>(relaxed = true)
-
-        io.mockk.mockkObject(ConnectivityListener.Companion)
-        every { ConnectivityListener.getInstance(context) } returns connectivityListener
+        startKoin { modules(module { single { connectivityListener } }) }
 
         plugin.onCreate()
         verify(exactly = 1) { connectivityListener.listenStateChanges(plugin.listener) }

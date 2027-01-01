@@ -32,8 +32,6 @@
   <string name="remotekeyboard_connected">Ekstern tastaturforbindelse er aktiv</string>
   <string name="remotekeyboard_multiple_connections">Der er mere end en ekstern tastaturforbindelse, vælg den enhed der skal konfigureres</string>
   <string name="open_mousepad">Eksternt input</string>
-  <string name="mousepad_double_tap_settings_title">Angiv handling for tap med to fingre</string>
-  <string name="mousepad_triple_tap_settings_title">Angiv handling for tap med tre fingre</string>
   <string name="mousepad_sensitivity_settings_title">Angiv følsomhed for touchpad</string>
   <string name="mousepad_scroll_direction_title">Omvendt rulleretning</string>
   <string-array name="mousepad_tap_entries">
@@ -58,7 +56,6 @@
     <item>Strongest</item>
   </string-array>
   <string name="category_connected_devices">Forbundne enheder</string>
-  <string name="category_not_paired_devices">Tilgængelig enheder</string>
   <string name="category_remembered_devices">Huskede enheder</string>
   <string name="device_menu_plugins">Plugin-indstillinger</string>
   <string name="device_menu_unpair">Fjern parring</string>
@@ -73,7 +70,6 @@
   <string name="right_click">Send højreklik</string>
   <string name="middle_click">Send midterklik</string>
   <string name="show_keyboard">Vis tastatur</string>
-  <string name="device_not_paired">Enhed ikke parret</string>
   <string name="request_pairing">Anmod om parring</string>
   <string name="pairing_accept">Acceptér</string>
   <string name="pairing_reject">Afvis</string>
@@ -95,14 +91,11 @@
   <string name="plugin_settings_with_name">Indstilling af %s</string>
   <string name="invalid_device_name">Ugyldigt enhedsnavn</string>
   <string name="shareplugin_text_saved">Modtog tekst, gemt til udklipsholder</string>
-  <string name="custom_devices_settings">Brugertilpasset liste over enheder</string>
   <string name="custom_device_list">Tilføj enheder via IP</string>
   <string name="share_notification_preference">Støjende bekendtgørelser</string>
   <string name="share_notification_preference_summary">Vibrér og afspil en lyd når en fil modtages</string>
-  <string name="share_destination_customize">Tilpas destinationsmappe</string>
   <string name="share_destination_customize_summary_disabled">Modtagne filer vil dukke op i Downloads</string>
   <string name="share_destination_customize_summary_enabled">Filer vil blive gemt i mappen nedenfor</string>
-  <string name="share_destination_folder_preference">Destinationsmappe</string>
   <string name="filter_apps_info">Bekendtgørelser vil blive synkroniseret for de valgte apps.</string>
   <string name="no_players_connected">Ingen afspillere fundet</string>
   <string name="send_files">Send filer</string>
@@ -113,7 +106,6 @@
     <item>Bottom right</item>
   </string-array>
   <string name="pairing_title">Override Connect-enheder</string>
-  <string name="pairing_description">Andre enheder som kører Override Connect i samme netværk som dig, bør dukke op her.</string>
   <string name="device_rename_title">Omdøb enhed</string>
   <string name="device_rename_confirm">Omdøb</string>
   <string name="refresh">Genopfrisk</string>
@@ -137,17 +129,5 @@
     <item>After three messages</item>
     <item>After four messages</item>
     <item>After five messages</item>
-  </string-array>
-  <string-array name="theme_list">
-    <item>Set by Battery Saver</item>
-    <item>Light</item>
-    <item>Dark</item>
-    <item>Black</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>System Default</item>
-    <item>Light</item>
-    <item>Dark</item>
-    <item>Black</item>
   </string-array>
 </resources>

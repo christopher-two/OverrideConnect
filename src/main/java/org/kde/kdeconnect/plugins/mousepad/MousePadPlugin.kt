@@ -5,24 +5,31 @@
  */
 package org.kde.kdeconnect.plugins.mousepad
 
-import android.Manifest
-import android.app.Activity
-import android.content.Intent
 import android.view.KeyEvent
-import org.kde.kdeconnect.DeviceType
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import org.kde.kdeconnect.core.device.DeviceType
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.PluginToolTarget
+import org.kde.kdeconnect.core.device.ToolScreen
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
+import org.kde.kdeconnect.core.device.plugin.PluginUiButton
+import org.kde.kdeconnect.core.device.plugin.SettingsScope
 import org.kde.kdeconnect_tp.R
-import org.kde.kdeconnect.ui.compose.icons.AppIcons
 
 @LoadablePlugin
 class MousePadPlugin : Plugin() {
-    var isKeyboardEnabled: Boolean = true
-        private set
+
+    val isKeyboardEnabledFlow: StateFlow<Boolean>
+        field = MutableStateFlow(true)
+
+    /** Whether the other device takes text, and not only the mouse. */
+    val isKeyboardEnabled: Boolean
+        get() = isKeyboardEnabledFlow.value
 
     override fun onPacketReceived(np: NetworkPacket): Boolean {
-        this.isKeyboardEnabled = np.getBoolean("state", true)
+        isKeyboardEnabledFlow.value = np.getBoolean("state", true)
         return true
     }
 
@@ -32,33 +39,16 @@ class MousePadPlugin : Plugin() {
     override fun getUiButtons(): List<PluginUiButton> {
         val mouseAndKeyboardInput = PluginUiButton(
             context.getString(R.string.open_mousepad),
-            AppIcons.TouchApp
-        ) { parentActivity ->
-            val intent = Intent(parentActivity, MousePadActivity::class.java).apply {
-                putExtra(MousePadActivity.EXTRA_DEVICE_ID, device.deviceId)
-            }
-            parentActivity.startActivity(intent)
-        }
-        return if (device.deviceType == DeviceType.TV) {
-            val tvInput = PluginUiButton(
-                context.getString(R.string.open_mousepad_tv),
-                AppIcons.SettingsRemote
-            ) { parentActivity ->
-                val intent = Intent(parentActivity, BigscreenActivity::class.java).apply {
-                    putExtra(BigscreenActivity.EXTRA_DEVICE_ID, device.deviceId)
-                }
-                parentActivity.startActivity(intent)
-            }
-            if (preferences.getBoolean(context.getString(R.string.pref_bigscreen_hide_mouse_input), false)) {
-                listOf(tvInput)
-            } else {
-                listOf(mouseAndKeyboardInput, tvInput)
-            }
-        } else {
-            listOf(mouseAndKeyboardInput)
-        }
+            PluginToolTarget.Screen(ToolScreen.RemoteInput),
+        )
+        if (device.deviceType != DeviceType.TV) return listOf(mouseAndKeyboardInput)
+        val tvInput = PluginUiButton(
+            context.getString(R.string.open_mousepad_tv),
+            PluginToolTarget.Screen(ToolScreen.Bigscreen),
+        )
+        val isMouseHidden = preferences.getBoolean(context.getString(R.string.pref_bigscreen_hide_mouse_input), false)
+        return if (isMouseHidden) listOf(tvInput) else listOf(mouseAndKeyboardInput, tvInput)
     }
-
 
     override val description: String
         get() = context.getString(R.string.pref_plugin_mousepad_desc_nontv)
@@ -76,10 +66,6 @@ class MousePadPlugin : Plugin() {
         np["dx"] = dx.toDouble()
         np["dy"] = dy.toDouble()
         sendPacket(np)
-    }
-
-    fun hasMicPermission(): Boolean {
-        return isPermissionGranted(Manifest.permission.RECORD_AUDIO)
     }
 
     fun sendLeftClick() {
@@ -129,38 +115,38 @@ class MousePadPlugin : Plugin() {
 
     fun sendLeft() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_DPAD_LEFT)
+        np["specialKey"] = SpecialKeys.requireCodeOf(KeyEvent.KEYCODE_DPAD_LEFT)
         sendPacket(np)
     }
 
     fun sendRight() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_DPAD_RIGHT)
+        np["specialKey"] = SpecialKeys.requireCodeOf(KeyEvent.KEYCODE_DPAD_RIGHT)
         sendPacket(np)
     }
 
     fun sendUp() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_DPAD_UP)
+        np["specialKey"] = SpecialKeys.requireCodeOf(KeyEvent.KEYCODE_DPAD_UP)
         sendPacket(np)
     }
 
     fun sendDown() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_DPAD_DOWN)
+        np["specialKey"] = SpecialKeys.requireCodeOf(KeyEvent.KEYCODE_DPAD_DOWN)
         sendPacket(np)
     }
 
     fun sendSelect() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_ENTER)
+        np["specialKey"] = SpecialKeys.requireCodeOf(KeyEvent.KEYCODE_ENTER)
         sendPacket(np)
     }
 
     fun sendHome() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
         np["super"] = true // HACK to make it work on devices that don't support super as a special key
-        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_META_LEFT)
+        np["specialKey"] = SpecialKeys.requireCodeOf(KeyEvent.KEYCODE_META_LEFT)
         device.sendPacket(np)
     }
 
@@ -178,20 +164,20 @@ class MousePadPlugin : Plugin() {
     private fun sendSuperShortcut(keyCode: Int) {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
         np["super"] = true
-        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(keyCode)
+        np["specialKey"] = SpecialKeys.requireCodeOf(keyCode)
         sendPacket(np)
     }
 
     fun sendBack() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
-        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_ESCAPE)
+        np["specialKey"] = SpecialKeys.requireCodeOf(KeyEvent.KEYCODE_ESCAPE)
         device.sendPacket(np)
     }
 
     fun sendClose() {
         val np = NetworkPacket(PACKET_TYPE_MOUSEPAD_REQUEST)
         np["alt"] = true
-        np["specialKey"] = KeyEventHelper.SpecialKeysMap.get(KeyEvent.KEYCODE_F4)
+        np["specialKey"] = SpecialKeys.requireCodeOf(KeyEvent.KEYCODE_F4)
         device.sendPacket(np)
     }
 

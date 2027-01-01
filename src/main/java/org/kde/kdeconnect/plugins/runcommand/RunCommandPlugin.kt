@@ -7,65 +7,47 @@
 
 package org.kde.kdeconnect.plugins.runcommand
 
-import android.app.Activity
-import android.content.Intent
 import android.os.Build
 import android.util.Log
-import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.core.content.edit
-import kotlinx.serialization.Serializable
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.decodeFromJsonElement
-import org.kde.kdeconnect.BackgroundService
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.helpers.JsonHelper.json
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.PluginToolTarget
+import org.kde.kdeconnect.core.device.ToolScreen
+import org.kde.kdeconnect.core.device.protocol.ProtocolJson.json
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
+import org.kde.kdeconnect.core.device.plugin.PluginUiButton
+import org.kde.kdeconnect.core.device.plugin.SettingsScope
 import org.kde.kdeconnect_tp.R
-import java.util.concurrent.CopyOnWriteArrayList
-import org.kde.kdeconnect.ui.compose.icons.AppIcons
-
-@Serializable
-private class RemoteCommand(val name: String, val command: String)
 
 @LoadablePlugin
 class RunCommandPlugin : Plugin() {
 
-    @Volatile
-    var commandList: List<CommandInfo> = emptyList()
-        private set
-    private val callbacks = CopyOnWriteArrayList<CommandsChangedCallback>()
-    val output = SnapshotStateList<RunCommandOutput>()
+    val commandListFlow: StateFlow<CommandList>
+        field = MutableStateFlow(CommandList())
 
-    // Ids of the commands that are currently running on the remote device. Currently only
-    // used to show/hide the stop button (when this is empty).
-    private val runningProcesses = LinkedHashSet<Int>()
-    // Position in `output` of the "$ command" line for each running/finished command id, so
-    // we can go back and update its color once we know whether it succeeded or failed.
-    private val commandLineIndexById = HashMap<Int, Int>()
+    val outputFlow: StateFlow<List<RunCommandOutput>>
+        field = MutableStateFlow(emptyList<RunCommandOutput>())
 
-    private var canAddCommand = false
+    // Ids of the commands that are currently running on the remote device
+    private val runningProcesses = MutableStateFlow<Set<Int>>(emptySet())
 
-    fun addCommandsUpdatedCallback(newCallback: CommandsChangedCallback) {
-        callbacks.add(newCallback)
-    }
+    val isRunningFlow: Flow<Boolean> = runningProcesses.map { it.isNotEmpty() }.distinctUntilChanged()
 
-    fun removeCommandsUpdatedCallback(theCallback: CommandsChangedCallback) {
-        callbacks.remove(theCallback)
-    }
-
-    fun interface CommandsChangedCallback {
-        fun update()
-    }
-
-    val commandRunning: MutableState<Boolean> = mutableStateOf(false)
+    val commandList: List<CommandInfo>
+        get() = commandListFlow.value.commands
 
     fun clearOutput() {
-        output.clear()
-        commandLineIndexById.clear()
+        outputFlow.value = emptyList()
     }
 
     override val displayName: String
@@ -81,14 +63,12 @@ class RunCommandPlugin : Plugin() {
     override val settingsScope = SettingsScope.APP_WIDE
 
 
-    override fun getUiButtons(): List<PluginUiButton> {
-        return listOf(PluginUiButton(context.getString(R.string.pref_plugin_runcommand), AppIcons.Terminal) { parentActivity ->
-            val intent = Intent(parentActivity, RunCommandActivity::class.java).apply {
-                putExtra(RunCommandActivity.EXTRA_DEVICE_ID, device.deviceId)
-            }
-            parentActivity.startActivity(intent)
-        })
-    }
+    override fun getUiButtons(): List<PluginUiButton> = listOf(
+        PluginUiButton(
+            context.getString(R.string.pref_plugin_runcommand),
+            PluginToolTarget.Screen(ToolScreen.RunCommand),
+        )
+    )
 
     override fun onCreate() {
         requestCommandList()
@@ -96,51 +76,28 @@ class RunCommandPlugin : Plugin() {
 
     override fun onDestroy() {
         // We won't get commandFinished for the commands that were running, so stop tracking them
-        runningProcesses.clear()
-        commandRunning.value = false
-
-        // Remove the button to run commands
-        BackgroundService.instance?.updateForegroundNotification()
+        runningProcesses.value = emptySet()
     }
 
     override fun onPacketReceived(np: NetworkPacket): Boolean {
         if (np.has("commandList")) {
-            canAddCommand = np.getBoolean("canAddCommand", false)
-
-            try {
-                val commandMap = json.decodeFromString<Map<String, JsonObject>>(np.getString("commandList"))
-                val newCommandList = ArrayList<CommandInfo>()
-                for ((key, value) in commandMap) {
-                    try {
-                        val command = json.decodeFromJsonElement<RemoteCommand>(value)
-                        newCommandList.add(CommandInfo(key, command.name, command.command))
-                    } catch (e: SerializationException) {
-                        Log.e(TAG, "Error parsing JSON", e)
-                    }
+            val commands = parseCommands(np.getString("commandList"))
+            commandListFlow.value = CommandList(
+                commands = commands.orEmpty(),
+                canAddCommand = np.getBoolean("canAddCommand", false),
+            )
+            // Used only by RunCommandControlsProviderService to display controls correctly even when device is not available
+            if (commands != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                val commandsJson = json.encodeToString(commands)
+                preferences.edit {
+                    putString(KEY_COMMANDS_PREFERENCE + device.deviceId, commandsJson)
                 }
-
-                commandList = newCommandList.sortedBy { it.name.lowercase() }
-
-                // Used only by RunCommandControlsProviderService to display controls correctly even when device is not available
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    val commandsJson = json.encodeToString(commandList)
-                    preferences.edit {
-                        putString(KEY_COMMANDS_PREFERENCE + device.deviceId, commandsJson)
-                    }
-                }
-            } catch (e: SerializationException) {
-                Log.e(TAG, "Error parsing JSON", e)
-                commandList = emptyList()
             }
 
             forceRefreshWidgets(context)
 
-            for (aCallback in callbacks) {
-                aCallback.update()
-            }
-
-            // It only has a button to run commands if there are any
-            BackgroundService.instance?.updateForegroundNotification()
+            // The notification of the service only has a button to run commands if there are any
+            device.onPluginsChanged()
 
             return true
         } else if (np.has("commandStarted")) {
@@ -149,24 +106,17 @@ class RunCommandPlugin : Plugin() {
 
             Log.i(TAG, "commandStarted $id")
 
-            runningProcesses.add(id)
-            commandRunning.value = true
-
-            output.add(RunCommandOutput(RunCommandStatus.COMMAND_RUNNING, "$ $command", id))
-            commandLineIndexById[id] = output.size - 1
+            runningProcesses.update { it + id }
+            outputFlow.update { it + RunCommandOutput(RunCommandStatus.COMMAND_RUNNING, "$ $command", id) }
 
             return true
         } else if (np.has("commandOutput")) {
             val stdOut = np.getStringList("stdout") ?: emptyList()
             val stdErr = np.getStringList("stderr") ?: emptyList()
             val id = np.getInt("id")
-            for (line in stdOut) {
-                Log.d(TAG, "out: $line")
-                output.add(RunCommandOutput(RunCommandStatus.STDOUT, line, id))
-            }
-            for (line in stdErr) {
-                Log.d(TAG, "err: $line")
-                output.add(RunCommandOutput(RunCommandStatus.STDERR, line, id))
+            outputFlow.update { output ->
+                output + stdOut.map { RunCommandOutput(RunCommandStatus.STDOUT, it, id) } +
+                    stdErr.map { RunCommandOutput(RunCommandStatus.STDERR, it, id) }
             }
 
             return true
@@ -175,22 +125,38 @@ class RunCommandPlugin : Plugin() {
             val success = np.getBoolean("success", true)
 
             Log.i(TAG, "commandFinished $id")
-            runningProcesses.remove(id)
-            commandRunning.value = runningProcesses.isNotEmpty()
+            runningProcesses.update { it - id }
 
-            val index = commandLineIndexById.remove(id)
-            if (index != null && index < output.size) {
-                val commandLine = output[index]
-                // Build a brand-new instance instead of mutating commandLine in place: SnapshotStateList
-                // doesn't notify Compose when calling output.set() with the same (mutated) reference.
-                output[index] = commandLine.copy(
-                    commandStatus = if (success) RunCommandStatus.COMMAND_SUCCESSFUL else RunCommandStatus.COMMAND_FAILED
-                )
+            // The command stays in the output, marked with how it went
+            val status = if (success) RunCommandStatus.COMMAND_SUCCESSFUL else RunCommandStatus.COMMAND_FAILED
+            outputFlow.update { output ->
+                output.map { line ->
+                    val isItsCommand = line.commandId == id && line.status == RunCommandStatus.COMMAND_RUNNING
+                    if (isItsCommand) line.copy(status = status) else line
+                }
             }
 
             return true
         }
         return false
+    }
+
+    /** The commands by name, or null if they can't be read. */
+    private fun parseCommands(commandList: String): List<CommandInfo>? = try {
+        json.decodeFromString<Map<String, JsonObject>>(commandList)
+            .mapNotNull { (key, value) -> parseCommand(key, value) }
+            .sortedBy { it.name.lowercase() }
+    } catch (e: SerializationException) {
+        Log.e(TAG, "Error parsing JSON", e)
+        null
+    }
+
+    private fun parseCommand(key: String, value: JsonObject): CommandInfo? = try {
+        val command = json.decodeFromJsonElement<CommandPayload>(value)
+        CommandInfo(key, command.name, command.command)
+    } catch (e: SerializationException) {
+        Log.e(TAG, "Error parsing JSON", e)
+        null
     }
 
     override val supportedPacketTypes: Array<String> = arrayOf(PACKET_TYPE_RUNCOMMAND, PACKET_TYPE_RUNCOMMAND_OUTPUT)
@@ -210,8 +176,6 @@ class RunCommandPlugin : Plugin() {
         np["requestCommandList"] = true
         device.sendPacket(np)
     }
-
-    fun canAddCommand(): Boolean = canAddCommand
 
     internal fun sendSetupPacket() {
         val np = NetworkPacket(PACKET_TYPE_RUNCOMMAND_REQUEST)

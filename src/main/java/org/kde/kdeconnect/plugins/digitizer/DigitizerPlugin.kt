@@ -6,18 +6,23 @@
 
 package org.kde.kdeconnect.plugins.digitizer
 
-import android.app.Activity
-import android.content.Intent
 import android.util.Log
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.helpers.DeviceHelper
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginFactory
+import org.kde.kdeconnect.core.device.LocalDeviceType
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.PluginToolTarget
+import org.kde.kdeconnect.core.device.ToolScreen
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.PluginUiButton
+import org.kde.kdeconnect.core.device.plugin.SettingsScope
 import org.kde.kdeconnect_tp.R
-import org.kde.kdeconnect.ui.compose.icons.AppIcons
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
-@PluginFactory.LoadablePlugin
-class DigitizerPlugin : Plugin() {
+@LoadablePlugin
+class DigitizerPlugin : Plugin(), KoinComponent {
+    private val localDeviceType: LocalDeviceType by inject()
+
     override val displayName: String
         get() = context.resources.getString(R.string.pref_plugin_digitizer)
 
@@ -25,18 +30,14 @@ class DigitizerPlugin : Plugin() {
         get() = context.resources.getString(R.string.pref_plugin_digitizer_desc)
 
     override val isEnabledByDefault: Boolean
-        get() = DeviceHelper.isTablet
+        get() = localDeviceType.isTablet
 
     override fun getUiButtons(): List<PluginUiButton> = listOf(
         PluginUiButton(
             context.getString(R.string.use_digitizer),
-            AppIcons.Draw
-        ) { parentActivity ->
-            val intent = Intent(parentActivity, DigitizerActivity::class.java).apply {
-                putExtra(DigitizerActivity.EXTRA_DEVICE_ID, device.deviceId)
-            }
-            parentActivity.startActivity(intent)
-        })
+            PluginToolTarget.Screen(ToolScreen.Digitizer),
+        )
+    )
 
     override fun onPacketReceived(np: NetworkPacket): Boolean {
         Log.e(TAG, "The drawing tablet plugin should not be able to receive any packets!")

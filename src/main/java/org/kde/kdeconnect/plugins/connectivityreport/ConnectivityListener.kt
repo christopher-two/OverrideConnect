@@ -22,42 +22,10 @@ import androidx.annotation.RequiresApi
 import androidx.core.content.getSystemService
 
 /**
- * Registers a listener for changes in connectivity for the device.
+ * Follows the signal of the SIM cards of this phone, once for all the devices that want to know it.
  */
 @SuppressLint("MissingPermission")
-class ConnectivityListener(context: Context) {
-
-    val context : Context = context.applicationContext
-
-    data class SubscriptionState(
-        var signalStrength: Int = 0,
-        var networkType: String = "Unknown",
-        var isOff: Boolean = false,
-        var name: String? = null,
-        var slot: Int = -1
-    ) {
-        @RequiresApi(Build.VERSION_CODES.P)
-        constructor(tm: TelephonyManager) : this(
-            ASUUtils.signalStrengthToLevel(tm.signalStrength),
-            ASUUtils.networkTypeToString(tm.dataNetworkType),
-            tm.serviceState?.state == ServiceState.STATE_POWER_OFF
-        )
-    }
-
-    interface StateCallback {
-        fun statesChanged(states: Map<Int, SubscriptionState>)
-    }
-
-    companion object {
-        private const val TAG: String = "ConnectivityListener"
-        private var instance: ConnectivityListener? = null
-        fun getInstance(context: Context): ConnectivityListener {
-            if (instance == null) {
-                instance = ConnectivityListener(context)
-            }
-            return instance!!
-        }
-    }
+class ConnectivityListener(private val context: Context) {
 
     private val connectivityListeners = HashMap<Int?, PhoneStateListener?>()
     private val states = HashMap<Int, SubscriptionState>() // by subscription ID
@@ -69,7 +37,9 @@ class ConnectivityListener(context: Context) {
     private fun updateSubscriptionInfo(subID: Int) {
         val info = try {
             context.getSystemService<SubscriptionManager>()?.activeSubscriptionInfoList?.firstOrNull { it.subscriptionId == subID }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            // The permission may have been taken away since the plugin was loaded, and each maker has its own failures
+            Log.w(TAG, "Could not read the subscription $subID", e)
             null
         } ?: return
         states[subID]?.let {
@@ -204,7 +174,7 @@ class ConnectivityListener(context: Context) {
             override fun onSignalStrengthsChanged(signalStrength: SignalStrength) {
                 val state = states[subID]
                 if (state != null) {
-                    val newStrength = ASUUtils.signalStrengthToLevel(signalStrength)
+                    val newStrength = MobileSignal.signalStrengthToLevel(signalStrength)
                     if (newStrength != state.signalStrength) {
                         state.signalStrength = newStrength
                         statesChanged()
@@ -237,7 +207,7 @@ class ConnectivityListener(context: Context) {
                         networkType
                     }
 
-                    val newNetworkType = ASUUtils.networkTypeToString(networkType)
+                    val newNetworkType = MobileSignal.networkTypeToString(networkType)
                     if (newNetworkType != state.networkType) {
                         state.networkType = newNetworkType
                         statesChanged()
@@ -266,4 +236,7 @@ class ConnectivityListener(context: Context) {
         return subscriptionInfos.map { it.subscriptionId }
     }
 
+    private companion object {
+        const val TAG: String = "ConnectivityListener"
+    }
 }

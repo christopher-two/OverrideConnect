@@ -14,14 +14,16 @@ import android.service.quicksettings.TileService
 import androidx.annotation.RequiresApi
 import androidx.core.service.quicksettings.PendingIntentActivityWrapper
 import androidx.core.service.quicksettings.TileServiceCompat
-import org.kde.kdeconnect.KdeConnect
+import org.kde.kdeconnect.core.device.DeviceRepository
+import org.koin.android.ext.android.inject
 
 @RequiresApi(Build.VERSION_CODES.N)
 class ClipboardTileService : TileService() {
+    private val deviceRepository: DeviceRepository by inject()
     override fun onStartListening() {
         super.onStartListening()
         qsTile?.let { tile ->
-            val hasConnectedDevices = KdeConnect.getInstance().devices.values.any { it.isReachable && it.isPaired }
+            val hasConnectedDevices = deviceRepository.getDevices().any { it.isReachable && it.isPaired }
             tile.state = if (hasConnectedDevices) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
             tile.updateTile()
         }
@@ -33,7 +35,7 @@ class ClipboardTileService : TileService() {
         TileServiceCompat.startActivityAndCollapse(this, PendingIntentActivityWrapper(
             this, 0, Intent(this, ClipboardFloatingActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK
-                val ids = KdeConnect.getInstance().devices.values
+                val ids = deviceRepository.getDevices()
                     .asSequence()
                     .filter { it.isReachable && it.isPaired }
                     .map { it.deviceId }

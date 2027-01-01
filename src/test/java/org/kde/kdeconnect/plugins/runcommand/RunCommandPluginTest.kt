@@ -1,13 +1,18 @@
+/*
+ * SPDX-FileCopyrightText: 2026 KDE Connect contributors
+ *
+ * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+ */
 package org.kde.kdeconnect.plugins.runcommand
 
 import android.content.Context
 import io.mockk.every
 import io.mockk.mockk
-import io.mockk.mockkObject
 import io.mockk.mockkStatic
-import io.mockk.unmockkObject
 import io.mockk.unmockkStatic
 import io.mockk.verify
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
@@ -17,16 +22,14 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
-import org.kde.kdeconnect.BackgroundService
-import org.kde.kdeconnect.Device
+import org.kde.kdeconnect.core.device.Device
 import org.kde.kdeconnect.MockContext
-import org.kde.kdeconnect.NetworkPacket
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
 
 class RunCommandPluginTest {
     private lateinit var runCommandPlugin: RunCommandPlugin
     private lateinit var context: Context
     private lateinit var device: Device
-    private val backgroundService = mockk<BackgroundService>(relaxed = true)
     private var packet: NetworkPacket? = null
 
     @Before
@@ -34,13 +37,12 @@ class RunCommandPluginTest {
         context = MockContext.create()
         mockkStatic(::forceRefreshWidgets)
         every { forceRefreshWidgets(any()) } returns Unit
-        mockkObject(BackgroundService.Companion)
-        every { BackgroundService.instance } returns backgroundService
         device = mockk {
             every { sendPacket(any()) } answers {
                 val sentPacket = arg<NetworkPacket>(0)
                 packet = sentPacket
             }
+            every { onPluginsChanged() } returns Unit
         }
         runCommandPlugin = RunCommandPlugin().also {
             it.setContext(context, device)
@@ -50,7 +52,6 @@ class RunCommandPluginTest {
     @After
     fun cleanup() {
         packet = null // Ensuring we clean up any captured packets
-        unmockkObject(BackgroundService.Companion)
         unmockkStatic(::forceRefreshWidgets)
     }
 
@@ -108,7 +109,7 @@ class RunCommandPluginTest {
         assertEquals("command2", command2.key)
         assertEquals("Command 2", command2.name)
 
-        verify(exactly = 1) { backgroundService.updateForegroundNotification() }
+        verify(exactly = 1) { device.onPluginsChanged() }
         verify(exactly = 1) { forceRefreshWidgets(context) }
     }
 
@@ -153,7 +154,7 @@ class RunCommandPluginTest {
         val command2 = commandList.single { it.key == "command2" }
         assertEquals("Command 2", command2.name)
 
-        verify(exactly = 2) { backgroundService.updateForegroundNotification() }
+        verify(exactly = 2) { device.onPluginsChanged() }
         verify(exactly = 2) { forceRefreshWidgets(context) }
     }
 
@@ -180,25 +181,6 @@ class RunCommandPluginTest {
     }
 
     @Test
-    fun testCallbacksOnCommandListUpdate() {
-        val listener = mockk<RunCommandPlugin.CommandsChangedCallback>(relaxed = true)
-        runCommandPlugin.addCommandsUpdatedCallback(listener)
-
-        val commandListPacket = NetworkPacket("kdeconnect.runcommand").apply {
-            set("commandList", buildJsonObject {
-                putJsonObject("command1") {
-                    put("name", "Command 1")
-                    put("command", "echo 1")
-                    put("key", "command1")
-                }
-            })
-        }
-
-        runCommandPlugin.onPacketReceived(commandListPacket)
-        verify { listener.update() }
-    }
-
-    @Test
     fun testCanAddCommandFlag() {
         fun addBasicCommandList(np: NetworkPacket) {
             np["commandList"] = buildJsonObject {
@@ -220,12 +202,8 @@ class RunCommandPluginTest {
             addBasicCommandList(this)
         }
 
-        var valueSeenByCallback: Boolean? = null
-        runCommandPlugin.addCommandsUpdatedCallback { valueSeenByCallback = runCommandPlugin.canAddCommand() }
-
         assertTrue(runCommandPlugin.onPacketReceived(canAddCommandPacket))
-        assertEquals(true, valueSeenByCallback)
-        assertTrue(runCommandPlugin.canAddCommand())
+        assertTrue(runCommandPlugin.commandListFlow.value.canAddCommand)
 
         val cannotAddCommandPacket = NetworkPacket("kdeconnect.runcommand").apply {
             set("canAddCommand", false)
@@ -233,13 +211,36 @@ class RunCommandPluginTest {
         }
 
         assertTrue(runCommandPlugin.onPacketReceived(cannotAddCommandPacket))
-        assertFalse(runCommandPlugin.canAddCommand())
+        assertFalse(runCommandPlugin.commandListFlow.value.canAddCommand)
     }
 
-    @Test
-    fun destroyingThePluginUpdatesTheNotification() {
-        runCommandPlugin.onDestroy()
+    private fun outputPacket(vararg values: Pair<String, Any>) =
+        NetworkPacket(RunCommandPlugin.PACKET_TYPE_RUNCOMMAND_OUTPUT).apply {
+            values.forEach { (key, value) ->
+                when (value) {
+                    is Boolean -> set(key, value)
+                    is Int -> set(key, value)
+                    else -> set(key, value.toString())
+                }
+            }
+        }
 
-        verify(exactly = 1) { backgroundService.updateForegroundNotification() }
+    @Test
+    fun marksEachCommandWithHowItWent() = runTest {
+        runCommandPlugin.onPacketReceived(outputPacket("commandStarted" to true, "id" to 1, "command" to "ls"))
+        runCommandPlugin.onPacketReceived(outputPacket("commandStarted" to true, "id" to 2, "command" to "false"))
+        assertTrue(runCommandPlugin.isRunningFlow.first())
+
+        runCommandPlugin.onPacketReceived(outputPacket("commandFinished" to true, "id" to 2, "success" to false))
+        assertTrue(runCommandPlugin.isRunningFlow.first())
+        runCommandPlugin.onPacketReceived(outputPacket("commandFinished" to true, "id" to 1, "success" to true))
+        assertFalse(runCommandPlugin.isRunningFlow.first())
+
+        assertEquals(
+            listOf(RunCommandStatus.COMMAND_SUCCESSFUL, RunCommandStatus.COMMAND_FAILED),
+            runCommandPlugin.outputFlow.value.map { it.status },
+        )
+        runCommandPlugin.clearOutput()
+        assertTrue(runCommandPlugin.outputFlow.value.isEmpty())
     }
 }

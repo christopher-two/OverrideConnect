@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 KDE Connect contributors
+ *
+ * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+ */
 package org.kde.kdeconnect.plugins.systemvolume
 
 import android.content.Context
@@ -12,9 +17,9 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
-import org.kde.kdeconnect.Device
+import org.kde.kdeconnect.core.device.Device
 import org.kde.kdeconnect.MockContext
-import org.kde.kdeconnect.NetworkPacket
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
 
 class SystemVolumePluginTest {
     private lateinit var systemVolumePlugin: SystemVolumePlugin
@@ -78,7 +83,7 @@ class SystemVolumePluginTest {
 
     @Test
     fun testSinkListeners() {
-        val listener = mockk<SystemVolumePlugin.SinkListener>(relaxed = true)
+        val listener = mockk<SinkListener>(relaxed = true)
 
         systemVolumePlugin.addSinkListener(listener)
         systemVolumePlugin.addSinkListener(listener)

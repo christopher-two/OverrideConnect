@@ -16,8 +16,6 @@
   <string name="open_settings">Otvori postavke</string>
   <string name="no_permissions">Morate odobriti dopuštenje da pristupite notifikacijama</string>
   <string name="send_ping">Pošalji ping</string>
-  <string name="mousepad_double_tap_settings_title">Postavite akciju tapa sa dva prsta</string>
-  <string name="mousepad_triple_tap_settings_title">Postavite akciju tapa sa tri prsta</string>
   <string-array name="mousepad_tap_entries">
     <item>Left click</item>
     <item>Right click</item>
@@ -40,7 +38,6 @@
     <item>Strongest</item>
   </string-array>
   <string name="category_connected_devices">Spojeni uređaji</string>
-  <string name="category_not_paired_devices">Dostupni uređaji</string>
   <string name="category_remembered_devices">Zapamćeni uređaji</string>
   <string name="device_menu_plugins">Postavke dodatka</string>
   <string name="device_menu_unpair">Razdvoji</string>
@@ -54,7 +51,6 @@
   <string name="right_click">Pošalji Desni Klik</string>
   <string name="middle_click">Pošalji Srednji Klik</string>
   <string name="show_keyboard">Pokaži Tastaturu</string>
-  <string name="device_not_paired">Uređaj nije uparen</string>
   <string name="request_pairing">Zatraži uparivanje</string>
   <string name="pairing_accept">Prihvati</string>
   <string name="pairing_reject">Odbij</string>
@@ -76,7 +72,6 @@
   <string name="plugin_settings_with_name">%s Postavke</string>
   <string name="invalid_device_name">Pogrešnan naziv uređaja</string>
   <string name="shareplugin_text_saved">Primljeni tekst, spašen u ormarić</string>
-  <string name="custom_devices_settings">Lista vlastitih uređaja</string>
   <string name="custom_device_list">Dodaj uređaje po IP</string>
   <string name="share_notification_preference">Glasne notifikacije</string>
   <string name="share_notification_preference_summary">Vibriraj i reprodukuj zvuk kad se prima datoteka</string>
@@ -94,17 +89,5 @@
     <item>After three messages</item>
     <item>After four messages</item>
     <item>After five messages</item>
-  </string-array>
-  <string-array name="theme_list">
-    <item>Set by Battery Saver</item>
-    <item>Light</item>
-    <item>Dark</item>
-    <item>Black</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>System Default</item>
-    <item>Light</item>
-    <item>Dark</item>
-    <item>Black</item>
   </string-array>
 </resources>

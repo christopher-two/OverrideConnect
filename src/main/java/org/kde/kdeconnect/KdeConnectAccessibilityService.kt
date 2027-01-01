@@ -28,14 +28,17 @@ import android.widget.ImageView
 import androidx.annotation.RequiresApi
 import androidx.core.content.getSystemService
 import androidx.core.math.MathUtils.clamp
-import org.kde.kdeconnect.plugins.inputdevicesreceiver.InputDevicesReceiverPlugin.Cursor
+import org.kde.kdeconnect.plugins.inputdevicesreceiver.SharedCursor
 import org.kde.kdeconnect_tp.R
+import org.koin.android.ext.android.inject
 import java.util.ArrayDeque
 import java.util.Deque
 import kotlin.math.abs
 import kotlin.math.sign
 
 open class KdeConnectAccessibilityService : AccessibilityService() {
+
+    private val sharedCursor: SharedCursor by inject()
 
     // Position of the center of the cursor
     private var x = 0
@@ -142,8 +145,8 @@ open class KdeConnectAccessibilityService : AccessibilityService() {
         cursorLayout.y = y - cursorHalfHeight
 
         // Hack for InputDevicesReceiver
-        Cursor.x = x
-        Cursor.y = y
+        sharedCursor.x = x
+        sharedCursor.y = y
 
         Handler(mainLooper).post {
             try {
@@ -151,7 +154,8 @@ open class KdeConnectAccessibilityService : AccessibilityService() {
                 windowManager.updateViewLayout(cursorView, cursorLayout)
                 cursorView.visibility = View.VISIBLE
             } catch (e: IllegalArgumentException) {
-                e.printStackTrace()
+                // The service may have taken the cursor away in the meantime
+                Log.w("MouseReceiverService", "Could not move the cursor", e)
             }
         }
     }

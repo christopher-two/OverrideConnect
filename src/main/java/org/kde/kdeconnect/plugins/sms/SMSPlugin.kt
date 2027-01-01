@@ -8,73 +8,58 @@
 package org.kde.kdeconnect.plugins.sms
 
 import android.Manifest
-import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.database.ContentObserver
 import android.os.Build
-import android.os.Handler
+import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.annotation.WorkerThread
 import androidx.core.content.ContextCompat
 import com.klinker.android.send_message.Transaction
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonArray
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.helpers.SMSHelper
-import org.kde.kdeconnect.helpers.SMSHelper.MessageLooper
-import org.kde.kdeconnect.helpers.SMSHelper.ThreadID
-import org.kde.kdeconnect.helpers.SMSHelper.getConversations
-import org.kde.kdeconnect.helpers.SMSHelper.getMessagesInRange
-import org.kde.kdeconnect.helpers.SMSHelper.getMessagesInThread
-import org.kde.kdeconnect.helpers.SMSHelper.getNewestMessageTimestamp
-import org.kde.kdeconnect.helpers.SMSHelper.jsonArrayToAddressList
-import org.kde.kdeconnect.helpers.SMSHelper.jsonArrayToAttachmentsList
-import org.kde.kdeconnect.helpers.ThreadHelper
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
-import org.kde.kdeconnect.plugins.sms.SmsMmsUtils.partIdToMessageAttachmentPacket
-import org.kde.kdeconnect.plugins.sms.SmsMmsUtils.sendMessage
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.protocol.PacketPayload
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
+import org.kde.kdeconnect.core.device.plugin.SettingsScope
 import org.kde.kdeconnect_tp.R
-import java.util.concurrent.locks.Lock
-import java.util.concurrent.locks.ReentrantLock
+import java.io.ByteArrayInputStream
+import java.io.IOException
 
 @LoadablePlugin
 @RequiresApi(Build.VERSION_CODES.O)
 class SMSPlugin : Plugin() {
+    private val messageReader by lazy { MessageReader(context) }
+    private val messageSender by lazy { MessageSender(context) }
+
     /**
      * Keep track of the most-recently-seen message so that we can query for later ones as they arrive
      */
     private var mostRecentTimestamp: Long = 0
-
-    // Since the mostRecentTimestamp is accessed both from the plugin's thread and the ContentObserver
-    // thread, make sure that access is coherent
-    private val mostRecentTimestampLock: Lock = ReentrantLock()
 
     /**
      * Keep track of whether we have received any packet which requested messages.
      *
      * If not, we will not send updates, since probably the user doesn't care.
      */
+    @Volatile
     private var haveMessagesBeenRequested: Boolean = false
 
-    private inner class MessageContentObserver
-    /**
-     * Create a ContentObserver to watch the Messages database. onChange is called for
-     * every subscribed change
-     *
-     * @param handler Handler object used to make the callback
-     */
-        (handler: Handler?) : ContentObserver(handler) {
-        /**
-         * The onChange method is called whenever the subscribed-to database changes
-         *
-         * In this case, this onChange expects to be called whenever *anything* in the Messages
-         * database changes and simply reports those updated messages to anyone who might be listening
-         */
+    /** Something has changed in the messages. Changes that come while the last ones are being read count as one. */
+    private val changes = Channel<Unit>(Channel.CONFLATED)
+    private var sendChangesJob: Job? = null
+
+    /** Called whenever *anything* in the Messages database changes, in any thread. */
+    private val messageObserver = object : ContentObserver(null) {
         override fun onChange(selfChange: Boolean) {
-            sendLatestMessage()
+            changes.trySend(Unit)
         }
     }
 
@@ -85,49 +70,23 @@ class SMSPlugin : Plugin() {
      */
     private val messagesUpdateReceiver: BroadcastReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            val action: String? = intent.action
-
-            if (Transaction.REFRESH == action) {
-                sendLatestMessage()
+            if (Transaction.REFRESH == intent.action) {
+                changes.trySend(Unit)
             }
         }
     }
 
-    // Lazy so we don't start a thread in the constructor
-    private val messageObserver: ContentObserver by lazy { MessageContentObserver(MessageLooper.handler) }
-
-
     /**
      * Helper method to read the latest message from the sms-mms database and sends it to the desktop
-     *
-     * Should only be called after initializing the mostRecentTimestamp
      */
-    private fun sendLatestMessage() {
-        // Lock so no one uses the mostRecentTimestamp between the moment we read it and the
-        // moment we update it. This is because reading the Messages DB can take long.
-        mostRecentTimestampLock.lock()
+    private fun sendLatestMessages() {
+        // Since the user has not requested a message, there is most likely nobody listening
+        // for message updates, so just drop them rather than spending battery/time sending
+        // updates that don't matter.
+        if (!haveMessagesBeenRequested) return
 
-        if (!haveMessagesBeenRequested) {
-            // Since the user has not requested a message, there is most likely nobody listening
-            // for message updates, so just drop them rather than spending battery/time sending
-            // updates that don't matter.
-            mostRecentTimestampLock.unlock()
-            return
-        }
-        val messages: List<SMSHelper.Message> = getMessagesInRange(context, null, mostRecentTimestamp, null, false)
-
-        var newMostRecentTimestamp: Long = mostRecentTimestamp
-        for (message: SMSHelper.Message in messages) {
-            if (message.date >= newMostRecentTimestamp) {
-                newMostRecentTimestamp = message.date
-            }
-        }
-
-        // Update the most recent counter
-        mostRecentTimestamp = newMostRecentTimestamp
-        mostRecentTimestampLock.unlock()
-
-        // Send the alert about the update
+        val messages = messageReader.getMessagesInRange(null, mostRecentTimestamp, null, false)
+        mostRecentTimestamp = maxOf(mostRecentTimestamp, messages.maxOfOrNull(Message::date) ?: Long.MIN_VALUE)
         device.sendPacket(constructBulkMessagePacket(messages))
     }
 
@@ -140,18 +99,30 @@ class SMSPlugin : Plugin() {
         refreshFilter.priority = 500
         ContextCompat.registerReceiver(context, messagesUpdateReceiver, refreshFilter, ContextCompat.RECEIVER_EXPORTED)
 
-        context.contentResolver.registerContentObserver(SMSHelper.mConversationUri, true, messageObserver)
+        context.contentResolver.registerContentObserver(MessagesUri.conversations, true, messageObserver)
 
-        // To see debug messages for Klinker library, uncomment the below line
-        //Log.setDebug(true)
-        mostRecentTimestampLock.lock()
-        mostRecentTimestamp = getNewestMessageTimestamp(context)
-        mostRecentTimestampLock.unlock()
+        mostRecentTimestamp = messageReader.getNewestMessageTimestamp()
+        sendChangesJob = CoroutineScope(device.dispatchers.io).launch {
+            for (change in changes) {
+                sendChanges()
+            }
+        }
+    }
+
+    private fun sendChanges() {
+        try {
+            sendLatestMessages()
+        } catch (e: RuntimeException) {
+            // The permission may have been taken away, or the messages may be unreadable right now
+            Log.e(TAG, "Couldn't read the latest messages", e)
+        }
     }
 
     override fun onDestroy() {
         context.unregisterReceiver(messagesUpdateReceiver)
         context.contentResolver.unregisterContentObserver(messageObserver)
+        sendChangesJob?.cancel()
+        sendChangesJob = null
     }
 
     override val displayName: String
@@ -162,83 +133,72 @@ class SMSPlugin : Plugin() {
 
     override fun onPacketReceived(np: NetworkPacket): Boolean = when (np.type) {
         PACKET_TYPE_SMS_REQUEST_CONVERSATIONS -> {
-            ThreadHelper.runOnNewThread {
-                this.handleRequestAllConversations(np)
-            }
+            launchInBackground(::sendConversations)
             true
         }
         PACKET_TYPE_SMS_REQUEST_CONVERSATION -> {
-            ThreadHelper.runOnNewThread {
-                this.handleRequestSingleConversation(np)
-            }
+            launchInBackground { sendConversation(np) }
             true
         }
         PACKET_TYPE_SMS_REQUEST -> {
-            val textMessage: String = np.getString("messageBody")
-            val subID = np.getLong("subID", -1)
-
-            val jsonAddressList = np.getJsonArray("addresses")
-            val addressList = if (jsonAddressList == null) {
-                // If jsonAddressList is null, then the SMS_REQUEST packet is most probably from the older version of the desktop app.
-                listOf(SMSHelper.Address(np.getString("phoneNumber")))
-            } else {
-                jsonArrayToAddressList(jsonAddressList)
-            }
-            val attachedFiles: List<SMSHelper.Attachment> = jsonArrayToAttachmentsList(np.getJsonArray("attachments"))
-
-            sendMessage(context, textMessage, attachedFiles, addressList.toMutableList(), subID.toInt())
-
+            sendMessage(np)
             true
         }
         PACKET_TYPE_SMS_REQUEST_ATTACHMENT -> {
-            val partID: Long = np.getLong("part_id")
-            val uniqueIdentifier: String = np.getString("unique_identifier")
-
-            val networkPacket: NetworkPacket? = partIdToMessageAttachmentPacket(context, partID, uniqueIdentifier, PACKET_TYPE_SMS_ATTACHMENT_FILE)
-
-            if (networkPacket != null) {
-                device.sendPacket(networkPacket)
-            }
-
+            sendAttachment(partID = np.getLong("part_id"), fileName = np.getString("unique_identifier"))
             true
         }
         else -> true
     }
 
-    /**
-     * Respond to a request for all conversations
-     *
-     * @param packet One packet of type [PACKET_TYPE_SMS_REQUEST_CONVERSATIONS] with the first message in all conversations that will be send
-     */
-    @WorkerThread
-    private fun handleRequestAllConversations(packet: NetworkPacket) {
-        haveMessagesBeenRequested = true
-        val conversations: Iterator<SMSHelper.Message> = getConversations(this.context).iterator()
+    private fun sendMessage(request: NetworkPacket) {
+        // Older versions of the desktop app only give a phone number
+        val addresses = request.getJsonArray("addresses")?.let(MessageRequestJson::readAddresses)
+            ?: listOf(Address(request.getString("phoneNumber")))
+        messageSender.send(
+            text = request.getString("messageBody"),
+            attachments = request.getJsonArray("attachments")?.let(MessageRequestJson::readAttachments).orEmpty(),
+            addresses = addresses,
+            subID = request.getLong("subID", -1).toInt(),
+        )
+    }
 
-        while (conversations.hasNext()) {
-            val message: SMSHelper.Message = conversations.next()
-            val partialReply: NetworkPacket = constructBulkMessagePacket(setOf(message))
-            device.sendPacket(partialReply)
+    private fun sendAttachment(partID: Long, fileName: String) {
+        val file = try {
+            MmsPartStorage(context).readBytes(partID)
+        } catch (e: IOException) {
+            // An empty file tells the computer not to wait for it
+            Log.e(TAG, "Couldn't read the attachment $partID", e)
+            ByteArray(0)
+        }
+        val np = NetworkPacket(PACKET_TYPE_SMS_ATTACHMENT_FILE)
+        np["filename"] = fileName
+        np.payload = PacketPayload(ByteArrayInputStream(file), file.size.toLong())
+        device.sendPacket(np)
+    }
+
+    /** Respond to a request for all conversations, with the last message of each one. */
+    @WorkerThread
+    private fun sendConversations() {
+        haveMessagesBeenRequested = true
+        ConversationReader(context, messageReader).getConversations().forEach { message ->
+            device.sendPacket(constructBulkMessagePacket(listOf(message)))
         }
     }
 
     @WorkerThread
-    private fun handleRequestSingleConversation(packet: NetworkPacket) {
+    private fun sendConversation(request: NetworkPacket) {
         haveMessagesBeenRequested = true
-        val threadID = ThreadID(packet.getLong("threadID"))
-
-        val rangeStartTimestamp: Long = packet.getLong("rangeStartTimestamp", -1)
-        val numberToGet: Long? = packet.getLong("numberToRequest", -1).takeIf { it >= 0 }
+        val threadID = ThreadID(request.getLong("threadID"))
+        val rangeStartTimestamp: Long = request.getLong("rangeStartTimestamp", -1)
+        val numberToGet: Long? = request.getLong("numberToRequest", -1).takeIf { it >= 0 }
 
         val conversation = if (rangeStartTimestamp < 0) {
-            getMessagesInThread(this.context, threadID, numberToGet)
+            messageReader.getMessagesInThread(threadID, numberToGet)
         } else {
-            getMessagesInRange(this.context, threadID, rangeStartTimestamp, numberToGet, true)
+            messageReader.getMessagesInRange(threadID, rangeStartTimestamp, numberToGet, true)
         }
-
-        val reply: NetworkPacket = constructBulkMessagePacket(conversation)
-
-        device.sendPacket(reply)
+        device.sendPacket(constructBulkMessagePacket(conversation))
     }
 
     override val hasSettings: Boolean = true
@@ -263,6 +223,8 @@ class SMSPlugin : Plugin() {
         )
 
     companion object {
+        private const val TAG = "SMSPlugin"
+
         /**
          * Packet used to indicate a batch of messages has been pushed from the remote device
          *
@@ -276,7 +238,7 @@ class SMSPlugin : Plugin() {
          *     "messages" : [
          *         {
          *             "event"     : 1,               // 32-bit field containing a bitwise-or of event flags
-         *                                            // See constants declared in SMSHelper.Message for define
+         *                                            // See constants declared in Message for define
          *                                            // values and explanations
          *             "body"      : "Hello",         // Text message body
          *             "addresses": <List<Address>>   // List of Address objects, one for each participant of the conversation
@@ -390,7 +352,7 @@ class SMSPlugin : Plugin() {
          * @param messages Messages to include in the packet
          * @return NetworkPacket of type [PACKET_TYPE_SMS_MESSAGE]
          */
-        private fun constructBulkMessagePacket(messages: Iterable<SMSHelper.Message>): NetworkPacket {
+        private fun constructBulkMessagePacket(messages: Iterable<Message>): NetworkPacket {
             val reply = NetworkPacket(PACKET_TYPE_SMS_MESSAGE)
 
             reply["messages"] = JsonArray(messages.map { it.toJsonObject() })

@@ -45,11 +45,7 @@
   <string name="remotekeyboard_connected">தொலை விசைப்பலகை இணைப்பு செயலில் உள்ளது</string>
   <string name="remotekeyboard_multiple_connections">பல தொலை விசைப்பலகை இணைப்புகள் உள்ளன. அமைக்க வேண்டிய சாதனத்தை தேர்ந்தெடுங்கள்</string>
   <string name="open_mousepad">தொலை உள்ளீடு</string>
-  <string name="mousepad_info">சுட்டிக்குறியை நகர்த்த ஒரு விரலை திரையில் நகர்த்தவும். \'க்ளிக்\' செய்வதற்கு தட்டுங்கள். வலது/நடு சுட்டி பட்டன்களுக்கு இரண்டு/மூன்று விரல்களை பயன்படுத்தவும். இரண்டு விரல்களைக் கொண்டு உருளவும். இழுத்து போடுவதற்கு நீண்ட அழுத்தத்தை பயன்படுத்தவும். சுழல்காட்டி சுட்டியைபோல் செயல்பட வேண்டுமெனில் செருகுநிரல் அமைப்புகளில் உரிய அம்சத்தை இயக்கலாம்</string>
   <string name="mousepad_keyboard_input_not_supported">இணைக்கப்பட்டுள்ள சாதனம், விசைப்பலகை உள்ளீட்டை ஆதரிக்காது</string>
-  <string name="mousepad_single_tap_settings_title">ஒருவிரலால் தட்டுவதற்குரிய செயலை அமை</string>
-  <string name="mousepad_double_tap_settings_title">இரண்டு விரல்களால் தட்டுவதற்குரிய செயலை அமை</string>
-  <string name="mousepad_triple_tap_settings_title">மூன்று விரல்களால் தட்டுவதற்குரிய செயலை அமை</string>
   <string name="mousepad_sensitivity_settings_title">தொடுபலகையின் உணர்வுத்திறத்தை அமை</string>
   <string name="mousepad_mouse_buttons_title">சுட்டி பட்டன்களைக் காட்டு</string>
   <string name="mousepad_acceleration_profile_settings_title">சுட்டிக்குறியின் வேகவளர்ச்சியை அமை</string>
@@ -92,11 +88,7 @@
   <string name="pref_plugin_mousepad_send_keystrokes">விசைகளாக அனுப்பு</string>
   <string name="mouse_receiver_plugin_description">தொலை சுட்டி அசைவைப் பெறு</string>
   <string name="mouse_receiver_plugin_name">சுட்டி பெறுநர்</string>
-  <string name="battery_status_format">மின்கலம்: %d%%</string>
-  <string name="battery_status_low_format">மின்கலம்: %d%% குறைந்த மின்கலம்</string>
-  <string name="battery_status_charging_format">மின்கலம்: %d%% மின்னேறுகிறது</string>
   <string name="category_connected_devices">இணைக்கப்பட்ட சாதனங்கள்</string>
-  <string name="category_not_paired_devices">கிட்டுகின்ற சாதனங்கள்</string>
   <string name="category_remembered_devices">நினைவிலுள்ள சாதனங்கள்</string>
   <string name="device_menu_plugins">செருகுநிரல் அமைப்புகள்</string>
   <string name="device_menu_unpair">இணைப்பை துண்டி</string>
@@ -107,8 +99,6 @@
   <string name="error_canceled_by_user">பயனரால் ரத்து செய்யப்பட்டது</string>
   <string name="error_canceled_by_other_peer">மறு சாதனத்தால் ரத்து செய்யப்பட்டது</string>
   <string name="encryption_info_title">மறையாக்க விவரங்கள்</string>
-  <string name="my_device_fingerprint">உங்கள் சாதனச் சான்றிதழின் SHA256 சரிகாண்தொகை:</string>
-  <string name="remote_device_fingerprint">தொலை சாதனச் சான்றிதழின் SHA256 சரிகாண்தொகை:</string>
   <string name="pair_requested">இணைப்பு கோரப்பட்டது</string>
   <plurals name="incoming_file_title">
     <item quantity="one">%2$s இலிருந்து %1$d கோப்பு பெறப்படுகிறது</item>
@@ -148,7 +138,6 @@
   <string name="right_click">வலது க்ளிக்கை அனுப்பு</string>
   <string name="middle_click">நடு க்ளிக்கை அனுப்பு</string>
   <string name="show_keyboard">விசைப்பலகையைக் காட்டு</string>
-  <string name="device_not_paired">சாதனம் இணைக்கப்படவில்லை</string>
   <string name="request_pairing">இணைப்பு கோரு</string>
   <string name="pairing_accept">ஏற்றுக்கொள்</string>
   <string name="pairing_reject">மறு</string>
@@ -178,20 +167,16 @@
   <string name="plugin_settings_with_name">%s அமைப்புகள்</string>
   <string name="invalid_device_name">முறையற்ற சாதன பெயர்</string>
   <string name="shareplugin_text_saved">சொற்றொடர் பெறப்பட்டு பிடிப்புப்பலகையில் சேமிக்கப்பட்டது</string>
-  <string name="custom_devices_settings">விருப்ப சாதன பட்டியல்</string>
   <string name="custom_device_list">IP முகவரி மூலம் சாதனங்களைச் சேர்</string>
   <string name="custom_device_deleted">விருப்ப சாதனம் நீக்கப்பட்டது</string>
   <string name="undo">செயல்நீக்கு</string>
   <string name="share_notification_preference">ஒலியெழுப்பும் அறிவிப்பு</string>
   <string name="share_notification_preference_summary">கோப்பைப் பெறும்போது அதிர்வு மற்றும் ஓசையை உண்டாக்கு</string>
-  <string name="share_destination_customize">இலக்கை மாற்று</string>
   <string name="share_destination_customize_summary_disabled">பெறப்பட்ட கோப்புகள் பதிவிறக்கங்களில் தோன்றும்</string>
   <string name="share_destination_customize_summary_enabled">கோப்புகள் கீழ்காணும் அடைவில் சேமிக்கப்படும்</string>
-  <string name="share_destination_folder_preference">இலக்கு அடைவு</string>
   <string name="share">பகிர்</string>
   <string name="share_received_file">\"%s\"-ஐப் பகிர்</string>
   <string name="filter_apps_info">தேர்ந்தெடுக்கப்பட்ட செயலிகளின் அறிவிப்புகள் மட்டும் ஒத்திசையும்.</string>
-  <string name="show_notification_if_screen_off">திரை அணைவிலிருந்தால் மட்டும் அறிவிப்புகள் அனுப்பு</string>
   <string name="add_device_dialog_title">சாதனத்தைச் சேர்</string>
   <string name="add_device_hint">புரவன் பெயர் அல்லது IP முகவரி</string>
   <string name="sftp_preference_configured_storage_locations">அமைக்கப்பட்ட தேக்கக இடங்கள்</string>
@@ -216,7 +201,6 @@
     <item>Bottom right</item>
   </string-array>
   <string name="pairing_title">கே.டீ.யீ. கனெக்ட் சாதனங்கள்</string>
-  <string name="pairing_description">இதே பிணையத்தில் கே.டீ.யீ. கனெக்டைப் பயன்படுத்தும் மற்ற சாதனங்கள் இங்கே தெரியும்.</string>
   <string name="device_rename_title">"சாதனத்தின் பெயரை மாற்று "</string>
   <string name="device_rename_confirm">மறுபெயரிடு</string>
   <string name="refresh">புதுப்பி</string>
@@ -243,7 +227,6 @@
   <string name="telephony_optional_permission_explanation">தொலைபேசி எண்ணுக்குப் பதிலாக நபரின் பெயரைக் காண நீங்கள் தொடர்புகளை அணுகும் அனுமதியைத் தர வேண்டும்</string>
   <string name="contacts_permission_explanation">உங்கள் தொடர்பு பட்டியலை மேசைக்கணினியுடன் பகிர நீங்கள் தொடர்புகளை அணுகுவதற்கான அனுமதியை தர வேண்டும்</string>
   <string name="contacts_per_device_confirmation">கே.டீ.யீ. கனெக்ட் குறுஞ்செய்தி செயலியும் மற்ற செயலிகளும் பயன்படுத்தக்கூடிய வகையில் உங்கள் கைபேசியிலுள்ள தொடர்புகள் இச்சாதனத்திற்கு நகலெடுக்கப்படும்.</string>
-  <string name="select_ringtone">மணியோசையைத் தேர்ந்தெடு</string>
   <string name="telephony_pref_blocked_title">தடுக்கப்பட்ட எண்கள்</string>
   <string name="presenter_fullscreen">முழுத்திரை</string>
   <string name="presenter_exit">வில்லைக்காட்சியிலிருந்து வெளியேறு</string>
@@ -276,11 +259,8 @@
   <string name="pref_plugin_systemvolume">கணினி ஒலியளவு</string>
   <string name="pref_plugin_systemvolume_desc">தொலை சாதனத்தின் ஒலி அளவை கட்டுப்படுத்து</string>
   <string name="mute">ஒலியை அடக்கு</string>
-  <string name="all">அனைத்து</string>
   <string name="devices">சாதனங்கள்</string>
   <string name="settings_rename">சாதனத்தின் பெயர்</string>
-  <string name="settings_more_settings_title">மேலும் அமைப்புகள்</string>
-  <string name="settings_more_settings_text">தனிப்பட்ட சாதனங்களுக்குரிய அமைப்புகள், ஒவ்வொரு சாதனத்துக்கான \'செருகுநிரல் அமைப்புகள்\' தனில் இருக்கும்.</string>
   <string name="setting_persistent_notification">விடாப்பிடி அறிவிப்பைக் காட்டு</string>
   <string name="setting_persistent_notification_oreo">விடாப்பிடி அறிவிப்பு</string>
   <string name="setting_persistent_notification_description">அறிவிப்பு அமைப்புகளில் இயக்க/முடக்க தட்டவும்</string>
@@ -292,12 +272,9 @@
   <string name="notification_channel_receivenotification">மற்ற சாதனங்களிலிருந்து அறிவிப்புகள்</string>
   <string name="no_app_for_opening">இக்கோப்பை திறப்பதற்குகந்த செயலி ஏதுமில்லை</string>
   <string name="remote_keyboard_service">கே.டீ.யீ. கனெக்ட் தொலை விசைப்பலகை</string>
-  <string name="presenter_pointer">சுட்டி</string>
   <string name="trusted_networks">நம்பகமான பிணையங்கள்</string>
-  <string name="trusted_networks_desc">தெரிந்த பிணையங்களில் மட்டும் தானாக சாதனங்களை கண்டுபிடி</string>
   <string name="add_trusted_network">%1s-ஐச் சேர்</string>
   <string name="empty_trusted_networks_list_text">நீங்கள் இன்னும் எந்த நம்பகமான பிணையத்தையும் சேர்க்கவில்லை</string>
-  <string name="allow_all_networks_text">அனைத்தையும் அனுமதி</string>
   <string name="location_permission_needed_title">அனுமதி தேவை</string>
   <string name="location_permission_needed_desc">"கே.டீ.யீ. கனெக்ட் குவியத்தில் இல்லாத போதும் அருகலை பிணையங்களைக் கண்டறிய, பின்னணி இருப்பிட அனுமதி தேவை.  இவ்வனுமதியைக் கொண்டு உங்கள் இருப்பிடத்தைக் கண்டுபிடிக்கும் சாத்தியமுள்ளதால் இது இப்பெயரைக் கொண்டுள்ளது, ஆனால் கே.டீ.யீ. கனெக்ட் ஒருபோதும் உங்கள் இருப்பிடத்தைக் கண்டறிய முயற்சிக்காது."</string>
   <string name="mpris_open_url">இங்கிருந்து தொடர்ந்து இயக்கு</string>
@@ -322,31 +299,13 @@
     <item>ஐந்து தகவல்களுக்குப் பிறகு</item>
   </string-array>
   <string name="theme_dialog_title">நிறத்திட்டத்தை தேர்வுசெய்</string>
-  <string-array name="theme_list">
-    <item>மின்கல சேமிப்பை பொறுத்து அமை</item>
-    <item>வெளிர்ந்தது</item>
-    <item>கருமையானது</item>
-    <item>Black</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>இயங்குதள இயல்பிருப்பு</item>
-    <item>வெளிர்ந்தது</item>
-    <item>கருமையானது</item>
-    <item>Black</item>
-  </string-array>
   <string name="report_bug">பிழையை தெரிவி</string>
-  <string name="donate">நன்கொடை அளி</string>
   <string name="source_code">மூல குறியீடு</string>
   <string name="licenses">உரிமங்கள்</string>
-  <string name="website">வலைத்தளம்</string>
   <string name="about">இதுபற்றி</string>
   <string name="authors">இயற்றியவர்கள்</string>
-  <string name="easter_egg">எதிர்பார்க்கப்படா வேடிக்கையம்சங்கள்</string>
-  <string name="version">பதிப்பு %s</string>
-  <string name="click_here_to_type">எழுத இங்கு தட்டுங்கள்</string>
   <string name="clear_compose">காலியாக்கு</string>
   <string name="send_compose">அனுப்பு</string>
-  <string name="compose_send_title">உரையை இயற்றி அனுப்பு</string>
   <string name="open_compose_send">உரையை இயற்று</string>
   <string name="maintainer_and_developer">பராமரிப்பாளரும் நிரலாளரும்</string>
   <string name="developer">நிரலாளர்</string>

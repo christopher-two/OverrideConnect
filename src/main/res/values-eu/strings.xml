@@ -61,11 +61,7 @@
   <string name="remotekeyboard_multiple_connections">Urruneko teklatuekin konexio bat baino gehiago dago, hautatu konfiguratu beharreko gailua</string>
   <string name="open_mousepad">Urruneko sarrera</string>
   <string name="open_mousepad_tv">TBko urrutiko agintea</string>
-  <string name="mousepad_info">Mugitu hatz bat pantailan zehar saguaren erakuslea mugitzeko. Egin tak klik baterako, eta erabili bi/hiru hatz eskuin eta erdiko botoietarako. Erabili 2 hatz kiribiltzeko. Erabili sakatze luze bat arrastatu eta jaregiteko. Saguaren giroskopio funtzionalitatea pluginen hobespenetatik gaitu daiteke.</string>
   <string name="mousepad_keyboard_input_not_supported">Parekatutako gailuak ez du teklatuko sarreraren euskarririk</string>
-  <string name="mousepad_single_tap_settings_title">Ezarri hatz bakarrarekin tak egitearen ekintza</string>
-  <string name="mousepad_double_tap_settings_title">Ezarri bi hatzez tak egitearen ekintza</string>
-  <string name="mousepad_triple_tap_settings_title">Ezarri hiru hatzez tak egitearen ekintza</string>
   <string name="mousepad_sensitivity_settings_title">Ezarri ukimen-saguaren sentikortasuna</string>
   <string name="mousepad_mouse_buttons_title">Erakutsi saguaren botoiak</string>
   <string name="mousepad_acceleration_profile_settings_title">Ezarri erakuslearen azelerazio</string>
@@ -114,11 +110,7 @@
   <string name="mouse_receiver_plugin_name">Sagu jasotzailea</string>
   <string name="mouse_receiver_no_permissions">Urrutiko ukimen-sarrerak jasotzeko, irisgarritasun-baimenak eman behar dituzu</string>
   <string name="mouse_keyboard_receiver_service_description">Urrutiko sagu-mugimenduak eta teklatu-sarrera jaso</string>
-  <string name="battery_status_format">Bateria: %%%d</string>
-  <string name="battery_status_low_format">Bateria: %%%d bateria baxu</string>
-  <string name="battery_status_charging_format">Bateria: %%%d kargatzen</string>
   <string name="category_connected_devices">Konektatutako gailuak</string>
-  <string name="category_not_paired_devices">Gailu eskuragarriak</string>
   <string name="category_remembered_devices">Gogoratutako gailuak</string>
   <string name="device_menu_plugins">Pluginen ezarpenak</string>
   <string name="device_menu_unpair">Desparekatu</string>
@@ -131,8 +123,6 @@
   <string name="error_canceled_by_user">Erabiltzaileak utzita</string>
   <string name="error_canceled_by_other_peer">Beste kideak utzita</string>
   <string name="encryption_info_title">Zifratze informazioa</string>
-  <string name="my_device_fingerprint">Zure gailuaren ziurtagiriaren SHA256 hatz-marka:</string>
-  <string name="remote_device_fingerprint">Urruneko gailuaren ziurtagiriaren SHA256 hatz-marka hau da:</string>
   <string name="pair_requested">Parekatzea eskatu da</string>
   <string name="pair_succeeded">Parekatze arrakastatsua</string>
   <string name="pairing_request_from">\'%1s\'(e)ren parekatzeko eskaria</string>
@@ -176,13 +166,11 @@
   <string name="middle_click">Bidali erdiko klik</string>
   <string name="show_keyboard">Erakutsi teklatua</string>
   <string name="show_mouse_and_keyboard">Erakutsi sagua eta teklatua</string>
-  <string name="device_not_paired">Gailua parekatu gabe</string>
   <string name="pairing_missing_local_network_permission">Inguruko gailuak atzitzeko baimena falta da; aplikazioak ez du funtzionatuko.</string>
   <string name="pairing_duplicate_names">Kontuz: Izen bereko hainbat gailu daude.</string>
   <string name="request_pairing">Eskatu parekatzea</string>
   <string name="pairing_accept">Onartu</string>
   <string name="pairing_reject">Errefusatu</string>
-  <string name="pairing_explanation">Bi gailu parekatzea elkarren sarbidea emango die. Zure gailu propioak baino ez parekatu.</string>
   <string name="settings">Ezarpenak</string>
   <string name="mpris_play">Jo</string>
   <string name="mpris_pause">Eten</string>
@@ -207,14 +195,12 @@
   <string name="mpris_notification_settings_summary">Utzi zure euskarri-jotzaileak kontrolatzen Override Connect ireki gabe</string>
   <string name="share_to">Partekatu honekin…</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
-  <string name="unreachable_device_url_share_text">Gailu eskuraezinekin partekatutako URLak, hartara bidaliko dira eskuragarri dagoenean.\n\n</string>
   <string name="unreachable_share_toast">URLa gailua konektatuta dagoen hurrengo aldian partekatuko da.</string>
   <string name="protocol_version">Protokoloaren bertsioa:</string>
   <string name="protocol_version_newer">Gailu honek protokoloaren bertsio berriago bat erabiltzen du</string>
   <string name="plugin_settings_with_name">%s ezarpenak</string>
   <string name="invalid_device_name">Gailuaren izen baliogabea</string>
   <string name="shareplugin_text_saved">Testua jaso da, arbelean kopiatu da</string>
-  <string name="custom_devices_settings">Gailuen zerrenda pertsonalizatua</string>
   <string name="custom_devices_settings_summary">%d gailua eskuz gehitu dira</string>
   <string name="custom_device_list">Gehitu gailuak IP bidez</string>
   <string name="custom_device_deleted">Norberak finkatutako gailua ezabatu da</string>
@@ -222,14 +208,11 @@
   <string name="undo">Desegin</string>
   <string name="share_notification_preference">Jakinarazpen zaratatsuak</string>
   <string name="share_notification_preference_summary">Bibratu eta jo soinua fitxategia jasotzean</string>
-  <string name="share_destination_customize">Pertsonalizatu direktorio xedea</string>
   <string name="share_destination_customize_summary_disabled">Jasotako fitxategiak Deskargak karpetan agertuko dira</string>
   <string name="share_destination_customize_summary_enabled">Fitxategiak beheko direktorioan gordeko dira</string>
-  <string name="share_destination_folder_preference">Direktorio xedea</string>
   <string name="share">Partekatu</string>
   <string name="share_received_file">Partekatu \"%s\"</string>
   <string name="filter_apps_info">Aukeratutako aplikazioen jakinarazpenak sinkronizatuko dira</string>
-  <string name="show_notification_if_screen_off">Bidali jakinarazpenak bakarrik pantaila itzalita badago</string>
   <string name="add_device_dialog_title">Gehitu gailua</string>
   <string name="add_device_hint">Ostalari-izena edo IP helbidea</string>
   <string name="sftp_preference_configured_storage_locations">Konfiguratutako biltegiratze kokalekuak</string>
@@ -260,7 +243,6 @@
     <item>Behean eskuinean</item>
   </string-array>
   <string name="pairing_title">Override Connect gailuak</string>
-  <string name="pairing_description">Override Connect darabilten sareko beste gailuak hemen agertu beharko lirateke.</string>
   <string name="device_rename_title">Aldatu izena gailuari</string>
   <string name="device_rename_confirm">Aldatu izena</string>
   <string name="refresh">Freskatu</string>
@@ -287,7 +269,6 @@
   <string name="telephony_optional_permission_explanation">Telefono zenbakiaren ordez kontaktuaren izena ikusteko telefonoko kontaktuak atzitzeko baimena eman behar duzu</string>
   <string name="contacts_permission_explanation">Zure kontaktuen liburuak mahaigainarekin partekatzeko, kontaktuetara baimena eman behar duzu</string>
   <string name="contacts_per_device_confirmation">Zure telefonoko kontaktuak gailu honetara kopiatuko dira, «Override Connect SMS» aplikazioak eta beste aplikazio batzuek erabili ahal ditzaten.</string>
-  <string name="select_ringtone">Hautatu dei-tonu bat</string>
   <string name="telephony_pref_blocked_title">Blokeatutako zenbakiak</string>
   <string name="presenter_fullscreen">Pantaila-betea</string>
   <string name="presenter_exit">Irten aurkezpenetik</string>
@@ -314,7 +295,6 @@
   <string name="runcommand_noruncommandplugin">Gailu honek ez dauka gaituta «Exekutatu Komandoa» plugina</string>
   <string name="runcommand_category_device_controls_title">Gailuaren aginteak</string>
   <string name="runcommand_device_controls_summary">Zure gailuak Gailuen Aginteak onartzen baditu, konfiguratu dituzun komandoak hemen agertuko dira.</string>
-  <string name="set_runcommand_name_as_title">ezarri_exekuziokomando_izena_titulu_gisa</string>
   <string name="runcommand_name_as_title_title">Erakutsi izena titulu gisa</string>
   <string name="pref_plugin_findremotedevice">Aurkitu urruneko gailua</string>
   <string name="pref_plugin_findremotedevice_desc">Jo zure urruneko gailuaren tonua</string>
@@ -322,13 +302,10 @@
   <string name="pref_plugin_systemvolume">Sistemaren bolumena</string>
   <string name="pref_plugin_systemvolume_desc">Kontrolatu urruneko gailuaren sistemako bolumena</string>
   <string name="mute">Isilarazi</string>
-  <string name="all">Guztiak</string>
   <string name="devices">Gailuak</string>
   <string name="settings_rename">Gailuaren izena</string>
   <string name="settings_export_logs">Esportatu Override Connect-en egunkariak</string>
   <string name="settings_export_logs_text">Sortu arazoak konpontzen lagun dezakeen exekuzio informazioa duen fitxategi bat.</string>
-  <string name="settings_more_settings_title">Ezarpen gehiago</string>
-  <string name="settings_more_settings_text">Gailu-bakoitzeko ezarpenak aurki daitezke \'Pluginen ezarpenak\' barruan.</string>
   <string name="setting_persistent_notification">Erakutsi jakinarazpen iraunkorra</string>
   <string name="setting_persistent_notification_oreo">Jakinarazpen iraunkorra</string>
   <string name="setting_persistent_notification_description">Tak egin jakinarazpen ezarpenetan gaitzeko/ezgaitzeko</string>
@@ -338,15 +315,11 @@
   <string name="block_contents">Oztopatu jakinarazpenen edukiak</string>
   <string name="block_images">Oztopatu jakinarazpenen irudiak</string>
   <string name="notification_channel_receivenotification">Beste gailu batzuen jakinarazpenak</string>
-  <string name="findmyphone_preference_title_flashlight">Esku-argia keinuka piztu</string>
   <string name="no_app_for_opening">Ez da fitxategi hau irekitzeko aplikazio egokirik aurkitu</string>
   <string name="remote_keyboard_service">Override Connect urruneko teklatua</string>
-  <string name="presenter_pointer">Erakuslea</string>
   <string name="trusted_networks">Konfiantza duten sareak</string>
-  <string name="trusted_networks_desc">Mugatu aurkitze automatikoa sare ezagunetara</string>
   <string name="add_trusted_network">Gehitu %1s</string>
   <string name="empty_trusted_networks_list_text">Oraindik ez duzu gehitu konfiantza duen sarerik</string>
-  <string name="allow_all_networks_text">Baimendu guztiak</string>
   <string name="location_permission_needed_title">Baimena beharrezkoa da</string>
   <string name="bluetooth_permission_needed_desc">Override Connect-ek hurbileko gailuetara konektatzeko baimena behar du, Bluetooth bidez parekatutako gailuak Override Connect-en erabilgarri ipintzeko.</string>
   <string name="location_permission_needed_desc">Override Connect-ek konektatuta zauden Wi-Fi sarea zein den jakiteko atzeko planoko kokapen baimena behar du, baita aplikazioa atzeko planoan dagoenean ere. Hori horrela da, zure inguruko Wi-Fi sareen izenak zure kokalekua aurkitzeko erabil daitezkeelako, nahiz eta hori ez izan Override Connect-ek egiten duena.</string>
@@ -375,31 +348,13 @@
     <item>Bost mezu ondoren</item>
   </string-array>
   <string name="theme_dialog_title">Aukeratu gaia</string>
-  <string-array name="theme_list">
-    <item>Ezarri bateria aurrezteko</item>
-    <item>Argia</item>
-    <item>Iluna</item>
-    <item>Black</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>Sistemako lehenetsia</item>
-    <item>Argia</item>
-    <item>Iluna</item>
-    <item>Black</item>
-  </string-array>
   <string name="report_bug">Akats baten berri eman</string>
-  <string name="donate">Egin dohaintza</string>
   <string name="source_code">Sorburu kodea</string>
   <string name="licenses">Lizentziak</string>
-  <string name="website">Webgunea</string>
   <string name="about">Honi buruz</string>
   <string name="authors">Egileak</string>
-  <string name="easter_egg">Pazkoko arrautza</string>
-  <string name="version">%s bertsioa</string>
-  <string name="click_here_to_type">Tak egin hemen tekleatzeko</string>
   <string name="clear_compose">Garbitu</string>
   <string name="send_compose">Bidali</string>
-  <string name="compose_send_title">Bidalketa osatu</string>
   <string name="open_compose_send">Konposatu testua</string>
   <string name="double_tap_to_drag">Tak bikoitza arrastatzeko</string>
   <string name="hold_to_drag">Eutsi arrastatzeko</string>
@@ -437,10 +392,6 @@
   <string name="pref_presenter_enable_volume_keys_title">Bolumen-botoiek diapositibak aldatzen dituzte</string>
   <string name="pref_presenter_sensitivity_title">Erakuslearen sentikortasuna</string>
   <string name="pref_presenter_enable_volume_keys_summary">Egonean egotea ez da onartzen Android 13 eta 15 bertsioen artean</string>
-  <string name="presenter_volume_keys_foreground_tip">Pantaila piztuta utz dezakezu, bolumen-botoiekin aurreko/hurrengo diapositibara joateko</string>
-  <string name="presenter_volume_keys_tip">Pantaila piztuta edo gailua giltzatuta utzi dezakezu, bolumen-botoiekin aurreko/hurrengo diapositibara joateko</string>
-  <string name="runcommand_output_no_output_desc">Komandoen irteera hemen agertuko da.</string>
-  <string name="runcommand_output_no_output">Ez da komandorik exekutatu</string>
   <string name="runcommand_stop">Uneko komandoa gelditu</string>
   <string name="runcommand_clear_output">Irteera garbitu</string>
   <string name="pref_mpris_volume_control_title">Bolumen-botoi fisikoak</string>

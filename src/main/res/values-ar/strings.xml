@@ -61,12 +61,7 @@
   <string name="remotekeyboard_multiple_connections">هناك أكثر من اتصال لوحة مفاتيح بعيدة، حدد الجهاز لتضبطه</string>
   <string name="open_mousepad">الإدخال البعيد</string>
   <string name="open_mousepad_tv">جهاز التحكم عن بعد للتلفاز</string>
-  <string name="mousepad_info">حرك إصبعًا على الشاشة لتحريك مؤشر الفأرة. اطرق للنقرة، واستخدم اثنين أو ثلاث أصابع للأزرار اليمنى والوسطى. استخدام أصبعين للتمرير. استخدم الضغط طويلًا للسحب والإفلات. يمكن تمكين وظيفة الفأرة التوجيهية Gyro من تفضيلات الملحقة.</string>
-  <string name="mousepad_info_double_tap">حرك إصبعًا على الشاشة لتحريك مؤشر الفأرة. اطرق للنقرة، واستخدم اثنين أو ثلاث أصابع للأزرار اليمنى والوسطى. استخدام أصبعين للتمرير. الطرق المزدوج للسحب والإفلات. يمكن تمكين وظيفة الفأرة التوجيهية Gyro من تفضيلات الملحقة.</string>
   <string name="mousepad_keyboard_input_not_supported">إدخال لوحة المفاتيح غير مدعوم من قبل الجهاز المقترن</string>
-  <string name="mousepad_single_tap_settings_title">اضبط إجراء الطَرق بأصبع واحدة</string>
-  <string name="mousepad_double_tap_settings_title">اضبط إجراء الطرق بأصبعين</string>
-  <string name="mousepad_triple_tap_settings_title">اضبط إجراء الطرق بثلاث أصابع</string>
   <string name="mousepad_sensitivity_settings_title">اضبط حساسيّة لوحة اللمس</string>
   <string name="mousepad_mouse_buttons_title">أظهر أزرار الفأرة</string>
   <string name="mousepad_acceleration_profile_settings_title">عيّن تسارع المؤشر</string>
@@ -115,11 +110,7 @@
   <string name="mouse_receiver_plugin_name">مستقبل الفأرة</string>
   <string name="mouse_receiver_no_permissions">لتلقي مدخلات اللمس عن بُعد، عليك منح أذونات الإتاحة.</string>
   <string name="mouse_keyboard_receiver_service_description">استقبل حركة الفأرة البعيدة ومدخلات لوحة المفاتيح</string>
-  <string name="battery_status_format">البطارية: %d%%</string>
-  <string name="battery_status_low_format">البطارية: %d%% منخفضة</string>
-  <string name="battery_status_charging_format">البطارية: %d%% تشحن</string>
   <string name="category_connected_devices">الأجهزة المقترن بها</string>
-  <string name="category_not_paired_devices">الأجهزة المتوفّرة</string>
   <string name="category_remembered_devices">الأجهزة المتذكَّرة</string>
   <string name="device_menu_plugins">إعدادات الملحقات</string>
   <string name="device_menu_unpair">ألغِ الاقتران</string>
@@ -132,8 +123,6 @@
   <string name="error_canceled_by_user">ألغاه المستخدم</string>
   <string name="error_canceled_by_other_peer">ألغاه ندّ آخر</string>
   <string name="encryption_info_title">معلومات التّعمية</string>
-  <string name="my_device_fingerprint">بصمة SHA256 لشهادة جهازك هي:</string>
-  <string name="remote_device_fingerprint">بصمة SHA256 لشهادة الجهاز البعيد هي:</string>
   <string name="pair_requested">طُلب الاقتران</string>
   <string name="pair_succeeded">نجح الاقتران</string>
   <string name="pairing_request_from">اطلب اقتران من \'%1s\'</string>
@@ -209,13 +198,11 @@
   <string name="middle_click">أرسل نقرة بالوسط</string>
   <string name="show_keyboard">أظهر لوحة المفاتيح</string>
   <string name="show_mouse_and_keyboard">أظهر لوحة المفاتيح والفأرة</string>
-  <string name="device_not_paired">الجهاز غير مقترن</string>
   <string name="pairing_missing_local_network_permission">في حالة عدم توفر الإذن بالوصول إلى الأجهزة القريبة، لن يعمل التطبيق.</string>
   <string name="pairing_duplicate_names">تنبيه: هناك عدة أجهزة تحمل نفس الاسم.</string>
   <string name="request_pairing">اطلب الاقتران</string>
   <string name="pairing_accept">اقبل</string>
   <string name="pairing_reject">ارفض</string>
-  <string name="pairing_explanation">سيؤدي إقران جهازين إلى منحهما إمكانية الوصول إلى بعضهما البعض. أقرن أجهزتك الخاصة بك فقط.</string>
   <string name="settings">إعدادات</string>
   <string name="mpris_play">شغّل</string>
   <string name="mpris_pause">ألبث</string>
@@ -240,14 +227,12 @@
   <string name="mpris_notification_settings_summary">اسمح بالتحكم في مشغلات الوسائط دون فتح جسر كِيدِي</string>
   <string name="share_to">شارك مع…</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
-  <string name="unreachable_device_url_share_text">شاركنا العناوين إلى جهاز لا يمكن الوصول إليه، ستُسلم إليه بمجرد أن يصبح الوصول إليه ممكنًا.\n\n</string>
   <string name="unreachable_share_toast">"سيقوم الجهاز بمشاركة العنوان  عند اتصاله بالإنترنت في المرة القادمة."</string>
   <string name="protocol_version">إصدار الميفاق:</string>
   <string name="protocol_version_newer">يستخدم هذا الجهاز إصدار ميفاق أحدث</string>
   <string name="plugin_settings_with_name">إعدادات %s</string>
   <string name="invalid_device_name">اسم جهاز غير صالح</string>
   <string name="shareplugin_text_saved">استُقبل نصّ، حُفظ إلى الحافظة</string>
-  <string name="custom_devices_settings">قائمة أجهزة مخصّصة</string>
   <string name="custom_devices_settings_summary">%d أجهزة مضافة يدويًا</string>
   <string name="custom_device_list">أضف أجهزة بعنوان IP</string>
   <string name="custom_device_deleted">حُذف الجهاز المخصّص</string>
@@ -255,14 +240,11 @@
   <string name="undo">تراجع</string>
   <string name="share_notification_preference">إشعارات مزعجة</string>
   <string name="share_notification_preference_summary">اهتزّ وشغّل صوتًا عند استقبال ملفّ</string>
-  <string name="share_destination_customize">خصص مجلد المقصد</string>
   <string name="share_destination_customize_summary_disabled">ستظهر الملفات المستلمة في التنزيلات</string>
   <string name="share_destination_customize_summary_enabled">ستُخزن الملفات في المجلد أدناه</string>
-  <string name="share_destination_folder_preference">مجلد الوجهة</string>
   <string name="share">شارك</string>
   <string name="share_received_file">شارك \"%s\"</string>
   <string name="filter_apps_info">ستُزامن الإشعارات من التّطبيقات المحدّدة.</string>
-  <string name="show_notification_if_screen_off">أرسل إشعارات فقط إذا كانت الشاشة مغلقة</string>
   <string name="add_device_dialog_title">أضف جهازًا</string>
   <string name="add_device_hint">اسم المضيف أو عنوان IP</string>
   <string name="sftp_preference_configured_storage_locations">أماكن التّخزين المضبوطة</string>
@@ -294,7 +276,6 @@
     <item>أسفل اليمين</item>
   </string-array>
   <string name="pairing_title">أجهزة «جسر كِيدِي»</string>
-  <string name="pairing_description">الأجهزة الأخرى التي تشغّل «جسر كِيدِي» وعلى نفس الشّبكة ستظهر هنا.</string>
   <string name="device_rename_title">أعد تسمية الجهاز</string>
   <string name="device_rename_confirm">أعد التّسمية</string>
   <string name="refresh">حدّث</string>
@@ -322,7 +303,6 @@
   <string name="telephony_optional_permission_explanation">للاطلاع على اسم المتراسل بدلًا من رقم الهاتف، تحتاج إلى منح حق الوصول إلى المتراسلين على الهاتف</string>
   <string name="contacts_permission_explanation">لمشاركة دفتر متراسليك مع سطح المكتب، تحتاج إلى منح إذن الوصول إلى المتراسلين</string>
   <string name="contacts_per_device_confirmation">ستُنسخ جهات اتصال هاتفك إلى هذا الجهاز، بحيث يمكن استخدامها من قبل تطبيق جسر كِيدِي للرسائل النصية القصيرة والتطبيقات الأخرى.</string>
-  <string name="select_ringtone">اختر النغمة</string>
   <string name="telephony_pref_blocked_title">أرقام محظورة</string>
   <string name="telephony_pref_blocked_dialog_desc">لا تعرض المكالمات من هذه الأرقام. يرجى تحديد رقم واحد لكل سطر</string>
   <string name="presenter_fullscreen">ملء الشّاشة</string>
@@ -358,7 +338,6 @@
   <string name="runcommand_widget_no_device">انقر على العنوان لاختيار جهاز.</string>
   <string name="runcommand_category_device_controls_title">متحكمات الجهاز</string>
   <string name="runcommand_device_controls_summary">إذا كان جهازك يدعم عناصر تحكم الجهاز، فستظهر الأوامر التي ضبطتها هناك.</string>
-  <string name="set_runcommand_name_as_title">اجعل اسم الأمر كعنوان</string>
   <string name="runcommand_name_as_title_title">اعرض الاسم كعنوان</string>
   <string name="pref_plugin_findremotedevice">اعثر على جهاز بعيد</string>
   <string name="pref_plugin_findremotedevice_desc">رنّ على الجهاز البعيد</string>
@@ -366,13 +345,10 @@
   <string name="pref_plugin_systemvolume">صوت النظام</string>
   <string name="pref_plugin_systemvolume_desc">تحكّم في مستوى صوت النظام للجهاز البعيد</string>
   <string name="mute">اكتم</string>
-  <string name="all">الكلّ</string>
   <string name="devices">الأجهزة</string>
   <string name="settings_rename">اسم الجهاز</string>
   <string name="settings_export_logs">صدّر سجل جسر كِيدِي</string>
   <string name="settings_export_logs_text">أنشئ ملفًا يحتوي على معلومات التنفيذ التي يمكن أن تساعد في استكشاف المشكلات وإصلاحها.</string>
-  <string name="settings_more_settings_title">المزيد من الإعدادات</string>
-  <string name="settings_more_settings_text">يمكن العثور على إعدادات لكل جهاز ضمن ”إعدادات الملحقة“ من داخل الجهاز.</string>
   <string name="setting_persistent_notification">أظهر الإشعارات المستمرّة</string>
   <string name="setting_persistent_notification_oreo">الإشعارات المستمرّة</string>
   <string name="setting_persistent_notification_description">اطرق للتمكين/التعطيل في إعدادات الإشعارات</string>
@@ -382,15 +358,11 @@
   <string name="block_contents">امنح محتويات الإشعارات</string>
   <string name="block_images">امنع الصور في الإشعارات</string>
   <string name="notification_channel_receivenotification">إشعارات من أجهزة أخرى</string>
-  <string name="findmyphone_preference_title_flashlight">شغّل المصباح</string>
   <string name="no_app_for_opening">لا يوجد تطبيق مناسب لفتح هذا الملف</string>
   <string name="remote_keyboard_service">لوحة مفاتيح بعيده لجسر كِيدِي</string>
-  <string name="presenter_pointer">المؤشر</string>
   <string name="trusted_networks">الشّبكات الموثوقة</string>
-  <string name="trusted_networks_desc">اقَصْر الاكتشاف الآليّ على الشبكات المعروفة</string>
   <string name="add_trusted_network">أضف %1s</string>
   <string name="empty_trusted_networks_list_text">لم تضف أي شبكة موثوق بها حتى الآن</string>
-  <string name="allow_all_networks_text">اسمح للكل</string>
   <string name="location_permission_needed_title">الإذن مطلوب</string>
   <string name="bluetooth_permission_needed_desc">يحتاج جسر كِيدِي إلى إذن للاتصال بالأجهزة القريبة لإتاحة الأجهزة المقترنة باستخدام البلوتوث في جسر كِيدِي.</string>
   <string name="location_permission_needed_desc">يحتاج جسر كِيدِي إلى إذن الموقع في الخلفية لمعرفة شبكة الواي فاي التي تتصل بها حتى عندما يكون التطبيق في الخلفية. وذلك لأنه يمكن استخدام اسم شبكات الواي فاي من حولك للعثور على موقعك، حتى وإن لم يكن هذا ما يفعله جسر كِيدِي.</string>
@@ -419,31 +391,13 @@
     <item>بعد خمس رسائل</item>
   </string-array>
   <string name="theme_dialog_title">اختر سمة</string>
-  <string-array name="theme_list">
-    <item>معينة بواسطة حافظ البطارية</item>
-    <item>فاتح</item>
-    <item>مظلمة</item>
-    <item>أسود</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>مبدئيات النظام</item>
-    <item>فاتح</item>
-    <item>مظلم</item>
-    <item>أسود</item>
-  </string-array>
   <string name="report_bug">أبلغ عن علة</string>
-  <string name="donate">تبرّع</string>
   <string name="source_code">الشيفرة المصدرية</string>
   <string name="licenses">الرّخص</string>
-  <string name="website">موقع الوبّ</string>
   <string name="about">عن</string>
   <string name="authors">المؤلفون</string>
-  <string name="easter_egg">بيض الفصح</string>
-  <string name="version">الإصدار %s</string>
-  <string name="click_here_to_type">اطُرق هنا لتكتب</string>
   <string name="clear_compose">امحُ</string>
   <string name="send_compose">أرسل</string>
-  <string name="compose_send_title">اكتب أرسل</string>
   <string name="open_compose_send">اكتب نصًا</string>
   <string name="double_tap_to_drag">طرق مزدوج للسحب</string>
   <string name="hold_to_drag">اضغط مع الاستمرار للسحب</string>
@@ -481,10 +435,6 @@
   <string name="pref_presenter_enable_volume_keys_title">مفاتيح الصوت تغيير الشرائح</string>
   <string name="pref_presenter_sensitivity_title">حساسية المؤشر</string>
   <string name="pref_presenter_enable_volume_keys_summary">الوضع الاحتياطي غير متوفر في إصدارات أندرويد 13 إلى 15</string>
-  <string name="presenter_volume_keys_foreground_tip">يمكنك ترك الشاشة تعمل لاستخدام مفاتيح الصوت للانتقال إلى الشريحة السابقة/التالية</string>
-  <string name="presenter_volume_keys_tip">يمكنك ترك الشاشة تعمل أو قفل جهازك لاستخدام مفاتيح الصوت للانتقال إلى الشريحة السابقة/التالية.</string>
-  <string name="runcommand_output_no_output_desc">ستظهر نتائج الأوامر هنا.</string>
-  <string name="runcommand_output_no_output">لم ينفذ أي أمر</string>
   <string name="runcommand_stop">أوقف الأمر الحالي</string>
   <string name="runcommand_clear_output">امحُ الخرج</string>
   <string name="pref_mpris_volume_control_title">مفاتيح الصوت الحقيقية</string>

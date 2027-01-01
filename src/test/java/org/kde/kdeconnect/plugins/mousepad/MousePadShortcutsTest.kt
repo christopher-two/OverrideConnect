@@ -14,8 +14,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.kde.kdeconnect.Device
-import org.kde.kdeconnect.NetworkPacket
+import org.kde.kdeconnect.core.device.Device
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
 import org.robolectric.RobolectricTestRunner
 
 /** The packets behind the three finger swipes. */

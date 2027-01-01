@@ -46,11 +46,7 @@
   <string name="remotekeyboard_connected">Fora klavara konekto estas aktiva</string>
   <string name="remotekeyboard_multiple_connections">Estas pli ol unu fora klavara konekto, elektu la aparaton por agordi</string>
   <string name="open_mousepad">Fora enigo</string>
-  <string name="mousepad_info">Movu fingron sur la ekrano por movi la muskursonon. Frapu por klako, kaj uzu du/tri fingrojn por dekstraj kaj mezaj butonoj. Uzu 2 fingrojn por rulumi. Uzu longan premon por treni kaj faligi. Gyro-musfunkcio povas esti ebligita de aldonaĵaj preferoj</string>
   <string name="mousepad_keyboard_input_not_supported">Klavara enigo ne subtenata de la parigita aparato</string>
-  <string name="mousepad_single_tap_settings_title">Agordi unufingran frapet-agon</string>
-  <string name="mousepad_double_tap_settings_title">Agordi dufingran frapet-agon</string>
-  <string name="mousepad_triple_tap_settings_title">Agordi trifingran frapet-agon</string>
   <string name="mousepad_sensitivity_settings_title">Agordi la sentemon de la tuŝplato</string>
   <string name="mousepad_mouse_buttons_title">Montri musbutonojn</string>
   <string name="mousepad_acceleration_profile_settings_title">Agordi montrilo-akcelon</string>
@@ -93,11 +89,7 @@
   <string name="pref_plugin_mousepad_send_keystrokes">Sendi kiel klavopremojn</string>
   <string name="mouse_receiver_plugin_description">Ricevi foran musan movon</string>
   <string name="mouse_receiver_plugin_name">Musa ricevilo</string>
-  <string name="battery_status_format">Baterio: %d%%</string>
-  <string name="battery_status_low_format">Baterio: %d%% Malalta Baterio</string>
-  <string name="battery_status_charging_format">Baterio: %d%% ŝarĝo</string>
   <string name="category_connected_devices">Konektitaj aparatoj</string>
-  <string name="category_not_paired_devices">Disponeblaj aparatoj</string>
   <string name="category_remembered_devices">Memoritaj aparatoj</string>
   <string name="device_menu_plugins">Kromagordoj</string>
   <string name="device_menu_unpair">Malparigi</string>
@@ -109,8 +101,6 @@
   <string name="error_canceled_by_user">Nuligite de uzanto</string>
   <string name="error_canceled_by_other_peer">Nuligite de alia kunulo</string>
   <string name="encryption_info_title">Ĉifrada Informo</string>
-  <string name="my_device_fingerprint">SHA256-fingrospuro de via aparato-atestilo estas:</string>
-  <string name="remote_device_fingerprint">SHA256-fingrospuro de atestilo de fora aparato estas:</string>
   <string name="pair_requested">Parigo alpetiĝis</string>
   <string name="pair_succeeded">Parigo sukcesis</string>
   <string name="pairing_request_from">Pariga alpeto de \'%1s\'</string>
@@ -153,7 +143,6 @@
   <string name="right_click">Sendi Dekstran Klakon</string>
   <string name="middle_click">Sendi Mezan Klakon</string>
   <string name="show_keyboard">Montri Klavaron</string>
-  <string name="device_not_paired">Aparato ne parigita</string>
   <string name="request_pairing">Peti parigon</string>
   <string name="pairing_accept">Akcepti</string>
   <string name="pairing_reject">Malakcepti</string>
@@ -180,27 +169,22 @@
   <string name="mpris_notification_settings_title">Montri sciigon pri rego de amaskomunikiloj</string>
   <string name="mpris_notification_settings_summary">Permesu mastrumi viajn plurmediajn ludilojn sen malfermi Override Connect</string>
   <string name="share_to">Kunhavigi al…</string>
-  <string name="unreachable_device_url_share_text">URL-oj kundividitaj al neatingebla aparato estos liveritaj al ĝi post kiam ĝi fariĝos atingebla.\n\n</string>
   <string name="protocol_version">Protokolversio:</string>
   <string name="protocol_version_newer">Ĉi tiu aparato uzas pli novan protokolversion</string>
   <string name="plugin_settings_with_name">%s agordoj</string>
   <string name="invalid_device_name">Nevalida aparato nomo</string>
   <string name="shareplugin_text_saved">Ricevita teksto, konservita en tondujo</string>
-  <string name="custom_devices_settings">Propra aparato listo</string>
   <string name="custom_devices_settings_summary">%d aparatoj aldoniĝis permane</string>
   <string name="custom_device_list">Aldoni aparatojn per IP</string>
   <string name="custom_device_deleted">Propra aparato forigita</string>
   <string name="undo">Malfari</string>
   <string name="share_notification_preference">Bruaj sciigoj</string>
   <string name="share_notification_preference_summary">Vibri kaj ludi sonon kiam vi ricevas dosieron</string>
-  <string name="share_destination_customize">Agordi cel-dosierujon</string>
   <string name="share_destination_customize_summary_disabled">Ricevitaj dosieroj aperos en Elŝutoj</string>
   <string name="share_destination_customize_summary_enabled">Dosieroj estos konservitaj en la suba dosierujo</string>
-  <string name="share_destination_folder_preference">Destina dosierujo</string>
   <string name="share">Kunhavigi</string>
   <string name="share_received_file">Kunhavigi \"%s\"</string>
   <string name="filter_apps_info">Sciigoj estos sinkronigitaj por la elektitaj programoj.</string>
-  <string name="show_notification_if_screen_off">Sendi sciigojn nur se la ekrano estas malŝaltita</string>
   <string name="add_device_dialog_title">Aldoni aparaton</string>
   <string name="add_device_hint">Gastnomo aŭ IP-adreso</string>
   <string name="sftp_preference_configured_storage_locations">Agorditaj konservejoj</string>
@@ -225,7 +209,6 @@
     <item>Bottom right</item>
   </string-array>
   <string name="pairing_title">Override Connect Aparatojn</string>
-  <string name="pairing_description">Aliaj aparatoj rulantaj Override Connect en via sama reto devus aperi ĉi tie.</string>
   <string name="device_rename_title">Alinomi la aparaton</string>
   <string name="device_rename_confirm">Alinomi</string>
   <string name="refresh">Refreŝigi</string>
@@ -252,7 +235,6 @@
   <string name="telephony_optional_permission_explanation">Por vidi kontaktonomon anstataŭ telefonnumero vi devas doni aliron al la kontaktoj de la telefono</string>
   <string name="contacts_permission_explanation">Por dividi vian kontaktlibron kun la labortablo, vi devas doni permeson al kontaktoj</string>
   <string name="contacts_per_device_confirmation">Viaj telefonaj kontaktoj estos kopiitaj al ĉi tiu aparato, do ili povas esti uzataj de la Override Connect SMS-aplikaĵo kaj aliaj aplikaĵoj.</string>
-  <string name="select_ringtone">Elekti sonoron</string>
   <string name="telephony_pref_blocked_title">Blokitaj nombroj</string>
   <string name="presenter_fullscreen">Plenekrane</string>
   <string name="presenter_exit">Eliri prezenton</string>
@@ -278,7 +260,6 @@
   <string name="runcommand_noruncommandplugin">Ĉi tiu aparato ne havas la Run Command Plugin ebligita</string>
   <string name="runcommand_category_device_controls_title">Aparataj Regiloj</string>
   <string name="runcommand_device_controls_summary">Se via aparato subtenas Aparatajn Regilojn, komandoj, kiujn vi agordis, aperos tie.</string>
-  <string name="set_runcommand_name_as_title">set_runcommand_name_as_title</string>
   <string name="runcommand_name_as_title_title">Montri nomon kiel titolon</string>
   <string name="pref_plugin_findremotedevice">Trovi malproksiman aparaton</string>
   <string name="pref_plugin_findremotedevice_desc">Sonigi vian fora aparato</string>
@@ -286,11 +267,8 @@
   <string name="pref_plugin_systemvolume">Sistema volumo</string>
   <string name="pref_plugin_systemvolume_desc">Mastrumi la sisteman laŭtecon de la fora aparato</string>
   <string name="mute">Silentigi</string>
-  <string name="all">Ĉiuj</string>
   <string name="devices">Aparatoj</string>
   <string name="settings_rename">Aparatnomo</string>
-  <string name="settings_more_settings_title">Pli da agordoj</string>
-  <string name="settings_more_settings_text">Per-aparataj agordoj troveblas sub \'Kromaĵo-agordoj\' de ene de aparato.</string>
   <string name="setting_persistent_notification">Montri konstantan sciigon</string>
   <string name="setting_persistent_notification_oreo">Konstanta sciigo</string>
   <string name="setting_persistent_notification_description">Frapi por aktivigi/malŝalti en Sciigaj agordoj</string>
@@ -302,12 +280,9 @@
   <string name="notification_channel_receivenotification">Sciigoj de aliaj aparatoj</string>
   <string name="no_app_for_opening">Neniu taŭga aplikaĵo trovita por malfermi ĉi tiun dosieron</string>
   <string name="remote_keyboard_service">Override Connect Foran Klavaron</string>
-  <string name="presenter_pointer">Montrilo</string>
   <string name="trusted_networks">Fidindaj retoj</string>
-  <string name="trusted_networks_desc">Limigi aŭtomatan malkovron al konataj retoj</string>
   <string name="add_trusted_network">Aldoni %1s</string>
   <string name="empty_trusted_networks_list_text">Vi ankoraŭ ne aldonis neniun fidindan reton</string>
-  <string name="allow_all_networks_text">Permesi ĉion</string>
   <string name="location_permission_needed_title">Permeso bezonata</string>
   <string name="bluetooth_permission_needed_desc">Override Connect bezonas permeson por konekti al proksimaj aparatoj por fari aparatojn parigitaj per Bluetooth disponebla en Override Connect.</string>
   <string name="location_permission_needed_desc">Override Connect bezonas la fonlokan permeson por scii la WiFi-reton al kiu vi estas konektita eĉ kiam la programo estas en la fono. Ĉi tio estas ĉar la nomo de la WiFi-retoj ĉirkaŭ vi povus esti uzata por trovi vian lokon, eĉ kiam tion ne faras Override Connect.</string>
@@ -333,31 +308,13 @@
     <item>Post kvin mesaĝoj</item>
   </string-array>
   <string name="theme_dialog_title">Elekti etoson</string>
-  <string-array name="theme_list">
-    <item>Agordita de Bateria Ŝparanto</item>
-    <item>Lumo</item>
-    <item>Mallumo</item>
-    <item>Black</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>Sistema Defaŭlto</item>
-    <item>Lumo</item>
-    <item>Mallumo</item>
-    <item>Black</item>
-  </string-array>
   <string name="report_bug">Raporti Cimon</string>
-  <string name="donate">Doni</string>
   <string name="source_code">Fontkodo</string>
   <string name="licenses">Licencoj</string>
-  <string name="website">Retejo</string>
   <string name="about">Pri</string>
   <string name="authors">Aŭtoroj</string>
-  <string name="easter_egg">Paska Ovo</string>
-  <string name="version">Versio %s</string>
-  <string name="click_here_to_type">Frapetu ĉi tie por tajpi</string>
   <string name="clear_compose">Viŝi</string>
   <string name="send_compose">Sendi</string>
-  <string name="compose_send_title">Verki sendon</string>
   <string name="open_compose_send">Verki tekston</string>
   <string name="double_tap_to_drag">Duoble frapetu por treni</string>
   <string name="hold_to_drag">Teni por treni</string>

@@ -13,12 +13,12 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import androidx.core.content.getSystemService
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.helpers.AppsHelper.appNameLookup
-import org.kde.kdeconnect.helpers.ThreadHelper
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginDialogSpec
-import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.protocol.PacketPayload
+import org.kde.kdeconnect.core.common.apps.AppNames.appNameLookup
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.PluginDialogSpec
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
 import org.kde.kdeconnect.plugins.notifications.NotificationReceiver
 import org.kde.kdeconnect_tp.R
 import java.util.concurrent.ConcurrentHashMap
@@ -76,8 +76,7 @@ class MprisReceiverPlugin : Plugin() {
 
         val artUrl = np.getString("albumArtUrl", "")
         if (artUrl.isNotEmpty()) {
-            // run it on a different thread to avoid blocking
-            ThreadHelper.runOnNewThread { sendAlbumArt(player, artUrl) }
+            launchInBackground { sendAlbumArt(player, artUrl) }
             return true
         }
 
@@ -170,7 +169,7 @@ class MprisReceiverPlugin : Plugin() {
             return
         }
         val np = NetworkPacket(PACKET_TYPE_MPRIS)
-        np.payload = NetworkPacket.Payload(art.toJpeg())
+        np.payload = PacketPayload(art.toJpeg())
         np["player"] = player.name
         np["transferringAlbumArt"] = true
         np["albumArtUrl"] = art.url

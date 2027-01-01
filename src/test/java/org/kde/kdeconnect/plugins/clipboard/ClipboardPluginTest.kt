@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 KDE Connect contributors
+ *
+ * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+ */
 package org.kde.kdeconnect.plugins.clipboard
 
 import android.app.Application
@@ -6,7 +11,6 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.mockk.every
 import io.mockk.mockk
-import io.mockk.mockkObject
 import io.mockk.spyk
 import io.mockk.verify
 import org.junit.After
@@ -14,10 +18,14 @@ import org.junit.Assert
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.kde.kdeconnect.Device
+import org.kde.kdeconnect.core.device.Device
 import org.kde.kdeconnect.MockSharedPreference
-import org.kde.kdeconnect.NetworkPacket
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
 import org.kde.kdeconnect_tp.R
+import org.kde.kdeconnect.core.common.dispatchers.testDispatchers
+import org.koin.core.context.startKoin
+import org.koin.core.context.stopKoin
+import org.koin.dsl.module
 
 @RunWith(AndroidJUnit4::class)
 class ClipboardPluginTest {
@@ -41,11 +49,8 @@ class ClipboardPluginTest {
             every { getString(R.string.clipboard_preference_key_skip_sensitive) } returns SKIP_SENSITIVE_PREF_KEY
         }
 
-        val realListener = ClipboardListener.instance(context)
-        clipboardListener = spyk(realListener)
-
-        mockkObject(ClipboardListener.Companion)
-        every { ClipboardListener.instance(context) } returns clipboardListener
+        clipboardListener = spyk(ClipboardListener(context, testDispatchers()))
+        startKoin { modules(module { single { clipboardListener } }) }
 
         device = mockk {
             every { deviceId } returns "testDevice"
@@ -61,6 +66,7 @@ class ClipboardPluginTest {
 
     @After
     fun cleanup() {
+        stopKoin()
         packet = null // Remove old capture packet
         preferences.edit().clear().apply()
     }
@@ -126,7 +132,7 @@ class ClipboardPluginTest {
     fun testOnCreate() {
         val content = "B7n30xe0NNO6Y1J7PXOFj6pGd"
         every { clipboardListener.currentContent } returns content
-        every { clipboardListener.currentContentType } returns ClipboardListener.ClipboardContentType.Text
+        every { clipboardListener.currentContentType } returns ClipboardContentType.Text
 
         clipboardPlugin.onCreate()
 
@@ -141,7 +147,7 @@ class ClipboardPluginTest {
         preferences.edit().putBoolean(SKIP_SENSITIVE_PREF_KEY, true).apply()
 
         every { clipboardListener.currentContent } returns "secret"
-        every { clipboardListener.currentContentType } returns ClipboardListener.ClipboardContentType.Password
+        every { clipboardListener.currentContentType } returns ClipboardContentType.Password
         every { clipboardListener.updateTimestamp } returns 12345L
 
         clipboardPlugin.onCreate()
@@ -156,7 +162,7 @@ class ClipboardPluginTest {
 
         val content = "still-sent"
         every { clipboardListener.currentContent } returns content
-        every { clipboardListener.currentContentType } returns ClipboardListener.ClipboardContentType.Password
+        every { clipboardListener.currentContentType } returns ClipboardContentType.Password
         every { clipboardListener.updateTimestamp } returns 999L
 
         clipboardPlugin.onCreate()

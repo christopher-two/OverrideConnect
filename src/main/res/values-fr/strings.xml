@@ -61,12 +61,7 @@
   <string name="remotekeyboard_multiple_connections">Plusieurs connexions à des claviers sans fil sont disponibles, sélectionnez le périphérique à configurer</string>
   <string name="open_mousepad">Contrôle distant</string>
   <string name="open_mousepad_tv">Télécommande de téléviseur</string>
-  <string name="mousepad_info">Faites glisser votre doigt sur l\'écran pour déplacer le pointeur de la souris. Tapotez pour cliquer et utilisez deux / trois doigts pour les clics droit et centre. Utilisez 2 doigts pour faire un défilement. Faites un appui prolongé pour réaliser un glisser-déposer. La fonctionnalité de gyroscope de souris peut être activée à partir des préférences de module externe.</string>
-  <string name="mousepad_info_double_tap">Faites glisser votre doigt sur l\'écran pour déplacer le pointeur de la souris. Tapotez pour cliquer et utilisez deux / trois doigts pour les clics droit et central. Utilisez 2 doigts pour faire un défilement. Tapotez deux fois pour réaliser un glisser-déposer. La fonctionnalité de gyroscope de souris peut être activée à partir des préférences de module externe.</string>
   <string name="mousepad_keyboard_input_not_supported">La saisie par le clavier n\'est pas pris en charge par le périphérique associé.</string>
-  <string name="mousepad_single_tap_settings_title">Définir une action pour tapotage avec un doigt</string>
-  <string name="mousepad_double_tap_settings_title">Action pour l\'appui à deux doigts</string>
-  <string name="mousepad_triple_tap_settings_title">Action pour l\'appui à trois doigts</string>
   <string name="mousepad_sensitivity_settings_title">Définir la sensibilité du pavé tactile</string>
   <string name="mousepad_mouse_buttons_title">Afficher les boutons de souris</string>
   <string name="mousepad_acceleration_profile_settings_title">Définir l\'accélération du pointeur</string>
@@ -115,11 +110,7 @@
   <string name="mouse_receiver_plugin_name">Récepteur de souris</string>
   <string name="mouse_receiver_no_permissions">Pour recevoir des entrées tactiles à distance, vous devez accorder des autorisations d\'accessibilité</string>
   <string name="mouse_keyboard_receiver_service_description">Recevoir les mouvements de la souris distante et des entrées de clavier</string>
-  <string name="battery_status_format">Batterie : %d %%</string>
-  <string name="battery_status_low_format">Batterie : %d %% Batterie faible</string>
-  <string name="battery_status_charging_format">Batterie : %d%% en charge</string>
   <string name="category_connected_devices">Périphériques connectés</string>
-  <string name="category_not_paired_devices">Périphériques disponibles</string>
   <string name="category_remembered_devices">Périphériques mémorisés</string>
   <string name="device_menu_plugins">Paramètres des modules externes</string>
   <string name="device_menu_unpair">Dissocier</string>
@@ -132,8 +123,6 @@
   <string name="error_canceled_by_user">Annulé par l\'utilisateur</string>
   <string name="error_canceled_by_other_peer">Annulé par un autre homologue</string>
   <string name="encryption_info_title">Informations de chiffrement</string>
-  <string name="my_device_fingerprint">L\'empreinte SHA256 du certificat de votre périphérique est :</string>
-  <string name="remote_device_fingerprint">L\'empreinte « SHA256 » du certificat du périphérique distant est :</string>
   <string name="pair_requested">Paire demandée</string>
   <string name="pair_succeeded">Appairage effectué avec succès</string>
   <string name="pairing_request_from">Demande d\'association provenant de « %1s »</string>
@@ -177,13 +166,11 @@
   <string name="middle_click">Envoyer un clic central</string>
   <string name="show_keyboard">Afficher le clavier</string>
   <string name="show_mouse_and_keyboard">Afficher la souris et le clavier</string>
-  <string name="device_not_paired">Périphérique non associé</string>
   <string name="pairing_missing_local_network_permission">Autorisation manquante pour accéder aux périphériques à proximité. L\'application ne fonctionnera pas.</string>
   <string name="pairing_duplicate_names">Attention : il existe plusieurs périphériques portant le même nom.</string>
   <string name="request_pairing">Demande d\'association</string>
   <string name="pairing_accept">Accepter</string>
   <string name="pairing_reject">Rejeter</string>
-  <string name="pairing_explanation">L\'association de deux périphériques leur donnera un accès réciproque. Veuillez n\'associer que vos propres périphériques.</string>
   <string name="settings">Configuration</string>
   <string name="mpris_play">Lire</string>
   <string name="mpris_pause">Pause</string>
@@ -208,14 +195,12 @@
   <string name="mpris_notification_settings_summary">Vous permet de contrôler vos lecteurs multimédia sans ouvrir Override Connect.</string>
   <string name="share_to">Partager vers…</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
-  <string name="unreachable_device_url_share_text">Les URL partagées vers un appareil inaccessible lui seront transmises une fois qu\'il re-deviendra accessible.\n\n</string>
   <string name="unreachable_share_toast">L\'URL sera partagée à la prochaine connexion du périphérique.</string>
   <string name="protocol_version">Version de protocole :</string>
   <string name="protocol_version_newer">Le périphérique utilise une version plus récente du protocole</string>
   <string name="plugin_settings_with_name">Configuration %s</string>
   <string name="invalid_device_name">Nom de périphérique non valable</string>
   <string name="shareplugin_text_saved">Texte reçu et enregistré dans le presse-papiers</string>
-  <string name="custom_devices_settings">Liste personnalisée de périphériques</string>
   <string name="custom_devices_settings_summary">%d périphériques ajoutés de façon manuelle</string>
   <string name="custom_device_list">Ajouter des périphériques par IP</string>
   <string name="custom_device_deleted">Périphérique personnalisé supprimé</string>
@@ -223,14 +208,11 @@
   <string name="undo">Annuler</string>
   <string name="share_notification_preference">Notifications sonores</string>
   <string name="share_notification_preference_summary">Vibrer et jouer un son quand un fichier est reçu</string>
-  <string name="share_destination_customize">Personnaliser le dossier de destination</string>
   <string name="share_destination_customize_summary_disabled">Les fichiers reçus apparaitront dans le dossier de téléchargement</string>
   <string name="share_destination_customize_summary_enabled">Les fichiers seront enregistrés dans le dossier ci-dessous</string>
-  <string name="share_destination_folder_preference">Dossier de destination</string>
   <string name="share">Partager</string>
   <string name="share_received_file">Partager « %s »</string>
   <string name="filter_apps_info">Les notifications seront synchronisées pour les applications sélectionnées.</string>
-  <string name="show_notification_if_screen_off">Envoyer des notifications uniquement si l\'écran est éteint.</string>
   <string name="add_device_dialog_title">Ajouter un périphérique</string>
   <string name="add_device_hint">Nom d\'hôte ou adresse IP</string>
   <string name="sftp_preference_configured_storage_locations">Emplacements de stockage configurés</string>
@@ -262,7 +244,6 @@
     <item>En bas à droite</item>
   </string-array>
   <string name="pairing_title">Périphériques Override Connect</string>
-  <string name="pairing_description">Les autres périphériques utilisant Override Connect dans votre réseau apparaissent ici.</string>
   <string name="device_rename_title">Renommer le périphérique</string>
   <string name="device_rename_confirm">Renommer</string>
   <string name="refresh">Mettre à jour</string>
@@ -290,7 +271,6 @@
   <string name="telephony_optional_permission_explanation">Pour voir le nom du contact au lieu du numéro de téléphone, veuillez permettre l\'accès aux contacts du téléphone</string>
   <string name="contacts_permission_explanation">Pour partager votre carnet de contacts avec votre ordinateur, veuillez permettre l\'accès aux contacts du téléphone</string>
   <string name="contacts_per_device_confirmation">Vos contacts téléphoniques seront copiés sur ce périphérique. Ainsi, ils pourront être utilisés par l\'application « SMS » de Override Connect et d\'autres applications.</string>
-  <string name="select_ringtone">Sélectionnez une sonnerie</string>
   <string name="telephony_pref_blocked_title">Numéros bloqués</string>
   <string name="telephony_pref_blocked_dialog_desc">Ne pas afficher les appels provenant de ces numéros. Veuillez renseigner un numéro par ligne</string>
   <string name="presenter_fullscreen">Plein écran</string>
@@ -326,7 +306,6 @@
   <string name="runcommand_widget_no_device">Cliquez sur le titre pour sélectionner un périphérique.</string>
   <string name="runcommand_category_device_controls_title">Contrôles de périphérique</string>
   <string name="runcommand_device_controls_summary">Si votre périphérique prend en charge les commandes de périphérique, les commandes que vous avez configurées y apparaitront.</string>
-  <string name="set_runcommand_name_as_title">set_runcommand_name_as_title</string>
   <string name="runcommand_name_as_title_title">Afficher un nom comme titre</string>
   <string name="pref_plugin_findremotedevice">Trouver un périphérique distant</string>
   <string name="pref_plugin_findremotedevice_desc">Faire sonner votre périphérique distant</string>
@@ -334,13 +313,10 @@
   <string name="pref_plugin_systemvolume">Volume du système</string>
   <string name="pref_plugin_systemvolume_desc">Contrôler le volume du système du périphérique distant</string>
   <string name="mute">Muet</string>
-  <string name="all">Tous</string>
   <string name="devices">Périphériques</string>
   <string name="settings_rename">Nom du périphérique</string>
   <string name="settings_export_logs">Exporter les journaux de Override Connect</string>
   <string name="settings_export_logs_text">Générez un fichier avec des informations d\'exécution pouvant aider à résoudre les problèmes.</string>
-  <string name="settings_more_settings_title">Plus de paramètres</string>
-  <string name="settings_more_settings_text">Les paramètres par appareil sont disponibles dans la rubrique « Paramètres des modules externes » sur l\'appareil.</string>
   <string name="setting_persistent_notification">Afficher une notification persistante</string>
   <string name="setting_persistent_notification_oreo">Notification persistante</string>
   <string name="setting_persistent_notification_description">Appuyez pour activer/désactiver dans la configuration des notifications</string>
@@ -350,15 +326,11 @@
   <string name="block_contents">Bloquer les contenus des notifications</string>
   <string name="block_images">Bloquer les images des notifications</string>
   <string name="notification_channel_receivenotification">Notifications provenant d\'autres périphériques</string>
-  <string name="findmyphone_preference_title_flashlight">Faire clignoter le flash</string>
   <string name="no_app_for_opening">Aucune application adaptée trouvée pour ouvrir ce fichier.</string>
   <string name="remote_keyboard_service">Clavier à distance Override Connect</string>
-  <string name="presenter_pointer">Pointeur</string>
   <string name="trusted_networks">Réseaux de confiance</string>
-  <string name="trusted_networks_desc">Restreindre la découverte automatique aux réseaux connus</string>
   <string name="add_trusted_network">Ajouter %1s</string>
   <string name="empty_trusted_networks_list_text">Vous n\'avez pas encore ajouté de réseau de confiance</string>
-  <string name="allow_all_networks_text">Tout autoriser</string>
   <string name="location_permission_needed_title">Permissions requises</string>
   <string name="bluetooth_permission_needed_desc">Override Connect a besoin d\'autorisations pour se connecter aux périphériques proches afin que les périphériques couplés à l\'aide de Bluetooth soient disponibles dans Override Connect.</string>
   <string name="location_permission_needed_desc">Override Connect a besoin de la permission d\'accéder à la localisation en arrière-plan pour connaître le réseau Wifi sur lequel vous êtes connecté, même si l\'application est en arrière-plan. En effet, le nom des réseaux Wifi autour de vous pourrait être utilisé pour trouver votre emplacement, même si ce n\'est pas ce que Override Connect fait.</string>
@@ -387,31 +359,13 @@
     <item>Après cinq messages</item>
   </string-array>
   <string name="theme_dialog_title">Choisir un thème</string>
-  <string-array name="theme_list">
-    <item>Défini par l\'économiseur de batterie</item>
-    <item>Clair</item>
-    <item>Sombre</item>
-    <item>Black</item>
-  </string-array>
-  <string-array name="theme_list_v28">
-    <item>Valeur par défaut du système</item>
-    <item>Clair</item>
-    <item>Sombre</item>
-    <item>Black</item>
-  </string-array>
   <string name="report_bug">Signaler un bogue</string>
-  <string name="donate">Faire un don</string>
   <string name="source_code">Code source</string>
   <string name="licenses">Licences</string>
-  <string name="website">Site Internet</string>
   <string name="about">À propos</string>
   <string name="authors">Auteurs</string>
-  <string name="easter_egg">Œuf de Pâques</string>
-  <string name="version">Version %s</string>
-  <string name="click_here_to_type">Tapotez ici pour effectuer une saisie</string>
   <string name="clear_compose">Effacer</string>
   <string name="send_compose">Envoyer</string>
-  <string name="compose_send_title">Préparer l\'envoi</string>
   <string name="open_compose_send">Composer du texte</string>
   <string name="double_tap_to_drag">Tapotement double pour un glisser</string>
   <string name="hold_to_drag">Maintenir pour faire glisser</string>
@@ -449,10 +403,6 @@
   <string name="pref_presenter_enable_volume_keys_title">Les touches de volume font défiler les diapositives</string>
   <string name="pref_presenter_sensitivity_title">Sensibilité du pointeur</string>
   <string name="pref_presenter_enable_volume_keys_summary">La mise en veille n\'est pas prise en charge sur les versions Android entre 13 et 15.</string>
-  <string name="presenter_volume_keys_foreground_tip">Vous pouvez laisser l\'écran ouvert et utiliser les touches de volume pour passer d\'une diapositive à une autre</string>
-  <string name="presenter_volume_keys_tip">Vous pouvez laisser l\'écran ouvert ou verrouiller votre périphérique pour utiliser les touches de volume pour passer d\'une diapositive à une autre</string>
-  <string name="runcommand_output_no_output_desc">Le résultat des commandes apparaîtra ici.</string>
-  <string name="runcommand_output_no_output">Aucune commande n\'a été exécutée.</string>
   <string name="runcommand_stop">Interrompre la commande courante</string>
   <string name="runcommand_clear_output">Effacer la sortie</string>
   <string name="pref_mpris_volume_control_title">Touches matérielles de volume</string>

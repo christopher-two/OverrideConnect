@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 KDE Connect contributors
+ *
+ * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+ */
 package org.kde.kdeconnect.plugins.remotekeyboardime
 
 import android.content.Context
@@ -18,10 +23,10 @@ import org.junit.Assert
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.kde.kdeconnect.Device
-import org.kde.kdeconnect.NetworkPacket
+import org.kde.kdeconnect.core.device.Device
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
 import org.kde.kdeconnect.plugins.remotekeyboard.RemoteKeyboardPlugin as AccessibilityRemoteKeyboardPlugin
-import org.kde.kdeconnect.helpers.DefaultPreferences
+import org.kde.kdeconnect.core.common.preferences.DefaultPreferences
 
 @RunWith(AndroidJUnit4::class)
 class RemoteKeyboardIMEPluginTest {
@@ -152,20 +157,20 @@ class RemoteKeyboardIMEPluginTest {
         val keyboardPacket = NetworkPacket("kdeconnect.mousepad.request")
         keyboardPacket["key"] = "a"
         Assert.assertEquals(
-            RemoteKeyboardIMEPlugin.MousePadPacketType.Keyboard,
+            KeyboardPacketType.Keyboard,
             RemoteKeyboardIMEPlugin.getMousePadPacketType(keyboardPacket)
         )
 
         val specialKeyPacket = NetworkPacket("kdeconnect.mousepad.request")
         specialKeyPacket["specialKey"] = 1
         Assert.assertEquals(
-            RemoteKeyboardIMEPlugin.MousePadPacketType.Keyboard,
+            KeyboardPacketType.Keyboard,
             RemoteKeyboardIMEPlugin.getMousePadPacketType(specialKeyPacket)
         )
 
         val mousePacket = NetworkPacket("kdeconnect.mousepad.request")
         Assert.assertEquals(
-            RemoteKeyboardIMEPlugin.MousePadPacketType.Mouse,
+            KeyboardPacketType.Mouse,
             RemoteKeyboardIMEPlugin.getMousePadPacketType(mousePacket)
         )
     }

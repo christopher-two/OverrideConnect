@@ -6,19 +6,17 @@
 package org.kde.kdeconnect.plugins.share
 
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import android.os.Environment
 import android.util.Log
-import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.documentfile.provider.DocumentFile
 import java.io.File
-import org.kde.kdeconnect.helpers.DefaultPreferences
+import org.kde.kdeconnect.core.common.preferences.DefaultPreferences
 
 object ShareDestination {
     const val PREFERENCE_CUSTOMIZE_DESTINATION = "share_destination_custom"
     const val PREFERENCE_DESTINATION = "share_destination_folder_uri"
+    const val PREFERENCE_NOTIFICATION = "share_notification_preference"
 
     fun getDefaultDestinationDirectory(): File {
         return Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
@@ -52,16 +50,5 @@ object ShareDestination {
             Log.e("KDEConnect", "Exception", e)
         }
         return DocumentFile.fromFile(getDefaultDestinationDirectory())
-    }
-
-    fun saveStorageLocationPreference(context: Context, uri: Uri) {
-        context.contentResolver.takePersistableUriPermission(
-            uri,
-            Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-        )
-
-        val prefs = DefaultPreferences.get(context)
-        prefs.edit { putString(PREFERENCE_DESTINATION, uri.toString()) }
-        prefs.edit { putBoolean(PREFERENCE_CUSTOMIZE_DESTINATION, true) }
     }
 }

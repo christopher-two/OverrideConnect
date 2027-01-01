@@ -4,9 +4,9 @@ Documentación técnica del sistema de plugins de Override Connect Android tras 
 
 Puntos clave del modelo actual:
 
-- `PluginFactory` descubre los plugins mediante **KSP** (`classindexksp`) a partir de la anotación `@PluginFactory.LoadablePlugin`. No existe registro manual.
+- `PluginFactory` descubre los plugins mediante **KSP** (`classindexksp`) a partir de la anotación `@LoadablePlugin`. No existe registro manual.
 - `Device` decide qué plugins se cargan, los instancia, aplica permisos y notifica cambios.
-- La UI de ajustes está centralizada en `PluginSettingsRoute` (`PluginSettingsRoute.kt`). Ya **no existe** `Plugin.getSettingsFragment(...)` ni `PluginSettingsFragment`/`PreferenceFragmentCompat`.
+- Los ajustes de todos los plugins se describen y se dibujan en `feature/pluginsettings` (sección 5).
 - Los diálogos de permisos son modelos agnósticos de UI (`PluginDialogSpec`) que renderiza y ejecuta `PluginDialogHost` en Compose.
 - Las actividades de plugin usan `ComposeActivity` (o `ComponentActivity` cuando sólo necesitan un contrato de selección de archivos). Quedan XML de plataforma inevitables: teclado IME, `RemoteViews` de widgets, accesibilidad y metadatos de servicios.
 
@@ -29,7 +29,7 @@ Puntos clave del modelo actual:
 | `displayName` | `abstract val String` | Nombre legible; puede usar `context` para recursos traducidos. |
 | `description` | `abstract val String` | Descripción legible; puede usar `context`. |
 | `isEnabledByDefault` | `open val Boolean = true` | Valor por defecto cuando el usuario no ha guardado una preferencia de habilitado para este plugin en el dispositivo. |
-| `hasSettings` | `open val Boolean = false` | Indica que el plugin tiene una pantalla de ajustes dedicada. No implica que exista ya una pantalla registrada en la UI: el registro real se hace en `PluginSettingsRoute.kt`. |
+| `hasSettings` | `open val Boolean = false` | Indica que el plugin tiene una pantalla de ajustes dedicada. No implica que exista ya una ajustes descritos en `feature/pluginsettings`. |
 | `settingsScope` | `open val SettingsScope = PER_PLUGIN` | Selecciona el archivo de `SharedPreferences` de `preferences`. |
 | `minSdk` | `open val Int = Build.VERSION_CODES.BASE` | API mínima requerida por el plugin. |
 | `isCompatible` | `open val Boolean` (`@get:CallSuper`) | Por defecto `Build.VERSION.SDK_INT >= minSdk`. Se evalúa **después de `setContext` y antes de `onCreate`**. Las sobrescrituras deben llamar a `super.isCompatible`. Ejemplo: `PresenterPlugin` añade `device.deviceType != DeviceType.PHONE`. |
@@ -55,7 +55,8 @@ fun setContext(context: Context, device: Device?) {
 
 Consecuencias importantes:
 
-- Durante `PluginFactory.initPluginInfo(context)` se crean instancias temporales con `setContext(context, null)`: hay `context`, pero **no** hay `device` ni `preferences`. Por eso `displayName`, `description`, `hasSettings`, `isEnabledByDefault`, `listenToUnpairedDevices`, `keepAliveWhenUnreachable`, `supportedPacketTypes` y `outgoingPacketTypes` no deben depender del dispositivo ni de `preferences` (salvo que sepan tolerar su ausencia).
+- Cuando `PluginFactory` lee los metadatos se crean instancias temporales con `setContext(context, null)`: hay `context`, pero **no** hay `device` ni `preferences`. Por eso `displayName`, `description`, `hasSettings`, `isEnabledByDefault`, `listenToUnpairedDevices`, `keepAliveWhenUnreachable`, `supportedPacketTypes` y `outgoingPacketTypes` no deben depender del dispositivo ni de `preferences` (salvo que sepan tolerar su ausencia).
+- El trabajo que bloquea se ejecuta con `launchInBackground { }`, que usa `device.dispatchers.io`. Un plugin no crea hilos.
 - El constructor del plugin **no debe** registrar listeners, arrancar hilos ni adquirir recursos que luego necesiten liberarse. `Plugin` puede instanciarse y descartarse sin que lleguen a ejecutarse `onCreate`/`onDestroy` (por ejemplo, si faltan permisos obligatorios o para llamar a `onDeviceUnpaired`). Todo registro va en `onCreate()` y su limpieza en `onDestroy()`.
 - `context` es `protected`, mientras que `device`, `preferences` y `pluginKey` son de lectura pública.
 
@@ -69,7 +70,7 @@ Consecuencias importantes:
 | `PER_PLUGIN` (por defecto) | `${pluginKey}_preferences` | Preferido para ajustes propios del plugin no dependientes del dispositivo. |
 | `PER_DEVICE` | `${device.deviceId}_${pluginKey}_preferences` | Preferido cuando los ajustes son por dispositivo/emparejamiento (por ejemplo Clipboard, Contacts, SFTP). |
 
-`org.kde.kdeconnect.helpers.DefaultPreferences` es simplemente:
+`org.kde.kdeconnect.core.common.preferences.DefaultPreferences` es simplemente:
 
 ```kotlin
 object DefaultPreferences {
@@ -164,7 +165,7 @@ open fun onDeviceUnpaired(context: Context, deviceId: String) {}
   5. Ejecuta cada plugin dentro de `runCatching`, registrando la excepción si falla.
   6. Usa `onPacketReceived` si el dispositivo está emparejado; si no, `onUnpairedDevicePacketReceived`.
 
-Varios plugins pueden declarar el mismo tipo de paquete (por ejemplo `kdeconnect.mousepad.request` lo reciben `InputDevicesReceiverPlugin`, `MouseReceiverPlugin`, `RemoteKeyboardIMEPlugin`, `RemoteKeyboardPlugin` y `MousePadPlugin` según el caso). Cada uno debe inspeccionar los campos del paquete y devolver `false` si no le corresponde. `onPacketReceived` se ejecuta en el hilo que llama a `Device`; el trabajo pesado debe delegarse a hilos (`ThreadHelper`, coroutines, etc.).
+Varios plugins pueden declarar el mismo tipo de paquete (por ejemplo `kdeconnect.mousepad.request` lo reciben `InputDevicesReceiverPlugin`, `MouseReceiverPlugin`, `RemoteKeyboardIMEPlugin`, `RemoteKeyboardPlugin` y `MousePadPlugin` según el caso). Cada uno debe inspeccionar los campos del paquete y devolver `false` si no le corresponde. `onPacketReceived` se ejecuta en el hilo que llama a `Device`; el trabajo pesado debe delegarse a una corrutina en `device.dispatchers.io`.
 
 El envío se realiza con:
 
@@ -175,25 +176,20 @@ El envío se realiza con:
 ### 1.6 Superficie de UI de un plugin: botones y entradas de menú
 
 ```kotlin
-data class PluginUiButton(
-    val name: String,
-    @get:DrawableRes val iconRes: Int,
-    val onClick: (parentActivity: Activity) -> Unit,
-)
-data class PluginUiMenuEntry(
-    val name: String,
-    val onClick: (parentActivity: Activity) -> Unit,
-)
+data class PluginUiButton(val name: String, val target: PluginToolTarget)
+data class PluginUiMenuEntry(val name: String, val target: PluginToolTarget)
 ```
 
-- `getUiButtons(): List<PluginUiButton> = listOf()`: botones que se muestran en la vista principal del dispositivo (pantalla de plugins de `DeviceRoute`). Se recogen sólo si el dispositivo está emparejado y alcanzable: `device.loadedPlugins.values.flatMap { it.getUiButtons() }`.
-- `getUiMenuEntries(): List<PluginUiMenuEntry> = listOf()`: entradas del menú desbordante de la barra superior (`KdeOverflowMenu`), recogidas sólo si el dispositivo está alcanzable: `device.loadedPlugins.values.flatMap { it.getUiMenuEntries() }`.
-- Los callbacks reciben la `Activity` actual (`DeviceRoute` pasa `activity`), lo que permite lanzar `startActivity` con un `Intent` propio del plugin.
-- `PluginsScreen` muestra los botones en una cuadrícula (`R.integer.plugins_columns`), además de las secciones de plugins a los que les faltan permisos requeridos u opcionales. Estas listas se filtran por `device.isPluginEnabled(plugin.pluginKey)` y `DeviceRoute` las conecta con `PluginDialogHost`.
+- `getUiButtons()`: herramientas que se muestran en la pantalla del dispositivo mientras está accesible.
+- `getUiMenuEntries()`: acciones rápidas del menú del dispositivo, también solo mientras está accesible.
+- `PluginToolTarget.Screen(ToolScreen.X)` pide una pantalla. `app/navigation/OpenTool.kt` la convierte en una ruta, así que el plugin no conoce la pantalla.
+- `PluginToolTarget.Action { ... }` hace algo sin abrir nada, como enviar un ping. Lo ejecuta `PluginToolRunner` (`app/plugins`).
+- El icono no lo da el plugin: está en `feature/device/presentation/components/PluginToolIcon.kt`, según su clave (`core/device/PluginKeys`).
+- Los plugins activos sin permisos se resumen en la misma pantalla. Tocar uno abre su `PluginDialogSpec` con `PluginDialogHost`.
 
 ### 1.7 Propiedades de metadatos que se cachean en `PluginInfo`
 
-`PluginFactory.PluginInfo` copia en el arranque: `displayName`, `description`, `isEnabledByDefault`, `hasSettings`, `listenToUnpaired` (desde `listenToUnpairedDevices`), `keepAliveWhenUnreachable`, `supportedPacketTypes`, `outgoingPacketTypes` e `instantiableClass`. No cachea `settingsScope`, permisos ni `isCompatible`, que se consultan sobre la instancia asociada al dispositivo. Por eso los metadatos deben ser estables y no dependientes del dispositivo; `isCompatible` sí puede usar `device` porque se evalúa después de `setContext(context, device)`.
+`PluginInfo` copia al leer los metadatos: `displayName`, `description`, `isEnabledByDefault`, `hasSettings`, `listenToUnpaired` (desde `listenToUnpairedDevices`), `keepAliveWhenUnreachable`, `supportedPacketTypes`, `outgoingPacketTypes` e `instantiableClass`. No cachea `settingsScope`, permisos ni `isCompatible`, que se consultan sobre la instancia asociada al dispositivo. Por eso los metadatos deben ser estables y no dependientes del dispositivo; `isCompatible` sí puede usar `device` porque se evalúa después de `setContext(context, device)`.
 
 ---
 
@@ -201,16 +197,14 @@ data class PluginUiMenuEntry(
 
 ### 2.1 Anotación y generación del índice
 
-Cada plugin se marca con la anotación anidada `PluginFactory.LoadablePlugin`:
+Cada plugin se marca con la anotación `LoadablePlugin`:
 
 ```kotlin
-import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
 
 @LoadablePlugin
 class MyPlugin : Plugin() { ... }
 ```
-
-o, equivalentemente, `@PluginFactory.LoadablePlugin`.
 
 El procesamiento se configura en `build.gradle.kts`:
 
@@ -218,7 +212,7 @@ El procesamiento se configura en `build.gradle.kts`:
 ksp {
     arg(
         "com.albertvaka.classindexksp.annotations",
-        "org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin",
+        "org.kde.kdeconnect.core.device.plugin.LoadablePlugin",
     )
 }
 
@@ -232,23 +226,22 @@ dependencies {
 
 ### 2.2 `PluginFactory`
 
-`org.kde.kdeconnect.plugins.PluginFactory` es un `object` con estado inicializado una sola vez en el arranque de la aplicación (`KdeConnect.onCreate()` llama a `PluginFactory.initPluginInfo(this)` antes de cargar los dispositivos recordados).
+`org.kde.kdeconnect.core.device.plugin.PluginFactory` es una clase que Koin crea una vez. Lee los metadatos la primera vez que alguien los pide.
 
 ```kotlin
-fun initPluginInfo(context: Context) {
-    pluginInfo = com.albertvaka.classindexksp.LoadablePlugin
-        .asSequence()
-        .map { it.java.getDeclaredConstructor().newInstance() as Plugin }
-        .onEach { it.setContext(context, null) }
-        .associate { Pair(it.pluginKey, PluginInfo(it)) }
-}
+private val pluginInfo: Map<String, PluginInfo> by lazy(::findPlugins)
+
+private fun findPlugins(): Map<String, PluginInfo> = loadablePlugins
+    .map { it.java.getDeclaredConstructor().newInstance() as Plugin }
+    .onEach { it.setContext(context, null) }
+    .associate { it.pluginKey to PluginInfo(it) }
 ```
 
 Características:
 
 - Cada clase de plugin debe tener un constructor público sin argumentos.
 - Se crea una instancia temporal con `setContext(context, null)` para leer los metadatos y se asocia por `pluginKey`.
-- Si falla la instanciación o algo lanza una excepción, se envuelve en `RuntimeException`.
+- Si un plugin no se puede crear, la excepción llega a quien pidió los metadatos.
 - Registra en log `"Loaded N plugins"`.
 
 API principal:
@@ -260,7 +253,7 @@ API principal:
 | `outgoingCapabilities: Set<String>` | Unión de `outgoingPacketTypes` de todos los plugins. |
 | `getPluginInfo(pluginKey): PluginInfo` | Devuelve los metadatos; usa `!!`, lanza si la clave no existe. |
 | `sortPluginList(plugins: Collection<String>): List<String>` | Ordena por `displayName` para la pantalla de ajustes. |
-| `instantiatePluginForDevice(context, pluginKey, device): Plugin?` | Obtiene `PluginInfo.instantiableClass`, invoca su constructor sin argumentos, llama a `setContext(context, device)` y devuelve la instancia; captura excepciones, registra el error y devuelve `null`. |
+| `instantiatePluginForDevice(pluginKey, device): Plugin?` | Obtiene `PluginInfo.instantiableClass`, invoca su constructor sin argumentos, llama a `setContext(context, device)` y devuelve la instancia; captura excepciones, registra el error y devuelve `null`. |
 | `pluginsForCapabilities(incoming: Set<String>, outgoing: Set<String>): Set<String>` | Filtra plugins compatibles con las capacidades del otro dispositivo. |
 
 `PluginInfo` expone: `displayName`, `description`, `isEnabledByDefault`, `hasSettings`, `listenToUnpaired`, `keepAliveWhenUnreachable`, `supportedPacketTypes: Set<String>`, `outgoingPacketTypes: Set<String>` e `instantiableClass: Class<out Plugin>`.
@@ -281,17 +274,17 @@ outgoing.any { it in info.supportedPacketTypes } ||
 
 Es decir: el remoto puede enviarnos algo que el plugin recibe, o puede recibir algo que el plugin envía. Los plugins no compatibles se registran en log con `"Won't load $pluginId because of unmatched capabilities"`.
 
-Las capacidades propias que se anuncian en el paquete de identidad se construyen en `DeviceHelper.getDeviceInfo(context)`:
+Las capacidades propias que se anuncian en el paquete de identidad se construyen en `LocalDevice.info`:
 
 ```kotlin
 DeviceInfo(
-    getDeviceId(context),
-    SslHelper.certificate,
-    getDeviceName(context),
-    deviceType,
-    PROTOCOL_VERSION,
-    PluginFactory.incomingCapabilities,
-    PluginFactory.outgoingCapabilities,
+    id = id,
+    certificate = deviceCertificate.certificate,
+    name = name,
+    type = type,
+    protocolVersion = PROTOCOL_VERSION,
+    incomingCapabilities = pluginFactory.incomingCapabilities,
+    outgoingCapabilities = pluginFactory.outgoingCapabilities,
 )
 ```
 
@@ -322,17 +315,12 @@ DeviceInfo(
 4. **Permisos**: si usa permisos de Android, declararlos en `AndroidManifest.xml`, sobrescribir `requiredPermissions`/`optionalPermissions` y, si procede, los textos de explicación. Para permisos especiales (accesibilidad, IME, listener de notificaciones, almacenamiento, consentimiento) sobrescribir `checkRequiredPermissions()`/`checkOptionalPermissions()` y `permissionExplanationDialog` devolviendo un `PluginDialogSpec`.
 5. **Ajustes opcionales (Compose)**:
    - Sobrescribir `hasSettings = true` y elegir `settingsScope` (`PER_PLUGIN` o `PER_DEVICE`; `APP_WIDE` sólo si necesitas compatibilidad con un archivo existente).
-   - Crear la pantalla en `src/main/java/org/kde/kdeconnect/ui/compose/screen/pluginsettings/` usando `plugin.preferences` y los componentes de `ui/compose/preferences/`.
-   - **Registrar la pantalla en `PluginSettingsRoute.kt`**, dentro de `PluginSettingsContent(plugin: Plugin)`:
-     ```kotlin
-     is MyPlugin -> MyPluginSettingsScreen(plugin)
-     ```
-     Añadir el import correspondiente. No existe `getSettingsFragment`; si `hasSettings = true` pero no se añade la rama, la ruta muestra el texto de respaldo `"<nombre> settings"`.
+   - Describir los ajustes en `feature/pluginsettings`, como explica la sección 5.2. Solo hace falta una pantalla propia si no son una lista de ajustes.
    - Mantener las mismas claves/archivo de `SharedPreferences` si el plugin ya existía.
 6. **UI propia opcional**:
    - Para acciones puntuales, implementar `getUiButtons()` y/o `getUiMenuEntries()`.
-   - Para una pantalla completa, crear una actividad que extienda `ComposeActivity` y use `setComposeContent { ... }`; declararla en `AndroidManifest.xml`. Si se lanza desde fuera de la app o necesita requisitos especiales, puede mantener su propia actividad (por ejemplo `ShareActivity` con filtros `ACTION_SEND`).
-   - Si es una pantalla que debe abrirse desde ajustes, usar `PluginSettingsActivity.createIntent(context, deviceId, pluginKey)`.
+   - Para una pantalla, crear una feature (`domain`, `data`, `presentation`, `di`) cuyo repositorio adapte el plugin. Añadir un valor a `ToolScreen`, su ruta a `RouteMain` y su caso a `OpenTool.kt`.
+   - Solo hace falta una actividad si la abre otra app o el sistema (sección 7.1).
 7. **Declarar componentes de plataforma** en `AndroidManifest.xml` si el plugin aporta actividades, servicios, receptores o permisos. Los plugins no tienen manifiestos separados.
 8. **Añadir tests** en `src/test/java/org/kde/kdeconnect/plugins/<nombre>/` si es posible (JUnit, MockK y Robolectric ya están configurados), y documentar el plugin en este archivo.
 
@@ -357,23 +345,23 @@ No hace falta tocar `PluginFactory` ni KSP al añadir una clase anotada: el índ
 
 Inicialización de `supportedPlugins`:
 
-- Dispositivo recordado/emparejado (`Device(context, deviceId)`): empieza con `PluginFactory.availablePlugins` (“todos soportados hasta recibir capacidades”).
-- Dispositivo descubierto no emparejado (`Device(context, link)`): usa `PluginFactory.pluginsForCapabilities(link.deviceInfo.incomingCapabilities.orEmpty(), link.deviceInfo.outgoingCapabilities.orEmpty())`.
+- Dispositivo recordado/emparejado (`DeviceFactory.createRemembered(deviceId)`): empieza con `PluginFactory.availablePlugins` (“todos soportados hasta recibir capacidades”).
+- Dispositivo descubierto no emparejado (`DeviceFactory.createDiscovered(link)`): usa `PluginFactory.pluginsForCapabilities(link.deviceInfo.incomingCapabilities.orEmpty(), link.deviceInfo.outgoingCapabilities.orEmpty())`.
 - Cuando llega información actualizada con capacidades `incoming`/`outgoing` no vacías y distintas, `updateDeviceInfo` recalcula `supportedPlugins` con `pluginsForCapabilities`. Si hay cambios (o es el primer enlace), `addLink` llama a `reloadPluginsFromSettings()`.
 
 ### 3.2 Bandas y ajustes de habilitación
 
-El estado habilitado por dispositivo se guarda en `TrustedDevices.getDeviceSettings(context, deviceId)` —el archivo `SharedPreferences` llamado como el `deviceId`, en `MODE_PRIVATE`— con el `pluginKey` como clave booleana:
+El estado habilitado por dispositivo se guarda en `TrustedDevices.getSettings(deviceId)` —el archivo `SharedPreferences` llamado como el `deviceId`, en `MODE_PRIVATE`— con el `pluginKey` como clave booleana:
 
 ```kotlin
 fun setPluginEnabled(pluginKey: String, value: Boolean) {
-    TrustedDevices.getDeviceSettings(context, deviceId).edit { putBoolean(pluginKey, value) }
+    trustedDevices.getSettings(deviceId).edit { putBoolean(pluginKey, value) }
     reloadPluginsFromSettings()
 }
 
 fun isPluginEnabled(pluginKey: String): Boolean {
-    val enabledByDefault = PluginFactory.getPluginInfo(pluginKey).isEnabledByDefault
-    return TrustedDevices.getDeviceSettings(context, deviceId)
+    val enabledByDefault = pluginFactory.getPluginInfo(pluginKey).isEnabledByDefault
+    return trustedDevices.getSettings(deviceId)
         .getBoolean(pluginKey, enabledByDefault)
 }
 ```
@@ -387,7 +375,7 @@ fun isPluginEnabled(pluginKey: String): Boolean {
 - `getPlugin<T>()`, `getPlugin(pluginClass)`, `getPlugin(pluginKey)` → sólo `loadedPlugins`.
 - `getPluginIncludingWithoutPermissions(pluginKey)` → primero `loadedPlugins`, luego `pluginsWithoutPermissions`.
 - `launchBackgroundReloadPluginsFromSettings()` → lanza `reloadPluginsFromSettings()` en `Dispatchers.IO`.
-- `KdeConnect.getDevicePlugin<T>(deviceId)` / `getDevicePlugin(deviceId, pluginClass)` → atajo sobre `getDevice()?.getPlugin(...)`.
+- `DeviceRepository.getPlugin<T>(deviceId)` → atajo sobre `getDevice(deviceId)?.getPlugin(...)`.
 
 ### 3.3 `reloadPluginsFromSettings()`
 
@@ -411,7 +399,7 @@ Es `@Synchronized` y `@WorkerThread`. Pasos:
 
 `addPlugin(pluginKey)`:
 
-1. Reutiliza `loadedPlugins[pluginKey]` si existe; si no, `PluginFactory.instantiatePluginForDevice(context, pluginKey, this)`. Si no se puede instanciar, devuelve `false`.
+1. Reutiliza `loadedPlugins[pluginKey]` si existe; si no, `PluginFactory.instantiatePluginForDevice(pluginKey, device)`. Si no se puede instanciar, devuelve `false`.
 2. Comprueba `plugin.isCompatible`. Si es `false`, registra log y devuelve `false` (no llama a `onCreate`).
 3. Comprueba `plugin.checkRequiredPermissions()`:
    - Si falta algún permiso requerido:
@@ -451,20 +439,19 @@ fun interface PluginsChangedListener {
 - `onPluginsChanged()` recorre la lista y llama a `listener.onPluginsChanged(this)`.
 - `reloadPluginsFromSettings()` llama siempre a `onPluginsChanged()` al final.
 - Algunos plugins llaman a `device.onPluginsChanged()` cuando reciben datos nuevos para que la UI se refresque (por ejemplo `BatteryPlugin` y `ConnectivityReportPlugin` tras actualizar su estado remoto).
-- `DeviceRoute` y `PluginSettingsRoute` se suscriben con `DisposableEffect` para incrementar un contador `refreshState` y recomponer; `PluginSettingsRoute` además escucha para refrescar la lista y el detalle. Al salir cancelan callbacks y listeners.
+- Las features usan `Device.observePluginChanges()`, que convierte el callback en un `Flow` y lo quita al dejar de recogerlo.
 
-### 3.6 Relación con `KdeConnect` y `BackgroundService`
+### 3.6 Relación con `DeviceRepository` y `BackgroundService`
 
-- **`KdeConnect` (`Application`)**:
-  - En `onCreate()` inicializa primero `PluginFactory.initPluginInfo(this)`, antes de `loadRememberedDevicesFromSettings()`.
-  - Mantiene `devices: ConcurrentHashMap<String, Device>`.
-  - `connectionListener` recibe enlaces de `BaseLinkProvider`, crea o actualiza `Device` y llama a `addLink`/`removeLink`; `Device` recarga plugins al conectar/desconectar.
-  - `reloadAllDevicePlugins()` lanza en `Dispatchers.IO` un `reloadPluginsFromSettings()` para cada dispositivo. Se invoca cuando vuelven permisos (por ejemplo desde `PluginDialogHost` tras conceder permisos o desde `MainActivity` al conceder `POST_NOTIFICATIONS`).
-  - `getDevicePlugin` delega en `device.getPlugin`.
+- **`KdeConnect` (`Application`)**: en `onCreate()` inicia Koin y prepara el certificado antes de cargar los dispositivos recordados.
+- **`DeviceRepository`**:
+  - Guarda los `Device` y los entrega con `getDevices()`, `getDevice(id)` y `observeDevices()`.
+  - Recibe los enlaces de `BaseLinkProvider`, crea o actualiza `Device` y llama a `addLink`/`removeLink`; `Device` recarga plugins al conectar/desconectar.
+  - `reloadAllPlugins()` ejecuta `reloadPluginsFromSettings()` en cada dispositivo, fuera del hilo principal. Se invoca cuando vuelven permisos (por ejemplo desde `PluginDialogHost` tras conceder permisos o desde `MainActivity` al conceder `POST_NOTIFICATIONS`).
 - **`BackgroundService`**:
-  - No es dueño del ciclo de vida de los plugins: mantiene los `LinkProvider` (LAN/Bluetooth), la notificación persistente en primer plano y escucha cambios de red.
-  - Su notificación en primer plano consulta plugins ya cargados: `ClipboardPlugin.canSyncAutomatically`, lanza `ClipboardFloatingActivity`, `SendFileActivity`, y consulta `device.getPlugin<RunCommandPlugin>()` para añadir la acción de ejecutar comandos si `commandList` no está vacía.
-  - Los plugins pueden pedir que se refresque esa notificación con `BackgroundService.instance?.updateForegroundNotification()` (por ejemplo `RunCommandPlugin.onDestroy()` y `onPacketReceived()` al cambiar la lista de comandos).
+  - No es dueño del ciclo de vida de los plugins: mantiene los enlaces (`DeviceLinks`), la notificación persistente y escucha los cambios de red.
+  - `ConnectedDevices` le dice qué dispositivos están conectados y si tienen comandos. `ServiceNotificationFactory` decide con eso las acciones: portapapeles (si no se sincroniza solo), enviar archivos y ejecutar comandos.
+  - Un plugin no conoce el servicio. Si algo suyo cambia lo que se muestra, llama a `device.onPluginsChanged()`, como `RunCommandPlugin` al recibir otra lista de comandos.
   - `BackgroundService` no destruye ni recarga plugins directamente; el ciclo lo controla `Device` a partir de los enlaces y `KdeConnect`.
 
 ---
@@ -502,7 +489,7 @@ data class PluginDialogSpec(
 | `permissions` | Array de permisos de Android que se piden con `ActivityResultContracts.RequestMultiplePermissions`. Si no está vacío, tiene prioridad sobre `intentAction` y `openPluginSettings`. |
 | `intentAction` / `intentUri` | Acción e URI opcional para lanzar un ajuste del sistema (por ejemplo accesibilidad, IME, acceso a notificaciones o permisos de almacenamiento). `intentAction` tiene prioridad sobre `openPluginSettings` si no hay `permissions`. |
 | `reloadPluginsOnResult` | Si es `true`: en permisos, recarga todos los plugins si se concedió al menos uno; en intents, lanza con `StartActivityForResult` y recarga todos los plugins al volver. |
-| `openPluginSettings` | Si no hay permisos ni intent y se proporciona `deviceId`, abre `PluginSettingsActivity` en el detalle del plugin (`pluginKey`). |
+| `openPluginSettings` | Si no hay permisos ni intent y se proporciona `deviceId`, abre el detalle del plugin (`pluginKey`). |
 | `onPositive` | Callback ejecutado al pulsar el botón positivo cuando no aplica ningún caso anterior (ni permisos, ni intent, ni `openPluginSettings`). |
 | `onDismiss` | Callback invocado por `complete()` al cerrar el diálogo, tanto al cancelar/descartar como después de una acción positiva. |
 
@@ -524,55 +511,56 @@ Por tanto, los diálogos por defecto de permisos requeridos/opcionales:
 - muestran el nombre del plugin como título;
 - usan `permissionExplanation` / `optionalPermissionExplanation` como mensaje;
 - piden los permisos con `RequestMultiplePermissions`;
-- si se concede alguno, llaman a `KdeConnect.getInstance().reloadAllDevicePlugins()`.
+- si se concede alguno, llaman a `deviceRepository.reloadAllPlugins()`.
 
 ### 4.3 Renderizado y flujo de `PluginDialogHost`
 
-`org.kde.kdeconnect.ui.compose.components.PluginDialogHost` es la implementación Compose. Firma:
+`PluginDialogHost` (`app/plugins`) lo dibuja como una hoja inferior (`PluginDialogSheet`):
 
 ```kotlin
 @Composable
-fun PluginDialogHost(
+internal fun PluginDialogHost(
     dialog: PluginDialogSpec,
-    deviceId: String? = null,
-    pluginKey: String? = null,
+    onOpenPluginSettings: () -> Unit,
+    onShareFolderPicked: (uri: String) -> Unit,
+    icon: ImageVector = AppIcons.Lock,
+    deviceRepository: DeviceRepository = koinInject(),
     onFinished: () -> Unit,
 )
 ```
 
-El llamador debe mantenerlo en la composición hasta que se invoque `onFinished()`. `DeviceRoute` guarda `permissionDialogTarget: PermissionDialogTarget?`, calcula el `PluginDialogSpec` (`plugin.permissionExplanationDialog` u `optionalPermissionExplanationDialog` según `optional`) y sólo elimina el target en `onFinished`.
+El llamador debe mantenerlo en la composición hasta que se invoque `onFinished()`. `app/plugins/PluginPermissionDialog` obtiene el `PluginDialogSpec` (`plugin.permissionExplanationDialog` u `optionalPermissionExplanationDialog` según `optional`) y sólo elimina el target en `onFinished`.
 
 Comportamiento:
 
 1. **Cierre único**: `complete()` comprueba el flag `finished`, marca `finished = true`, oculta el diálogo, invoca `dialog.onDismiss?.invoke()` y llama a `onFinished()`. Tanto el descarte (`onDismissRequest`) como el botón negativo invocan `complete()`.
-2. **Título/mensaje/botones**: resuelve `title`/`titleRes`, `message`/`messageRes`, `positiveButtonRes` (o `R.string.ok`) y `negativeButtonRes`. Muestra un `AlertDialog` de Material 3.
+2. **Título/mensaje/botones**: resuelve `title`/`titleRes`, `message`/`messageRes`, `positiveButtonRes` (o `R.string.ok`) y `negativeButtonRes`.
 3. **Botón positivo**, por orden:
    - **Permisos** (`dialog.permissions.isNotEmpty()`): oculta el diálogo y lanza `permissionsLauncher.launch(dialog.permissions)`. Al recibir resultados:
-     - si `reloadPluginsOnResult` y algún resultado es `true`, llama a `KdeConnect.getInstance().reloadAllDevicePlugins()`;
+     - si `reloadPluginsOnResult` y algún resultado es `true`, llama a `deviceRepository.reloadAllPlugins()`;
      - si `Build.VERSION.SDK_INT >= Q` y `results[Manifest.permission.WRITE_EXTERNAL_STORAGE] == true`, lanza el `OpenDocumentTree` launcher interno;
      - en caso contrario, `complete()`.
-     - El `OpenDocumentTree` interno, si devuelve URI, llama a `ShareDestination.saveStorageLocationPreference(context, uri)` (persiste permiso de URI y guarda las claves de destino de Share); siempre acaba en `complete()`.
+     - El `OpenDocumentTree` interno, si devuelve URI, llama a `onShareFolderPicked(uri)`, que guarda la carpeta de destino de Compartir; siempre acaba en `complete()`.
    - **Intent de sistema** (`!dialog.intentAction.isNullOrEmpty()`): construye `Intent(action)` o `Intent(action, dialog.intentUri!!.toUri())`.
-     - Si `reloadPluginsOnResult`: oculta el diálogo y lanza con `StartActivityForResult`; al volver (cualquier resultado) llama a `KdeConnect.getInstance().reloadAllDevicePlugins()` y `complete()`.
+     - Si `reloadPluginsOnResult`: oculta el diálogo y lanza con `StartActivityForResult`; al volver (cualquier resultado) llama a `deviceRepository.reloadAllPlugins()` y `complete()`.
      - Si no: `context.startActivity(intent)` y `complete()`.
      - Si se lanza `ActivityNotFoundException`, se captura y se hace `complete()`.
-   - **Abrir ajustes del plugin** (`dialog.openPluginSettings && deviceId != null`): oculta el diálogo, lanza `PluginSettingsActivity.createIntent(context, deviceId, pluginKey)` y llama a `complete()`.
+   - **Abrir ajustes del plugin** (`dialog.openPluginSettings`): oculta el diálogo, llama a `onOpenPluginSettings()` y a `complete()`.
    - **Callback personalizado**: ejecuta `dialog.onPositive?.invoke()` y `complete()`.
 
 Notas de implementación:
 
-- Los permisos tienen prioridad sobre cualquier intent; si un plugin quiere pedir permisos y después abrir ajustes, debe modelar el flujo con `onPositive`, o realizar el segundo paso en una pantalla de ajustes propia (como hace `FindMyPhonePluginSettingsScreen` con cámara/tono).
-- `PluginDialogHost` también tiene un `OpenDocumentTree` propio, pero el flujo normal de selección de carpeta/destino se implementa en pantallas concretas (`SharePluginSettingsScreen`, `SftpPluginSettingsScreen`) con sus propios launchers.
+- Los permisos tienen prioridad sobre cualquier intent; si un plugin quiere pedir permisos y después abrir ajustes, debe modelar el flujo con `onPositive`, o realizar el segundo paso en una pantalla de ajustes propia (como hace `FindMyPhoneSettingsScreen` con la cámara).
+- `PluginDialogHost` también tiene un `OpenDocumentTree` propio, pero el flujo normal de selección de carpeta/destino se implementa en pantallas concretas (`ShareSettingsScreen`, `StorageLocationsRoot`) con sus propios launchers.
 - `onDismiss` se ejecuta también tras el botón positivo; no debe usarse como “sólo cancelación”.
 
 ### 4.4 Dónde se muestran los diálogos
 
-- En `DeviceRoute`, la pantalla `PluginsScreen` recibe:
+- `DeviceDetailsRepositoryImpl` calcula:
   - `pluginsNeedPermissions = device.pluginsWithoutPermissions.values.filter { device.isPluginEnabled(plugin.pluginKey) }`.
   - `pluginsNeedOptionalPermissions = device.pluginsWithoutOptionalPermissions.values.filter { device.isPluginEnabled(plugin.pluginKey) }`.
-  - Al pulsar un plugin de esas listas se crea un `PermissionDialogTarget` con `optional = false/true` y se muestra `PluginDialogHost` con `deviceId`, `pluginKey` y el spec correspondiente.
-- Los plugins sin permisos se muestran en las secciones “necesitan permiso” / “necesitan permiso opcional” de `PluginsScreen`.
-- `PluginDialogHost` no se usa en `PluginSettingsRoute`; el flujo normal de la lista abre el detalle sólo cuando el plugin está habilitado, alcanzable, emparejado y tiene `hasSettings`. La excepción es `openPluginSettings`, que puede abrir el detalle directamente desde un diálogo si se pasa `deviceId`/`pluginKey`.
+- La pantalla del dispositivo los muestra en «necesitan permiso» y «necesitan permiso opcional». Tocar uno abre `app/plugins/PluginPermissionDialog`, que pide el `PluginDialogSpec` al plugin y se lo pasa a `PluginDialogHost`.
+- La lista de plugins no muestra estos diálogos: abre el detalle solo si el plugin está activo y el dispositivo, accesible y emparejado.
 
 ### 4.5 Ejemplos actuales de `PluginDialogSpec` personalizados
 
@@ -591,149 +579,29 @@ Notas de implementación:
 
 ## 5. Ajustes de plugins en Compose
 
-### 5.1 `PluginSettingsActivity` y `PluginSettingsRoute`
+### 5.1 Lista y detalle
 
-`org.kde.kdeconnect.ui.PluginSettingsActivity` extiende `ComposeActivity` y recibe:
+`PluginListRoot` (`feature/pluginlist`) muestra los plugins de un dispositivo y `PluginSettingsRoot` (`feature/pluginsettings`) los ajustes de uno. El comportamiento y la pantalla de cada plugin están en [screens-and-navigation.md](screens-and-navigation.md), sección 4.
 
-- `EXTRA_DEVICE_ID`: obligatorio; si falta lanza `RuntimeException`.
-- `EXTRA_PLUGIN_KEY`: opcional; abre directamente el detalle de ese plugin.
-- Al recrear la actividad consulta `savedInstanceState?.getString(STATE_OPEN_PLUGIN_KEY)`; calcula `canRestore = savedOpenPluginKey == null || getPluginIncludingWithoutPermissions(savedOpenPluginKey) != null`. Si `canRestore` es `true`, usa `intent.getStringExtra(EXTRA_PLUGIN_KEY)` como `initialPluginKey`; si el plugin guardado ya no existe, abre la lista (`initialPluginKey = null`).
-- `createIntent(context, deviceId, pluginKey = null)` es el helper usado por `DeviceRoute`, `PluginDialogHost` (cuando `openPluginSettings = true`), `MprisActivity`, `DigitizerActivity` y `RemoteKeyboardService`.
-
-`PluginSettingsRoute`:
-
-1. Obtiene `device = KdeConnect.getInstance().getDevice(deviceId)`. Si es `null`, llama a `onFinish()`.
-2. Mantiene `selectedPluginKey` (inicialmente `initialPluginKey`), `openedFromList` y `refreshState`.
-3. Se suscribe a `device.isReachableFlow` y a `PluginsChangedListener`; al recibir un cambio incrementa `refreshState` en el hilo principal.
-4. **Lista** (`PluginSettingsListScreen`):
-   - Obtiene `PluginFactory.sortPluginList(device.supportedPlugins)`.
-   - Cada fila muestra `info.displayName`, `info.description`, `device.isPluginEnabled(key)` y un `Switch`.
-   - `canOpenSettings = enabled && info.hasSettings && isReachable && isPaired`.
-   - Al pulsar la fila: si `canOpenSettings`, navega al detalle; si no, alterna el estado habilitado. El switch siempre llama a `onTogglePlugin` → `device.setPluginEnabled(key, enabled)` y refresca.
-   - En la barra superior, si `SDK_INT > N`, ofrece `PluginStatsMenu` que muestra `DeviceStats.getStatsForDevice(deviceId)` en un `AlertDialog`.
-5. **Detalle** (`PluginSettingsDetailScreen`):
-   - Recibe `plugin = device.getPluginIncludingWithoutPermissions(pluginKey)` recalculado con `remember(pluginKey, refreshKey)`.
-   - Título: `plugin.displayName` o, si es `null`, `PluginFactory.getPluginInfo(pluginKey).displayName`.
-   - Si `plugin == null`, muestra un texto de respaldo; si no, llama a `PluginSettingsContent(plugin)`.
-
-`PluginSettingsContent(plugin)` es el punto de registro real de las pantallas de ajustes:
+### 5.2 Cómo se describe un ajuste
 
 ```kotlin
-when (plugin) {
-    is ClipboardPlugin -> ClipboardPluginSettingsScreen(plugin)
-    is PresenterPlugin -> PresenterPluginSettingsScreen(plugin)
-    is RemoteKeyboardIMEPlugin -> RemoteKeyboardIMEPluginSettingsScreen(plugin)
-    is DigitizerPlugin -> DigitizerPluginSettingsScreen(plugin)
-    is MousePadPlugin -> MousePadPluginSettingsScreen(plugin)
-    is MprisPlugin -> MprisPluginSettingsScreen(plugin)
-    is RunCommandPlugin -> RunCommandPluginSettingsScreen(plugin)
-    is NotificationsPlugin -> NotificationsPluginSettingsScreen(plugin)
-    is SharePlugin -> SharePluginSettingsScreen(plugin)
-    is FindMyPhonePlugin -> FindMyPhonePluginSettingsScreen(plugin)
-    is SftpPlugin -> SftpPluginSettingsScreen(plugin)
-    is SMSPlugin -> SmsPluginSettingsScreen(plugin)
-    is TelephonyPlugin -> TelephonyPluginSettingsScreen(plugin)
-    else -> /* texto de respaldo "<displayName> settings" */
-}
+enum class SwitchSetting { PresenterVolumeKeys, ... }   // domain/model
 ```
 
-No existe `Plugin.getSettingsFragment`; el registro es esta rama `when` más `hasSettings = true` en el plugin. Todas las pantallas actuales con `hasSettings = true` tienen su rama correspondiente. `PluginSettingsRoute.kt` importa explícitamente las clases de plugin, por lo que añadir un plugin con ajustes requiere editar ese archivo.
+1. El ajuste se declara en `SwitchSetting`, `NumberSetting` o `TextSetting`, con su plugin.
+2. `data/preferences/SettingKeys` le da la clave que lee el plugin.
+3. `SettingGroups.kt` (`presentation/model`) dice en qué grupo va, con qué textos y con qué control.
 
-### 5.2 Patrones de pantallas de ajustes
+`PluginSettingsRepositoryImpl` lee y guarda en `plugin.preferences`, así que cada ajuste queda en el archivo que marca `settingsScope`. Si otra parte cambia el valor, la pantalla se entera.
 
-Pantallas simples están en `SimplePluginSettingsScreens.kt`:
+### 5.3 Ajustes con pantalla propia
 
-- `ClipboardPluginSettingsScreen(plugin: Plugin)`
-- `PresenterPluginSettingsScreen(plugin: Plugin)`
-- `RemoteKeyboardIMEPluginSettingsScreen(plugin: Plugin)`
-- `DigitizerPluginSettingsScreen(plugin: Plugin)`
-- `MousePadPluginSettingsScreen(plugin: MousePadPlugin)`
-- `MprisPluginSettingsScreen(plugin: Plugin)`
-- `RunCommandPluginSettingsScreen(plugin: Plugin)`
-- `SmsPluginSettingsScreen(plugin: Plugin)`
-- `TelephonyPluginSettingsScreen(plugin: Plugin)`
+Entrada remota, compartir, encontrar mi teléfono, notificaciones y acceso a archivos. Las dos últimas tienen su `ViewModel` (`NotificationAppsViewModel` y `StorageLocationsViewModel`), porque leen las apps instaladas y las carpetas elegidas.
 
-Patrón habitual:
+### 5.4 Quién lee los ajustes
 
-```kotlin
-@Composable
-fun ExampleSettingsScreen(plugin: Plugin) {
-    val context = LocalContext.current
-    val prefs = plugin.preferences
-    val key = context.getString(R.string.example_key)
-    val checked = rememberBooleanPreference(prefs, key, false)
-
-    LazyColumn(modifier = Modifier.fillMaxSize()) {
-        item {
-            SwitchPreferenceRow(
-                title = stringResource(R.string.example_title),
-                summary = stringResource(R.string.example_summary),
-                checked = checked,
-                onCheckedChange = { prefs.edit { putBoolean(key, it) } },
-            )
-        }
-    }
-}
-```
-
-Componentes disponibles en `org.kde.kdeconnect.ui.compose.preferences`:
-
-- `PreferenceCategory`, `LongSummaryPreferenceCategory`
-- `PreferenceRow(title, summary, enabled, onClick, trailing)`
-- `SwitchPreferenceRow`
-- `ListPreferenceRow` (diálogo con `RadioButton`)
-- `SliderPreferenceRow` (valor `Int`, rango 0..100 por defecto, `onValueChange` al finalizar)
-- `EditTextPreferenceRow` (diálogo con `OutlinedTextField`, `singleLine`)
-- Helpers de lectura: `rememberPreferencesVersion`, `rememberBooleanPreference`, `rememberIntPreference`, `rememberStringPreference`.
-
-### 5.3 `rememberPreferencesVersion` y reactividad
-
-`org.kde.kdeconnect.ui.compose.preferences.PreferencesState.kt` implementa:
-
-```kotlin
-@Composable
-fun rememberPreferencesVersion(preferences: SharedPreferences): Int {
-    var version by remember(preferences) { mutableIntStateOf(0) }
-    DisposableEffect(preferences) {
-        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-            version++
-        }
-        preferences.registerOnSharedPreferenceChangeListener(listener)
-        onDispose {
-            preferences.unregisterOnSharedPreferenceChangeListener(listener)
-        }
-    }
-    return version
-}
-```
-
-- `rememberPreferencesVersion` registra un listener mientras el composable está en composición y lo desregistra en `onDispose`; cada cambio en cualquier clave de ese `SharedPreferences` incrementa `version`.
-- `rememberBooleanPreference`, `rememberIntPreference` y `rememberStringPreference` leen `version` y cachean el valor con `remember(version, key, defaultValue)`. Así se recomponen cuando la preferencia cambia, incluso si el cambio viene de otra pantalla o de código nativo.
-- Se recomienda usar `plugin.preferences` como fuente; para plugins `APP_WIDE`, eso equivale a `DefaultPreferences.get(context)`.
-- Las escrituras se hacen con `prefs.edit { putBoolean(...) }` / `putString(...)` / `putInt(...)` (extensión `androidx.core.content.edit`), que aplica de forma asíncrona.
-- No se debe registrar un listener manual para cada preferencia si se usan estos helpers; si se necesita lógica adicional (por ejemplo `SftpPlugin`), usar `SharedPreferences.OnSharedPreferenceChangeListener` en la pantalla o plugin y desregistrarlo en `DisposableEffect`/`onDestroy`.
-
-### 5.4 Pantallas custom destacadas
-
-- **`NotificationsPluginSettingsScreen`**:
-  - Lee la clave `pref_notification_screen_off` (recurso `pref_notification_screen_off_key`) con `rememberBooleanPreference`.
-  - Usa el singleton `AppDatabase.getInstance(context)` para el filtro por aplicación y las opciones de privacidad (`block contents` / `block images`), que se guardan en una base SQLite separada (`Applications`, `PrivacyOpts`) y en el `SharedPreferences` `app_database` (`all_enabled`).
-  - Carga la lista de apps instaladas en `Dispatchers.IO` (`LaunchedEffect`), incluye perfiles de trabajo mediante `LauncherApps`/`UserManager`, filtra apps que puedan notificar (API 33+ con `POST_NOTIFICATIONS`), ofrece búsqueda y un diálogo de opciones extra al mantener pulsada una app.
-- **`SftpPluginSettingsScreen`**:
-  - Sólo se muestra cuando `SftpPlugin.hasSettings` es `true`, es decir, en API < 30 (`!SimpleSftpServer.SUPPORTS_NATIVEFS`). En API ≥ 30 los ajustes usan almacenamiento nativo y la pantalla no se abre desde la lista.
-  - Gestiona la lista de ubicaciones `SftpPlugin.StorageInfo`: añadir/editar con `OpenDocumentTree`, nombre visible, validación de duplicados, modo selección y borrado con liberación de permisos URI persistibles.
-  - Persiste la lista serializada como JSON en la clave `key_sftp_storage_info_list` del archivo `PER_DEVICE`; el modelo serializa con `@SerialName("DisplayName")` y `@SerialName("Uri")`, nombres que deben mantenerse por compatibilidad.
-  - Llama a `plugin.device.launchBackgroundReloadPluginsFromSettings()` al guardar para reiniciar el servidor con la nueva configuración.
-- **`SharePluginSettingsScreen`**:
-  - Usa `DefaultPreferences.get(context)` mediante `remember(context)` (equivalente a `plugin.preferences` porque `SharePlugin` es `APP_WIDE`).
-  - Claves: `share_destination_custom` (`PREFERENCE_CUSTOMIZE_DESTINATION`), `share_destination_folder_uri` (`PREFERENCE_DESTINATION`) y `share_notification_preference`.
-  - El selector de carpeta usa `OpenDocumentTree`; al elegir URI llama a `ShareDestination.saveStorageLocationPreference(context, uri)`, que hace `takePersistableUriPermission` y guarda URI + activa la personalización.
-  - La opción de notificaciones ruidosas sólo se muestra en API < 26.
-- **`FindMyPhonePluginSettingsScreen`**:
-  - Claves: `findmyphone_ringtone` (URI de tono) y `findmyphone_flashlight` (bool).
-  - El tono se elige con `RingtoneManager.ACTION_RINGTONE_PICKER` y `StartActivityForResult`; el resumen muestra el título del tono o la URI.
-  - El interruptor de linterna pide `Manifest.permission.CAMERA` con `RequestPermission` si falta; si se deniega, muestra toast y abre `Settings.ACTION_APPLICATION_DETAILS_SETTINGS` cuando no tiene sentido mostrar rationale. También sincroniza el estado al volver a la pantalla (`LifecycleEventEffect(ON_RESUME)` y `LaunchedEffect`) apagando el flag si se revocó el permiso.
-  - La linterna y el tono son preferencias de `FindMyPhonePlugin` (`APP_WIDE`), pero la lógica de permiso de cámara vive en la pantalla/plugin (`isPermissionGranted`), no en `requiredPermissions` del plugin.
+El plugin sigue leyendo sus preferencias para aplicar el protocolo. Una feature que necesita un ajuste lo pide a su propio repositorio, nunca a `feature/pluginsettings`.
 
 ### 5.5 Preservación de claves y archivos de `SharedPreferences`
 
@@ -748,7 +616,7 @@ La migración a Compose debe conservar datos existentes:
    - `mpris_interval_time`, `mpris_notification_enabled`, `mpris_keepwatching_enabled`, `mpris_volume_control_enabled`
    - `digitizer_hide_draw_button`, `digitizer_draw_button_side`
    - `findmyphone_ringtone`, `findmyphone_flashlight`
-   - `set_runcommand_name_as_title`
+   - `set_runcommand_name_as_title` (constante `CommandTitlePreference.KEY`; antes era un texto traducible y `restoreTranslated` recupera lo guardado con la clave traducida)
    - `pref_notification_screen_off`
    - `set_group_message_as_mms`, `set_long_text_as_mms`, `convert_to_mms_after`
    - `telephony_blocked_numbers`
@@ -756,43 +624,43 @@ La migración a Compose debe conservar datos existentes:
    - `share_destination_custom`, `share_destination_folder_uri`, `share_notification_preference`
    - `pref_presenter_enable_volume_keys`, `pref_presenter_sensitivity`
 4. **Mantener los valores por defecto** usados por los helpers de Compose (coinciden con los antiguos XML): por ejemplo `clipboard_skip_sensitive_sync=false`, `remotekeyboard_editing_only=true`, sensibilidad de presentación=`50`, `mpris_interval_time="10000000"`, `set_group_message_as_mms=true`, `convert_to_mms_after="3"`, etc.
-5. **Serializaciones persistidas**: `SftpPlugin.StorageInfo` guarda `DisplayName`/`Uri` en JSON con esos nombres exactos; `RunCommandPlugin` guarda la lista de comandos en `commands_preference_<deviceId>` (JSON) y el widget guarda su `deviceId` en el archivo separado `"org.kde.kdeconnect_tp.WidgetProvider"` bajo `appwidget_<id>`; `SharePlugin` guarda URLs pendientes en `key_unreachable_url_list<deviceId>`; `AppDatabase` mantiene la base SQLite `Applications`/`PrivacyOpts` y el archivo `app_database`.
+5. **Serializaciones persistidas**: `StorageInfoPreferences` (`plugins/sftp`) guarda `DisplayName`/`Uri` en JSON con esos nombres exactos; `RunCommandPlugin` guarda la lista de comandos en `commands_preference_<deviceId>` (JSON) y el widget guarda su `deviceId` en el archivo separado `"org.kde.kdeconnect_tp.WidgetProvider"` bajo `appwidget_<id>`; `SharePlugin` guarda URLs pendientes en `key_unreachable_url_list<deviceId>`; `AppDatabase` mantiene la base SQLite `Applications`/`PrivacyOpts` y el archivo `app_database`.
 6. **Claves no compartidas**: aunque `APP_WIDE` comparte archivo, usar prefijos/claves existentes evita colisiones; las claves de `contacts` (`acceptedToTransferContacts`) son `PER_DEVICE`.
 
 ---
 
 ## 6. Inventario completo de plugins
 
-Hay 24 plugins descubiertos por KSP (todos con `@LoadablePlugin`/`@PluginFactory.LoadablePlugin`). La tabla de metadatos muestra `settingsScope` efectivo (incluido el valor por defecto) y la pantalla registrada en `PluginSettingsRoute`; la tabla de contrato resume permisos, paquetes y UI propia.
+Hay 24 plugins descubiertos por KSP (todos con `@LoadablePlugin`). La tabla de metadatos muestra `settingsScope` efectivo (incluido el valor por defecto) y su pantalla de ajustes; la tabla de contrato resume permisos, paquetes y UI propia.
 
 ### 6.1 Metadatos y pantalla de ajustes
 
-| Directorio bajo `plugins/` | Clase (pluginKey) | `displayName` / `description` (`R.string.*`) | `settingsScope` | `hasSettings` | Pantalla en `PluginSettingsContent` |
+| Directorio bajo `plugins/` | Clase (pluginKey) | `displayName` / `description` (`R.string.*`) | `settingsScope` | `hasSettings` | Pantalla de ajustes |
 |---|---|---|---|---|---|
 | `battery` | `BatteryPlugin` | `pref_plugin_battery` / `pref_plugin_battery_desc` | `PER_PLUGIN` (defecto; no usa prefs) | `false` | — |
-| `clipboard` | `ClipboardPlugin` | `pref_plugin_clipboard` / `pref_plugin_clipboard_desc` | `PER_DEVICE` | `true` | `ClipboardPluginSettingsScreen` |
+| `clipboard` | `ClipboardPlugin` | `pref_plugin_clipboard` / `pref_plugin_clipboard_desc` | `PER_DEVICE` | `true` | `PluginSettingsScreen` |
 | `connectivityreport` | `ConnectivityReportPlugin` | `pref_plugin_connectivity_report` / `pref_plugin_connectivity_report_desc` | `PER_PLUGIN` (defecto) | `false` | — |
 | `contacts` | `ContactsPlugin` | `pref_plugin_contacts` / `pref_plugin_contacts_desc` | `PER_DEVICE` | `false` (guarda el consentimiento `acceptedToTransferContacts` en sus preferencias) | — (diálogo de confirmación) |
-| `digitizer` | `DigitizerPlugin` | `pref_plugin_digitizer` / `pref_plugin_digitizer_desc` | `APP_WIDE` | `true` | `DigitizerPluginSettingsScreen` |
-| `findmyphone` | `FindMyPhonePlugin` | `findmyphone_title` (variantes `findmyphone_title_tv` y `findmyphone_title_tablet` según `DeviceHelper.deviceType`) / `findmyphone_description` | `APP_WIDE` | `true` | `FindMyPhonePluginSettingsScreen` |
+| `digitizer` | `DigitizerPlugin` | `pref_plugin_digitizer` / `pref_plugin_digitizer_desc` | `APP_WIDE` | `true` | `PluginSettingsScreen` |
+| `findmyphone` | `FindMyPhonePlugin` | `findmyphone_title` (variantes `findmyphone_title_tv` y `findmyphone_title_tablet` según `LocalDeviceType.type`) / `findmyphone_description` | `APP_WIDE` | `true` | `FindMyPhoneSettingsScreen` |
 | `findremotedevice` | `FindRemoteDevicePlugin` | `pref_plugin_findremotedevice` / `pref_plugin_findremotedevice_desc` | `PER_PLUGIN` (defecto) | `false` | — |
 | `inputdevicesreceiver` | `InputDevicesReceiverPlugin` | `pref_plugin_inputdevicesreceiver` / `pref_plugin_inputdevicesreceiver_desc` | `PER_PLUGIN` (defecto) | `false` | — |
-| `mousepad` | `MousePadPlugin` | `pref_plugin_mousepad` / `pref_plugin_mousepad_desc_nontv` | `APP_WIDE` | `true` | `MousePadPluginSettingsScreen` |
+| `mousepad` | `MousePadPlugin` | `pref_plugin_mousepad` / `pref_plugin_mousepad_desc_nontv` | `APP_WIDE` | `true` | `TouchpadSettingsScreen` |
 | `mousereceiver` | `MouseReceiverPlugin` | `mouse_receiver_plugin_name` / `mouse_receiver_plugin_description` | `PER_PLUGIN` (defecto) | `false` | — |
-| `mpris` | `MprisPlugin` | `pref_plugin_mpris` / `pref_plugin_mpris_desc` | `APP_WIDE` | `true` | `MprisPluginSettingsScreen` |
+| `mpris` | `MprisPlugin` | `pref_plugin_mpris` / `pref_plugin_mpris_desc` | `APP_WIDE` | `true` | `PluginSettingsScreen` |
 | `mprisreceiver` | `MprisReceiverPlugin` | `pref_plugin_mprisreceiver` / `pref_plugin_mprisreceiver_desc` | `PER_PLUGIN` (defecto) | `false` | — |
-| `notifications` | `NotificationsPlugin` | `pref_plugin_notifications` / `pref_plugin_notifications_desc` | `PER_PLUGIN` (defecto; no lo sobrescribe) | `true` | `NotificationsPluginSettingsScreen` |
+| `notifications` | `NotificationsPlugin` | `pref_plugin_notifications` / `pref_plugin_notifications_desc` | `PER_PLUGIN` (defecto; no lo sobrescribe) | `true` | `NotificationAppsRoot` |
 | `ping` | `PingPlugin` | `pref_plugin_ping` / `pref_plugin_ping_desc` | `PER_PLUGIN` (defecto) | `false` | — |
-| `presenter` | `PresenterPlugin` | `pref_plugin_presenter` / `pref_plugin_presenter_desc` | `APP_WIDE` | `true` | `PresenterPluginSettingsScreen` |
+| `presenter` | `PresenterPlugin` | `pref_plugin_presenter` / `pref_plugin_presenter_desc` | `APP_WIDE` | `true` | `PluginSettingsScreen` |
 | `receivenotifications` | `ReceiveNotificationsPlugin` | `pref_plugin_receive_notifications` / `pref_plugin_receive_notifications_desc` | `PER_PLUGIN` (defecto) | `false` | — |
 | `remotekeyboard` | `RemoteKeyboardPlugin` | `pref_plugin_remotekeyboard_accessibility` / `pref_plugin_remotekeyboard_desc` | `PER_PLUGIN` (defecto) | `false` | — |
-| `remotekeyboardime` | `RemoteKeyboardIMEPlugin` | `pref_plugin_remotekeyboard_ime` / `pref_plugin_remotekeyboard_desc` | `APP_WIDE` | `true` | `RemoteKeyboardIMEPluginSettingsScreen` |
-| `runcommand` | `RunCommandPlugin` | `pref_plugin_runcommand` / `pref_plugin_runcommand_desc` | `APP_WIDE` | `true` | `RunCommandPluginSettingsScreen` |
-| `sftp` | `SftpPlugin` | `pref_plugin_sftp` / `pref_plugin_sftp_desc` | `PER_DEVICE` | `!SimpleSftpServer.SUPPORTS_NATIVEFS` (false en API ≥ 30; true en API < 30) | `SftpPluginSettingsScreen` (sólo cuando `hasSettings=true`) |
-| `share` | `SharePlugin` | `pref_plugin_sharereceiver` / `pref_plugin_sharereceiver_desc` | `APP_WIDE` | `true` | `SharePluginSettingsScreen` |
-| `sms` | `SMSPlugin` | `pref_plugin_telepathy` / `pref_plugin_telepathy_desc` | `APP_WIDE` | `true` | `SmsPluginSettingsScreen` |
-| `systemvolume` | `SystemVolumePlugin` | `pref_plugin_systemvolume` / `pref_plugin_systemvolume_desc` | `PER_PLUGIN` (defecto) | `false` | — (su pantalla `SystemVolumeScreen` se usa desde `MprisActivity`) |
-| `telephony` | `TelephonyPlugin` | `pref_plugin_telephony` / `pref_plugin_telephony_desc` | `APP_WIDE` | `true` | `TelephonyPluginSettingsScreen` |
+| `remotekeyboardime` | `RemoteKeyboardIMEPlugin` | `pref_plugin_remotekeyboard_ime` / `pref_plugin_remotekeyboard_desc` | `APP_WIDE` | `true` | `PluginSettingsScreen` |
+| `runcommand` | `RunCommandPlugin` | `pref_plugin_runcommand` / `pref_plugin_runcommand_desc` | `APP_WIDE` | `true` | `PluginSettingsScreen` |
+| `sftp` | `SftpPlugin` | `pref_plugin_sftp` / `pref_plugin_sftp_desc` | `PER_DEVICE` | `!NativeStorage.isSupported` (false en API ≥ 30; true en API < 30) | `StorageLocationsRoot` (sólo cuando `hasSettings=true`) |
+| `share` | `SharePlugin` | `pref_plugin_sharereceiver` / `pref_plugin_sharereceiver_desc` | `APP_WIDE` | `true` | `ShareSettingsScreen` |
+| `sms` | `SMSPlugin` | `pref_plugin_telepathy` / `pref_plugin_telepathy_desc` | `APP_WIDE` | `true` | `PluginSettingsScreen` |
+| `systemvolume` | `SystemVolumePlugin` | `pref_plugin_systemvolume` / `pref_plugin_systemvolume_desc` | `PER_PLUGIN` (defecto) | `false` | — (el reproductor muestra sus salidas) |
+| `telephony` | `TelephonyPlugin` | `pref_plugin_telephony` / `pref_plugin_telephony_desc` | `APP_WIDE` | `true` | `PluginSettingsScreen` |
 
 ### 6.2 Permisos, tipos de paquete y UI propia
 
@@ -800,37 +668,38 @@ Los tipos de paquete son los declarados en `supportedPacketTypes` (entrantes) y 
 
 | Plugin | Permisos requeridos / comprobación | Permisos opcionales / extras | `supportedPacketTypes` | `outgoingPacketTypes` | UI propia y notas |
 |---|---|---|---|---|---|
-| `BatteryPlugin` | — | — | `battery` | `battery` | Sin UI propia. Registra un `BroadcastReceiver` de batería en `onCreate` y lo desregistra en `onDestroy`; envía/recibe `kdeconnect.battery`; `remoteBatteryInfo` se muestra en el subtítulo de `DeviceRoute`. |
+| `BatteryPlugin` | — | — | `battery` | `battery` | Sin UI propia. Registra un `BroadcastReceiver` de batería en `onCreate` y lo desregistra en `onDestroy`; envía/recibe `kdeconnect.battery`; `remoteBatteryInfo` se muestra en la pantalla del dispositivo. |
 | `ClipboardPlugin` | — (en API ≥ 29 `canSyncAutomatically` comprueba manualmente `READ_LOGS`; sin `requiredPermissions`) | — | `clipboard`, `clipboard.connect` | `clipboard`, `clipboard.connect` | Botón `Send clipboard` si no hay sincronización automática, o entrada de menú si la hay. `ClipboardFloatingActivity` (transparente), `ClipboardTileService` (Quick Settings), `ClipboardListener`; ajuste `skip sensitive` (`clipboard_skip_sensitive_sync`). |
-| `ConnectivityReportPlugin` | `READ_PHONE_STATE` | — | `connectivity_report` | `connectivity_report` | Sin UI propia; `ConnectivityListener` en `onCreate`/`onDestroy`; datos mostrados en subtítulo de `DeviceRoute`. |
-| `ContactsPlugin` | `READ_CONTACTS` + `checkRequiredPermissions` exige `acceptedToTransferContacts=true` | — | `contacts.request_all_uids_timestamps`, `contacts.request_vcards_by_uid` | `contacts.response_uids_timestamps`, `contacts.response_vcards` | Sin actividad/ajustes; diálogo custom de consentimiento por dispositivo (`PER_DEVICE`). Procesa peticiones en hilo nuevo (`ThreadHelper`); divide respuestas vCard grandes en varios paquetes (límite aproximado 20 MiB de caracteres). |
-| `DigitizerPlugin` | — | — | `[]` | `digitizer.session`, `digitizer` | `isEnabledByDefault = DeviceHelper.isTablet`; `keepAliveWhenUnreachable = true`. Botón abre `DigitizerActivity` (Compose + `DrawingPad`); ajustes `digitizer_hide_draw_button`, `digitizer_draw_button_side`. |
+| `ConnectivityReportPlugin` | `READ_PHONE_STATE` | — | `connectivity_report` | `connectivity_report` | Sin UI propia; `ConnectivityListener` en `onCreate`/`onDestroy`; datos mostrados en la pantalla del dispositivo. |
+| `ContactsPlugin` | `READ_CONTACTS` + `checkRequiredPermissions` exige `acceptedToTransferContacts=true` | — | `contacts.request_all_uids_timestamps`, `contacts.request_vcards_by_uid` | `contacts.response_uids_timestamps`, `contacts.response_vcards` | Sin actividad/ajustes; diálogo custom de consentimiento por dispositivo (`PER_DEVICE`). Procesa las peticiones en `device.dispatchers.io`; divide respuestas vCard grandes en varios paquetes (límite aproximado 20 MiB de caracteres). |
+| `DigitizerPlugin` | — | — | `[]` | `digitizer.session`, `digitizer` | `isEnabledByDefault = LocalDeviceType.isTablet`; `keepAliveWhenUnreachable = true`. Botón abre `ToolScreen.Digitizer`; ajustes `digitizer_hide_draw_button`, `digitizer_draw_button_side`. |
 | `FindMyPhonePlugin` | `POST_NOTIFICATIONS` en API ≥ 33 (`emptyArray()` antes); `permissionExplanation = findmyphone_notifications_explanation` | `CAMERA` comprobado/usado desde ajustes y `startFlashing()` (`isPermissionGranted`) | `findmyphone.request` | `[]` | `FindMyPhoneActivity` (Compose, `setShowWhenLocked`/`FLAG_TURN_SCREEN_ON`), `FindMyPhoneReceiver`, notificación de alta prioridad/`fullScreenIntent`; `onPacketReceived` lanza activity si app en primer plano o API < Q; si no, reproduce sonido/linterna o publica notificación según estado de pantalla. Ajustes: tono (`findmyphone_ringtone`) y linterna (`findmyphone_flashlight`). |
 | `FindRemoteDevicePlugin` | — | — | `[]` | `findmyphone.request` | Entrada de menú `ring` que envía `FindMyPhonePlugin.PACKET_TYPE_FINDMYPHONE_REQUEST`. Sin ajustes ni actividad. |
 | `InputDevicesReceiverPlugin` | — (`minSdk = N`) | — | `mousepad.request`, `shareinputdevices.request` | `shareinputdevices` | Sin UI propia ni ajustes. Depende de `MouseReceiverPlugin`; comparte el objeto `Cursor` con `KdeConnectAccessibilityService`; `onPacketReceived` reenvía eventos al `MouseReceiverPlugin` si está disponible o libera el cursor si no. |
-| `MousePadPlugin` | — | `RECORD_AUDIO` solicitado en `BigscreenActivity` (no declarado en `optionalPermissions`; `hasMicPermission()` usa `isPermissionGranted`) | `mousepad.keyboardstate` | `mousepad.request` | `keepAliveWhenUnreachable = true`. Botones: `MousePadActivity` y, en TV, `BigscreenActivity` (oculta botón según `bigscreen_hide_mouse_input`). Otras pantallas: `ComposeSendActivity`, `SendKeystrokesToHostActivity`; teclado `KeyCaptureField`; `MousePadActivity` usa `GestureDetector`/sensores y prefs. Ajustes: gran cantidad de claves de teclado/ratón/giroscopio/teclas de TV (ver 5.5). |
+| `MousePadPlugin` | — | `RECORD_AUDIO`, que pide `BigscreenRoot` (no declarado en `optionalPermissions`) | `mousepad.keyboardstate` | `mousepad.request` | `keepAliveWhenUnreachable = true`. Botones: `ToolScreen.RemoteInput` y, en TV, `ToolScreen.Bigscreen` (oculta el primero según `bigscreen_hide_mouse_input`). Interfaz en `feature/remoteinput`. Ajustes: gran cantidad de claves de teclado/ratón/giroscopio/teclas de TV (ver 5.5). |
 | `MouseReceiverPlugin` | `checkRequiredPermissions()` exige `KdeConnectAccessibilityService.instance != null`; diálogo abre ajustes de accesibilidad (`@RequiresApi(N)`, `minSdk = N`) | — | `mousepad.request` | `[]` | Sin UI propia ni ajustes. Convierte paquetes de ratón en gestos/teclas mediante `KdeConnectAccessibilityService` (clic, scroll, mover cursor, botones, etc.). |
-| `MprisPlugin` | — | `POST_NOTIFICATIONS` en API ≥ 33; explicación `mpris_notifications_explanation` | `mpris` | `mpris.request` | `keepAliveWhenUnreachable = true`. Botón abre `MprisActivity` (Compose; `MprisNowPlayingScreen` + pestaña `SystemVolumeScreen`); usa `MprisMediaSession`, notificación de control multimedia, `MprisMediaNotificationReceiver`, `AlbumArtCache`, `SystemVolumeProvider`; ajustes `mpris_interval_time`, `mpris_notification_enabled`, `mpris_keepwatching_enabled`, `mpris_volume_control_enabled`. |
+| `MprisPlugin` | — | `POST_NOTIFICATIONS` en API ≥ 33; explicación `mpris_notifications_explanation` | `mpris` | `mpris.request` | `keepAliveWhenUnreachable = true`. Botón abre `ToolScreen.Player`; interfaz en `feature/media`. Usa `MprisMediaSession`, notificación de control multimedia, `MprisMediaNotificationReceiver`, `AlbumArtCache`, `SystemVolumeProvider`; ajustes `mpris_interval_time`, `mpris_notification_enabled`, `mpris_keepwatching_enabled`, `mpris_volume_control_enabled`. |
 | `MprisReceiverPlugin` | `checkRequiredPermissions()` exige `NotificationReceiver.hasReadNotificationsPermission(context)`; diálogo abre acceso a notificaciones | — | `mpris.request` | `mpris` | Sin UI propia ni ajustes. `MediaSessionManager` registra listener usando `NotificationReceiver` como componente; publica lista de reproductores/metadatos/portada (`MprisReceiverPlayer`). |
-| `NotificationsPlugin` | `checkRequiredPermissions()` exige `NotificationReceiver.hasReadNotificationsPermission(context)`; diálogo abre acceso a notificaciones | — | `notification.request`, `notification.reply`, `notification.action` | `notification` | `NotificationReceiver` (`NotificationListenerService`) en `onCreate`/`onDestroy`; `NotificationsPluginSettingsScreen` con filtro de apps (`AppDatabase`) y `pref_notification_screen_off`; procesa acciones/replies/notificaciones. Sin `settingsScope` override → `PER_PLUGIN`. |
+| `NotificationsPlugin` | `checkRequiredPermissions()` exige `NotificationReceiver.hasReadNotificationsPermission(context)`; diálogo abre acceso a notificaciones | — | `notification.request`, `notification.reply`, `notification.action` | `notification` | `NotificationReceiver` (`NotificationListenerService`) en `onCreate`/`onDestroy`; `NotificationAppsRoot` con filtro de apps (`AppDatabase`) y `pref_notification_screen_off`; procesa acciones/replies/notificaciones. Sin `settingsScope` override → `PER_PLUGIN`. |
 | `PingPlugin` | — (en API ≥ 33 comprueba manualmente `POST_NOTIFICATIONS`; si no está concedido muestra `Toast` en lugar de notificación) | — | `ping` | `ping` | Entrada de menú `send ping`; `onPacketReceived` publica notificación (o toast). Sin ajustes ni actividad propia. |
-| `PresenterPlugin` | — | — | `[]` | `mousepad.request`, `presenter` | `keepAliveWhenUnreachable = true`; `isCompatible` exige `device.deviceType != DeviceType.PHONE` además de `minSdk`. Botón abre `PresenterActivity` (Compose; sensores, MediaSession/VolumeProvider para teclas de volumen, orientación fullscreen). Ajustes: `pref_presenter_enable_volume_keys` (bool true), `pref_presenter_sensitivity` (int 50). |
+| `PresenterPlugin` | — | — | `[]` | `mousepad.request`, `presenter` | `keepAliveWhenUnreachable = true`; `isCompatible` exige `device.deviceType != DeviceType.PHONE` además de `minSdk`. Botón abre `ToolScreen.Presenter`; interfaz en `feature/presenter`. Ajustes: `pref_presenter_enable_volume_keys` (bool true), `pref_presenter_sensitivity` (int 50). |
 | `ReceiveNotificationsPlugin` | `POST_NOTIFICATIONS` en API ≥ 33; `permissionExplanation = receive_notifications_permission_explanation` | — | `notification` | `notification.request` | `isEnabledByDefault = false`; `onCreate` solicita notificaciones existentes con `request=true`; `onPacketReceived` publica notificación local (`setLocalOnly(true)`, canal `receive`). Sin UI/ajustes. |
 | `RemoteKeyboardPlugin` | `checkRequiredPermissions()` exige servicio de accesibilidad `KdeConnectAccessibilityService` habilitado; diálogo abre `ACTION_ACCESSIBILITY_SETTINGS`; `minSdk = O` (`@RequiresApi(O)`) | — | `mousepad.request` | `mousepad.echo`, `mousepad.keyboardstate` | Sin UI/ajustes propios. Recibe teclas por accesibilidad (`onPacketReceived` ignora si IME visible); usa `KdeConnectAccessibilityService`; `onCreate`/`onDestroy` notifican `keyboardstate` (con coordinación con `RemoteKeyboardIMEPlugin`). |
 | `RemoteKeyboardIMEPlugin` | `checkRequiredPermissions()` exige que la app esté en `InputMethodManager.enabledInputMethodList`; diálogo abre `ACTION_INPUT_METHOD_SETTINGS` | — | `mousepad.request` | `mousepad.echo`, `mousepad.keyboardstate` | `RemoteKeyboardService` (`InputMethodService` con XML `remotekeyboardplugin_keyboard.xml` y metadato `remotekeyboardplugin_method.xml` en manifiesto) + `onCreate` registra `SharedPreferences` listener; `pref` `remotekeyboard_editing_only` (bool true); `APP_WIDE`; mantiene instancias estáticas para el icono de conexión del IME. |
-| `RunCommandPlugin` | — | — | `runcommand`, `runcommand.output` | `runcommand.request` | `keepAliveWhenUnreachable = true`. Botón abre `RunCommandActivity` (`RunCommandScreen`); `RunCommandUrlActivity` (deep link `kdeconnect://runcommand/<deviceId>/<key>`); widget `RunCommandWidgetProvider`/`RunCommandWidgetConfigActivity`/`CommandsRemoteViewsService`; `RunCommandControlsProviderService` (Android 11+); ajustes `set_runcommand_name_as_title`; lista de comandos en `commands_preference_<deviceId>` (`DefaultPreferences`). |
-| `SftpPlugin` | `checkRequiredPermissions()`: API ≥ 30 exige `Environment.isExternalStorageManager()`; API < 30 exige lista de almacenamiento no vacía; `loadPluginWhenRequiredPermissionsMissing = true` | — | `sftp.request` | `sftp` | `settingsScope = PER_DEVICE`; `hasSettings = !SUPPORTS_NATIVEFS` (sólo API < 30); `SftpPluginSettingsScreen` gestiona ubicaciones SAF (`key_sftp_storage_info_list`); en API ≥ 30 usa volúmenes nativos (`StorageManager`) y diálogo `ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION`. `onPacketReceived` inicia/para `SimpleSftpServer`; `onSharedPreferenceChanged` reinicia si cambian ubicaciones. |
-| `SharePlugin` | — | `POST_NOTIFICATIONS` en API ≥ 33; `WRITE_EXTERNAL_STORAGE` en API < 30; ninguno en API 30–32 (`optionalPermissionExplanation` según API) | `share.request`, `share.request.update` | `share.request` | Botón abre `SendFileActivity`; `ShareActivity` (Compose, `ACTION_SEND`/`ACTION_SEND_MULTIPLE`), `ShareChooserTargetService`, `ShareBroadcastReceiver` (cancelar transferencias), notificaciones de progreso (`ReceiveNotification`/`UploadNotification`), shortcuts dinámicos; `onDeviceUnpaired` limpia URLs pendientes; ajustes `share_destination_custom`, `share_destination_folder_uri`, `share_notification_preference`; `APP_WIDE`. |
-| `SMSPlugin` | `SEND_SMS`, `READ_SMS`, `READ_PHONE_STATE`; `minSdk = O` (`@RequiresApi(O)`); `permissionExplanation = telepathy_permission_explanation` | — | `sms.request`, `sms.request_conversations`, `sms.request_conversation`, `sms.request_attachment` | `sms.messages`, `sms.attachment_file` | Sin UI propia; `ContentObserver` sobre conversaciones y receiver `Transaction.REFRESH` en `onCreate`/`onDestroy`; usa `SMSHelper`/`SmsMmsUtils` (MMS con Klinker); ajustes `set_group_message_as_mms`, `set_long_text_as_mms`, `convert_to_mms_after`; `APP_WIDE`. `MmsSentReceiver` en manifiesto. |
-| `SystemVolumePlugin` | — | — | `systemvolume` | `systemvolume.request` | `keepAliveWhenUnreachable = true`; sin ajustes propios. `SystemVolumeScreen` se muestra en la pestaña “Dispositivos” de `MprisActivity`; `SystemVolumeProvider` conecta el volumen remoto con `MprisMediaSession` y teclas de volumen; `Sink`/`Sink.UpdateListener` notifican cambios. |
-| `TelephonyPlugin` | `READ_PHONE_STATE`, `READ_CALL_LOG`; `permissionExplanation = telephony_permission_explanation` | `READ_CONTACTS`; `optionalPermissionExplanation = telephony_optional_permission_explanation` | `telephony.request_mute` | `telephony` | Sin actividad/ajustes propios; `BroadcastReceiver` de `ACTION_PHONE_STATE_CHANGED` con prioridad 500 en `onCreate`/`onDestroy`; envía eventos ringing/talking/missedCall; ajuste `telephony_blocked_numbers` (`EditTextPreferenceRow` multilínea) y `muteRinger`/`unmuteRinger`; `APP_WIDE`. |
+| `RunCommandPlugin` | — | — | `runcommand`, `runcommand.output` | `runcommand.request` | `keepAliveWhenUnreachable = true`. Botón abre `ToolScreen.RunCommand`; interfaz en `feature/runcommand`, con `RunCommandUrlActivity` (deep link `kdeconnect://runcommand/<deviceId>/<key>`); widget `RunCommandWidgetProvider`/`RunCommandWidgetConfigActivity`/`CommandsRemoteViewsService`; `RunCommandControlsProviderService` (Android 11+); ajustes `set_runcommand_name_as_title`; lista de comandos en `commands_preference_<deviceId>` (`DefaultPreferences`). |
+| `SftpPlugin` | `checkRequiredPermissions()`: API ≥ 30 exige `Environment.isExternalStorageManager()`; API < 30 exige lista de almacenamiento no vacía; `loadPluginWhenRequiredPermissionsMissing = true` | — | `sftp.request` | `sftp` | `settingsScope = PER_DEVICE`; `hasSettings = !NativeStorage.isSupported` (sólo API < 30); `StorageLocationsRoot` gestiona ubicaciones SAF (`key_sftp_storage_info_list`); en API ≥ 30 usa volúmenes nativos (`StorageManager`) y diálogo `ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION`. `onPacketReceived` inicia `SimpleSftpServer`, uno para todos los dispositivos; si cambian las ubicaciones se reinicia en segundo plano. |
+| `SharePlugin` | — | `POST_NOTIFICATIONS` en API ≥ 33; `WRITE_EXTERNAL_STORAGE` en API < 30; ninguno en API 30–32 (`optionalPermissionExplanation` según API) | `share.request`, `share.request.update` | `share.request` | Botón abre `ToolScreen.SendFiles`; interfaz en `feature/share` (`SendFilesActivity`, `ShareActivity`, `ShareChooserTargetService`). `ShareBroadcastReceiver` (cancelar transferencias), notificaciones de progreso (`ReceiveNotification`/`UploadNotification`), shortcuts dinámicos; `onDeviceUnpaired` limpia URLs pendientes; ajustes `share_destination_custom`, `share_destination_folder_uri`, `share_notification_preference`; `APP_WIDE`. |
+| `SMSPlugin` | `SEND_SMS`, `READ_SMS`, `READ_PHONE_STATE`; `minSdk = O` (`@RequiresApi(O)`); `permissionExplanation = telepathy_permission_explanation` | — | `sms.request`, `sms.request_conversations`, `sms.request_conversation`, `sms.request_attachment` | `sms.messages`, `sms.attachment_file` | Sin UI propia; `ContentObserver` sobre conversaciones y receiver `Transaction.REFRESH` en `onCreate`/`onDestroy`; lee con `MessageReader` y `ConversationReader` y envía con `MessageSender` y `MmsSender` (Klinker); ajustes `set_group_message_as_mms`, `set_long_text_as_mms`, `convert_to_mms_after`; `APP_WIDE`. `MmsSentReceiver` en manifiesto. |
+| `SystemVolumePlugin` | — | — | `systemvolume` | `systemvolume.request` | `keepAliveWhenUnreachable = true`; sin ajustes propios. El reproductor muestra las salidas (`feature/media/presentation/outputs`); `SystemVolumeProvider` conecta el volumen remoto con `MprisMediaSession` y teclas de volumen; `Sink`/`Sink.UpdateListener` notifican cambios. |
+| `TelephonyPlugin` | `READ_PHONE_STATE`, `READ_CALL_LOG`; `permissionExplanation = telephony_permission_explanation` | `READ_CONTACTS`; `optionalPermissionExplanation = telephony_optional_permission_explanation` | `telephony.request_mute` | `telephony` | Sin pantalla propia; `BroadcastReceiver` de `ACTION_PHONE_STATE_CHANGED` con prioridad 500 en `onCreate`/`onDestroy`; envía eventos ringing/talking/missedCall; ajuste `telephony_blocked_numbers` y `muteRinger`/`unmuteRinger`; `APP_WIDE`. |
 
 ### 6.3 Notas transversales del inventario
 
 - **Plataformas/API**: `SMSPlugin` y `RemoteKeyboardPlugin` exigen API 26 (`minSdk = O`); `MouseReceiverPlugin` e `InputDevicesReceiverPlugin` exigen API 24 (`N`); `SftpPlugin` cambia de estrategia en API 30 (`SUPPORTS_NATIVEFS`). `ClipboardPlugin` sólo sincroniza automáticamente en API < 29 o con `READ_LOGS` concedido manualmente.
-- **Plugins sin UI propia** (sin actividad propia ni pantalla registrada en `PluginSettingsRoute`): `BatteryPlugin`, `ConnectivityReportPlugin`, `ContactsPlugin`, `FindRemoteDevicePlugin`, `InputDevicesReceiverPlugin`, `MouseReceiverPlugin`, `PingPlugin`, `ReceiveNotificationsPlugin`, `RemoteKeyboardPlugin`, `SMSPlugin`, `TelephonyPlugin`, `MprisReceiverPlugin`; `SystemVolumePlugin` no tiene actividad propia y su `SystemVolumeScreen` se embebe en `MprisActivity`, no en `PluginSettingsRoute`.
-- **Plugins con UI de actividad/pantalla**: `ClipboardPlugin` (flotante/tile), `DigitizerPlugin` (`DigitizerActivity`), `FindMyPhonePlugin` (`FindMyPhoneActivity`/receptor), `MousePadPlugin` (`MousePadActivity`, `BigscreenActivity`, `ComposeSendActivity`, `SendKeystrokesToHostActivity`), `MprisPlugin` (`MprisActivity` + notificación multimedia), `PresenterPlugin` (`PresenterActivity`), `RunCommandPlugin` (`RunCommandActivity`, widget, URLs, controles), `SftpPlugin` (sólo ajustes de almacenamiento SAF), `SharePlugin` (`ShareActivity`, `SendFileActivity`, chooser/notificaciones), `RemoteKeyboardIMEPlugin` (`RemoteKeyboardService` IME).
-- **Ajustes dedicados**: 13 plugins tienen `hasSettings = true`: Clipboard, Digitizer, FindMyPhone, MousePad, Mpris, Notifications, Presenter, RemoteKeyboardIME, RunCommand, SFTP (sólo API < 30), Share, SMS y Telephony; todos tienen rama en `PluginSettingsContent`. `ContactsPlugin` usa `PER_DEVICE` para su consentimiento pero no tiene `hasSettings`.
+- **Plugins con pantalla**: `MousePadPlugin`, `MprisPlugin` (con `SystemVolumePlugin`), `PresenterPlugin`, `RunCommandPlugin`, `SharePlugin` y `DigitizerPlugin`. Su interfaz está en una feature.
+- **Plugins con actividad o servicio propio**: `ClipboardPlugin` (`ClipboardFloatingActivity` y mosaico) y `RemoteKeyboardIMEPlugin` (`RemoteKeyboardService`).
+- **El resto** solo tiene acciones del menú, ajustes o nada.
+- **Ajustes dedicados**: 13 plugins tienen `hasSettings = true`: Clipboard, Digitizer, FindMyPhone, MousePad, Mpris, Notifications, Presenter, RemoteKeyboardIME, RunCommand, SFTP (sólo API < 30), Share, SMS y Telephony. `ContactsPlugin` usa `PER_DEVICE` para su consentimiento pero no tiene `hasSettings`.
 
 ---
 
@@ -838,11 +707,10 @@ Los tipos de paquete son los declarados en `supportedPacketTypes` (entrantes) y 
 
 ### 7.1 Actividades Compose y actividades independientes
 
-- Las pantallas de plugin con UI completa extienden `org.kde.kdeconnect.base.ComposeActivity` (que aplica `enableEdgeToEdge()` y ofrece `setComposeContent { KdeTheme(this) { ... } }`): `DigitizerActivity`, `FindMyPhoneActivity`, `MousePadActivity`, `BigscreenActivity`, `ComposeSendActivity`, `SendKeystrokesToHostActivity`, `MprisActivity`, `PresenterActivity`, `RunCommandActivity`, `RunCommandUrlActivity`, `RunCommandWidgetConfigActivity`, `ShareActivity`. `PluginSettingsActivity` también es `ComposeActivity`. `PresenterActivity`/`RunCommandActivity` usan `setContent` directamente con `KdeTheme`/`ComposeActivity`, pero el patrón general es `ComposeActivity`.
-- `SendFileActivity` extiende `ComponentActivity` porque únicamente lanza el selector de archivos (`ACTION_GET_CONTENT`) y entrega las URIs a `SharePlugin.sendFiles`; no necesita Compose. `ClipboardFloatingActivity` extiende `ComponentActivity` porque es una actividad transparente que sólo provoca `onWindowFocusChanged` para leer el portapapeles y termina.
-- Las actividades obtienen el plugin con `KdeConnect.getInstance().getDevicePlugin<T>(deviceId)` o `device.getPlugin<T>()`; si el plugin no está cargado/el dispositivo no existe, terminan (`finish()`). Observan `device.nameFlow` y `device.isReachableFlow` (`StateFlow`) con `collectAsStateWithLifecycle()` y suelen superponer `DeviceDisconnectedOverlay` (Compose) cuando el dispositivo deja de ser alcanzable.
-- Para abrir ajustes desde una actividad de plugin se usa `PluginSettingsActivity.createIntent(context, deviceId, pluginKey)`.
-- Los plugins pueden exponer estado reactivo a Compose directamente (`RunCommandPlugin.output` como `SnapshotStateList`/`mutableStateOf`, callbacks `CommandsChangedCallback`; `MprisPlugin` handlers `playerStatusUpdated`/`playerListUpdated`; `SystemVolumePlugin` `SinkListener`), o usar listeners de `SharedPreferences` cuando la pantalla depende de preferencias.
+- Un plugin no tiene pantallas. Su interfaz es una feature y su repositorio lo obtiene con `deviceRepository.getPlugin<T>(deviceId)`.
+- Solo hay actividades aparte para lo que abre otra app o el sistema. El inventario está en [screens-and-navigation.md](screens-and-navigation.md), sección 1.1.
+- Desde un plugin o un servicio se abre una herramienta con `AppScreens.tool(deviceId, ToolScreen.X)` y sus ajustes con `AppScreens.pluginSettings(deviceId, pluginKey)`. `AppScreens` es un contrato de `core` que entrega Koin: el plugin no conoce ninguna actividad.
+- `RunCommandPlugin`, `MprisPlugin` y `SystemVolumePlugin` avisan de sus cambios con callbacks. El repositorio de la feature los convierte en `Flow`.
 
 ### 7.2 Excepciones de plataforma (XML inevitable)
 
@@ -883,13 +751,13 @@ Los tipos de paquete son los declarados en `supportedPacketTypes` (entrantes) y 
 
 #### Almacenamiento y SAF (`Share`, `Sftp`)
 
-- `ShareDestination` usa `DefaultPreferences` y permisos persistentes de URI (`takePersistableUriPermission`); `SharePluginSettingsScreen` y `PluginDialogHost` abren `ActivityResultContracts.OpenDocumentTree`.
-- `SftpPlugin` usa `SafFileSystemFactory`/`SafFileSystem` con `DocumentFile`/`SafPath` en API < 30, y `NativeStorageFileSystemFactory` con `StorageManager`/`MANAGE_EXTERNAL_STORAGE` en API ≥ 30. `SftpStorageHelper` lee la lista serializada de `plugin.preferences` (`PER_DEVICE`).
+- `ShareDestination` usa `DefaultPreferences` y permisos persistentes de URI (`takePersistableUriPermission`); `ShareSettingsScreen` y `PluginDialogHost` abren `ActivityResultContracts.OpenDocumentTree`.
+- `SftpPlugin` usa `SafFileSystemFactory`/`SafFileSystem` con `DocumentFile`/`SafPath` en API < 30, y `NativeStorageFileSystemFactory` con `StorageManager`/`MANAGE_EXTERNAL_STORAGE` en API ≥ 30. `StorageInfoPreferences` lee y guarda la lista en `plugin.preferences` (`PER_DEVICE`). En SAF, `SafFileOpener` crea y abre archivos, `SafFileMover` los copia y mueve, y `SafFileSystemProvider` une todo.
 
 #### Otros componentes de plataforma
 
 - `MprisMediaSession` usa `MediaSessionCompat`, `NotificationCompat`, `NotificationReceiver`, `SystemVolumeProvider` y notificaciones multimedia; `MprisMediaNotificationReceiver` atiende `ACTION_MEDIA_BUTTON` y acciones de la notificación. En API ≥ 33 comprueba `POST_NOTIFICATIONS` antes de publicar (permiso opcional del plugin).
-- `FindMyPhonePlugin` usa `NotificationManager`/`PendingIntent` con `setFullScreenIntent`, `MediaPlayer` en `STREAM_ALARM`, `PowerManager`, `FlashlightManager` y `FindMyPhoneActivity`/`FindMyPhoneReceiver` (manifest `USE_FULL_SCREEN_INTENT`, `FindMyPhoneReceiver` exportado). En Android 10+ con app en segundo plano y pantalla apagada muestra notificación de actividad de pantalla completa; si la pantalla está encendida, notificación con acción de broadcast.
+- `FindMyPhonePlugin` usa `NotificationManager`/`PendingIntent` con `setFullScreenIntent`, `MediaPlayer` en `STREAM_ALARM`, `PowerManager`, `FlashlightBlinker` y `FindMyPhoneActivity`/`FindMyPhoneReceiver` (manifest `USE_FULL_SCREEN_INTENT`, `FindMyPhoneReceiver` exportado). En Android 10+ con app en segundo plano y pantalla apagada muestra notificación de actividad de pantalla completa; si la pantalla está encendida, notificación con acción de broadcast.
 - `SharePlugin` usa `FileProvider` (`res/xml/fileprovider_paths.xml`), `ShortcutManagerCompat`, `ShareChooserTargetService` (`BIND_CHOOSER_TARGET_SERVICE`), `ShareBroadcastReceiver` y notificaciones de progreso.
-- `SMSPlugin` usa `MmsSentReceiver`, `SMSHelper` y contenido MMS/telefonía; `TelephonyPlugin` usa un `BroadcastReceiver` de telefonía con prioridad 500.
+- `SMSPlugin` lee los SMS y los MMS de los `ContentProvider` del sistema, y `MmsSentReceiver` borra el archivo temporal de cada MMS enviado; `TelephonyPlugin` usa un `BroadcastReceiver` de telefonía con prioridad 500.
 - Todos los permisos y componentes de plugins se declaran en `src/main/AndroidManifest.xml` (no hay manifiestos por plugin). Las actividades destinadas a lanzarse desde fuera (Share, SendFile, RunCommand URL, etc.) están exportadas explícitamente en el manifiesto.

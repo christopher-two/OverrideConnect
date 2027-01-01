@@ -9,7 +9,7 @@ package org.kde.kdeconnect.plugins.connectivityreport
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
-import org.kde.kdeconnect.NetworkPacket
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
 
 /**
  * Representation of remote subscription state received by [ConnectivityReportPlugin].

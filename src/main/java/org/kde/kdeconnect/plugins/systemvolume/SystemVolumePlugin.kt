@@ -7,21 +7,21 @@ package org.kde.kdeconnect.plugins.systemvolume
 
 import android.util.Log
 import kotlinx.serialization.SerializationException
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
 import org.kde.kdeconnect_tp.R
 
 @LoadablePlugin
 class SystemVolumePlugin : Plugin() {
-    interface SinkListener {
-        fun sinksChanged()
-    }
-
     @Volatile
     private var sinkMap: Map<String, Sink> = emptyMap()
     val sinks: Collection<Sink>
         get() = sinkMap.values
+
+    /** The one that is in use. */
+    val defaultSink: Sink?
+        get() = sinks.firstOrNull { it.isDefault }
 
     private val listeners: MutableList<SinkListener> = mutableListOf()
 

@@ -6,7 +6,6 @@
 package org.kde.kdeconnect.plugins.clipboard
 
 import android.Manifest
-import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -16,15 +15,21 @@ import android.widget.Toast
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
-import org.kde.kdeconnect.plugins.clipboard.ClipboardListener.ClipboardObserver
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.PluginToolTarget
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
+import org.kde.kdeconnect.core.device.plugin.PluginUiButton
+import org.kde.kdeconnect.core.device.plugin.PluginUiMenuEntry
+import org.kde.kdeconnect.core.device.plugin.SettingsScope
 import org.kde.kdeconnect_tp.R
-import org.kde.kdeconnect.ui.compose.icons.AppIcons
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
 @LoadablePlugin
-class ClipboardPlugin : Plugin() {
+class ClipboardPlugin : Plugin(), KoinComponent {
+    private val clipboardListener: ClipboardListener by inject()
+
     override val displayName: String
         get() = context.resources.getString(R.string.pref_plugin_clipboard)
 
@@ -40,17 +45,17 @@ class ClipboardPlugin : Plugin() {
         val content = np.getString("content")
         when (np.type) {
             (PACKET_TYPE_CLIPBOARD) -> {
-                ClipboardListener.instance(context).setText(content)
+                clipboardListener.setText(content)
                 return true
             }
             (PACKET_TYPE_CLIPBOARD_CONNECT) -> {
                 val packetTime = np.getLong("timestamp")
                 // If the packetTime is 0, it means the timestamp is unknown (so do nothing).
-                if (packetTime == 0L || packetTime < ClipboardListener.instance(context).updateTimestamp) {
+                if (packetTime == 0L || packetTime < clipboardListener.updateTimestamp) {
                     return false
                 }
                 if ("content" in np) { // change clipboard if content is in NetworkPacket
-                    ClipboardListener.instance(context).setText(content)
+                    clipboardListener.setText(content)
                 }
                 return true
             }
@@ -59,18 +64,14 @@ class ClipboardPlugin : Plugin() {
     }
 
     private val observer: ClipboardObserver = object : ClipboardObserver {
-        override fun clipboardChanged(content: String, contentType: ClipboardListener.ClipboardContentType) {
-            if (contentType == ClipboardListener.ClipboardContentType.Password &&
-                preferences.getBoolean(
-                    context.getString(R.string.clipboard_preference_key_skip_sensitive),
-                    false,
-                )
-            ) {
-                return
-            }
-            propagateClipboard(content)
+        override fun clipboardChanged(content: String, contentType: ClipboardContentType) {
+            if (!isSkipped(contentType)) propagateClipboard(content)
         }
     }
+
+    private fun isSkipped(contentType: ClipboardContentType): Boolean =
+        contentType == ClipboardContentType.Password &&
+            preferences.getBoolean(context.getString(R.string.clipboard_preference_key_skip_sensitive), false)
 
     @VisibleForTesting
     fun propagateClipboard(content: String) {
@@ -80,17 +81,10 @@ class ClipboardPlugin : Plugin() {
     }
 
     private fun sendConnectPacket() {
-        val content = ClipboardListener.instance(context).currentContent ?: return // Send clipboard only if it had been initialized
-        if (ClipboardListener.instance(context).currentContentType == ClipboardListener.ClipboardContentType.Password &&
-            preferences.getBoolean(
-                context.getString(R.string.clipboard_preference_key_skip_sensitive),
-                false,
-            )
-        ) {
-            return
-        }
+        val content = clipboardListener.currentContent ?: return // Send clipboard only if it had been initialized
+        if (isSkipped(clipboardListener.currentContentType)) return
         val np = NetworkPacket(PACKET_TYPE_CLIPBOARD_CONNECT)
-        val timestamp = ClipboardListener.instance(context).updateTimestamp
+        val timestamp = clipboardListener.updateTimestamp
         np["timestamp"] = timestamp
         np["content"] = content
         device.sendPacket(np)
@@ -98,23 +92,23 @@ class ClipboardPlugin : Plugin() {
 
 
     override fun onCreate() {
-        ClipboardListener.instance(context).registerObserver(observer)
+        clipboardListener.registerObserver(observer)
         sendConnectPacket()
     }
 
     override fun onDestroy() {
-        ClipboardListener.instance(context).removeObserver(observer)
+        clipboardListener.removeObserver(observer)
     }
 
     override val supportedPacketTypes: Array<String> = arrayOf(PACKET_TYPE_CLIPBOARD, PACKET_TYPE_CLIPBOARD_CONNECT)
 
     override val outgoingPacketTypes: Array<String> = arrayOf(PACKET_TYPE_CLIPBOARD, PACKET_TYPE_CLIPBOARD_CONNECT)
 
+    private val sendClipboard = PluginToolTarget.Action(::userInitiatedSendClipboard)
+
     override fun getUiButtons(): List<PluginUiButton> {
         return if (!canSyncAutomatically(context)) {
-            listOf(PluginUiButton(context.getString(R.string.send_clipboard), AppIcons.ContentPaste) { _: Activity? ->
-                userInitiatedSendClipboard()
-            })
+            listOf(PluginUiButton(context.getString(R.string.send_clipboard), sendClipboard))
         } else {
             emptyList()
         }
@@ -123,9 +117,7 @@ class ClipboardPlugin : Plugin() {
     override fun getUiMenuEntries(): List<PluginUiMenuEntry> {
         return if (canSyncAutomatically(context)) {
             // If automatic sync is supported, add the manual action less prominently, as a menu entry instead of a button.
-            listOf(PluginUiMenuEntry(context.getString(R.string.send_clipboard)) { _: Activity? ->
-                userInitiatedSendClipboard()
-            })
+            listOf(PluginUiMenuEntry(context.getString(R.string.send_clipboard), sendClipboard))
         } else {
             emptyList()
         }

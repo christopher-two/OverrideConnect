@@ -5,9 +5,11 @@
  */
 package org.kde.kdeconnect.plugins.findremotedevice
 
-import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
+import org.kde.kdeconnect.core.device.protocol.NetworkPacket
+import org.kde.kdeconnect.core.device.PluginToolTarget
+import org.kde.kdeconnect.core.device.plugin.Plugin
+import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
+import org.kde.kdeconnect.core.device.plugin.PluginUiMenuEntry
 import org.kde.kdeconnect.plugins.findmyphone.FindMyPhonePlugin
 import org.kde.kdeconnect_tp.R
 
@@ -22,9 +24,12 @@ class FindRemoteDevicePlugin : Plugin() {
     override fun onPacketReceived(np: NetworkPacket): Boolean = true
 
     override fun getUiMenuEntries(): List<PluginUiMenuEntry> = listOf(
-        PluginUiMenuEntry(context.getString(R.string.ring)) {
-            device.sendPacket(NetworkPacket(FindMyPhonePlugin.PACKET_TYPE_FINDMYPHONE_REQUEST))
-        }
+        PluginUiMenuEntry(
+            context.getString(R.string.ring),
+            PluginToolTarget.Action {
+                device.sendPacket(NetworkPacket(FindMyPhonePlugin.PACKET_TYPE_FINDMYPHONE_REQUEST))
+            },
+        )
     )
 
     override val supportedPacketTypes: Array<String> = emptyArray()
