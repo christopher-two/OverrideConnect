@@ -102,7 +102,7 @@ El APK de debug se genera en `build/outputs/apk/debug/override-connect-debug.apk
 ## 🤝 Contribuir
 
 Los issues y pull requests son bienvenidos en el repositorio del proyecto:
-[github.com/christopher-two/kdeconnect-android-expressive](https://github.com/christopher-two/kdeconnect-android-expressive).
+[github.com/christopher-two/OverrideConnect](https://github.com/christopher-two/OverrideConnect).
 
 ## 📄 Licencia
 

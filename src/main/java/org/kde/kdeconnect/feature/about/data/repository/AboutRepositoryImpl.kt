@@ -31,7 +31,7 @@ class AboutRepositoryImpl(private val context: Context) : AboutRepository {
         .filter { it.isNotEmpty() }
 
     private companion object {
-        const val REPOSITORY_URL = "https://github.com/christopher-two/kdeconnect-android-expressive"
+        const val REPOSITORY_URL = "https://github.com/christopher-two/OverrideConnect"
         val LICENSE_SEPARATOR = "-".repeat(80)
     }
 }
