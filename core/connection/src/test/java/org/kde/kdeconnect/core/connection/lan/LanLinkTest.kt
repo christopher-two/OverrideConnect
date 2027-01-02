@@ -33,6 +33,7 @@ import org.junit.Before
 import org.junit.Test
 import org.kde.kdeconnect.core.common.dispatchers.AppDispatchers
 import org.kde.kdeconnect.core.connection.BaseLinkProvider
+import org.kde.kdeconnect.core.connection.SendResult
 import org.kde.kdeconnect.core.protocol.DeviceInfo
 import org.kde.kdeconnect.core.protocol.NetworkPacket
 import org.kde.kdeconnect.core.protocol.PacketPayload
@@ -175,7 +176,7 @@ class LanLinkTest {
         val status = Status()
         val np = NetworkPacket("file").apply { payload = PacketPayload(ByteArray(10)) }
 
-        assertTrue(link().sendPacket(np, status, false))
+        assertEquals(SendResult.SENT, link().sendPacket(np, status, false))
 
         assertEquals("success", status.events.last())
         val header = json.parseToJsonElement(sockets.far.getInputStream().bufferedReader().readLine()).jsonObject
@@ -206,7 +207,7 @@ class LanLinkTest {
         val link = link()
         sockets.near.close()
 
-        assertEquals(false, link.sendPacket(NetworkPacket("a"), status, true))
+        assertEquals(SendResult.NOT_SENT, link.sendPacket(NetworkPacket("a"), status, true))
 
         assertTrue(status.failed.await(1, TimeUnit.SECONDS))
     }

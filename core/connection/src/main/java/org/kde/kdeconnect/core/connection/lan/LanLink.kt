@@ -28,6 +28,7 @@ import org.kde.kdeconnect.core.connection.BaseLink
 import org.kde.kdeconnect.core.connection.BaseLinkProvider
 import org.kde.kdeconnect.core.common.extensions.closeSafe
 import org.kde.kdeconnect.core.connection.LineTooLongException
+import org.kde.kdeconnect.core.connection.SendResult
 import org.kde.kdeconnect.core.connection.readLineBounded
 import org.kde.kdeconnect.core.protocol.DeviceInfo
 import org.kde.kdeconnect.core.protocol.NetworkPacket
@@ -124,30 +125,29 @@ class LanLink(
         np: NetworkPacket,
         callback: SendPacketStatusCallback,
         sendPayloadFromSameThread: Boolean
-    ): Boolean {
-        var payloadTransferStarted = false
+    ): SendResult {
+        var packetSent = false
         try {
             val payloadServer = if (np.hasPayload()) openPayloadServer(np) else null
             writePacket(np, payloadServer)
+            packetSent = true
             if (payloadServer != null) {
-                payloadTransferStarted = true // From here on, whoever sends the payload closes it
+                // Whoever sends the payload closes it
                 if (sendPayloadFromSameThread) {
                     payloadSender.send(np, callback, payloadServer)
                 } else {
                     scope.launch { sendPayloadAsync(np, callback, payloadServer) }
                 }
+            } else {
+                np.payload?.close() // It's empty, there is nothing to transfer
             }
             if (!np.isCanceled) {
                 callback.onSuccess()
             }
-            return true
+            return SendResult.SENT
         } catch (e: Exception) {
             callback.onFailure(e)
-            return false
-        } finally {
-            if (!payloadTransferStarted) {
-                np.payload?.close()
-            }
+            return if (packetSent) SendResult.PAYLOAD_FAILED else SendResult.NOT_SENT
         }
     }
 

@@ -47,7 +47,8 @@ abstract class BaseLink(
     }
 
     // TO OVERRIDE, should be sync. If sendPayloadFromSameThread is false, it should only block to send the packet but start a separate thread to send the payload.
+    // Implementations close the payload, except when returning NOT_SENT, so that another link can send it.
     @WorkerThread
     @Throws(IOException::class)
-    abstract fun sendPacket(np: NetworkPacket, callback: SendPacketStatusCallback, sendPayloadFromSameThread: Boolean): Boolean
+    abstract fun sendPacket(np: NetworkPacket, callback: SendPacketStatusCallback, sendPayloadFromSameThread: Boolean): SendResult
 }

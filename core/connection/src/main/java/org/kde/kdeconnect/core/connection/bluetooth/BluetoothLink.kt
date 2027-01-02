@@ -24,6 +24,7 @@ import kotlinx.serialization.json.jsonPrimitive
 import org.kde.kdeconnect.core.common.dispatchers.AppDispatchers
 import org.kde.kdeconnect.core.connection.BaseLink
 import org.kde.kdeconnect.core.common.extensions.closeSafe
+import org.kde.kdeconnect.core.connection.SendResult
 import org.kde.kdeconnect.core.connection.readLineBounded
 import org.kde.kdeconnect.core.protocol.DeviceInfo
 import org.kde.kdeconnect.core.protocol.NetworkPacket
@@ -98,21 +99,29 @@ class BluetoothLink(
         np: NetworkPacket,
         callback: SendPacketStatusCallback,
         sendPayloadFromSameThread: Boolean,
-    ): Boolean = try {
-        val channelId = if (np.hasPayload()) openPayloadChannel(np) else null
-        writePacket(np)
-        if (channelId != null) {
-            sendPayload(np, channelId, callback)
+    ): SendResult {
+        var packetSent = false
+        return try {
+            val channelId = if (np.hasPayload()) openPayloadChannel(np) else null
+            writePacket(np)
+            packetSent = true
+            if (channelId != null) {
+                sendPayload(np, channelId, callback)
+            }
+            np.payload?.close()
+            if (!np.isCanceled) {
+                callback.onSuccess()
+            }
+            SendResult.SENT
+        } catch (e: Exception) {
+            callback.onFailure(e)
+            if (packetSent) {
+                np.payload?.close()
+                SendResult.PAYLOAD_FAILED
+            } else {
+                SendResult.NOT_SENT
+            }
         }
-        if (!np.isCanceled) {
-            callback.onSuccess()
-        }
-        true
-    } catch (e: Exception) {
-        callback.onFailure(e)
-        false
-    } finally {
-        np.payload?.close()
     }
 
     @Throws(IOException::class)

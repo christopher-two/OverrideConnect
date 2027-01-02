@@ -66,6 +66,7 @@ internal class PacketSendQueue(
 
     private fun fail(unsent: List<QueuedPacket>) {
         unsent.forEach { (np, callback) ->
+            np.payload?.close()
             callback.onFailure(IOException("Device disconnected, packet ${np.type} not sent"))
         }
     }

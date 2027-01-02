@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 import org.kde.kdeconnect.core.common.dispatchers.AppDispatchers
 import org.kde.kdeconnect.core.connection.BaseLink
 import org.kde.kdeconnect.core.connection.PacketReceiver
+import org.kde.kdeconnect.core.connection.SendResult
 import org.kde.kdeconnect.core.device.plugin.Plugin
 import org.kde.kdeconnect.core.device.plugin.Plugin.Companion.getPluginKey
 import org.kde.kdeconnect.core.device.plugin.PluginFactory
@@ -348,6 +349,8 @@ class Device internal constructor(
     /**
      * Send `np` over one of this device's connected [.links].
      *
+     * The payload, if any, gets closed even if the packet can't be sent.
+     *
      * @param np                        the packet to send
      * @param callback                  a callback that can receive realtime updates
      * @param sendPayloadFromSameThread when set to true and np contains a Payload, this function
@@ -364,28 +367,31 @@ class Device internal constructor(
     ): Boolean {
         if (!supportsPacketType(np.type)) {
             Log.e("KDE/sendPacket", "Tried to send an unsupported packet type ${np.type} to: ${deviceInfo.name}")
+            np.payload?.close()
             return false
         }
 
-        val success = links.any { link ->
-            try {
+        var result = SendResult.NOT_SENT
+        for (link in links) {
+            result = try {
                 link.sendPacket(np, callback, sendPayloadFromSameThread)
             } catch (e: IOException) {
                 Log.w("KDE/sendPacket", "Failed to send packet", e)
-                false
-            }.also { sent ->
-                deviceStats.countSent(deviceId, np.type, sent)
+                SendResult.NOT_SENT
             }
+            deviceStats.countSent(deviceId, np.type, result == SendResult.SENT)
+            if (result != SendResult.NOT_SENT) break // Sending it again would duplicate it
         }
 
-        if (!success) {
+        if (result == SendResult.NOT_SENT) {
+            np.payload?.close()
             Log.e(
                 "KDE/sendPacket",
                 "No device link (of ${links.size} available) could send the packet. Packet ${np.type} to ${deviceInfo.name} lost!"
             )
         }
 
-        return success
+        return result == SendResult.SENT
     }
 
     //
