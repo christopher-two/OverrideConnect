@@ -2,4 +2,5 @@
 <resources>
   <string name="app_name">Override Connect</string>
   <string name="category_connected_devices">Dispositivos conectados</string>
+    <string name="overflow_menu">Más opciones</string>
 </resources>

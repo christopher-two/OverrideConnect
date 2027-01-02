@@ -9,6 +9,7 @@ package org.kde.kdeconnect.core.designsystem.theme
 import android.app.Activity
 import android.content.Context
 import android.content.SharedPreferences
+import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -66,8 +67,9 @@ fun KdeTheme(context: Context = LocalContext.current, content: @Composable () ->
     )
 
     val baseScheme: ColorScheme = when {
-        settings.useWallpaper && darkTheme -> dynamicDarkColorScheme(context)
-        settings.useWallpaper -> dynamicLightColorScheme(context)
+        // useWallpaper is already false below Android 12, but lint can only see the check if it is made here
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && settings.useWallpaper ->
+            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         else -> seedScheme
     }
 

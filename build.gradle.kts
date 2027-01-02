@@ -99,6 +99,8 @@ android {
     lint {
         // The permissions and the texts of the modules only make sense with those of the app
         checkDependencies = true
+        // The texts missing in a language show in English, so they are reported without failing the build
+        warning += "MissingTranslation"
     }
 }
 

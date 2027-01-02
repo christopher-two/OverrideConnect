@@ -26,4 +26,5 @@
   <string name="plugin_stats">Estado del complemento</string>
   <string name="pairing_connected">Conectado</string>
     <string name="tmdb_notice">Esta app usa TMDB y las API de TMDB, pero no está avalada, certificada ni aprobada de ninguna otra forma por TMDB.</string>
+    <string name="navigate_up">Volver</string>
 </resources>
