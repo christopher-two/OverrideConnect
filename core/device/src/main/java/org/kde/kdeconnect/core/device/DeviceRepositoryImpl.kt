@@ -86,6 +86,7 @@ class DeviceRepositoryImpl(
     }
 
     @WorkerThread
+    @Throws(CertificateException::class)
     override fun onConnectionReceived(link: BaseLink) {
         val device = devices[link.deviceId]
         if (device != null) {

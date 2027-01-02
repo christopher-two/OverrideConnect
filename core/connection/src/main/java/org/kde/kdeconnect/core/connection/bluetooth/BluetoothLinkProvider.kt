@@ -115,7 +115,12 @@ class BluetoothLinkProvider(
             }
             links[link.deviceId] = link
         }
-        onConnectionReceived(link)
+        try {
+            onConnectionReceived(link)
+        } catch (e: CertificateException) {
+            links.remove(link.deviceId, link) // It wasn't added to the device
+            throw e
+        }
         link.startListening()
         if (oldLink != null) {
             Log.i(TAG, "Removing old connection to same device")

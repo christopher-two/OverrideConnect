@@ -7,10 +7,15 @@
 package org.kde.kdeconnect.core.connection
 
 import androidx.annotation.WorkerThread
+import java.security.cert.CertificateException
 import org.kde.kdeconnect.core.protocol.DeviceInfo
 
 interface ConnectionReceiver {
+    /**
+     * @throws CertificateException if the link is rejected because its certificate isn't the one of the device
+     */
     @WorkerThread
+    @Throws(CertificateException::class)
     fun onConnectionReceived(link: BaseLink)
 
     @WorkerThread

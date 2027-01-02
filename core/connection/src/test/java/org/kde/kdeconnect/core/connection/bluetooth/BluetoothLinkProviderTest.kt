@@ -11,7 +11,9 @@ import io.mockk.mockk
 import io.mockk.verify
 import java.security.cert.Certificate
 import java.security.cert.CertificateException
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.kde.kdeconnect.core.connection.ConnectionReceiver
 import org.kde.kdeconnect.core.testing.testDispatchers
@@ -55,5 +57,18 @@ class BluetoothLinkProviderTest {
 
         verify { current.disconnect() }
         verify { next.startListening() }
+    }
+
+    @Test
+    fun aLinkTheDeviceRejectsIsForgotten() {
+        val rejected = link(mockk())
+        every { receiver.onConnectionReceived(rejected) } throws CertificateException()
+
+        assertThrows(CertificateException::class.java) { provider.addLink(rejected) }
+
+        assertFalse(provider.hasLink("a"))
+        verify(exactly = 0) { rejected.startListening() }
+        provider.addLink(link(mockk()))
+        assertTrue(provider.hasLink("a"))
     }
 }

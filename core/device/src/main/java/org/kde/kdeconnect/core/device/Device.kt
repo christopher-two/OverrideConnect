@@ -11,6 +11,7 @@ import android.util.Log
 import androidx.annotation.AnyThread
 import androidx.annotation.VisibleForTesting
 import androidx.annotation.WorkerThread
+import java.security.cert.CertificateException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -200,7 +201,17 @@ class Device internal constructor(
     val isReachable: Boolean
         get() = links.isNotEmpty()
 
+    /**
+     * @throws CertificateException if the link uses another certificate than this device. It isn't added, and
+     * whoever made it has to close it.
+     */
+    @Throws(CertificateException::class)
     fun addLink(link: BaseLink) {
+        // The user verifies and trusts a single certificate, so all the links must use that one
+        if (link.deviceInfo.certificate != deviceInfo.certificate) {
+            throw CertificateException("The certificate of the new ${link.name} doesn't match the one of $deviceId")
+        }
+
         sendQueue.start()
 
         links.add(link)
