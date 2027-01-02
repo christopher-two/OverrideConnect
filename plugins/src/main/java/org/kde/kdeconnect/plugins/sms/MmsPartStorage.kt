@@ -9,9 +9,11 @@ package org.kde.kdeconnect.plugins.sms
 import android.content.ContentUris
 import android.content.Context
 import android.net.Uri
+import android.util.Log
 import java.io.FileNotFoundException
 import java.io.IOException
 import java.io.InputStream
+import org.kde.kdeconnect.core.protocol.PacketPayload
 
 /** Opens the files that the phone keeps for the parts of the MMS. */
 internal class MmsPartStorage(private val context: Context) {
@@ -31,6 +33,21 @@ internal class MmsPartStorage(private val context: Context) {
     @Throws(IOException::class)
     fun readText(partId: Long): String = open(partId).use { it.reader(Charsets.UTF_8).readText() }
 
-    @Throws(IOException::class)
-    fun readBytes(partId: Long): ByteArray = open(partId).use(InputStream::readBytes)
+    /**
+     * The file of a part, to be sent as it is read instead of loading it whole in memory. Null if it can't be
+     * opened. Has to be sent or closed.
+     */
+    fun openPayload(partId: Long): PacketPayload? = try {
+        context.contentResolver.openAssetFileDescriptor(uriOf(partId), "r")?.let {
+            if (it.length == 0L) Log.e(TAG, "The attachment $partId is empty")
+            PacketPayload(it.createInputStream(), it.length) // -1 if unknown, which is what the payload expects too
+        }
+    } catch (e: Exception) {
+        Log.e(TAG, "Couldn't open the attachment $partId", e)
+        null
+    }
+
+    private companion object {
+        const val TAG = "MmsPartStorage"
+    }
 }
