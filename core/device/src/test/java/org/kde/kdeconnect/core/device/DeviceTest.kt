@@ -206,6 +206,29 @@ class DeviceTest {
     }
 
     @Test
+    fun canSendAfterReconnectingDuringRemoval() {
+        val device = deviceFactory.createRemembered("testDevice")
+        val (oldLink, newLink) = List(2) {
+            mockk<LanLink>(relaxed = true).also { every { it.deviceInfo } returns device.deviceInfo }
+        }
+        device.addLink(oldLink)
+
+        // Reconnect while removeLink() is reloading the plugins
+        var reconnected = false
+        device.addPluginsChangedListener {
+            if (!reconnected) {
+                reconnected = true
+                device.addLink(newLink)
+            }
+        }
+        device.removeLink(oldLink)
+
+        Assert.assertTrue(device.isReachable)
+        device.sendPacket(NetworkPacket(NetworkPacket.PACKET_TYPE_PAIR))
+        verify(timeout = 5000) { newLink.sendPacket(any(), any(), any()) }
+    }
+
+    @Test
     fun receiverIsRegisteredBeforeInitialPluginLoad() {
         val device = deviceFactory.createRemembered("testDevice")
         val events = mutableListOf<String>()

@@ -9,8 +9,10 @@ import io.mockk.every
 import io.mockk.justRun
 import io.mockk.mockk
 import io.mockk.verify
+import java.net.DatagramPacket
 import java.net.InetAddress
 import java.net.Socket
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TestTimeSource
 import org.junit.After
@@ -39,8 +41,7 @@ class LanConnectionOpenerTest {
         every { hasCertificate(any()) } returns true
         every { getProtocolVersion(any()) } returns 8
     }
-    private val identityReader =
-        IdentityReader(localIdentity, trustedDevices, networkTrustPolicy, ConnectionRateLimiter(time))
+    private val identityReader = IdentityReader(localIdentity, trustedDevices, networkTrustPolicy)
     private var deviceCount = 0
     private val customDeviceAddresses = CustomDeviceAddresses()
     private val opener = LanConnectionOpener(
@@ -49,6 +50,8 @@ class LanConnectionOpenerTest {
         identityReader,
         customDeviceAddresses,
         handshake,
+        ConnectionRateLimiter(time),
+        ConnectionRateLimiter(time),
         ConnectionRateLimiter(time),
         { deviceCount },
     )
@@ -135,6 +138,71 @@ class LanConnectionOpenerTest {
         customDeviceAddresses.update(listOfNotNull(DeviceHost.parse("8.8.8.8")))
         opener.onSocketAccepted(outsider)
         verify(exactly = 1) { handshake.start(any(), outsider, true) }
+    }
+
+    private fun connectFrom(address: String, change: NetworkPacket.() -> Unit = {}) {
+        val socket = mockk<Socket>(relaxed = true) {
+            every { inetAddress } returns InetAddress.getByName(address)
+            every { getInputStream() } returns identity(change).serialize().byteInputStream()
+        }
+        opener.onSocketAccepted(socket)
+    }
+
+    /** With an invalid port, so that it isn't connected to. */
+    private fun announceFrom(address: String) {
+        val data = identity { set("tcpPort", 1) }.serialize().toByteArray()
+        opener.onAnnouncementReceived(DatagramPacket(data, data.size, InetAddress.getByName(address), 1716))
+    }
+
+    private fun assertHandshakes(count: Int) = verify(exactly = count) { handshake.start(any(), any(), any()) }
+
+    private val withTieBreak: NetworkPacket.() -> Unit = { set("supportsTieBreak", true) }
+
+    @Test
+    fun theSameDeviceCanConnectTwiceAtOnceIfItBreaksTies() {
+        connectFrom("192.168.0.2", withTieBreak)
+        connectFrom("192.168.0.3", withTieBreak)
+        assertHandshakes(2)
+    }
+
+    @Test
+    fun theSameDeviceHasToWaitIfItDoesNotBreakTies() {
+        connectFrom("192.168.0.2")
+        connectFrom("192.168.0.3")
+        assertHandshakes(1)
+    }
+
+    @Test
+    fun theSameAddressHasToWaitEvenIfItBreaksTies() {
+        connectFrom("192.168.0.2", withTieBreak)
+        connectFrom("192.168.0.2", withTieBreak)
+        assertHandshakes(1)
+    }
+
+    @Test
+    fun aConnectionAfterTheAnnouncementIsAcceptedIfItBreaksTies() {
+        announceFrom("192.168.0.2")
+        connectFrom("192.168.0.2", withTieBreak)
+        assertHandshakes(1)
+    }
+
+    @Test
+    fun aConnectionAfterTheAnnouncementIsRefusedIfItDoesNotBreakTies() {
+        announceFrom("192.168.0.2")
+        connectFrom("192.168.0.2")
+        assertHandshakes(0)
+    }
+
+    /** A device with two addresses can connect from one of them and announce itself from the other. */
+    @Test
+    fun anAnnouncementAfterAConnectionOfTheSameDeviceIsIgnored() {
+        connectFrom("192.168.0.2", withTieBreak)
+        time += 600.milliseconds
+        announceFrom("192.168.0.3")
+        time += 600.milliseconds
+        // Had the announcement counted, this one would have to wait
+        connectFrom("192.168.0.4")
+        assertHandshakes(2)
     }
 
     @Test

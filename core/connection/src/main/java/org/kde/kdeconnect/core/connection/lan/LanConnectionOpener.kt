@@ -27,15 +27,18 @@ internal class LanConnectionOpener(
     private val identityReader: IdentityReader,
     private val customDeviceAddresses: CustomDeviceAddresses,
     private val handshake: LanHandshake,
-    private val rateLimiter: ConnectionRateLimiter<InetAddress> = ConnectionRateLimiter(),
+    private val tcpAttempts: ConnectionRateLimiter<InetAddress> = ConnectionRateLimiter(),
+    private val udpAttempts: ConnectionRateLimiter<InetAddress> = ConnectionRateLimiter(),
+    private val deviceAttempts: ConnectionRateLimiter<String> = ConnectionRateLimiter(),
     private val connectedDeviceCount: () -> Int,
 ) {
     /** They received my announcement and connect to me. The first thing they send should be their identity. */
     @WorkerThread
     @Throws(IOException::class, CertificateException::class)
     fun onSocketAccepted(socket: Socket) {
-        val identity = if (accepts(socket.inetAddress)) readIdentity(socket) else null
-        if (identity == null || !isForMe(identity)) {
+        val address = socket.inetAddress
+        val identity = if (accepts(address, tcpAttempts)) readIdentity(socket) else null
+        if (identity == null || isDuplicate(identity, address) || !isForMe(identity)) {
             socket.closeSafe()
             return
         }
@@ -47,8 +50,13 @@ internal class LanConnectionOpener(
     @WorkerThread
     fun onAnnouncementReceived(packet: DatagramPacket) {
         val address = packet.address
-        if (!accepts(address)) return
+        // If they are already connecting to us, we don't need to connect to them
+        if (tcpAttempts.isRecent(address) || !accepts(address, udpAttempts)) return
         val identity = identityReader.read(String(packet.data, 0, packet.length, Charsets.UTF_8)) ?: return
+        if (deviceAttempts.isTooSoon(identity.deviceId)) {
+            Log.i(TAG, "Discarding second packet from the same device ${identity.deviceId} received too quickly")
+            return
+        }
         Log.i(TAG, "Broadcast identity packet received from ${identity.deviceName}")
 
         val tcpPort = identity.packet.getInt("tcpPort", LanPorts.MIN)
@@ -71,8 +79,19 @@ internal class LanConnectionOpener(
         }
     }
 
-    private fun accepts(address: InetAddress): Boolean {
-        if (rateLimiter.isTooSoon(address)) {
+    private fun isDuplicate(identity: ReceivedIdentity, address: InetAddress): Boolean {
+        // Always counted, so that we don't connect to them if their announcement also arrives from another address
+        val isSameDeviceTooSoon = deviceAttempts.isTooSoon(identity.deviceId)
+        // We might be connecting to them already, and only the tie-break can handle two connections at once
+        val isDuplicate = !identity.supportsTieBreak && (udpAttempts.isRecent(address) || isSameDeviceTooSoon)
+        if (isDuplicate) {
+            Log.i(TAG, "Discarding second connection from the same device ${identity.deviceId} received too quickly")
+        }
+        return isDuplicate
+    }
+
+    private fun accepts(address: InetAddress, attempts: ConnectionRateLimiter<InetAddress>): Boolean {
+        if (attempts.isTooSoon(address)) {
             Log.i(TAG, "Discarding second packet from the same ip $address received too quickly")
             return false
         }
@@ -115,6 +134,7 @@ internal class LanConnectionOpener(
         val myIdentity = localIdentity.info.toIdentityPacket()
         myIdentity["targetDeviceId"] = recipient.deviceId
         myIdentity["targetProtocolVersion"] = recipient.packet.getString("protocolVersion")
+        myIdentity[ReceivedIdentity.SUPPORTS_TIE_BREAK] = true
         val out = socket.getOutputStream()
         out.write(myIdentity.serialize().toByteArray())
         out.flush()

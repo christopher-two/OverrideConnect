@@ -6,7 +6,6 @@
 package org.kde.kdeconnect.core.device
 
 import android.content.Context
-import android.os.Build
 import android.util.Log
 import androidx.annotation.AnyThread
 import androidx.annotation.VisibleForTesting
@@ -20,6 +19,7 @@ import kotlinx.coroutines.launch
 import org.kde.kdeconnect.core.common.dispatchers.AppDispatchers
 import org.kde.kdeconnect.core.connection.BaseLink
 import org.kde.kdeconnect.core.connection.PacketReceiver
+import org.kde.kdeconnect.core.connection.SendResult
 import org.kde.kdeconnect.core.device.plugin.Plugin
 import org.kde.kdeconnect.core.device.plugin.Plugin.Companion.getPluginKey
 import org.kde.kdeconnect.core.device.plugin.PluginFactory
@@ -91,6 +91,9 @@ class Device internal constructor(
 
     private val scope = CoroutineScope(SupervisorJob() + dispatchers.io)
     private val sendQueue = PacketSendQueue(scope) { np, callback -> sendPacketBlocking(np, callback) }
+
+    /** Hold it to modify [links], or to use [sendQueue], so that it always runs while there are links. */
+    private val connectionLock = Any()
 
     fun supportsPacketType(type: String): Boolean =
         NetworkPacket.PROTOCOL_PACKET_TYPES.contains(type) || deviceInfo.incomingCapabilities?.contains(type) ?: true
@@ -212,29 +215,21 @@ class Device internal constructor(
             throw CertificateException("The certificate of the new ${link.name} doesn't match the one of $deviceId")
         }
 
-        sendQueue.start()
-
-        links.add(link)
-
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-            // sorting CopyOnWriteArrayList is not supported in SDK < 26 (throws UnsupportedOperationException)
-            val copy = links.toMutableList()
-            copy.sortWith { o1, o2 ->
-                o2.linkProvider.priority compareTo o1.linkProvider.priority
-            }
-            links.clear()
-            links.addAll(copy)
-        } else {
-            links.sortWith { o1, o2 ->
-                o2.linkProvider.priority compareTo o1.linkProvider.priority
-            }
+        val wasEmpty: Boolean
+        synchronized(connectionLock) {
+            // Start sending before adding the link, as packets can't be queued until then
+            sendQueue.start()
+            wasEmpty = links.isEmpty()
+            // Keep the links sorted by priority
+            val index = links.indexOfFirst { it.linkProvider.priority < link.linkProvider.priority }
+            if (index == -1) links.add(link) else links.add(index, link)
         }
 
         link.addPacketReceiver(this)
 
         val hasChanges = updateDeviceInfo(link.deviceInfo)
 
-        if (hasChanges || links.size == 1) {
+        if (hasChanges || wasEmpty) {
             reloadPluginsFromSettings()
         }
 
@@ -244,14 +239,18 @@ class Device internal constructor(
     @WorkerThread
     fun removeLink(link: BaseLink) {
         link.removePacketReceiver(this)
-        links.remove(link)
+        synchronized(connectionLock) { links.remove(link) }
         Log.i(
             "KDE/Device",
             "removeLink: ${link.linkProvider.name} -> $name active links: ${links.size}"
         )
         if (links.isEmpty()) {
             reloadPluginsFromSettings()
-            sendQueue.stop()
+            val unsent = synchronized(connectionLock) {
+                // Another link may have been added while we were reloading the plugins
+                if (links.isEmpty()) sendQueue.stop() else emptyList()
+            }
+            sendQueue.fail(unsent)
         }
 
         isReachableFlow.value = isReachable
@@ -332,7 +331,12 @@ class Device internal constructor(
      */
     @AnyThread
     fun sendPacket(np: NetworkPacket, callback: SendPacketStatusCallback) {
-        sendQueue.add(QueuedPacket(np, callback))
+        val packet = QueuedPacket(np, callback)
+        // Lock so removeLink() can't stop the queue between the check and adding the packet
+        val queued = synchronized(connectionLock) { sendQueue.add(packet) }
+        if (!queued) {
+            sendQueue.fail(listOf(packet))
+        }
     }
 
     @AnyThread
@@ -347,6 +351,8 @@ class Device internal constructor(
 
     /**
      * Send `np` over one of this device's connected [.links].
+     *
+     * The payload, if any, gets closed even if the packet can't be sent.
      *
      * @param np                        the packet to send
      * @param callback                  a callback that can receive realtime updates
@@ -364,28 +370,31 @@ class Device internal constructor(
     ): Boolean {
         if (!supportsPacketType(np.type)) {
             Log.e("KDE/sendPacket", "Tried to send an unsupported packet type ${np.type} to: ${deviceInfo.name}")
+            np.payload?.close()
             return false
         }
 
-        val success = links.any { link ->
-            try {
+        var result = SendResult.NOT_SENT
+        for (link in links) {
+            result = try {
                 link.sendPacket(np, callback, sendPayloadFromSameThread)
             } catch (e: IOException) {
                 Log.w("KDE/sendPacket", "Failed to send packet", e)
-                false
-            }.also { sent ->
-                deviceStats.countSent(deviceId, np.type, sent)
+                SendResult.NOT_SENT
             }
+            deviceStats.countSent(deviceId, np.type, result == SendResult.SENT)
+            if (result != SendResult.NOT_SENT) break // Sending it again would duplicate it
         }
 
-        if (!success) {
+        if (result == SendResult.NOT_SENT) {
+            np.payload?.close()
             Log.e(
                 "KDE/sendPacket",
                 "No device link (of ${links.size} available) could send the packet. Packet ${np.type} to ${deviceInfo.name} lost!"
             )
         }
 
-        return success
+        return result == SendResult.SENT
     }
 
     //

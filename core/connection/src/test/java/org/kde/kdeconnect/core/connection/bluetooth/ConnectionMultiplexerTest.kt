@@ -10,11 +10,14 @@ import io.mockk.every
 import io.mockk.mockk
 import java.io.DataInputStream
 import java.io.IOException
+import java.io.InputStream
+import java.io.OutputStream
 import java.net.Socket
 import java.util.UUID
 import java.util.concurrent.Callable
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+import kotlin.random.Random
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -86,6 +89,95 @@ class ConnectionMultiplexerTest {
         sent.get(10, TimeUnit.SECONDS)
     }
 
+    /** One direction of a socket. As in a real one, writing blocks while the other end doesn't read. */
+    private class Pipe {
+        private val monitor = Object()
+        private val buffer = ArrayDeque<Byte>()
+        private var isClosed = false
+
+        fun close() = synchronized(monitor) {
+            isClosed = true
+            monitor.notifyAll()
+        }
+
+        val input = object : InputStream() {
+            override fun read(): Int {
+                val b = ByteArray(1)
+                return if (read(b, 0, 1) == -1) -1 else b[0].toInt() and 0xff
+            }
+
+            override fun read(b: ByteArray, off: Int, len: Int): Int = synchronized(monitor) {
+                while (buffer.isEmpty() && !isClosed) monitor.wait()
+                if (isClosed) throw IOException("Closed")
+                val amount = minOf(len, buffer.size)
+                for (i in 0 until amount) b[off + i] = buffer.removeFirst()
+                monitor.notifyAll()
+                amount
+            }
+        }
+
+        val output = object : OutputStream() {
+            override fun write(b: Int) = write(byteArrayOf(b.toByte()), 0, 1)
+
+            override fun write(b: ByteArray, off: Int, len: Int): Unit = synchronized(monitor) {
+                for (i in off until off + len) {
+                    while (buffer.size >= PIPE_CAPACITY && !isClosed) monitor.wait()
+                    if (isClosed) throw IOException("Closed")
+                    buffer.addLast(b[i])
+                    monitor.notifyAll()
+                }
+            }
+        }
+    }
+
+    private fun multiplexer(incoming: Pipe, outgoing: Pipe) = ConnectionMultiplexer(
+        mockk<BluetoothSocket> {
+            every { inputStream } returns incoming.input
+            every { outputStream } returns outgoing.output
+            every { isConnected } returns true
+            every { close() } answers {
+                incoming.close()
+                outgoing.close()
+            }
+        },
+        AppDispatchers(),
+    )
+
+    @Test
+    fun payloadsGoBothWaysAtOnce() {
+        val nearToFar = Pipe()
+        val farToNear = Pipe()
+        val near = multiplexer(farToNear, nearToFar)
+        val far = multiplexer(nearToFar, farToNear)
+        fun send(from: ConnectionMultiplexer, id: UUID, data: ByteArray) = inBackground {
+            from.getChannelOutputStream(id).use { output ->
+                for (offset in data.indices step 1024) {
+                    output.write(data, offset, minOf(1024, data.size - offset))
+                }
+            }
+        }
+        fun receive(to: ConnectionMultiplexer, id: UUID) = inBackground {
+            waitFor { to.getChannelInputStream(id) }.readBytes()
+        }
+        val fromNear = Random(1).nextBytes(500_000)
+        val fromFar = Random(2).nextBytes(500_000)
+
+        try {
+            val nearId = near.newChannel()
+            val farId = far.newChannel()
+            val receivedByFar = receive(far, nearId)
+            val receivedByNear = receive(near, farId)
+            send(near, nearId, fromNear)
+            send(far, farId, fromFar)
+
+            assertArrayEquals(fromNear, receivedByFar.get(20, TimeUnit.SECONDS))
+            assertArrayEquals(fromFar, receivedByNear.get(20, TimeUnit.SECONDS))
+        } finally {
+            nearToFar.close()
+            farToNear.close()
+        }
+    }
+
     @Test
     fun whoWaitsIsReleasedWhenTheConnectionCloses() {
         val near = multiplexer(sockets.near)
@@ -124,6 +216,10 @@ class ConnectionMultiplexerTest {
         sockets.far.getOutputStream().write(byteArrayOf(1) + ByteArray(18))
 
         assertEquals(-1, read.get(10, TimeUnit.SECONDS))
+    }
+
+    private companion object {
+        const val PIPE_CAPACITY = 2048
     }
 
     private fun <T> waitFor(block: () -> T): T {

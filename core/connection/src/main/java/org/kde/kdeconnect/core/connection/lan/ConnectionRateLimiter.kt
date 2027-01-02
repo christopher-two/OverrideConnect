@@ -16,10 +16,15 @@ internal class ConnectionRateLimiter<K : Any>(private val timeSource: TimeSource
 
     private val lastAttempts = ConcurrentHashMap<K, TimeMark>()
 
+    /** Whether an attempt was counted too recently to accept another one. Doesn't count as one. */
+    fun isRecent(key: K): Boolean {
+        val last = lastAttempts[key]
+        return last != null && last.elapsedNow() < DelayBetweenAttempts
+    }
+
     /** Counts as an attempt, unless it's too early for another one. */
     fun isTooSoon(key: K): Boolean {
-        val last = lastAttempts[key]
-        if (last != null && last.elapsedNow() < DelayBetweenAttempts) {
+        if (isRecent(key)) {
             return true
         }
         lastAttempts[key] = timeSource.markNow()

@@ -72,17 +72,17 @@ class LanLinkProviderTest {
             tlsSockets = mockk(),
         )
         provider.addConnectionReceiver(receiver)
-        provider.addOrUpdateLink(mockk<SSLSocket>(relaxed = true), deviceInfo(goodCertificate))
+        provider.addOrUpdateLink(mockk<SSLSocket>(relaxed = true), 0, deviceInfo(goodCertificate))
         provider.onConnectionLost(addedLinks.single())
 
         val badSocket = mockk<SSLSocket>(relaxed = true)
-        provider.addOrUpdateLink(badSocket, deviceInfo(mockk()))
+        provider.addOrUpdateLink(badSocket, 0, deviceInfo(mockk()))
 
         assertEquals(0, addedLinks.size)
         verify { badSocket.close() }
 
         // The rejected link is forgotten, so a good one is added as new
-        provider.addOrUpdateLink(mockk<SSLSocket>(relaxed = true), deviceInfo(goodCertificate))
+        provider.addOrUpdateLink(mockk<SSLSocket>(relaxed = true), 0, deviceInfo(goodCertificate))
         assertEquals(1, addedLinks.size)
     }
 }
