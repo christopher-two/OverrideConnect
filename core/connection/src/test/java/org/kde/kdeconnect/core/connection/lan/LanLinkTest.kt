@@ -128,7 +128,7 @@ class LanLinkTest {
         assertEquals("old", nextType())
 
         SocketPair().use { newSockets ->
-            link.reset(secure(newSockets.near), info)
+            link.reset(secure(newSockets.near), 0, info)
             newSockets.sendLine(packet("new"))
             assertEquals("new", nextType())
             Thread.sleep(600) // More than it waits for another socket

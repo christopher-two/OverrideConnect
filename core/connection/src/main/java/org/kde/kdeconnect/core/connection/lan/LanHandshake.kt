@@ -27,7 +27,9 @@ internal class LanHandshake(
     private val localIdentity: LocalIdentity,
     private val tlsSockets: TlsSockets,
     private val scope: CoroutineScope,
-    private val onSecured: (SSLSocket, DeviceInfo) -> Unit,
+    /** The number of the connection already in use with a device, or 0. See [ConnectionNumbers]. */
+    private val currentConnectionNumber: (deviceId: String) -> Long,
+    private val onSecured: (SSLSocket, Long, DeviceInfo) -> Unit,
 ) {
     /** Blocks until the handshake is completed. */
     @WorkerThread
@@ -46,8 +48,12 @@ internal class LanHandshake(
 
     private fun complete(identity: ReceivedIdentity, socket: SSLSocket, event: HandshakeCompletedEvent) {
         try {
+            var connectionNumber = 0L
             val securePacket = if (identity.protocolVersion >= FIRST_VERSION_WITH_SECURE_IDENTITY) {
-                exchangeIdentities(socket)
+                val sentNumber = ConnectionNumbers.generate(currentConnectionNumber(identity.deviceId))
+                exchangeIdentities(socket, sentNumber).also {
+                    connectionNumber = ConnectionNumbers.combine(sentNumber, it.getLong(CONNECTION_NUMBER, 0))
+                }
             } else {
                 identity.packet
             }
@@ -57,7 +63,7 @@ internal class LanHandshake(
             }
             val deviceInfo = DeviceInfo.fromIdentityPacketAndCert(securePacket, event.peerCertificates[0])
             Log.i(TAG, "Handshake successful with ${deviceInfo.name} secured with ${event.cipherSuite}")
-            onSecured(socket, deviceInfo)
+            onSecured(socket, connectionNumber, deviceInfo)
         } catch (e: SerializationException) {
             Log.e(TAG, "Remote device doesn't correctly implement protocol version 8", e)
             socket.closeSafe()
@@ -69,8 +75,11 @@ internal class LanHandshake(
 
     /** The one received without encryption can't be trusted, so each end sends its identity again. */
     @Throws(IOException::class, SerializationException::class)
-    private fun exchangeIdentities(socket: SSLSocket): NetworkPacket {
+    private fun exchangeIdentities(socket: SSLSocket, connectionNumber: Long): NetworkPacket {
         val myIdentity = localIdentity.info.toIdentityPacket()
+        if (connectionNumber != 0L) {
+            myIdentity[CONNECTION_NUMBER] = connectionNumber
+        }
         val writer = socket.outputStream
         writer.write(myIdentity.serialize().toByteArray(Charsets.UTF_8))
         writer.flush()
@@ -99,6 +108,7 @@ internal class LanHandshake(
     companion object {
         private const val TAG = "LanHandshake"
         private const val FIRST_VERSION_WITH_SECURE_IDENTITY = 8
+        private const val CONNECTION_NUMBER = "connectionNumber"
         const val MAX_IDENTITY_PACKET_SIZE = 1024 * 512
     }
 }

@@ -56,7 +56,7 @@ class LanLinkProvider(
         trustedDevices = trustedDevices,
         identityReader = IdentityReader(localIdentity, trustedDevices, networkTrustPolicy),
         customDeviceAddresses = customDeviceAddresses,
-        handshake = LanHandshake(localIdentity, tlsSockets, scope, ::addOrUpdateLink),
+        handshake = LanHandshake(localIdentity, tlsSockets, scope, ::connectionNumberOf, ::addOrUpdateLink),
         connectedDeviceCount = links::size,
     )
     private val udpListener = UdpListener(scope, connectionOpener::onAnnouncementReceived)
@@ -162,15 +162,19 @@ class LanLinkProvider(
         }
     }
 
+    private fun connectionNumberOf(deviceId: String): Long = links[deviceId]?.connectionNumber ?: 0
+
     /** Uses [socket] from now on to send packets to the device and receive them, with a new link if it had none. */
     @VisibleForTesting
     @WorkerThread
     @Synchronized
-    internal fun addOrUpdateLink(socket: SSLSocket, deviceInfo: DeviceInfo) {
+    internal fun addOrUpdateLink(socket: SSLSocket, connectionNumber: Long, deviceInfo: DeviceInfo) {
         val existingLink = links[deviceInfo.id]
         if (existingLink == null) {
             Log.d(TAG, "Creating a new link for device ${deviceInfo.id}")
-            val link = LanLink(context, this, deviceInfo, socket, dispatchers, trustedDevices, tlsSockets)
+            val link = LanLink(
+                context, this, deviceInfo, socket, dispatchers, trustedDevices, tlsSockets, connectionNumber,
+            )
             links[deviceInfo.id] = link
             try {
                 onConnectionReceived(link)
@@ -188,8 +192,13 @@ class LanLinkProvider(
             socket.closeSafe()
             return
         }
+        if (existingLink.shouldKeepCurrentConnection(connectionNumber)) {
+            Log.i(TAG, "Both devices connected at once, keeping the current connection to ${deviceInfo.id}")
+            socket.closeSafe()
+            return
+        }
         Log.d(TAG, "Reusing same link for device ${deviceInfo.id}")
-        existingLink.reset(socket, deviceInfo)
+        existingLink.reset(socket, connectionNumber, deviceInfo)
         onDeviceInfoUpdated(deviceInfo)
     }
 

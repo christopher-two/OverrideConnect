@@ -17,4 +17,12 @@ internal class ReceivedIdentity(val packet: NetworkPacket, val isDeviceTrusted: 
 
     val protocolVersion: Int
         get() = packet.getInt("protocolVersion")
+
+    /** Whether it can tell which of two simultaneous connections to keep, see [ConnectionNumbers]. */
+    val supportsTieBreak: Boolean
+        get() = packet.getBoolean(SUPPORTS_TIE_BREAK)
+
+    companion object {
+        const val SUPPORTS_TIE_BREAK = "supportsTieBreak"
+    }
 }

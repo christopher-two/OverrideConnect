@@ -18,7 +18,6 @@ internal class IdentityReader(
     private val localIdentity: LocalIdentity,
     private val trustedDevices: TrustedDevices,
     private val networkTrustPolicy: NetworkTrustPolicy,
-    private val rateLimiter: ConnectionRateLimiter<String> = ConnectionRateLimiter(),
 ) {
     /** The identity in [message], or null if the connection has to be refused. */
     fun read(message: String): ReceivedIdentity? {
@@ -26,10 +25,6 @@ internal class IdentityReader(
         val deviceId = packet.getString("deviceId")
         if (deviceId == localIdentity.id) {
             return null // My own broadcast
-        }
-        if (rateLimiter.isTooSoon(deviceId)) {
-            Log.i(TAG, "Discarding second packet from the same device $deviceId received too quickly")
-            return null
         }
         val isDeviceTrusted = trustedDevices.isTrusted(deviceId)
         if (!isDeviceTrusted && !networkTrustPolicy.isCurrentNetworkTrusted()) {

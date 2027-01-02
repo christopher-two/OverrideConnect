@@ -44,6 +44,7 @@ class LanLink(
     dispatchers: AppDispatchers,
     private val trustedDevices: TrustedDevices,
     tlsSockets: TlsSockets,
+    connectionNumber: Long = 0,
 ) : BaseLink(context, linkProvider) {
 
     override val name = "LanLink"
@@ -52,6 +53,11 @@ class LanLink(
     private val payloadSender = LanPayloadSender(tlsSockets, deviceInfo.id)
     private val payloadReceiver = LanPayloadReceiver(tlsSockets, deviceInfo.id)
     private val writeLock = Any()
+
+    /** The number of the connection in use, see [ConnectionNumbers]. */
+    @Volatile
+    var connectionNumber: Long = connectionNumber
+        private set
 
     override fun disconnect() {
         Log.i(TAG, "Disconnect socket: ${socket.hashCode()}")
@@ -62,13 +68,18 @@ class LanLink(
         }
     }
 
-    fun reset(newSocket: SSLSocket, newDeviceInfo: DeviceInfo) {
+    fun reset(newSocket: SSLSocket, newConnectionNumber: Long, newDeviceInfo: DeviceInfo) {
         deviceInfo = newDeviceInfo
         val oldSocket = socket
         socket = newSocket
+        connectionNumber = newConnectionNumber
         oldSocket.closeSafe() // Whoever reads from it stops
         startListening()
     }
+
+    /** Whether the new connection has to be closed instead of replacing the one in use. */
+    fun shouldKeepCurrentConnection(newNumber: Long): Boolean =
+        !socket.isClosed && ConnectionNumbers.shouldKeepCurrent(connectionNumber, newNumber)
 
     /** Gives the receivers each packet that arrives, until the socket closes. */
     fun startListening() {
@@ -158,15 +169,16 @@ class LanLink(
         }
 
     private fun writePacket(np: NetworkPacket, payloadServer: ServerSocket?) {
-        try {
-            // Lock so packets sent from different threads don't interleave
-            synchronized(writeLock) {
-                np.serializeTo(socket.outputStream)
+        // Lock so packets sent from different threads don't interleave
+        synchronized(writeLock) {
+            val currentSocket = socket
+            try {
+                np.serializeTo(currentSocket.outputStream)
+            } catch (e: Exception) {
+                currentSocket.closeSafe() // It's broken. Not disconnect(), as there may be a new socket already
+                payloadServer?.closeSafe()
+                throw e
             }
-        } catch (e: Exception) {
-            disconnect() // main socket is broken, disconnect
-            payloadServer?.closeSafe()
-            throw e
         }
     }
 
