@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">Tablet rysunkowy</string>
+  <string name="pref_plugin_mousepad">Obsługa zdalna</string>
+  <string name="pref_plugin_mpris">Sterowanie odtwarzaczem</string>
+  <string name="pref_plugin_runcommand">Wykonywanie poleceń</string>
+  <string name="device_list_empty">Brak urządzeń</string>
+  <string name="open_settings">Otwórz ustawienia</string>
+  <string name="open_mpris_controls">Sterowanie odtwarzaczem</string>
+  <string name="device_menu_plugins">Ustawienia wtyczek</string>
+  <string name="mpris_play">Odtwórz</string>
+  <string name="mpris_pause">Wstrzymaj</string>
+  <string name="mpris_previous">Poprzedni</string>
+  <string name="mpris_next">Następny</string>
+  <string name="share">Udostępnij</string>
+  <string name="send_files">Wysyłanie plików</string>
+  <string name="refresh">Odśwież</string>
+  <string name="unreachable_description">To sparowane urządzenie jest nieosiągalne. Upewnij się, że jest podłączone do tej samej sieci.</string>
+  <string name="findmyphone_found">Znaleziony</string>
+  <string name="close">Zamknij</string>
+  <string name="addcommand_explanation">Nie zarejestrowano żadnych poleceń</string>
+  <string name="clipboard_toast">Skopiowano do schowka</string>
+  <string name="runcommand_noruncommandplugin">To urządzenie nie ma włączonej wtyczki wykonywania poleceń</string>
+  <string name="devices">Urządzenia</string>
+  <string name="location_permission_needed_title">Wymagana zgoda</string>
+  <string name="plugin_stats">Statystyki wtyczek</string>
+</resources>

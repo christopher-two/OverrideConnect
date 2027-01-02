@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Ta bort parkoppling</string>
+  <string name="cancel_pairing">Avbryt parkoppling</string>
+  <string name="encryption_info_title">Krypteringsinformation</string>
+  <string name="pair_requested">Parkoppling begärd</string>
+  <string name="pair_succeeded">Parkoppling lyckades</string>
+  <string name="request_pairing">Begär parkoppling</string>
+  <string name="pairing_accept">Acceptera</string>
+  <string name="pairing_reject">Avslå</string>
+  <string name="protocol_version">Protokollversion:</string>
+  <string name="plugins_need_permission">Vissa insticksprogram kräver rättigheter för att fungera (rör för mer information):</string>
+  <string name="plugins_need_optional_permission">Vissa insticksprogram har inaktiverade funktioner på grund av att rättigheter saknas (rör för mer information):</string>
+</resources>

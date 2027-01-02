@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">ОК</string>
+  <string name="cancel">Отмена</string>
+  <string name="error_not_reachable">Устройство недоступно</string>
+  <string name="notification_channel_default">Прочие уведомления</string>
+  <string name="notification_channel_persistent">Постоянное уведомление</string>
+  <string name="notification_channel_media_control">Управление воспроизведением</string>
+  <string name="notification_channel_filetransfer">Входящая передача файла</string>
+  <string name="notification_channel_filetransfer_complete">Получение файла завершено</string>
+  <string name="notification_channel_filetransfer_upload">Исходящая передача файла</string>
+  <string name="notification_channel_filetransfer_error">Ошибка передачи файла</string>
+  <string name="notification_channel_high_priority">Высокий приоритет</string>
+  <string name="notification_channel_receivenotification">Уведомления с других устройств</string>
+  <string name="notification_channel_keepwatching">Продолжение воспроизведения</string>
+</resources>

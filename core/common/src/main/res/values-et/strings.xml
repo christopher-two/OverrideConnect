@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">OK</string>
+  <string name="cancel">Loobu</string>
+  <string name="error_not_reachable">Seade pole saadaval</string>
+  <string name="notification_channel_default">Muud märguanded</string>
+  <string name="notification_channel_media_control">Meedia juhtimine</string>
+  <string name="notification_channel_high_priority">Kõrge prioriteediga</string>
+  <string name="notification_channel_receivenotification">Märguanded teistest seadmetest</string>
+</resources>

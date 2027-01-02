@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">მთელ ეკრანზე</string>
+  <string name="presenter_exit">პრეზენტაციიდან გასვლა</string>
+  <string name="presenter_change_zoom">მასშტაბის შეცვლა</string>
+  <string name="presenter_zoom">მასშტაბი</string>
+  <string name="presenter_zoom_in">გადიდება</string>
+  <string name="presenter_zoom_out">დაპატარავება</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">确定</string>
+  <string name="cancel">取消</string>
+  <string name="error_not_reachable">设备不可及</string>
+  <string name="notification_channel_default">其他通知</string>
+  <string name="notification_channel_persistent">持久性通知</string>
+  <string name="notification_channel_media_control">媒体控制</string>
+  <string name="notification_channel_filetransfer">正在传入的文件传输</string>
+  <string name="notification_channel_filetransfer_complete">传入文件传输完成</string>
+  <string name="notification_channel_filetransfer_upload">正在传出的文件传输</string>
+  <string name="notification_channel_filetransfer_error">文件传输出错</string>
+  <string name="notification_channel_high_priority">高优先级</string>
+  <string name="notification_channel_receivenotification">来自其他设备的通知</string>
+  <string name="notification_channel_keepwatching">继续播放</string>
+</resources>

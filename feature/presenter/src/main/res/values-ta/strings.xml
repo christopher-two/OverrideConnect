@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">முழுத்திரை</string>
+  <string name="presenter_exit">வில்லைக்காட்சியிலிருந்து வெளியேறு</string>
+</resources>

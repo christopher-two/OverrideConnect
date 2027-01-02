@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">Polni zaslon</string>
+  <string name="presenter_exit">Izhod iz predstavitve</string>
+  <string name="presenter_change_zoom">Spremeni povečavo</string>
+  <string name="presenter_show_timer">Pokaži časomer</string>
+  <string name="presenter_reset_timer">Ponastavi časomer</string>
+  <string name="presenter_zoom">Povečava</string>
+  <string name="presenter_zoom_in">Povečaj</string>
+  <string name="presenter_zoom_out">Pomanjšaj</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Sérsniðnu tæki eytt</string>
+  <string name="undo">Afturkalla</string>
+  <string name="add_device_dialog_title">Bæta við tæki</string>
+  <string name="add_device_hint">Vélarheiti eða IP vistfang</string>
+  <string name="ping_result">Ping-beiðni tók %1$d millísekúndur</string>
+  <string name="ping_failed">Gat ekki sent ping-beiðni í tæki</string>
+  <string name="ping_in_progress">Sendi ping-beiðni…</string>
+  <string name="device_host_invalid">Ógilt vélarheiti. Notaðu gilt vélarheiti, IPv4 eða IPv6</string>
+  <string name="device_host_duplicate">Hýsivélin er nú þegar á listanum</string>
+</resources>

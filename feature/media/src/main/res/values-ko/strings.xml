@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">되감기</string>
+  <string name="mpris_ff">빨리 감기</string>
+  <string name="mpris_loop">반복</string>
+  <string name="mpris_shuffle">무순서 재생</string>
+  <string name="mpris_volume">음량</string>
+  <string name="no_players_connected">재생기를 찾을 수 없음</string>
+  <string name="mpris_stop">현재 재생기 정지</string>
+  <string name="mute">음소거</string>
+  <string name="mpris_open_url">여기에서 계속 재생</string>
+  <string name="cant_open_url">계속 재생할 URL을 열 수 없음</string>
+</resources>

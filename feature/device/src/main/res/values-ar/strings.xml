@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">ألغِ الاقتران</string>
+  <string name="cancel_pairing">ألغ الاقتران</string>
+  <string name="encryption_info_title">معلومات التّعمية</string>
+  <string name="pair_requested">طُلب الاقتران</string>
+  <string name="pair_succeeded">نجح الاقتران</string>
+  <string name="request_pairing">اطلب الاقتران</string>
+  <string name="pairing_accept">اقبل</string>
+  <string name="pairing_reject">ارفض</string>
+  <string name="protocol_version">إصدار الميفاق:</string>
+  <string name="unreachable_unpaired_description">الجهاز غير قابل للوصول وغير مقترن</string>
+  <string name="plugins_need_permission">تحتاج بعض المُلحَقَات إلى أذون للعمل (انقر للحصول على مزيد من المعلومات):</string>
+  <string name="plugins_need_optional_permission">تحتوي بعض المُلحقات على ميزات معطلة بسبب عدم وجود إذن (انقر للحصول على مزيد من المعلومات):</string>
+</resources>

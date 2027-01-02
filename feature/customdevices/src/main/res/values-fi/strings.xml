@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Poistettiin mukautettu laite</string>
+  <string name="custom_device_list_help">Ellei laitetta tunnisteta automaattisesti, sen IP-osoitteen tai konenimen voi lisätä napsauttamalla alla olevaa painiketta</string>
+  <string name="undo">Kumoa</string>
+  <string name="add_device_dialog_title">Lisää laite</string>
+  <string name="add_device_hint">Konenimi tai IP-osoite</string>
+  <string name="ping_result">Pingattiin %1$d millisekunnissa</string>
+  <string name="ping_failed">Laitetta ei voitu pingata</string>
+  <string name="ping_in_progress">Pingataan…</string>
+  <string name="device_host_invalid">Konenimi on virheellinen. Käytä kelvollista konenimeä tai IPv4- tai IPv6-osoitetta.</string>
+  <string name="device_host_duplicate">Konenimi löytyy jo luettelosta</string>
+</resources>

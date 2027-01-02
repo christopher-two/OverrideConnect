@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">Просрочка</string>
+  <string name="error_clocks_not_match">Часовниците на устройствата не са синхронизирани</string>
+  <string name="error_canceled_by_user">Отхвърлена от потребителя</string>
+  <string name="error_canceled_by_other_peer">Отказана от другата страна</string>
+  <string name="permission_explanation">Тази приставка се нуждае от разрешения, за да работи</string>
+  <string name="optional_permission_explanation">Трябва да предоставите допълнителни разрешения, за да активирате всички функции</string>
+  <string name="runcommand_notreachable">Устройството не е достъпно</string>
+</resources>

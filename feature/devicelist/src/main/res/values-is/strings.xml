@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Munuð tæki</string>
+  <string name="pairing_duplicate_names">Varúð: Það eru mörg tæki með sama heiti</string>
+  <string name="protocol_version_newer">Þetta tæki notar nýrri útgáfu samskiptastaðals</string>
+  <string name="on_non_trusted_message">Ekki á treystu netkerfi: sjálfvirk uppgötvun er óvirk.</string>
+</resources>

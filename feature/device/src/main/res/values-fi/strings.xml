@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Poista laitepari</string>
+  <string name="cancel_pairing">Peru paritus</string>
+  <string name="encryption_info_title">Salaustiedot</string>
+  <string name="pair_requested">Paripyyntö</string>
+  <string name="pair_succeeded">Paritus onnistui</string>
+  <string name="request_pairing">Pyydä pariksi kytkemistä</string>
+  <string name="pairing_accept">Hyväksy</string>
+  <string name="pairing_reject">Hylkää</string>
+  <string name="protocol_version">Yhteyskäytäntöversio:</string>
+  <string name="plugins_need_permission">Jotkin liitännäiset vaativat toimiakseen lisäkäyttöoikeuksia (lisätietoa napsauttamalla):</string>
+  <string name="plugins_need_optional_permission">Jotkin liitännäisten ominaisuudet eivät ole käytössä puuttuvien käyttöoikeuksien takia (lisätietoa napsauttamalla):</string>
+</resources>

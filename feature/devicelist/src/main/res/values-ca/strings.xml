@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Dispositius recordats</string>
+  <string name="pairing_missing_local_network_permission">Manca el permís d\'accés als dispositius propers, l\'aplicació no funcionarà.</string>
+  <string name="pairing_duplicate_names">Precaució: hi ha diversos dispositius amb el mateix nom.</string>
+  <string name="protocol_version_newer">Aquest dispositiu usa una versió nova del protocol</string>
+  <string name="no_wifi">No esteu connectat a una xarxa Wi-Fi, per tant, no podreu veure cap dispositiu. Feu clic aquí per a activar la Wi-Fi.</string>
+  <string name="on_non_trusted_message">No és una xarxa de confiança: el descobriment automàtic està desactivat.</string>
+  <string name="no_notifications">Les notificacions estan desactivades, no rebreu notificacions entrants de peticions d\'aparellament.</string>
+</resources>

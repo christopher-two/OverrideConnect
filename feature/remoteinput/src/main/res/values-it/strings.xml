@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Immissione da tastiera non supportata dal dispositivo associato</string>
+  <string name="sendkeystrokes_send_to">Invia combinazioni di tasti a</string>
+  <string name="sendkeystrokes_textbox_hint">Invia combinazioni di tasti all\'host</string>
+  <string name="sendkeystrokes_disabled_toast">L\'invio di combinazioni di tasti è disabilitato: abilitalo nelle impostazioni</string>
+  <string name="sendkeystrokes_sent_text">Inviato %1$s al dispositivo %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Invia come combinazioni di tasti</string>
+  <string name="left_click">Invia clic tasto sinistro</string>
+  <string name="right_click">Invia clic tasto destro</string>
+  <string name="middle_click">Invia clic tasto centrale</string>
+  <string name="show_keyboard">Mostra tastiera</string>
+  <string name="show_mouse_and_keyboard">Mostra mouse e tastiera</string>
+  <string name="digitizer_draw_button">Disegna utilizzando il dito</string>
+  <string name="bigscreen_home">Inizio</string>
+  <string name="bigscreen_close">Chiudi</string>
+  <string name="bigscreen_up">Su</string>
+  <string name="bigscreen_left">Sinistra</string>
+  <string name="bigscreen_select">Seleziona</string>
+  <string name="bigscreen_right">A destra</string>
+  <string name="bigscreen_down">Giù</string>
+  <string name="bigscreen_back">Indietro</string>
+  <string name="bigscreen_mic">Mic</string>
+  <string name="bigscreen_optional_permission_explanation">Per condividere l\'ingresso del microfono dal telefono è necessario consentire l\'accesso all\'ingresso audio del telefono</string>
+  <string name="bigscreen_speech_extra_prompt">Parlato</string>
+  <string name="clear_compose">Pulisci</string>
+  <string name="send_compose">Invia</string>
+  <string name="open_compose_send">Componi il testo</string>
+  <string name="enable_fullscreen">Abilita schermo intero</string>
+</resources>

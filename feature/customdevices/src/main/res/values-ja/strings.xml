@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">カスタムデバイスが削除されました</string>
+  <string name="custom_device_list_help">デバイスが自動的に検出されない場合、下のボタンから手動で IP アドレスやホスト名を追加できます</string>
+  <string name="undo">元に戻す</string>
+  <string name="add_device_dialog_title">デバイスを追加</string>
+  <string name="add_device_hint">ホスト名/IP アドレス</string>
+  <string name="ping_result">Ping 完了: %1$d ミリ秒</string>
+  <string name="ping_failed">デバイスと通信できませんでした</string>
+  <string name="ping_in_progress">Ping 中…</string>
+  <string name="device_host_invalid">無効なホストです。正しいホスト名や IPv4 または IPv6 を指定してください</string>
+  <string name="device_host_duplicate">このホストはすでにリストに追加されています</string>
+</resources>

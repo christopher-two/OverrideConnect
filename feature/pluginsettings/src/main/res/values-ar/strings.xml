@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="clipboard_preference_title_skip_sensitive">تخطَ مزامنة محتويات الحافظة الحساسة</string>
+  <string name="clipboard_preference_summary_skip_sensitive">لا تزامن كلمات السر أو أي محتوى آخر صُنف على أنه حساس آليًا</string>
+  <string name="remotekeyboard_editing_only_title">التعامل مع المفاتيح البعيدة فقط عند التحرير</string>
+  <string name="mousepad_sensitivity_settings_title">اضبط حساسيّة لوحة اللمس</string>
+  <string name="mousepad_mouse_buttons_title">أظهر أزرار الفأرة</string>
+  <string name="mousepad_acceleration_profile_settings_title">عيّن تسارع المؤشر</string>
+  <string name="mousepad_scroll_direction_title">اعكس اتّجاه التّمرير</string>
+  <string name="mousepad_scroll_sensitivity_title">حساسية التمرير</string>
+  <string name="gyro_mouse_enabled_title">تمكين الفأر التوجيهي</string>
+  <string name="gyro_mouse_sensitivity_title">حساسية التوجيه</string>
+  <string name="bigscreen_hide_mouse_input">أخفِ زر الإدخال عن بُعد للفأرة ولوحة المفاتيح</string>
+  <string name="bigscreen_show_home_title">اعرض زر المنزل</string>
+  <string name="bigscreen_show_back_title">أظهر زر العودة</string>
+  <string name="bigscreen_show_close_title">اعرض زر الغلق</string>
+  <string-array name="mousepad_tap_entries">
+    <item>النّقر باليسار</item>
+    <item>النقر باليمين</item>
+    <item>النّقر بالوسط</item>
+    <item>لا شيء</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>الأبطأ</item>
+    <item>الأقل بطئًا</item>
+    <item>المبدئيّ</item>
+    <item>الأسرع قليلًا</item>
+    <item>الأسرع</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>دون تسريع</item>
+    <item>الأكثر ضعفًا</item>
+    <item>ضعيف</item>
+    <item>متوسط</item>
+    <item>أقوى</item>
+    <item>الأقوى</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">تسمح هذه الوحدة للتطبيقات الأخرى بمشاركة مقاطع النص على شكل ضغطات مفاتيح والتي ستُرسل إلى المضيف المتصل</string>
+  <string name="sendkeystrokes_pref_category_title">أرسل ضغطات المفاتيح</string>
+  <string name="sendkeystrokes_pref_enabled">مكّن إرسال ضغطات المفاتيح</string>
+  <string name="sendkeystrokes_pref_enabled_summary">ستمع إلى البيانات التي تحتوي على نوع ملف التعريف \'text/x-keystrokes\'</string>
+  <string name="sendkeystrokes_safe_text_enabled">أرسل نص آمن فورًا</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">أرسل سلاسل رقمية قصيرة فقط دون تأكيد</string>
+  <string name="mpris_time_settings_title">زرّا التّقدّم والإرجاع</string>
+  <string name="mpris_time_settings_summary">اضبط الوقت عند نقر زرّيّ التّقديم أو الإرجاع</string>
+  <string-array name="mpris_time_entries">
+    <item>10 ثوان</item>
+    <item>20 ثانية</item>
+    <item>30 ثانية</item>
+    <item>دقيقة واحدة</item>
+    <item>دقيقتان</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">أظهر إشعار التحكم في الوسائط</string>
+  <string name="mpris_notification_settings_summary">اسمح بالتحكم في مشغلات الوسائط دون فتح جسر كِيدِي</string>
+  <string name="plugin_settings_with_name">إعدادات %s</string>
+  <string name="share_notification_preference">إشعارات مزعجة</string>
+  <string name="share_notification_preference_summary">اهتزّ وشغّل صوتًا عند استقبال ملفّ</string>
+  <string name="share_destination_customize_summary_disabled">ستظهر الملفات المستلمة في التنزيلات</string>
+  <string name="share_destination_customize_summary_enabled">ستُخزن الملفات في المجلد أدناه</string>
+  <string name="filter_apps_info">ستُزامن الإشعارات من التّطبيقات المحدّدة.</string>
+  <string name="sftp_preference_configured_storage_locations">أماكن التّخزين المضبوطة</string>
+  <string name="sftp_preference_add_storage_location_title">أضف مكان تخزين</string>
+  <string name="sftp_preference_edit_storage_location">حرر مكان التخزين</string>
+  <string name="sftp_storage_preference_storage_location">مكان التخزين</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">هذا المكان مضبوط مسبقًا</string>
+  <string name="sftp_storage_preference_click_to_select">"انقر للاختيار "</string>
+  <string name="sftp_storage_preference_display_name">اسم العرض</string>
+  <string name="sftp_storage_preference_display_name_already_used">اسم العرض مستخدم مسبقًا</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">اسم العرض لا يمكن أن يكون فارغا</string>
+  <string name="sftp_action_mode_menu_delete">احذف</string>
+  <string name="digitizer_preference_title_hide_draw_button">أخفِ زر الرسم</string>
+  <string name="digitizer_preference_summary_hide_draw_button">يخفي زر الرسم تمامًا، مما يجعل الرسم بالإصبع مستحيلًا. لا تمكّن هذه الميزة إلا إذا كان جهازك يدعم الإدخال بالقلم.</string>
+  <string name="digitizer_preference_title_draw_button_side">جانب زر ” ارسم بإصبعك ”</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>أعلى اليسار</item>
+    <item>أعلى اليمين</item>
+    <item>أسفل اليسار</item>
+    <item>أسفل اليمين</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">أرقام محظورة</string>
+  <string name="telephony_pref_blocked_dialog_desc">لا تعرض المكالمات من هذه الأرقام. يرجى تحديد رقم واحد لكل سطر</string>
+  <string name="runcommand_category_device_controls_title">متحكمات الجهاز</string>
+  <string name="runcommand_device_controls_summary">إذا كان جهازك يدعم عناصر تحكم الجهاز، فستظهر الأوامر التي ضبطتها هناك.</string>
+  <string name="runcommand_name_as_title_title">اعرض الاسم كعنوان</string>
+  <string name="extra_options">الخيارات الإضافية</string>
+  <string name="privacy_options">خيارات الخصوصية</string>
+  <string name="set_privacy_options">حدد خيارات الخصوصية</string>
+  <string name="block_contents">امنح محتويات الإشعارات</string>
+  <string name="block_images">امنع الصور في الإشعارات</string>
+  <string name="set_group_message_as_mms_title">أرسل رسالة جماعية</string>
+  <string name="set_long_text_as_mms_title">أرسل نص طويل كرسالة وسائط</string>
+  <string name="convert_to_mms_after_title">حول إلى رسالة وسائط</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>بعد رسالة واحدة</item>
+    <item>بعد رسالتين</item>
+    <item>بعد ثلاث رسائل</item>
+    <item>بعد أربع رسائل</item>
+    <item>بعد خمس رسائل</item>
+  </string-array>
+  <string name="double_tap_to_drag">طرق مزدوج للسحب</string>
+  <string name="hold_to_drag">اضغط مع الاستمرار للسحب</string>
+  <string name="findmyphone_camera_explanation">يسمح إذن الكاميرا للمصباح بالوميض عند العثور على هاتفك</string>
+  <string name="findmyphone_open_settings_for_camera">امنح الكاميرا الإذن في إعدادات التطبيق لاستخدام المصباح</string>
+  <string name="mpris_keepwatching_settings_title">استمر في التشغيل</string>
+  <string name="mpris_keepwatching_settings_summary">أظهر إشعارًا صامتًا للمواصلة التشغيل على هذا الجهاز بعد إغلاق الوسائط</string>
+  <string name="pref_presenter_enable_volume_keys_title">مفاتيح الصوت تغيير الشرائح</string>
+  <string name="pref_presenter_sensitivity_title">حساسية المؤشر</string>
+  <string name="pref_presenter_enable_volume_keys_summary">الوضع الاحتياطي غير متوفر في إصدارات أندرويد 13 إلى 15</string>
+  <string name="pref_mpris_volume_control_title">مفاتيح الصوت الحقيقية</string>
+  <string name="pref_mpris_volume_control_summary">يمكنك التحكم في مستوى صوت الوسائط في الجهاز المتصل باستخدام أزرار الجهاز في هذا الهاتف</string>
+</resources>

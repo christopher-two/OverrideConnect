@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="settings">Ayarlar</string>
+  <string name="trusted_networks">Güvenilir ağlar</string>
+  <string name="pref_plugin_bigscreen">TV kumandası</string>
+  <string name="licenses">Lisanslar</string>
+  <string name="about">Hakkında</string>
+</resources>

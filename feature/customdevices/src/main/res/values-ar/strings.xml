@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">حُذف الجهاز المخصّص</string>
+  <string name="custom_device_list_help">إذا لم يُكتشف جهازك آليًّا يمكنك إضافة عنوان IP الخاص به أو اسم المضيف الخاص به من خلال النقر على الزر في الأسفل</string>
+  <string name="undo">تراجع</string>
+  <string name="add_device_dialog_title">أضف جهازًا</string>
+  <string name="add_device_hint">اسم المضيف أو عنوان IP</string>
+  <string name="ping_result">تعقبت في %1$d ميلي ثانية</string>
+  <string name="ping_failed">تعذر الوصول إلى الجهاز</string>
+  <string name="ping_in_progress">يتعقب…</string>
+  <string name="device_host_invalid">المضيف غير صالح. استخدم اسم مضيف أو IPv4 أو IPv6 صالحًا</string>
+  <string name="device_host_duplicate">المضيف موجود مسبقًا في القائمة</string>
+</resources>

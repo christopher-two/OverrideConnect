@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">OK</string>
+  <string name="cancel">Prekini</string>
+  <string name="error_not_reachable">Uređaj nije dostupan</string>
+</resources>

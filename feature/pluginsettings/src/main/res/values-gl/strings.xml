@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="remotekeyboard_editing_only_title">Xestionar teclas remotas só ao editar.</string>
+  <string name="mousepad_sensitivity_settings_title">Definir a sensibilidade do punteiro táctil</string>
+  <string name="mousepad_mouse_buttons_title">Amosar os botóns do rato</string>
+  <string name="mousepad_acceleration_profile_settings_title">Definir a aceleración do punteiro</string>
+  <string name="mousepad_scroll_direction_title">Inverter a dirección de desprazamento</string>
+  <string name="mousepad_scroll_sensitivity_title">Sensibilidade de desprazamento</string>
+  <string name="gyro_mouse_enabled_title">Activar o rato de xiroscopio</string>
+  <string name="gyro_mouse_sensitivity_title">Sensibilidade de xiroscopio</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Clic esquerdo</item>
+    <item>Clic dereito</item>
+    <item>Clic central</item>
+    <item>Nada</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>O máis lento</item>
+    <item>Lento</item>
+    <item>Predeterminado</item>
+    <item>Por riba do predeterminado</item>
+    <item>O máis rápido</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Ningunha</item>
+    <item>A máis débil</item>
+    <item>Máis débil</item>
+    <item>Media</item>
+    <item>Máis forte</item>
+    <item>A máis forte</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">Este módulo permite a outras aplicacións compartir segmentos de texto como pulsacións de tecla que se enviarán á máquina conectada</string>
+  <string name="sendkeystrokes_pref_category_title">Enviar pulsacións de tecla</string>
+  <string name="sendkeystrokes_pref_enabled">Activar o envío de pulsacións de tecla</string>
+  <string name="sendkeystrokes_pref_enabled_summary">Escoitar en busca de datos de tipo MIME «text/x-keystrokes»</string>
+  <string name="sendkeystrokes_safe_text_enabled">Enviar os textos seguros inmediatamente</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Enviar as cadeas numéricas curtas sen confirmación</string>
+  <string name="mpris_time_settings_title">Botóns de avanzar e retroceder</string>
+  <string name="mpris_time_settings_summary">Axuste o tempo que avanzar ou retroceder ao premer</string>
+  <string-array name="mpris_time_entries">
+    <item>10 segundos</item>
+    <item>20 segundos</item>
+    <item>30 segundos</item>
+    <item>1 minuto</item>
+    <item>2 minutos</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Amosar a notificación de control de reprodución.</string>
+  <string name="mpris_notification_settings_summary">Permitir controlar os reprodutores sen abrir Override Connect</string>
+  <string name="plugin_settings_with_name">Configuración de %s</string>
+  <string name="share_notification_preference">Notificacións sonoras</string>
+  <string name="share_notification_preference_summary">Vibrar e reproducir un son ao recibir un ficheiro.</string>
+  <string name="share_destination_customize_summary_disabled">Os ficheiros recibidos aparecerán en «Descargas».</string>
+  <string name="share_destination_customize_summary_enabled">Os ficheiros almacenaranse no cartafol de abaixo.</string>
+  <string name="filter_apps_info">As notificacións das seguintes aplicacións sincronizaranse.</string>
+  <string name="sftp_preference_configured_storage_locations">Lugares de almacenamento configurados</string>
+  <string name="sftp_preference_add_storage_location_title">Engadir un lugar de almacenamento</string>
+  <string name="sftp_preference_edit_storage_location">Editar un lugar de almacenamento</string>
+  <string name="sftp_storage_preference_storage_location">Lugar de almacenamento</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Este lugar xa está configurado</string>
+  <string name="sftp_storage_preference_click_to_select">premer para seleccionar</string>
+  <string name="sftp_storage_preference_display_name">Nome visual</string>
+  <string name="sftp_storage_preference_display_name_already_used">Este nome visual xa está a usarse.</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">O nome visual non pode estar baleiro.</string>
+  <string name="sftp_action_mode_menu_delete">Eliminar</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Top left</item>
+    <item>Top right</item>
+    <item>Bottom left</item>
+    <item>Bottom right</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Números bloqueados</string>
+  <string name="runcommand_category_device_controls_title">Controis de dispositivo</string>
+  <string name="runcommand_device_controls_summary">Se o dispositivo permite controis de dispositivo, as ordes que configure aparecerán alí.</string>
+  <string name="runcommand_name_as_title_title">Amosar o nome como título</string>
+  <string name="extra_options">Opcións adicionais</string>
+  <string name="privacy_options">Opcións de privacidade</string>
+  <string name="set_privacy_options">Definir as súas opcións de protección da privacidade.</string>
+  <string name="block_contents">Bloquear o contido das notificacións</string>
+  <string name="block_images">Bloquear as imaxes nas notificacións</string>
+  <string name="set_group_message_as_mms_title">Enviar MMS grupais</string>
+  <string name="set_long_text_as_mms_title">Enviar texto longo como MMS</string>
+  <string name="convert_to_mms_after_title">Converter en MMS</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>Tras unha mensaxe</item>
+    <item>Tras dúas mensaxes</item>
+    <item>Tras tres mensaxes</item>
+    <item>Tras catro mensaxes</item>
+    <item>Tras cinco mensaxes</item>
+  </string-array>
+  <string name="double_tap_to_drag">Toque dúas veces para arrastrar</string>
+  <string name="hold_to_drag">Manteña para arrastrar</string>
+  <string name="mpris_keepwatching_settings_title">Continuar reproducindo</string>
+  <string name="mpris_keepwatching_settings_summary">Amosar unha notificación silenciosa para continuar reproducindo neste dispositivo tras pechar o contido multimedia.</string>
+</resources>

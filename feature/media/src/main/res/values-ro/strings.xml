@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Rebobinează</string>
+  <string name="mpris_ff">Derulează rapid înainte</string>
+  <string name="mpris_loop">Buclă</string>
+  <string name="mpris_shuffle">Amestecă</string>
+  <string name="mpris_volume">Volum</string>
+  <string name="no_players_connected">Niciun program de redare găsit</string>
+  <string name="mpris_stop">Oprește lectorul actual</string>
+  <string name="mute">Muțește</string>
+  <string name="mpris_open_url">Continuă redarea aici</string>
+  <string name="cant_open_url">URL-ul nu poate fi deschis pentru a continua redarea</string>
+</resources>

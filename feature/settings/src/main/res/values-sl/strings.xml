@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">Neveljavno ime naprave</string>
+  <string name="custom_devices_settings_summary">%d naprav, dodanih ročno</string>
+  <string name="custom_device_list">Dodaj naprave po IP</string>
+  <string name="device_rename_title">Preimenuj napravo</string>
+  <string name="device_rename_confirm">Preimenuj</string>
+  <string name="no_file_browser">Ni nameščenega nobenega brskalnika datotek.</string>
+  <string name="settings_rename">Ime naprave</string>
+  <string name="settings_export_logs">Izvozi dnevnike Override Connect</string>
+  <string name="settings_export_logs_text">Ustvari datoteko z informacijami o izvajanju, ki lahko pomagajo pri odpravljanju težav.</string>
+  <string name="setting_persistent_notification">Prikazuj trajno obvestilo</string>
+  <string name="setting_persistent_notification_oreo">Trajno obvestilo</string>
+  <string name="setting_persistent_notification_description">Tapnite, da omogočite/onemogočite v nastavitvah obvestil</string>
+  <string name="bluetooth_permission_needed_desc">Override Connect potrebuje dovoljenje za povezavo z bližnjimi napravami, da bodo naprave, seznanjene z Bluetoothom, na voljo v Override Connect.</string>
+  <string name="theme_dialog_title">Izberite temo</string>
+  <string name="enable_bluetooth">Omogoči bluetooth (beta)</string>
+</resources>

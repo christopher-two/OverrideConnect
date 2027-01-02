@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Συσκευές Override Connect</string>
+  <string name="add_command">Προσθήκη εντολής</string>
+  <string name="addcommand_explanation2">Μπορείτε να προσθέσετε νέες εντολές στις ρυθμίσεις συστήματος του Override Connect</string>
+  <string name="add_command_description">Μπορείτε να προσθέσετε εντολές στην επιφάνεια εργασίας</string>
+  <string name="copy_url_to_clipboard">Αντιγραφή του URL στο πρόχειρο</string>
+  <string name="runcommand_notpaired">Η συσκευή δεν συζεύχθηκε</string>
+  <string name="runcommand_nosuchdevice">Δεν υπάρχει τέτοια συσκευή</string>
+</resources>

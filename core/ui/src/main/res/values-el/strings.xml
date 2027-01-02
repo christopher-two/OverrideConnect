@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_mousepad">Απομακρυσμένη είσοδος στοιχείων</string>
+  <string name="pref_plugin_mpris">Κονσόλα πολυμέσων</string>
+  <string name="pref_plugin_runcommand">Εκτέλεση εντολής</string>
+  <string name="device_list_empty">Χωρίς συσκευές</string>
+  <string name="open_settings">Ρυθμίσεις ανοίγματος</string>
+  <string name="open_mpris_controls">Έλεγχος πολυμέσων</string>
+  <string name="device_menu_plugins">Ρυθμίσεις προσθέτων</string>
+  <string name="mpris_play">Αναπαραγωγή</string>
+  <string name="mpris_pause">Παύση</string>
+  <string name="mpris_previous">Προηγούμενο</string>
+  <string name="mpris_next">Επόμενο</string>
+  <string name="share">Διαμοιρασμός</string>
+  <string name="send_files">Αποστολή αρχείων</string>
+  <string name="refresh">Ανανέωση</string>
+  <string name="unreachable_description">Αυτή η συζευγμένη συσκευή δεν είναι προσβάσιμη. Βεβαιωθείτε ότι είναι συνδεδεμένη στο δίκτυό σας.</string>
+  <string name="findmyphone_found">Βρέθηκε</string>
+  <string name="close">Κλείσιμο</string>
+  <string name="addcommand_explanation">Δεν υπάρχουν καταχωρημένες εντολές</string>
+  <string name="clipboard_toast">Έγινε αντιγραφή στο πρόχειρο</string>
+  <string name="runcommand_noruncommandplugin">Αυτή η συσκευή δεν έχει ενεργοποιημένο το πρόσθετο εκτέλεσης εντολής</string>
+  <string name="devices">Συσκευές</string>
+  <string name="location_permission_needed_title">Απαιτείται πρόσβαση</string>
+</resources>

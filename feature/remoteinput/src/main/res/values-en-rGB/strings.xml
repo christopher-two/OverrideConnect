@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Keyboard input not supported by the paired device</string>
+  <string name="sendkeystrokes_send_to">Send keystrokes to</string>
+  <string name="sendkeystrokes_textbox_hint">Send keystrokes to host</string>
+  <string name="sendkeystrokes_disabled_toast">Sending keystrokes is disabled - enable it in the settings</string>
+  <string name="sendkeystrokes_sent_text">Sent %1$s to device %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Send as keystrokes</string>
+  <string name="left_click">Send Left Click</string>
+  <string name="right_click">Send Right Click</string>
+  <string name="middle_click">Send Middle Click</string>
+  <string name="show_keyboard">Show Keyboard</string>
+  <string name="bigscreen_home">Home</string>
+  <string name="bigscreen_up">Up</string>
+  <string name="bigscreen_left">Left</string>
+  <string name="bigscreen_select">Select</string>
+  <string name="bigscreen_right">Right</string>
+  <string name="bigscreen_down">Down</string>
+  <string name="bigscreen_mic">Mic</string>
+  <string name="bigscreen_optional_permission_explanation">To share microphone input from your phone you need to give access to the phone\'s audio input</string>
+  <string name="bigscreen_speech_extra_prompt">Speech</string>
+  <string name="clear_compose">Clear</string>
+  <string name="send_compose">Send</string>
+  <string name="open_compose_send">Compose text</string>
+</resources>

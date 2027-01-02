@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">S-a șters dispozitiv personalizat</string>
+  <string name="custom_device_list_help">Dacă dispozitivul nu e detectat automat, îi puteți adăuga adresa IP sau numele de gazdă apăsând butonul de mai jos</string>
+  <string name="undo">Desfă</string>
+  <string name="add_device_dialog_title">Adaugă dispozitiv</string>
+  <string name="add_device_hint">Nume gazdă sau adresă IP</string>
+  <string name="ping_result">A răspuns în %1$d milisecunde</string>
+  <string name="ping_failed">Dispozitivul nu a răspuns</string>
+  <string name="ping_in_progress">Se interoghează…</string>
+  <string name="device_host_invalid">Gazda nu e validă. Folosiți un nume de gazdă, IPv4 sau IPv6 valid</string>
+  <string name="device_host_duplicate">Gazda e în listă deja</string>
+</resources>

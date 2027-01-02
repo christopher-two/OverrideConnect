@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">OK</string>
+  <string name="cancel">გაუქმება</string>
+  <string name="error_not_reachable">მოწყობილობა მიუწვდოელია</string>
+  <string name="notification_channel_default">სხვა გაფრთხილებები</string>
+  <string name="notification_channel_persistent">მუდმივი მაჩვენებელი</string>
+  <string name="notification_channel_media_control">მედიის კონტროლი</string>
+  <string name="notification_channel_filetransfer">ფაილის გადაგზავნის შემომავალი მოთხოვნა</string>
+  <string name="notification_channel_filetransfer_complete">შემომავალი ფაილის მიმოცვლა დასრულდა</string>
+  <string name="notification_channel_filetransfer_upload">გამავალი ფაილის მიმოცვლა</string>
+  <string name="notification_channel_high_priority">მაღალი პრიორიტეტი</string>
+</resources>

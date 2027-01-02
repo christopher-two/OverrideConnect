@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Zapamiętane urządzenia</string>
+  <string name="pairing_missing_local_network_permission">Brakuje uprawnień do uzyskania dostępu do pobliskich urządzeń, wiec aplikacja nie będzie działać.</string>
+  <string name="pairing_duplicate_names">Uwaga: Istnieje wiele urządzeń o tej samej nazwie.</string>
+  <string name="protocol_version_newer">Urządzenie to używa nowszej wersji protokołu</string>
+  <string name="no_wifi">Nie jesteś połączony z siecią Wi-Fi, więc nie będziesz widział żadnych urządzeń. Naciśnij tutaj, aby włączyć Wi-Fi.</string>
+  <string name="on_non_trusted_message">Niezaufana sieć: wyłączono samowykrywanie.</string>
+  <string name="no_notifications">Powiadomienia są wyłączone, więc nie otrzymasz żadnych próśb o sparowanie.</string>
+</resources>

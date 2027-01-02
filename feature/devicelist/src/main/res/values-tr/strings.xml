@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Anımsanan aygıtlar</string>
+  <string name="pairing_missing_local_network_permission">Yakındaki aygıtlara erişmek için gerekli izinler eksik; uygulama çalışmayacaktır.</string>
+  <string name="pairing_duplicate_names">Dikkat: Aynı adlı birden çok aygıt var.</string>
+  <string name="protocol_version_newer">Bu aygıt, daha yeni bir protokol sürümü kullanıyor</string>
+  <string name="no_wifi">Bir Wi-Fi ağına bağlı değilsiniz dolayısıyla herhangi bir aygıt göremeyebilirsiniz. Wi-Fi’yi etkinleştirmek için buraya tıklayın.</string>
+  <string name="on_non_trusted_message">Güvenilir bir ağda değil: otomatik bulma devre dışı.</string>
+  <string name="no_notifications">Bildirimler devre dışı; herhangi bir gelen eşleşme bildirimini almayacaksınız.</string>
+</resources>

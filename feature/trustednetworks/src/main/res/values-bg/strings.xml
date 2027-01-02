@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="add_trusted_network">Добавяне на %1s</string>
+  <string name="empty_trusted_networks_list_text">Все още не сте добавили надеждна мрежа</string>
+  <string name="location_permission_needed_desc">Override Connect се нуждае от разрешение за местоположението във фонов режим, за да познава WiFi към която сте свързани, дори когато приложението е във фонов режим. Това е така, защото имената на WiFi мрежите около вас могат да бъдат използвани за намиране на вашето местоположение, дори когато Override Connect не прави това.</string>
+</resources>

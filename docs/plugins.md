@@ -1,6 +1,6 @@
 # Arquitectura de plugins
 
-Documentación técnica del sistema de plugins de Override Connect Android tras la migración de la UI a Jetpack Compose. Se basa en el código actual de `src/main/java/org/kde/kdeconnect` (todos los plugins están escritos en Kotlin).
+Documentación técnica del sistema de plugins de Override Connect Android tras la migración de la UI a Jetpack Compose. Se basa en el código actual del módulo `plugins` (todos los plugins están escritos en Kotlin).
 
 Puntos clave del modelo actual:
 
@@ -107,7 +107,7 @@ Los plugins que eligieron `PER_PLUGIN`/`PER_DEVICE` ya usaban esa misma convenci
 Ejemplos actuales de comprobaciones personalizadas:
 
 - `ContactsPlugin`: exige `READ_CONTACTS` y además `preferences.getBoolean("acceptedToTransferContacts", false)`. Si faltan permisos muestra el diálogo de permisos normal; si ya están concedidos pero no hay consentimiento, muestra un diálogo con `onPositive` que guarda `acceptedToTransferContacts = true` y recarga los plugins en segundo plano.
-- `SftpPlugin`: en API ≥ 30 comprueba `Environment.isExternalStorageManager()` y muestra un `PluginDialogSpec` con `intentAction = Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION` e `intentUri = "package:${BuildConfig.APPLICATION_ID}"`; en API < 30 comprueba que haya ubicaciones SAF configuradas y muestra un diálogo con `openPluginSettings = true`.
+- `SftpPlugin`: en API ≥ 30 comprueba `Environment.isExternalStorageManager()` y muestra un `PluginDialogSpec` con `intentAction = Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION` e `intentUri = "package:${context.packageName}"`; en API < 30 comprueba que haya ubicaciones SAF configuradas y muestra un diálogo con `openPluginSettings = true`.
 - `RemoteKeyboardIMEPlugin`: comprueba que el paquete de la app aparezca en `InputMethodManager.enabledInputMethodList`; el diálogo abre `Settings.ACTION_INPUT_METHOD_SETTINGS`.
 - `RemoteKeyboardPlugin`: comprueba que `KdeConnectAccessibilityService` esté habilitado en `AccessibilityManager.getEnabledAccessibilityServiceList(...)`; el diálogo abre `Settings.ACTION_ACCESSIBILITY_SETTINGS`.
 - `MouseReceiverPlugin`: comprueba `KdeConnectAccessibilityService.instance != null`; el diálogo abre `Settings.ACTION_ACCESSIBILITY_SETTINGS`.
@@ -182,9 +182,9 @@ data class PluginUiMenuEntry(val name: String, val target: PluginToolTarget)
 
 - `getUiButtons()`: herramientas que se muestran en la pantalla del dispositivo mientras está accesible.
 - `getUiMenuEntries()`: acciones rápidas del menú del dispositivo, también solo mientras está accesible.
-- `PluginToolTarget.Screen(ToolScreen.X)` pide una pantalla. `app/navigation/OpenTool.kt` la convierte en una ruta, así que el plugin no conoce la pantalla.
+- `PluginToolTarget.Screen(ToolScreen.X)` pide una pantalla. `src/main/java/org/kde/kdeconnect/app/navigation/OpenTool.kt` la convierte en una ruta, así que el plugin no conoce la pantalla.
 - `PluginToolTarget.Action { ... }` hace algo sin abrir nada, como enviar un ping. Lo ejecuta `PluginToolRunner` (`app/plugins`).
-- El icono no lo da el plugin: está en `feature/device/presentation/components/PluginToolIcon.kt`, según su clave (`core/device/PluginKeys`).
+- El icono no lo da el plugin: está en `feature/device/src/main/java/org/kde/kdeconnect/feature/device/presentation/components/PluginToolIcon.kt`, según su clave (`core/protocol/PluginKeys`).
 - Los plugins activos sin permisos se resumen en la misma pantalla. Tocar uno abre su `PluginDialogSpec` con `PluginDialogHost`.
 
 ### 1.7 Propiedades de metadatos que se cachean en `PluginInfo`
@@ -206,7 +206,7 @@ import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
 class MyPlugin : Plugin() { ... }
 ```
 
-El procesamiento se configura en `build.gradle.kts`:
+El procesamiento se configura en `plugins/build.gradle.kts`:
 
 ```kotlin
 ksp {
@@ -222,7 +222,7 @@ dependencies {
 }
 ```
 
-`classindexksp` (`com.github.albertvaka:classindexksp:1.2`) genera la clase `com.albertvaka.classindexksp.LoadablePlugin`, que contiene las clases anotadas. `PluginFactory` la recorre directamente; no hay llamadas `registerPlugin(...)` ni listas manuales de plugins.
+`classindexksp` (`com.github.albertvaka:classindexksp:1.2`) genera la clase `com.albertvaka.classindexksp.LoadablePlugin`, con las clases anotadas. La app se la pasa a `PluginFactory`, y crea cada plugin con su definición de `app/di/PluginsModule.kt`.
 
 ### 2.2 `PluginFactory`
 
@@ -231,15 +231,15 @@ dependencies {
 ```kotlin
 private val pluginInfo: Map<String, PluginInfo> by lazy(::findPlugins)
 
-private fun findPlugins(): Map<String, PluginInfo> = loadablePlugins
-    .map { it.java.getDeclaredConstructor().newInstance() as Plugin }
+private fun findPlugins(): Map<String, PluginInfo> = pluginClasses
+    .map(create)
     .onEach { it.setContext(context, null) }
     .associate { it.pluginKey to PluginInfo(it) }
 ```
 
 Características:
 
-- Cada clase de plugin debe tener un constructor público sin argumentos.
+- `create` lo pone la app y usa Koin, así que un plugin recibe por su constructor lo que necesita.
 - Se crea una instancia temporal con `setContext(context, null)` para leer los metadatos y se asocia por `pluginKey`.
 - Si un plugin no se puede crear, la excepción llega a quien pidió los metadatos.
 - Registra en log `"Loaded N plugins"`.
@@ -253,10 +253,10 @@ API principal:
 | `outgoingCapabilities: Set<String>` | Unión de `outgoingPacketTypes` de todos los plugins. |
 | `getPluginInfo(pluginKey): PluginInfo` | Devuelve los metadatos; usa `!!`, lanza si la clave no existe. |
 | `sortPluginList(plugins: Collection<String>): List<String>` | Ordena por `displayName` para la pantalla de ajustes. |
-| `instantiatePluginForDevice(pluginKey, device): Plugin?` | Obtiene `PluginInfo.instantiableClass`, invoca su constructor sin argumentos, llama a `setContext(context, device)` y devuelve la instancia; captura excepciones, registra el error y devuelve `null`. |
+| `instantiatePluginForDevice(pluginKey, device): Plugin?` | Crea el plugin con `create`, llama a `setContext(context, device)` y devuelve la instancia; captura excepciones, registra el error y devuelve `null`. |
 | `pluginsForCapabilities(incoming: Set<String>, outgoing: Set<String>): Set<String>` | Filtra plugins compatibles con las capacidades del otro dispositivo. |
 
-`PluginInfo` expone: `displayName`, `description`, `isEnabledByDefault`, `hasSettings`, `listenToUnpaired`, `keepAliveWhenUnreachable`, `supportedPacketTypes: Set<String>`, `outgoingPacketTypes: Set<String>` e `instantiableClass: Class<out Plugin>`.
+`PluginInfo` expone: `displayName`, `description`, `isEnabledByDefault`, `hasSettings`, `listenToUnpaired`, `keepAliveWhenUnreachable`, `supportedPacketTypes: Set<String>`, `outgoingPacketTypes: Set<String>` e `pluginClass: KClass<out Plugin>`.
 
 #### Filtrado por capacidades
 
@@ -290,7 +290,7 @@ DeviceInfo(
 
 ### 2.3 Crear un plugin nuevo en Kotlin/Compose: pasos
 
-1. **Crear el directorio y la clase** bajo `src/main/java/org/kde/kdeconnect/plugins/<directorio>/`. Extender `Plugin` y anotar con `@LoadablePlugin`. El nombre simple de la clase será el `pluginKey`; evita renombrarlo después sin migrar preferencias/estado guardado.
+1. **Crear el directorio y la clase** en el módulo `plugins`, bajo `src/main/java/org/kde/kdeconnect/plugins/<directorio>/`. Extender `Plugin` y anotar con `@LoadablePlugin`. El nombre simple de la clase será el `pluginKey`; evita renombrarlo después sin migrar preferencias/estado guardado.
 2. **Implementar los metadatos y contrato**:
    ```kotlin
    @LoadablePlugin
@@ -311,7 +311,7 @@ DeviceInfo(
    }
    ```
    No registrar listeners ni recursos en el constructor; moverlo a `onCreate()`/`onDestroy()`.
-3. **Añadir recursos** en `src/main/res/values/strings.xml`: al menos `pref_plugin_<nombre>` y `pref_plugin_<nombre>_desc`. Para claves de preferencias usa recursos con `translatable="false"` si deben conservarse.
+3. **Añadir recursos** en `plugins/src/main/res/values/strings.xml`: al menos `pref_plugin_<nombre>` y `pref_plugin_<nombre>_desc`. Para claves de preferencias usa recursos con `translatable="false"` si deben conservarse.
 4. **Permisos**: si usa permisos de Android, declararlos en `AndroidManifest.xml`, sobrescribir `requiredPermissions`/`optionalPermissions` y, si procede, los textos de explicación. Para permisos especiales (accesibilidad, IME, listener de notificaciones, almacenamiento, consentimiento) sobrescribir `checkRequiredPermissions()`/`checkOptionalPermissions()` y `permissionExplanationDialog` devolviendo un `PluginDialogSpec`.
 5. **Ajustes opcionales (Compose)**:
    - Sobrescribir `hasSettings = true` y elegir `settingsScope` (`PER_PLUGIN` o `PER_DEVICE`; `APP_WIDE` sólo si necesitas compatibilidad con un archivo existente).
@@ -319,12 +319,14 @@ DeviceInfo(
    - Mantener las mismas claves/archivo de `SharedPreferences` si el plugin ya existía.
 6. **UI propia opcional**:
    - Para acciones puntuales, implementar `getUiButtons()` y/o `getUiMenuEntries()`.
-   - Para una pantalla, crear una feature (`domain`, `data`, `presentation`, `di`) cuyo repositorio adapte el plugin. Añadir un valor a `ToolScreen`, su ruta a `RouteMain` y su caso a `OpenTool.kt`.
+   - Para una pantalla, crear un módulo de feature (`domain`, `data`, `presentation`) cuyo repositorio adapte el plugin. Añadir un valor a `ToolScreen`, su ruta a `RouteMain` y su caso a `OpenTool.kt`.
    - Solo hace falta una actividad si la abre otra app o el sistema (sección 7.1).
 7. **Declarar componentes de plataforma** en `AndroidManifest.xml` si el plugin aporta actividades, servicios, receptores o permisos. Los plugins no tienen manifiestos separados.
-8. **Añadir tests** en `src/test/java/org/kde/kdeconnect/plugins/<nombre>/` si es posible (JUnit, MockK y Robolectric ya están configurados), y documentar el plugin en este archivo.
+8. **Añadir tests** en `plugins/src/test/java/org/kde/kdeconnect/plugins/<nombre>/` si es posible (JUnit, MockK y Robolectric ya están configurados), y documentar el plugin en este archivo.
 
-No hace falta tocar `PluginFactory` ni KSP al añadir una clase anotada: el índice se regenera en la compilación.
+9. **Registrarlo** en `app/di/PluginsModule.kt` con `factoryOf(::MyPlugin)`. `PluginsModuleTest` avisa si falta.
+
+No hace falta tocar `PluginFactory` ni KSP: el índice se regenera en la compilación.
 
 ---
 
@@ -567,7 +569,7 @@ Notas de implementación:
 | Plugin | Disparador / flujo |
 |---|---|
 | `ContactsPlugin` | Si falta `READ_CONTACTS`, usa el diálogo por defecto con `contacts_permission_explanation`. Si ya está concedido, muestra confirmación con `onPositive` que guarda `acceptedToTransferContacts` y llama a `device.launchBackgroundReloadPluginsFromSettings()`. |
-| `SftpPlugin` | API ≥ 30: `intentAction = Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION`, `intentUri = "package:${BuildConfig.APPLICATION_ID}"`, `reloadPluginsOnResult = true`. API < 30: `openPluginSettings = true`, botón positivo `R.string.ok`. |
+| `SftpPlugin` | API ≥ 30: `intentAction = Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION`, `intentUri = "package:${context.packageName}"`, `reloadPluginsOnResult = true`. API < 30: `openPluginSettings = true`, botón positivo `R.string.ok`. |
 | `RemoteKeyboardIMEPlugin` | `intentAction = Settings.ACTION_INPUT_METHOD_SETTINGS`, `reloadPluginsOnResult = true`. |
 | `RemoteKeyboardPlugin` | `intentAction = Settings.ACTION_ACCESSIBILITY_SETTINGS`, `reloadPluginsOnResult = true`. |
 | `MouseReceiverPlugin` | `intentAction = Settings.ACTION_ACCESSIBILITY_SETTINGS`, `reloadPluginsOnResult = true`. |
@@ -709,7 +711,7 @@ Los tipos de paquete son los declarados en `supportedPacketTypes` (entrantes) y 
 
 - Un plugin no tiene pantallas. Su interfaz es una feature y su repositorio lo obtiene con `deviceRepository.getPlugin<T>(deviceId)`.
 - Solo hay actividades aparte para lo que abre otra app o el sistema. El inventario está en [screens-and-navigation.md](screens-and-navigation.md), sección 1.1.
-- Desde un plugin o un servicio se abre una herramienta con `AppScreens.tool(deviceId, ToolScreen.X)` y sus ajustes con `AppScreens.pluginSettings(deviceId, pluginKey)`. `AppScreens` es un contrato de `core` que entrega Koin: el plugin no conoce ninguna actividad.
+- Desde un plugin o un servicio se abre una herramienta con `AppScreens.tool(deviceId, ToolScreen.X)` y sus ajustes con `AppScreens.pluginSettings(deviceId, pluginKey)`. `AppScreens` es un contrato del módulo `plugins` que el plugin recibe por su constructor: así no conoce ninguna actividad.
 - `RunCommandPlugin`, `MprisPlugin` y `SystemVolumePlugin` avisan de sus cambios con callbacks. El repositorio de la feature los convierte en `Flow`.
 
 ### 7.2 Excepciones de plataforma (XML inevitable)
@@ -735,7 +737,7 @@ Los tipos de paquete son los declarados en `supportedPacketTypes` (entrantes) y 
 
 #### Accesibilidad (`KdeConnectAccessibilityService`)
 
-- El servicio está en `src/main/java/org/kde/kdeconnect/KdeConnectAccessibilityService.kt` (no bajo `plugins/`), declarado en manifiesto con `BIND_ACCESSIBILITY_SERVICE` y metadato `res/xml/mouse_receiver_service.xml`; existe variante `res/xml-v34/mouse_receiver_service.xml` que añade `flagInputMethodEditor` (el comentario del XML advierte que en Android 13 el framework falla si se activa antes de API 34).
+- El servicio está en `plugins/src/main/java/org/kde/kdeconnect/KdeConnectAccessibilityService.kt` (no bajo `plugins/`), declarado en manifiesto con `BIND_ACCESSIBILITY_SERVICE` y metadato `res/xml/mouse_receiver_service.xml`; existe variante `res/xml-v34/mouse_receiver_service.xml` que añade `flagInputMethodEditor` (el comentario del XML advierte que en Android 13 el framework falla si se activa antes de API 34).
 - Lo usan `MouseReceiverPlugin` (ratón), `RemoteKeyboardPlugin` (teclado) e indirectamente `InputDevicesReceiverPlugin` (cursor compartido). `MouseReceiverPlugin` sólo comprueba `KdeConnectAccessibilityService.instance != null`; `RemoteKeyboardPlugin` comprueba además `AccessibilityManager` que el servicio concreto esté habilitado. Ambos muestran `Settings.ACTION_ACCESSIBILITY_SETTINGS` con `reloadPluginsOnResult=true`.
 - La UI de accesibilidad no es Compose: el servicio crea una vista `ImageView` superpuesta (`TYPE_ACCESSIBILITY_OVERLAY`) para el cursor y usa `AccessibilityNodeInfo`, `GestureDescription`/gestos y `InputConnection` para teclado.
 

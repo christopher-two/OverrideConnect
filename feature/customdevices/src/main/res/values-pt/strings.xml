@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Dispositivo personalizado removido</string>
+  <string name="undo">Desfazer</string>
+  <string name="add_device_dialog_title">Adicionar um dispositivo</string>
+  <string name="add_device_hint">Nome ou IP da máquina</string>
+</resources>

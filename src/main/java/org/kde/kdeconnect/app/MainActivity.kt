@@ -27,9 +27,9 @@ import org.kde.kdeconnect.app.presentation.MainViewModel
 import org.kde.kdeconnect.core.ui.ComposeActivity
 import org.kde.kdeconnect.core.device.PairingAnswer
 import org.kde.kdeconnect.core.device.ToolScreen
-import org.kde.kdeconnect.core.permissions.AppPermission
 import org.kde.kdeconnect.core.ui.input.LocalVolumeKeys
 import org.kde.kdeconnect.core.ui.input.VolumeKeys
+import org.kde.kdeconnect.feature.devicelist.domain.model.AppPermission
 import org.kde.kdeconnect.feature.navigation.controller.NavigationController
 import org.kde.kdeconnect.feature.navigation.deeplink.LaunchRequest
 import org.kde.kdeconnect.feature.navigation.deeplink.LaunchTarget
@@ -130,8 +130,9 @@ class MainActivity : ComposeActivity(), AndroidScopeComponent {
             playerName = intent.getStringExtra(EXTRA_PLAYER),
             pluginKey = intent.getStringExtra(EXTRA_PLUGIN_KEY),
         )
-        if (!request.asksForDeviceList && request.deviceId != null) {
-            answerPairing(request.deviceId, intent.getStringExtra(PAIR_REQUEST_STATUS))
+        val deviceId = request.deviceId
+        if (!request.asksForDeviceList && deviceId != null) {
+            answerPairing(deviceId, intent.getStringExtra(PAIR_REQUEST_STATUS))
         }
         when (val target = viewModel.launchTargetOf(request)) {
             LaunchTarget.Devices -> navigationController.showDevices()

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">Tablette graphique</string>
+  <string name="pref_plugin_mousepad">Contrôle distant</string>
+  <string name="pref_plugin_mpris">Contrôles multimédia</string>
+  <string name="pref_plugin_runcommand">Exécuter une commande</string>
+  <string name="device_list_empty">Pas de périphériques</string>
+  <string name="open_settings">Accéder aux paramètres</string>
+  <string name="open_mpris_controls">Contrôles multimédia</string>
+  <string name="device_menu_plugins">Paramètres des modules externes</string>
+  <string name="mpris_play">Lire</string>
+  <string name="mpris_pause">Pause</string>
+  <string name="mpris_previous">Précédent</string>
+  <string name="mpris_next">Suivant</string>
+  <string name="share">Partager</string>
+  <string name="send_files">Envoyer des fichiers</string>
+  <string name="refresh">Mettre à jour</string>
+  <string name="unreachable_description">Ce périphérique associé n\'est pas accessible. Assurez-vous qu\'il est bien connecté au même réseau.</string>
+  <string name="findmyphone_found">Trouvé</string>
+  <string name="close">Fermer</string>
+  <string name="addcommand_explanation">Aucune commande enregistrée</string>
+  <string name="clipboard_toast">Copié dans le presse-papier</string>
+  <string name="runcommand_noruncommandplugin">Le module externe Exécuter une commande n\'est pas activé sur ce périphérique</string>
+  <string name="devices">Périphériques</string>
+  <string name="location_permission_needed_title">Permissions requises</string>
+  <string name="plugin_stats">Statistiques des modules externes</string>
+</resources>

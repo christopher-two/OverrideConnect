@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="report_bug">Αναφορά σφάλματος</string>
+  <string name="source_code">Πηγαίος κώδικας</string>
+  <string name="authors">Συγγραφείς</string>
+  <string name="maintainer_and_developer">Συντηρητής και προγραμματιστής</string>
+  <string name="developer">Προγραμματιστής</string>
+  <string name="apple_support">Υποστήριξη macos. Εργασία υποστήριξης iOS</string>
+  <string name="bug_fixes_and_general_improvements">Διόρθωση σφαλμάτων και γενικές βελτιώσεις</string>
+  <string name="samoilenko_yuri_task">Υλοποίηση SFTP, διόρθωση σφαλμάτων και γενικές βελτιώσεις</string>
+  <string name="aniket_kumar_task">Βελτιώσεις πρόσθετου SMS</string>
+  <string name="alex_fiestas_task">Βελτιώσεις πρόσθετου επαφών</string>
+  <string name="maxim_leshchenko_task">Βελτιώσεις γραφικού περιβάλλοντος και της σελίδας του περιγράμματος</string>
+  <string name="holger_kaelberer_task">Πρόσθετο απομακρυσμένου πληκτρολπγίου και διορθώσεις σφαλμάτων</string>
+  <string name="saikrishna_arcot_task">Υποστήριξη της χρήσης του πληκτρολογίου στο πρόσθετο απομακρυσμένης σύνδεσης, διορθώσεις σφαλμάτων και γενικές βελτιώσεις</string>
+  <string name="everyone_else">Οποιοσδήποτε άλλος έχει συμβάλλει στο παρελθόν στο Override Connect Contact</string>
+</resources>

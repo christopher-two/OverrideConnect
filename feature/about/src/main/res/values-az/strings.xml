@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="report_bug">Xəta hesabatı</string>
+  <string name="source_code">Qaynaq Kodu</string>
+  <string name="authors">Müəlliflər</string>
+  <string name="maintainer_and_developer">Müşayətçi və tərtibatçı</string>
+  <string name="developer">Tərtibatçı</string>
+  <string name="apple_support">macOS dəstəyi. İOS dəstəklənməsi üzərində işləyirik</string>
+  <string name="bug_fixes_and_general_improvements">Xəta sazlamaları və əsas yaxşılaşdırmalar</string>
+  <string name="samoilenko_yuri_task">SFTP tətbiqi, xəta sazlamaları və əsas yaxşılaşdırmalar</string>
+  <string name="aniket_kumar_task">SMS əlavəsi yaxşılaşdırılması</string>
+  <string name="alex_fiestas_task">Əlaqələr əlavəsi yaxşılaşdırılması</string>
+  <string name="maxim_leshchenko_task">İİ yaxşılaşdırmaları və bu haqda səhifə</string>
+  <string name="holger_kaelberer_task">Uzaq klaviatura əlavəsi və xəta sazlamaları</string>
+  <string name="saikrishna_arcot_task">Uzaq daxiletmə əlavəsində klaviaturanın istifadəsini dəstəklənməsi, xəta sazlamaları və əsas yaxşılaşdırmalar</string>
+  <string name="everyone_else">İllər boyu Override Connect\'ə töhfə verən hər kəs</string>
+</resources>

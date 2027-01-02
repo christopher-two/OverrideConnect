@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Premotaj</string>
+  <string name="mpris_ff">Ubrzano</string>
+  <string name="mpris_volume">Glasnoća</string>
+  <string name="no_players_connected">Nema nađenih igrača</string>
+</resources>

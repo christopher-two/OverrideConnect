@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Klavara enigo ne subtenata de la parigita aparato</string>
+  <string name="sendkeystrokes_send_to">Sendi klavopremojn al</string>
+  <string name="sendkeystrokes_textbox_hint">Sendi klavopremojn al gastiganto</string>
+  <string name="sendkeystrokes_disabled_toast">Sendi klavopremojn estas malŝaltita - ebligu ĝin en la agordoj</string>
+  <string name="sendkeystrokes_sent_text">Sendis %1$s al aparato %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Sendi kiel klavopremojn</string>
+  <string name="left_click">Sendi Maldekstran Klakon</string>
+  <string name="right_click">Sendi Dekstran Klakon</string>
+  <string name="middle_click">Sendi Mezan Klakon</string>
+  <string name="show_keyboard">Montri Klavaron</string>
+  <string name="bigscreen_home">Hejmo</string>
+  <string name="bigscreen_up">Supren</string>
+  <string name="bigscreen_left">Maldekstra</string>
+  <string name="bigscreen_select">Elekti</string>
+  <string name="bigscreen_right">Dekstra</string>
+  <string name="bigscreen_down">Malsupren</string>
+  <string name="bigscreen_mic">Mikrofono</string>
+  <string name="bigscreen_optional_permission_explanation">Por dividi mikrofonan enigon de via telefono, vi devas doni aliron al la sonenigo de la telefono</string>
+  <string name="bigscreen_speech_extra_prompt">Parolado</string>
+  <string name="clear_compose">Viŝi</string>
+  <string name="send_compose">Sendi</string>
+  <string name="open_compose_send">Verki tekston</string>
+</resources>

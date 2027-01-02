@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Скасувати пов’язування</string>
+  <string name="cancel_pairing">Скасувати пов\'язування</string>
+  <string name="encryption_info_title">Дані щодо шифрування</string>
+  <string name="pair_requested">Запит щодо пов’язування</string>
+  <string name="pair_succeeded">Успішне пов’язування</string>
+  <string name="request_pairing">Надіслати запит щодо пов’язування</string>
+  <string name="pairing_accept">Прийняти</string>
+  <string name="pairing_reject">Відмовити</string>
+  <string name="protocol_version">Версія протоколу:</string>
+  <string name="unreachable_unpaired_description">Немає доступу до пристрою і його не пов\'язано</string>
+  <string name="plugins_need_permission">Для роботи деяких додатків потрібні додаткові права доступу (натисніть, щоб дізнатися більше):</string>
+  <string name="plugins_need_optional_permission">Можливості деяких додатків вимкнено, оскільки програмі не вистачає прав доступу (натисніть, щоб дізнатися більше):</string>
+</resources>

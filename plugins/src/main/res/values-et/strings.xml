@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">Telefoni märguanded</string>
+  <string name="pref_plugin_telephony_desc">Sisenevate kõnede märguannete saatmine</string>
+  <string name="pref_plugin_battery">Aku aruanne</string>
+  <string name="pref_plugin_battery_desc">Perioodiline aku olekust teavitamine</string>
+  <string name="pref_plugin_sftp_desc">Seadme failisüsteemi eemalt sirvimise võimaldamine</string>
+  <string name="pref_plugin_clipboard">Lõikepuhvri sünkroonimine</string>
+  <string name="pref_plugin_clipboard_desc">Lõikepuhvri sisu jagamine</string>
+  <string name="pref_plugin_clipboard_sent">Lõikepuhvrist saadud</string>
+  <string name="pref_plugin_presenter_desc">Seadme kasutamine esitluse slaidide vahetamiseks</string>
+  <string name="pref_plugin_remotekeyboard_desc">Kaugseadmete klahvivajutuste vastuvõtmine</string>
+  <string name="pref_plugin_mpris_desc">Meediamängija kaugjuhtimise võimaldamine</string>
+  <string name="pref_plugin_runcommand_desc">Telefonist või tahvlist kaugkäskude käivitamine</string>
+  <string name="pref_plugin_contacts">Kontaktide sünkroonimine</string>
+  <string name="pref_plugin_contacts_desc">Võimaldab sünkroonida seadme kontaktiloendit</string>
+  <string name="pref_plugin_ping">Ping</string>
+  <string name="pref_plugin_ping_desc">Pingide saatmine ja vastuvõtmine</string>
+  <string name="pref_plugin_notifications">Märguannete sünkroonimine</string>
+  <string name="pref_plugin_notifications_desc">Märguannete nägemine teistes seadmetes</string>
+  <string name="pref_plugin_receive_notifications">Märguannete vastuvõtmine</string>
+  <string name="pref_plugin_receive_notifications_desc">Märguannete vastuvõtmine teisest seadmest ja nende näitamine Androidis</string>
+  <string name="pref_plugin_sharereceiver">Jagamine ja vastuvõtmine</string>
+  <string name="pref_plugin_sharereceiver_desc">Failide ja URL-ide jagamine seadmete vahel</string>
+  <string name="no_permissions">Märguannete nägemiseks tuleb anda vastavad õigused</string>
+  <string name="no_permission_mprisreceiver">Meediamängija juhtimiseks tuleb lubada juurdepääs märguannetele</string>
+  <string name="send_ping">Saada ping</string>
+  <string name="remotekeyboard_not_connected">Aktiivne kaugklaviatuuri ühendus puudub, pane see paika Override Connectis</string>
+  <string name="remotekeyboard_connected">Kaugklaviatuuri ühendus on aktiivne</string>
+  <string name="remotekeyboard_multiple_connections">Kaugklaviatuuri ühendusi on üle ühe, palun vali seade, mida seadistada</string>
+  <string name="open_mousepad">Kaugsisestus</string>
+  <plurals name="incoming_file_title">
+    <item quantity="one">Saadi %1$d fail seadmest %2$s</item>
+    <item quantity="other">Saadi %1$d faili seadmest %2$s</item>
+  </plurals>
+  <plurals name="incoming_files_text">
+    <item quantity="one">File: %1s</item>
+    <item quantity="other">(Fail %2$d / %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="outgoing_file_title">
+    <item quantity="one">Saadeti %1$d fail seadmesse %2$s</item>
+    <item quantity="other">Saadeti %1$d faili seadmesse %2$s</item>
+  </plurals>
+  <plurals name="outgoing_files_text">
+    <item quantity="one">Fail: %1$s</item>
+    <item quantity="other">(Fail %2$d / %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="received_files_title">
+    <item quantity="one">Saadi fail %1$s</item>
+    <item quantity="other">Saadi %2$d faili seadmest %1$s</item>
+  </plurals>
+  <plurals name="received_files_fail_title">
+    <item quantity="one">Faili saamine seadmest %1$s nurjus</item>
+    <item quantity="other">%2$d faili saamine %3$d failist seadmest %1$s nurjus</item>
+  </plurals>
+  <plurals name="sent_files_title">
+    <item quantity="one">Fail saadeti seadmesse %1$s</item>
+    <item quantity="other">%2$d faili saadeti seadmesse %1$s</item>
+  </plurals>
+  <plurals name="send_files_fail_title">
+    <item quantity="one">Faili saatmine seadmesse %1$s nurjus</item>
+    <item quantity="other">%2$d faili saamine %3$d failist seadmesse %1$s nurjus</item>
+  </plurals>
+  <string name="tap_to_open">Koputa avamiseks</string>
+  <string name="received_file_text">Koputa \"%1s\" avamiseks</string>
+  <string name="cannot_create_file">Faili %s loomine nurjus</string>
+  <string name="shareplugin_text_saved">Saadi tekst, salvestati lõikepuhvrisse</string>
+  <string name="share_received_file">Jaga \"%s\"</string>
+  <string name="sftp_no_storage_locations_configured">Ühtegi salvestuskohta pole seadistatud</string>
+  <string name="sftp_saf_permission_explanation">Ligipääsuks failidele eemalt tuleb seadistada salvestuskohad</string>
+  <string name="pref_plugin_telepathy">SMS-ide saatmine</string>
+  <string name="pref_plugin_telepathy_desc">Tekstisõnumite saatmine oma töölaualt</string>
+  <string name="findmyphone_title">Leia mu telefon</string>
+  <string name="findmyphone_title_tablet">Leia mu tahvel</string>
+  <string name="findmyphone_title_tv">Leia mu teler</string>
+  <string name="findmyphone_description">Seadmele helistamine, et see üles leida</string>
+  <string name="telepathy_permission_explanation">SMS-ide lugemiseks ja kirjutamiseks töölaual tuleb anda õigused SMS-ile</string>
+  <string name="telephony_permission_explanation">Kõnede nägemiseks töölaual tuleb anda õigused telefonikõnede logile ja telefoni olekule</string>
+  <string name="telephony_optional_permission_explanation">Telefoninumbri asemel kontakti nime nägemiseks tuleb anda õigused telefoni kontaktidele</string>
+  <string name="contacts_permission_explanation">Oma kontaktide jagamiseks töölauaga tuleb anda õigused kontaktidele</string>
+  <string name="pref_plugin_mprisreceiver">Meediafailide mängija juhtimine</string>
+  <string name="pref_plugin_mprisreceiver_desc">Telefoni meediamängijate juhtimine teisest seadmest</string>
+  <string name="pref_plugin_findremotedevice">Kaugseadme leidmine</string>
+  <string name="pref_plugin_findremotedevice_desc">Helistamine kaugseadmesse</string>
+  <string name="ring">Helista</string>
+  <string name="pref_plugin_systemvolume">Süsteemi helitugevus</string>
+  <string name="pref_plugin_systemvolume_desc">Kaugseadme helitugevuse juhtimine</string>
+  <string name="no_app_for_opening">Selle faili avamiseks ei leitud sobivat rakendust</string>
+</resources>

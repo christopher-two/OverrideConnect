@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Memoritaj aparatoj</string>
+  <string name="protocol_version_newer">Ĉi tiu aparato uzas pli novan protokolversion</string>
+  <string name="no_wifi">Vi ne estas konektita al reto Wifi, do vi eble ne povos vidi iujn ajn aparatojn. Klaku ĉi tie por ebligi Vifion.</string>
+  <string name="on_non_trusted_message">Ne en fidinda reto: aŭtomalkovro estas malŝaltita.</string>
+</resources>

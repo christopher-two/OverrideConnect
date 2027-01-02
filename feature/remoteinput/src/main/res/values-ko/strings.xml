@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">페어링된 장치에서 키보드 입력을 지원하지 않음</string>
+  <string name="sendkeystrokes_send_to">다음으로 키 입력 보내기</string>
+  <string name="sendkeystrokes_textbox_hint">호스트로 키 입력 보내기</string>
+  <string name="sendkeystrokes_disabled_toast">키 입력 보내기가 비활성화되어 있습니다. 설정에서 활성화하십시오</string>
+  <string name="sendkeystrokes_sent_text">%1$s을(를) %2$s 장치로 보냄</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">키 입력으로 보내기</string>
+  <string name="left_click">왼쪽 단추 클릭 신호 보내기</string>
+  <string name="right_click">오른쪽 단추 클릭 신호 보내기</string>
+  <string name="middle_click">가운데 단추 클릭 신호 보내기</string>
+  <string name="show_keyboard">키보드 표시</string>
+  <string name="show_mouse_and_keyboard">마우스와 키보드 표시</string>
+  <string name="digitizer_draw_button">손가락으로 그리기</string>
+  <string name="bigscreen_home">홈</string>
+  <string name="bigscreen_close">닫기</string>
+  <string name="bigscreen_up">위</string>
+  <string name="bigscreen_left">왼쪽</string>
+  <string name="bigscreen_select">선택</string>
+  <string name="bigscreen_right">오른쪽</string>
+  <string name="bigscreen_down">아래</string>
+  <string name="bigscreen_back">뒤로</string>
+  <string name="bigscreen_mic">마이크</string>
+  <string name="bigscreen_optional_permission_explanation">휴대폰 마이크 입력을 공유하려면 오디오 입력 접근 권한이 필요합니다</string>
+  <string name="bigscreen_speech_extra_prompt">말하기</string>
+  <string name="clear_compose">지우기</string>
+  <string name="send_compose">보내기</string>
+  <string name="open_compose_send">텍스트 작성</string>
+  <string name="enable_fullscreen">전체 화면 활성화</string>
+</resources>

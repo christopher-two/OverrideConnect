@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Dezasociază</string>
+  <string name="cancel_pairing">Abandonează asocierea</string>
+  <string name="encryption_info_title">Informații despre criptare</string>
+  <string name="pair_requested">Asociere cerută</string>
+  <string name="pair_succeeded">Asociere reușită</string>
+  <string name="request_pairing">Cere asocierea</string>
+  <string name="pairing_accept">Acceptă</string>
+  <string name="pairing_reject">Respinge</string>
+  <string name="protocol_version">Versiune protocol:</string>
+  <string name="plugins_need_permission">Unele extensii necesită permisiuni pentru a funcționa (atingeți pentru informații suplimentare):</string>
+  <string name="plugins_need_optional_permission">Unele extensii au caracteristici dezactivate din cauza lipsei permisiunilor (atingeți pentru informații suplimentare):</string>
+</resources>

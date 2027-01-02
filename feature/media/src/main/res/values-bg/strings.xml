@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Превъртане назад</string>
+  <string name="mpris_ff">Превъртане напред</string>
+  <string name="mpris_loop">Повторение</string>
+  <string name="mpris_shuffle">Разбъркване</string>
+  <string name="mpris_volume">Сила на звука</string>
+  <string name="no_players_connected">Няма възпроизвеждане на медия</string>
+  <string name="mpris_stop">Спиране на текущия плейър</string>
+  <string name="mute">Заглушаване</string>
+  <string name="mpris_open_url">Продължаване на възпроизвеждането тук</string>
+  <string name="cant_open_url">Не може да се отвори URL адреса, за да се продължи възпроизвежданете</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Dispositivos de Override Connect</string>
+  <string name="add_command">Añadir una orden</string>
+  <string name="addcommand_explanation2">Puede añadir nuevas órdenes en las preferencias del sistema de Override Connect</string>
+  <string name="add_command_description">Puede añadir órdenes en su escritorio</string>
+  <string name="copy_url_to_clipboard">Copiar URL al portapapeles</string>
+  <string name="add_to_home_screen">Añadir a inicio</string>
+  <string name="runcommand_notpaired">El dispositivo no está vinculado</string>
+  <string name="runcommand_nosuchdevice">No se encuentra este dispositivo</string>
+  <string name="runcommand_stop">Detener la orden actual</string>
+  <string name="runcommand_clear_output">Limpiar salida</string>
+  <string name="runcommand_output_hint">La salida del comando aparece aquí después de ejecutar uno.</string>
+  <string name="runcommand_run_named">Ejecutar %1$s</string>
+  <string name="runcommand_add_command_fab">Añadir comando</string>
+</resources>

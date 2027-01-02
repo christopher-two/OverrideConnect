@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Snabbspola bakåt</string>
+  <string name="mpris_ff">Snabbspola framåt</string>
+  <string name="mpris_loop">Upprepa</string>
+  <string name="mpris_shuffle">Blanda</string>
+  <string name="mpris_volume">Volym</string>
+  <string name="no_players_connected">Inga spelare hittades</string>
+  <string name="mpris_stop">Stoppa aktuell spelare</string>
+  <string name="mute">Tyst</string>
+  <string name="mpris_open_url">Fortsätt spela här</string>
+  <string name="cant_open_url">Kan inte öppna webbadress för att sluta spela</string>
+</resources>

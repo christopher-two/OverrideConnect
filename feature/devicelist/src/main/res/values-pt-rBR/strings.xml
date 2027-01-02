@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Dispositivos lembrados</string>
+  <string name="pairing_missing_local_network_permission">Sem permissão para acessar dispositivos próximos, o aplicativo não funcionará.</string>
+  <string name="pairing_duplicate_names">Cuidado: Há vários dispositivos com o mesmo nome.</string>
+  <string name="protocol_version_newer">Este dispositivo usa uma versão mais recente do protocolo</string>
+  <string name="no_wifi">Você não está conectado a nenhuma rede Wi-Fi, então não conseguirá ver nenhum dispositivo. Clique aqui para ativar o Wi-Fi.</string>
+  <string name="on_non_trusted_message">Não é uma rede confiável: a descoberta automática está desativada.</string>
+  <string name="no_notifications">As notificações estão desabilitadas, você não receberá notificações de solicitação de pareamento.</string>
+</resources>

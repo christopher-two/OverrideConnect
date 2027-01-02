@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="unknown_device">Tuntematon laite</string>
+  <string name="share_to">Jaa…</string>
+  <string name="unreachable_share_toast">Verkko-osoite jaetaan seuraavan kerran, kun laite kytketään.</string>
+</resources>

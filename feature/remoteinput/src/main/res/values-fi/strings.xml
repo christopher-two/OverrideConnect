@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Paritettu laite ei tue näppäimistösyötettä</string>
+  <string name="sendkeystrokes_send_to">Lähetä näppäinpainallukset…</string>
+  <string name="sendkeystrokes_textbox_hint">Lähetä näppäinpainallukset koneelle</string>
+  <string name="sendkeystrokes_disabled_toast">Näppäinpainallusten lähetys ei ole käytössä: ota se käyttöön asetuksista</string>
+  <string name="sendkeystrokes_sent_text">Lähetettiin %1$s laitteelle %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Lähetä näppäinpainalluksina</string>
+  <string name="left_click">Lähetä vasemman painikkeen napsautus</string>
+  <string name="right_click">Lähetä oikean painikkeen napsautus</string>
+  <string name="middle_click">Lähetä keskipainikkeen napsautus</string>
+  <string name="show_keyboard">Näytä näppäimistö</string>
+  <string name="show_mouse_and_keyboard">Näytä hiiri ja näppäimistö</string>
+  <string name="digitizer_draw_button">Piirrä sormella</string>
+  <string name="bigscreen_home">Koti</string>
+  <string name="bigscreen_close">Sulje</string>
+  <string name="bigscreen_up">Ylemmäs</string>
+  <string name="bigscreen_left">Vasemmalle</string>
+  <string name="bigscreen_select">Valitse</string>
+  <string name="bigscreen_right">Oikea</string>
+  <string name="bigscreen_down">Alemmas</string>
+  <string name="bigscreen_back">Takaisin</string>
+  <string name="bigscreen_mic">Mikrofoni</string>
+  <string name="bigscreen_optional_permission_explanation">Jakaaksesi puhelimen mikrofonisyötteen puhelimen äänisyötteeseen on annettava käyttöoikeus</string>
+  <string name="bigscreen_speech_extra_prompt">Puhe</string>
+  <string name="clear_compose">Tyhjennä</string>
+  <string name="send_compose">Lähetä</string>
+  <string name="open_compose_send">Kirjoita teksti</string>
+  <string name="enable_fullscreen">Käytä koko näyttöä</string>
+</resources>

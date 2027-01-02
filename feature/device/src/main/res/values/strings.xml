@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2023 Albert Vaca Cintora <albertvaka@gmail.com>
+
+SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+-->
+
+<resources>
+    <string name="device_menu_unpair">Unpair</string>
+    <string name="cancel_pairing">Cancel pairing</string>
+    <string name="encryption_info_title">Encryption Info</string>
+    <string name="pair_requested">Pair requested</string>
+    <string name="pair_succeeded">Pair succeeded</string>
+    <string name="request_pairing">Request pairing</string>
+    <string name="pairing_accept">Accept</string>
+    <string name="pairing_reject">Reject</string>
+    <string name="protocol_version">Protocol version:</string>
+    <string name="unreachable_unpaired_description">Device is not reachable and not paired</string>
+    <string name="plugins_need_permission">Some Plugins need permissions to work (tap for more info):</string>
+    <string name="plugins_need_optional_permission">Some plugins have features disabled because of lack of permission (tap for more info):</string>
+    <string name="device_battery">%1$d%%</string>
+    <string name="device_battery_charging">%1$d%% charging</string>
+    <string name="device_allow_more_features">Allow more features</string>
+    <string name="device_all_devices">All devices</string>
+    <string name="device_done">Done</string>
+    <string name="device_pair_with_name">Pair with %1$s?</string>
+    <string name="device_pairing_check_code">Check that this code matches</string>
+    <string name="device_encryption_this_device">This device · SHA-256</string>
+    <string name="device_encryption_remote_device">%1$s · SHA-256</string>
+    <string name="device_out_of_reach">Out of reach</string>
+    <string name="device_make_sure_awake">Make sure %1$s is awake and on the same network.</string>
+    <string name="device_pair_explanation">Both devices will be able to access each other. Only pair devices you own.</string>
+    <string name="device_ring_summary">Make the computer beep</string>
+    <string name="device_encryption">Encryption</string>
+</resources>

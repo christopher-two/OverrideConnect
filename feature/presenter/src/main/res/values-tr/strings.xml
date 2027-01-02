@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">Tam ekran</string>
+  <string name="presenter_exit">Sunumdan çık</string>
+  <string name="presenter_change_zoom">Yakınlaştırmayı değiştir</string>
+  <string name="presenter_show_timer">Sayacı göster</string>
+  <string name="presenter_reset_timer">Sayacı sıfırla</string>
+  <string name="presenter_zoom">Yakınlaştırma</string>
+  <string name="presenter_zoom_in">Yakınlaştır</string>
+  <string name="presenter_zoom_out">Uzaklaştır</string>
+</resources>

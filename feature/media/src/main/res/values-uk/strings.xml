@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Повний назад</string>
+  <string name="mpris_ff">Повний вперед</string>
+  <string name="mpris_loop">Зациклити</string>
+  <string name="mpris_shuffle">Перемішати</string>
+  <string name="mpris_volume">Гучність</string>
+  <string name="no_players_connected">Не знайдено програвачів</string>
+  <string name="mpris_stop">Зупинити відтворення у поточному програвачі</string>
+  <string name="mute">Вимкнути звук</string>
+  <string name="mpris_open_url">Продовжити відтворення тут</string>
+  <string name="cant_open_url">Не вдалося відкрити адресу для продовження відтворення</string>
+</resources>

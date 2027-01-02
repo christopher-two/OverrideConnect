@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="add_trusted_network">Adaugă %1s</string>
+  <string name="empty_trusted_networks_list_text">Încă nu ați adăugat nicio rețea de încredere</string>
+  <string name="location_permission_needed_desc">Override Connect necesită permisiunea de localizare în fundal pentru a ști rețeaua WiFi la care v-ați conectat chiar și atunci când aplicația e în fundal. Aceasta se datorează faptului că denumirile rețelelor din jur ar putea fi folosite pentru a vă localiza, chiar dacă aceasta nu e ceva ce face Override Connect.</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="report_bug">Raportează defect</string>
+  <string name="source_code">Codul sursă</string>
+  <string name="authors">Autori</string>
+  <string name="maintainer_and_developer">Responsabil și dezvoltator</string>
+  <string name="developer">Dezvoltator</string>
+  <string name="apple_support">Suport pentru macOS. Lucrează la suportul pentru iOS</string>
+  <string name="bug_fixes_and_general_improvements">Corecții de defecte și îmbunătățiri generale</string>
+  <string name="samoilenko_yuri_task">Implementare SFTP, corecții de defecte și îmbunătățiri generale</string>
+  <string name="aniket_kumar_task">Îmbunătățiri pentru extensia SMS</string>
+  <string name="alex_fiestas_task">Îmbunătățiri pentru extensia Contacte</string>
+  <string name="maxim_leshchenko_task">Îmbunătățiri ale interfeței și această pagină Despre</string>
+  <string name="holger_kaelberer_task">Extensie pentru tastatura distantă și corecții de defecte</string>
+  <string name="saikrishna_arcot_task">Suport pentru folosirea tastaturii în extensia de introducere de la distanță, corecții de defecte și îmbunătățiri generale</string>
+  <string name="shellwen_chen_task">Îmbunătățiri de securitate pentru SFTP, îmbunătățirea structurii proiectului, corecții de defecte și îmbunătățiri generale</string>
+  <string name="everyone_else">Toți cei care au contribuit la Override Connect de-a lungul anilor</string>
+</resources>

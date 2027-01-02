@@ -18,7 +18,7 @@ class ClassNamesTest {
 
     @Test
     fun `the ones in the build exist`() {
-        val names = Regex(""""(org[./]kde[./]kdeconnect[./][\w./]+)"""").findAll(File("build.gradle.kts").readText())
+        val names = Regex(""""(org[./]kde[./]kdeconnect[./][\w./]+)"""").findAll(buildCode())
             .map { it.groupValues[1].replace('/', '.') }.toList()
         assertTrue(names.isNotEmpty())
         assertExist(names)
@@ -38,10 +38,18 @@ class ClassNamesTest {
         assertExist(names)
     }
 
+    /** Without the names of the plugins of `build-logic`, which aren't in the app. */
+    private fun buildCode(): String {
+        val conventions = File("build-logic/conventions/src").walk().filter { it.extension == "kt" }.map { it.readText() }
+        return (GradleModule.all.map { it.build } + conventions).joinToString("\n")
+    }
+
     private fun assertExist(names: List<String>) {
         val missing = names.distinct().filter { name ->
             val path = name.replace('.', '/')
-            listOf("src/main/java/$path.kt", "src/main/java/$path.java", "src/debug/java/$path.kt").none { File(it).exists() }
+            GradleModule.all.flatMap { it.folders("java") }.none { folder ->
+                listOf("$path.kt", "$path.java").any { File(folder, it).exists() }
+            }
         }
         assertEquals("", missing.sorted().joinToString("\n"))
     }

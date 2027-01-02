@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Zariadenia aplikácie Override Connect</string>
+  <string name="add_command">Pridať príkaz</string>
+  <string name="addcommand_explanation2">Môžete pridať nové príkazy v systémových nastaveniach aplikácie Override Connect</string>
+  <string name="add_command_description">Môžete pridať príkazy na počítači</string>
+  <string name="copy_url_to_clipboard">Kopírovať URL do schránky</string>
+  <string name="add_to_home_screen">Pridať na domovskú obrazovku</string>
+  <string name="runcommand_notpaired">Zariadenie nie je spárované</string>
+  <string name="runcommand_nosuchdevice">Neexistuje žiadne zariadenie</string>
+  <string name="runcommand_stop">Zastaviť aktuálny príkaz</string>
+  <string name="runcommand_clear_output">Vyčistiť výstup</string>
+</resources>

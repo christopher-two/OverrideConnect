@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_mousepad">Nuotolinis įvedimas</string>
+  <string name="pref_plugin_mpris">Įvairialypės terpės valdikliai</string>
+  <string name="pref_plugin_runcommand">Vykdyti komandą</string>
+  <string name="device_list_empty">Jokių įrenginių</string>
+  <string name="open_settings">Atverti nuostatas</string>
+  <string name="open_mpris_controls">Įvairialypės terpės valdymas</string>
+  <string name="device_menu_plugins">Papildinio nuostatos</string>
+  <string name="mpris_play">Atkurti</string>
+  <string name="mpris_pause">Pristabdyti</string>
+  <string name="mpris_previous">Ankstesnis</string>
+  <string name="mpris_next">Kitas</string>
+  <string name="share">Bendrinti</string>
+  <string name="send_files">Siųsti failus</string>
+  <string name="refresh">Įkelti iš naujo</string>
+  <string name="unreachable_description">Šis suporuotas įrenginys nepasiekiamas. Įsitikinkite, kad jis yra prijungtas prie to paties tinklo.</string>
+  <string name="findmyphone_found">Radau</string>
+  <string name="close">Užverti</string>
+  <string name="addcommand_explanation">Nėra registruota jokių komandų</string>
+  <string name="clipboard_toast">Nukopijuota į iškarpinę</string>
+  <string name="runcommand_noruncommandplugin">Šis įrenginys neturi įjungto papildinio Vykdyti komandą</string>
+  <string name="devices">Įrenginiai</string>
+  <string name="location_permission_needed_title">Reikalingas leidimas</string>
+</resources>

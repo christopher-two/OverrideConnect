@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="add_trusted_network">加入 %1s</string>
+  <string name="empty_trusted_networks_list_text">您尚未加入任何可信任網路</string>
+  <string name="location_permission_needed_desc">Override Connect 需要背景位置權限，才能在背景執行時也能知道您目前所連線的 WiFi 網路。這是因為您週遭的 WiFi 網路名稱可以被用來推斷您的位置，即使這不是 Override Connect 在做的事情。</string>
+</resources>

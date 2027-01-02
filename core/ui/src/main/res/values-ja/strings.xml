@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">ペンタブレット</string>
+  <string name="pref_plugin_mousepad">リモート入力</string>
+  <string name="pref_plugin_mpris">マルチメディアの操作</string>
+  <string name="pref_plugin_runcommand">コマンドを実行</string>
+  <string name="device_list_empty">デバイスなし</string>
+  <string name="open_settings">設定を開く</string>
+  <string name="open_mpris_controls">マルチメディアの操作</string>
+  <string name="device_menu_plugins">プラグイン設定</string>
+  <string name="mpris_play">再生</string>
+  <string name="mpris_pause">一時停止</string>
+  <string name="mpris_previous">前へ</string>
+  <string name="mpris_next">次へ</string>
+  <string name="share">共有</string>
+  <string name="send_files">ファイルを送信</string>
+  <string name="refresh">更新</string>
+  <string name="unreachable_description">このペアリング済みデバイスに到達できません。同一のネットワーク内に接続されているか確認してください。</string>
+  <string name="findmyphone_found">発見しました</string>
+  <string name="close">閉じる</string>
+  <string name="addcommand_explanation">コマンドが登録されていません</string>
+  <string name="clipboard_toast">クリップボードにコピーしました</string>
+  <string name="runcommand_noruncommandplugin">このデバイスは「コマンドを実行」プラグインを有効にしていません</string>
+  <string name="devices">デバイス</string>
+  <string name="location_permission_needed_title">許可が必要です</string>
+  <string name="plugin_stats">プラグイン統計</string>
+</resources>

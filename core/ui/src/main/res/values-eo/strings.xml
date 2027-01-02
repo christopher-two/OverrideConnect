@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_mousepad">Fora enigo</string>
+  <string name="pref_plugin_mpris">Plurmedia regiloj</string>
+  <string name="pref_plugin_runcommand">Lanĉi Komandon</string>
+  <string name="device_list_empty">Neniuj aparatoj</string>
+  <string name="open_settings">Malfermi agordojn</string>
+  <string name="open_mpris_controls">Mastrumo de Aŭdvidaĵoj</string>
+  <string name="device_menu_plugins">Kromagordoj</string>
+  <string name="mpris_play">Ludi</string>
+  <string name="mpris_pause">Paŭzi</string>
+  <string name="mpris_previous">Antaŭa</string>
+  <string name="mpris_next">Sekva</string>
+  <string name="share">Kunhavigi</string>
+  <string name="send_files">Sendi dosierojn</string>
+  <string name="refresh">Refreŝigi</string>
+  <string name="unreachable_description">Ĉi tiu parigita aparato ne estas atingebla. Certigu, ke ĝi estas konektita al via sama reto.</string>
+  <string name="findmyphone_found">Trovis ĝin</string>
+  <string name="close">Fermi</string>
+  <string name="addcommand_explanation">Ne estas komandoj registritaj</string>
+  <string name="clipboard_toast">Kopiita al tondujo</string>
+  <string name="runcommand_noruncommandplugin">Ĉi tiu aparato ne havas la Run Command Plugin ebligita</string>
+  <string name="devices">Aparatoj</string>
+  <string name="location_permission_needed_title">Permeso bezonata</string>
+  <string name="plugin_stats">Statistiko de kromprogramoj</string>
+</resources>

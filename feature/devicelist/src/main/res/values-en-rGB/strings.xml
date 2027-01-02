@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Remembered devices</string>
+  <string name="protocol_version_newer">This device uses a newer protocol version</string>
+  <string name="no_wifi">You\'re not connected to a Wi-Fi network, so you may not be able to see any devices. Click here to enable Wi-Fi.</string>
+  <string name="on_non_trusted_message">Not on a trusted network: autodiscovery is disabled.</string>
+</resources>

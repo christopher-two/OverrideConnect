@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="report_bug">Hata Bildir</string>
+  <string name="source_code">Kaynak Kod</string>
+  <string name="authors">Yazarlar</string>
+  <string name="maintainer_and_developer">Bakımcı ve geliştirici</string>
+  <string name="developer">Geliştirici</string>
+  <string name="apple_support">macOS ve iOS desteği üzerinde çalışılmaktadır.</string>
+  <string name="bug_fixes_and_general_improvements">Hata düzeltmeleri ve genel iyileştirmeler</string>
+  <string name="samoilenko_yuri_task">SFTP desteği, hata düzeltmeleri ve genel iyileştirmeler</string>
+  <string name="aniket_kumar_task">SMS eklentisi iyileştirmeleri</string>
+  <string name="alex_fiestas_task">Kişiler eklentisi iyileştirmeleri</string>
+  <string name="maxim_leshchenko_task">Kullanıcı arabirimi iyileştirmeleri ve bu hakkında sayfası</string>
+  <string name="holger_kaelberer_task">Uzak klavye eklentisi ve hata düzeltmeleri</string>
+  <string name="saikrishna_arcot_task">Uzaktan girdi eklentisinde klavye kullanımı desteği, hata düzeltmeleri ve genel iyileştirmeler</string>
+  <string name="shellwen_chen_task">SFTP güvenliğini artır, projenin bakımını daha da kolaylaştır, hata düzeltmeleri ve genel iyileştirmeler</string>
+  <string name="everyone_else">Override Connect’e yıllar boyunca katkıda bulunan herkes</string>
+</resources>

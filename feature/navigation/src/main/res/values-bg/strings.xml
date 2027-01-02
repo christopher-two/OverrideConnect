@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="settings">Настройки</string>
+  <string name="trusted_networks">Доверени мрежи</string>
+  <string name="licenses">Лицензи</string>
+  <string name="about">За програмата</string>
+</resources>

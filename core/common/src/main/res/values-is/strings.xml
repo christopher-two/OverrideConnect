@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">Í lagi</string>
+  <string name="cancel">Hætta við</string>
+  <string name="error_not_reachable">Tæki er ekki aðgengilegt</string>
+  <string name="notification_channel_default">Aðrar tilkynningar</string>
+  <string name="notification_channel_persistent">Viðvarandi gaumvísir</string>
+  <string name="notification_channel_media_control">Margmiðlunarstýring</string>
+  <string name="notification_channel_filetransfer">Skráaflutningur inn</string>
+  <string name="notification_channel_filetransfer_upload">Skráaflutningur út</string>
+  <string name="notification_channel_filetransfer_error">Villa í skráaflutningi</string>
+  <string name="notification_channel_high_priority">Hár forgangur</string>
+  <string name="notification_channel_receivenotification">Tilkynningar frá öðrum tækjum</string>
+  <string name="notification_channel_keepwatching">Halda áfram spilun</string>
+</resources>

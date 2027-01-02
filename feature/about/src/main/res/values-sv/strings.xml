@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="report_bug">Rapportera fel</string>
+  <string name="source_code">Källkod</string>
+  <string name="authors">Författare</string>
+  <string name="maintainer_and_developer">Underhåll och utvecklare</string>
+  <string name="developer">Utvecklare</string>
+  <string name="apple_support">Stöd för macOS, arbete på stöd för iOS</string>
+  <string name="bug_fixes_and_general_improvements">Felrättningar och allmänna förbättringar</string>
+  <string name="samoilenko_yuri_task">SFTP-implementering, felrättningar och allmänna förbättringar</string>
+  <string name="aniket_kumar_task">Förbättringar av SMS-insticksprogram</string>
+  <string name="alex_fiestas_task">Förbättringar av kontaktinsticksprogram</string>
+  <string name="maxim_leshchenko_task">Förbättringar av användargränssnitt och den här om-sidan</string>
+  <string name="holger_kaelberer_task">Insticksprogram för fjärrtangentbord och felrättningar</string>
+  <string name="saikrishna_arcot_task">Stöd för användning av tangentbordet i insticksprogrammet för fjärrinmatning, felrättningar och allmänna förbättringar</string>
+  <string name="shellwen_chen_task">Förbättra säkerheten för SFTP, förbättra projektets underhållbarhet, felrättningar och allmänna förbättringar</string>
+  <string name="everyone_else">Alla andra som har bidragit till Override Connect under alla år</string>
+</resources>

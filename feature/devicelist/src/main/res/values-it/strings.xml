@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Dispositivi memorizzati</string>
+  <string name="pairing_missing_local_network_permission">Se non si dispone dell\'autorizzazione per accedere ai dispositivi nelle vicinanze, l\'applicazione non funzionerà.</string>
+  <string name="pairing_duplicate_names">Attenzione: ci sono più dispositivi con lo stesso nome.</string>
+  <string name="protocol_version_newer">Questo dispositivo usa una nuova versione del protocollo di rete</string>
+  <string name="no_wifi">Non sei connesso a una rete Wi-Fi, per cui non sarai in grado di vedere alcun dispositivo. Fai clic qui per abilitare il Wi-Fi.</string>
+  <string name="on_non_trusted_message">Non in una rete affidabile: il rilevamento automatico è disabilitato.</string>
+  <string name="no_notifications">Le notifiche sono disabilitate, non riceverai notifiche di richieste di associazione in arrivo.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="settings">Configuração</string>
+  <string name="trusted_networks">Redes fidedignas</string>
+  <string name="licenses">Licenças</string>
+  <string name="about">Acerca</string>
+</resources>

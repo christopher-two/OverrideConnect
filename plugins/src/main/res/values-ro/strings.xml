@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">Notificator de telefonie</string>
+  <string name="pref_plugin_telephony_desc">Trimite notificări pentru apeluri de intrare</string>
+  <string name="pref_plugin_battery">Raport acumulator</string>
+  <string name="pref_plugin_battery_desc">Raportează periodic starea acumulatorului</string>
+  <string name="pref_plugin_connectivity_report">Raport de conectivitate</string>
+  <string name="pref_plugin_connectivity_report_desc">Raportează puterea și starea semnalului rețelei</string>
+  <string name="pref_plugin_digitizer_desc">Folosiți dispozitivul ca planșetă grafică sensibilă la presiune</string>
+  <string name="pref_plugin_sftp">Acces la sistemul de fișiere</string>
+  <string name="pref_plugin_sftp_desc">Permite răsfoirea de la distanță a sistemul de fișiere al acestui dispozitiv</string>
+  <string name="pref_plugin_clipboard">Sincronizare clipboard</string>
+  <string name="pref_plugin_clipboard_desc">Partajează conținutul clipboard-ului</string>
+  <string name="pref_plugin_clipboard_sent">Clipboard trimis</string>
+  <string name="pref_plugin_mousepad_desc_nontv">Folosiți telefonul sau tableta ca zonă tactilă și tastatură</string>
+  <string name="pref_plugin_presenter">Telecomandă pentru prezentări</string>
+  <string name="pref_plugin_presenter_desc">Folosiți dispozitivul pentru a schimba diapozitivele dintr-o prezentare</string>
+  <string name="pref_plugin_remotekeyboard_desc">Primește evenimente de apăsare a tastelor de la dispozitive distante</string>
+  <string name="pref_plugin_mpris_desc">Furnizează control de la distanță pentru lectorul multimedia</string>
+  <string name="pref_plugin_runcommand_desc">Declanșează comenzi la distanță de pe telefon sau tabletă</string>
+  <string name="pref_plugin_contacts">Sincronizator de contacte</string>
+  <string name="pref_plugin_contacts_desc">Permite sincronizarea cărții de telefoane a dispozitivului</string>
+  <string name="pref_plugin_ping">Ping</string>
+  <string name="pref_plugin_ping_desc">Trimite și primește ping-uri</string>
+  <string name="pref_plugin_notifications">Sincronizare notificări</string>
+  <string name="pref_plugin_notifications_desc">Accesați-vă notificările de pe alte dispozitive</string>
+  <string name="pref_plugin_receive_notifications">Primește notificări</string>
+  <string name="pref_plugin_receive_notifications_desc">Primește notificări de pe alte dispozitive și le afișează în Android</string>
+  <string name="pref_plugin_sharereceiver">Partajează și primește</string>
+  <string name="pref_plugin_sharereceiver_desc">Partajează fișiere și URL-uri între dispozitive</string>
+  <string name="no_permissions">Trebuie să acordați permisiunea pentru accesarea notificărilor</string>
+  <string name="no_permission_mprisreceiver">Pentru a putea controla lectorul multimedia, trebuie să permiteți accesul la notificări</string>
+  <string name="send_ping">Trimite ping</string>
+  <string name="remotekeyboard_not_connected">Nu e nicio conexiune activă de tastatură la distanță, stabiliți una în Override Connect</string>
+  <string name="remotekeyboard_connected">Conexiunea de tastatură la distanță e activă</string>
+  <string name="remotekeyboard_multiple_connections">Sunt mai multe conexiuni de tastatură la distanță, alegeți dispozitivul de configurat</string>
+  <string name="open_mousepad">Introducere de la distanță</string>
+  <string name="open_mousepad_tv">Telecomandă TV</string>
+  <string name="mouse_receiver_plugin_description">Primește mișcări de maus de la distanță</string>
+  <string name="mouse_receiver_plugin_name">Receptor pentru maus</string>
+  <plurals name="incoming_file_title">
+    <item quantity="one">Se primește %1$d fișier de la %2$s</item>
+    <item quantity="few">Se primesc %1$d fișiere de la %2$s</item>
+    <item quantity="other">Se primesc %1$d de fișiere de la %2$s</item>
+  </plurals>
+  <plurals name="incoming_files_text">
+    <item quantity="one">Fișier: %1s</item>
+    <item quantity="few">(Fișier %2$d din %3$d) : %1$s</item>
+    <item quantity="other">(Fișier %2$d din %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="outgoing_file_title">
+    <item quantity="one">Se trimite %1$d fișier la %2$s</item>
+    <item quantity="few">Se trimit %1$d fișiere la %2$s</item>
+    <item quantity="other">Se trimit %1$d de fișiere la %2$s</item>
+  </plurals>
+  <plurals name="outgoing_files_text">
+    <item quantity="one">Fișier: %1$s</item>
+    <item quantity="few">(Fișier %2$d din %3$d) : %1$s</item>
+    <item quantity="other">(Fișier %2$d din %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="received_files_title">
+    <item quantity="one">S-a primit un fișier de la %1$s</item>
+    <item quantity="few">S-au primit %2$d fișiere de la %1$s</item>
+    <item quantity="other">S-au primit %2$d de fișiere de la %1$s</item>
+  </plurals>
+  <plurals name="received_files_fail_title">
+    <item quantity="one">Primirea unui fișier de la %1$s a eșuat</item>
+    <item quantity="few">Primirea a %2$d din %3$d fișiere de la %1$s a eșuat</item>
+    <item quantity="other">Primirea a %2$d din %3$d de fișiere de la %1$s a eșuat</item>
+  </plurals>
+  <plurals name="sent_files_title">
+    <item quantity="one">A fost trimis un fișier la %1$s</item>
+    <item quantity="few">Au fost trimise %2$d fișiere la %1$s</item>
+    <item quantity="other">Au fost trimise %2$d de fișiere la %1$s</item>
+  </plurals>
+  <plurals name="send_files_fail_title">
+    <item quantity="one">A eșuat trimiterea fișierului la %1$s</item>
+    <item quantity="few">A eșuat trimiterea a %2$d din %3$d fișiere la %1$s</item>
+    <item quantity="other">A eșuat trimiterea a %2$d din %3$d de fișiere la %1$s</item>
+  </plurals>
+  <string name="tap_to_open">Atingeți pentru a deschide</string>
+  <string name="received_file_text">Atingeți pentru a deschide „%1s”</string>
+  <string name="cannot_create_file">Nu se poate crea fișierul %s</string>
+  <string name="mpris_notifications_explanation">Permisiunea pentru notificări e necesară pentru a arăta piesele distante în sertarul cu notificări</string>
+  <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
+  <string name="shareplugin_text_saved">S-a primit text, salvat în clipboard</string>
+  <string name="share_received_file">Partajează „%s”</string>
+  <string name="sftp_no_storage_locations_configured">Niciun loc de stocare configurat</string>
+  <string name="sftp_saf_permission_explanation">Pentru a accesa fișiere de la distanță, trebuie să configurați locuri de stocare</string>
+  <string name="sftp_manage_storage_permission_explanation">Pentru a permite accesul de la distanță la fișierele de pe acest dispozitiv, trebuie să permiteți Override Connect să gestioneze stocarea.</string>
+  <string name="sftp_missing_permission_error">Permisiuni lipsă: acces la sistemul de fișiere</string>
+  <string name="use_digitizer">Folosește ca planșetă grafică</string>
+  <string name="pref_plugin_telepathy">Expediază SMS</string>
+  <string name="pref_plugin_telepathy_desc">Trimite mesaje textuale de pe calculatorul de birou</string>
+  <string name="findmyphone_title">Găsește-mi telefonul</string>
+  <string name="findmyphone_title_tablet">Găsește-mi tableta</string>
+  <string name="findmyphone_title_tv">Găsește-mi televizorul</string>
+  <string name="findmyphone_description">Sună acest dispozitiv ca să-l puteți găsi</string>
+  <string name="share_optional_permission_explanation">Pentru a primi fișiere, trebuie să permiteți accesul la stocare</string>
+  <string name="share_notifications_explanation">Pentru a vedea progresul transferurilor de fișiere, trebuie să permiteți notificările</string>
+  <string name="telepathy_permission_explanation">Pentru a citi și scrie SMS de pe calculatorul de birou, trebuie să acordați permisiuni asupra SMS-urilor</string>
+  <string name="telephony_permission_explanation">Pentru a vedea apelurile pe calculatorul de birou, trebuie să acordați permisiuni asupra jurnalului de apeluri și stării telefonului</string>
+  <string name="telephony_optional_permission_explanation">Pentru a vedea numele contactului în locul numărului de telefon, trebuie să permiteți accesul la contactele telefonului.</string>
+  <string name="contacts_permission_explanation">Pentru a vă partaja agenda de contacte cu biroul, trebuie să permiteți accesul la contacte</string>
+  <string name="contacts_per_device_confirmation">"Contactele de pe telefon vor fi copiate pe acest dispozitiv, astfel încât să poată fi folosite de aplicația Override Connect pentru SMS și alte aplicații. "</string>
+  <string name="pref_plugin_mprisreceiver">Control lector multimedia</string>
+  <string name="pref_plugin_mprisreceiver_desc">Controlați programele multimedia din telefon de pe alt dispozitiv</string>
+  <string name="pref_plugin_findremotedevice">Găsește dispozitivul distant</string>
+  <string name="pref_plugin_findremotedevice_desc">Sună dispozitivul distant</string>
+  <string name="ring">Sună</string>
+  <string name="pref_plugin_systemvolume">Volum de sistem</string>
+  <string name="pref_plugin_systemvolume_desc">Controlează volumul de sistem al dispozitivului distant</string>
+  <string name="no_app_for_opening">Nu a fost găsită nicio aplicație care să deschidă acest fișier</string>
+  <string name="send_clipboard">Trimite clipboard</string>
+  <string name="tap_to_execute">Atingeți pentru a executa</string>
+  <string name="receive_notifications_permission_explanation">Notificările trebuiesc permise pentru a le primi de pe alte dispozitive</string>
+  <string name="findmyphone_notifications_explanation">Permisiunea pentru notificări e necesară pentru ca telefonul să poată suna când aplicația e în fundal</string>
+  <string name="mpris_keepwatching">Continuă redarea</string>
+</resources>

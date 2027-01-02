@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">Expirou o tempo-limite</string>
+  <string name="error_canceled_by_user">Cancelado pelo utilizador</string>
+  <string name="error_canceled_by_other_peer">Cancelado pela outra máquina</string>
+  <string name="permission_explanation">Este \'plugin\' precisa de permissões para funcionar</string>
+  <string name="optional_permission_explanation">Precisa de dar permissões extra para activar todas as funcionalidades</string>
+  <string name="runcommand_notreachable">O dispositivo está inacessível</string>
+</resources>

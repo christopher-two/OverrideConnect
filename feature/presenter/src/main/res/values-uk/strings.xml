@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">На увесь екран</string>
+  <string name="presenter_exit">Вийти з презентації</string>
+  <string name="presenter_change_zoom">Змінити масштаб</string>
+  <string name="presenter_show_timer">Показати таймер</string>
+  <string name="presenter_reset_timer">Скинути таймер</string>
+  <string name="presenter_zoom">Масштаб</string>
+  <string name="presenter_zoom_in">Збільшити</string>
+  <string name="presenter_zoom_out">Зменшити</string>
+</resources>

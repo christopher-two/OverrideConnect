@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="report_bug">Hiba bejelentése</string>
+  <string name="source_code">Forráskód</string>
+  <string name="authors">Szerzők</string>
+  <string name="maintainer_and_developer">Karbantartó és fejlesztő</string>
+  <string name="developer">Fejlesztő</string>
+  <string name="apple_support">macOS támogatás, munka az iOS támogatáson</string>
+  <string name="bug_fixes_and_general_improvements">Hibajavítások és általános fejlesztések</string>
+  <string name="samoilenko_yuri_task">SFTP implementáció, hibajavítások és általános fejlesztések</string>
+  <string name="aniket_kumar_task">SMS bővítmény továbbfejlesztése</string>
+  <string name="alex_fiestas_task">Névjegyek bővítmény továbbfejlesztése</string>
+  <string name="maxim_leshchenko_task">Fejlesztések a felhasználói felületen, és a névjegy oldal</string>
+  <string name="holger_kaelberer_task">Távoli billentyűzet bővítmény és hibajavítások</string>
+  <string name="saikrishna_arcot_task">Támogatás a billentyűzet használatához a távoli bement bővítményben, hibajavítások és általános fejlesztések</string>
+  <string name="everyone_else">Mindenki más, aki hozzájárult a Override Connect fejlesztéséhez az évek alatt</string>
+</resources>

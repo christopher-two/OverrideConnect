@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">電話通知</string>
+  <string name="pref_plugin_telephony_desc">着信通知を送信</string>
+  <string name="pref_plugin_battery">バッテリレポート</string>
+  <string name="pref_plugin_battery_desc">定期的にバッテリ状態を報告</string>
+  <string name="pref_plugin_connectivity_report">接続性レポート</string>
+  <string name="pref_plugin_connectivity_report_desc">信号強度とネットワークの状態を報告</string>
+  <string name="pref_plugin_digitizer_desc">このデバイスを感圧式ペンタブレットとして使用</string>
+  <string name="pref_plugin_sftp">ファイルシステムへのアクセス</string>
+  <string name="pref_plugin_sftp_desc">リモートからこのデバイスのファイルシステムを閲覧</string>
+  <string name="pref_plugin_clipboard">クリップボードの同期</string>
+  <string name="pref_plugin_clipboard_desc">クリップボードの内容を共有</string>
+  <string name="pref_plugin_clipboard_sent">クリップボードが送信されました</string>
+  <string name="pref_plugin_mousepad_desc_nontv">スマートフォンやタブレットをタッチパッドやキーボードとして利用</string>
+  <string name="pref_plugin_presenter">プレゼンテーションリモート</string>
+  <string name="pref_plugin_presenter_desc">デバイスを使ってプレゼンテーションのスライドを操作</string>
+  <string name="pref_plugin_remotekeyboard_desc">リモートデバイスからキーイベントを受信</string>
+  <string name="pref_plugin_mpris_desc">メディアプレーヤーをリモート操作</string>
+  <string name="pref_plugin_runcommand_desc">スマートフォンやタブレットからリモートコマンドを実行</string>
+  <string name="pref_plugin_contacts">連絡先の同期</string>
+  <string name="pref_plugin_contacts_desc">デバイスの連絡先データと同期</string>
+  <string name="pref_plugin_ping">Ping</string>
+  <string name="pref_plugin_ping_desc">Ping を送受信</string>
+  <string name="pref_plugin_notifications">通知の同期</string>
+  <string name="pref_plugin_notifications_desc">他のデバイスから通知にアクセス</string>
+  <string name="pref_plugin_receive_notifications">通知の受信</string>
+  <string name="pref_plugin_receive_notifications_desc">他のデバイスから通知を受信して Android に表示</string>
+  <string name="pref_plugin_sharereceiver">共有と受信</string>
+  <string name="pref_plugin_sharereceiver_desc">デバイス間でファイルと URL を共有</string>
+  <string name="no_permissions">通知にアクセスするには権限を付与する必要があります</string>
+  <string name="no_permission_mprisreceiver">メディアプレーヤーを操作するには、通知へのアクセスを許可する必要があります</string>
+  <string name="send_ping">Ping を送信</string>
+  <string name="remotekeyboard_not_connected">有効なリモートキーボード接続がありません。Override Connect で確立してください</string>
+  <string name="remotekeyboard_connected">リモートキーボード接続はアクティブです</string>
+  <string name="remotekeyboard_multiple_connections">複数のリモートキーボード接続があります。設定するデバイスを選択してください</string>
+  <string name="open_mousepad">リモート入力</string>
+  <string name="open_mousepad_tv">テレビリモコン</string>
+  <string name="mouse_receiver_plugin_description">リモートからマウスの動きを受信</string>
+  <string name="mouse_receiver_plugin_name">マウスレシーバ</string>
+  <plurals name="incoming_file_title">
+    <item quantity="other">%1$d ファイルを %2$s から受信しています</item>
+  </plurals>
+  <plurals name="incoming_files_text">
+    <item quantity="other">(%3$d 個中 %2$d 個のファイル) : %1$s</item>
+  </plurals>
+  <plurals name="outgoing_file_title">
+    <item quantity="other">%1$d ファイルを %2$s へ送信中</item>
+  </plurals>
+  <plurals name="outgoing_files_text">
+    <item quantity="other">(%3$d 個中 %2$d 個のファイル) : %1$s</item>
+  </plurals>
+  <plurals name="received_files_title">
+    <item quantity="other">%1$s から %2$d ファイルを受信</item>
+  </plurals>
+  <plurals name="received_files_fail_title">
+    <item quantity="other">%1$s からの %3$d 個中 %2$d 個のファイルの受信に失敗</item>
+  </plurals>
+  <plurals name="sent_files_title">
+    <item quantity="other">%1$s に %2$d 個のファイルを送信済み</item>
+  </plurals>
+  <plurals name="send_files_fail_title">
+    <item quantity="other">%1$s への %3$d 個中 %2$d 個のファイル送信に失敗</item>
+  </plurals>
+  <string name="tap_to_open">タップして開く</string>
+  <string name="received_file_text">タップして \'%1s\' を開く</string>
+  <string name="cannot_create_file">ファイル %s を作成できません</string>
+  <string name="mpris_notifications_explanation">通知ドロアにメディア情報を表示するためには、通知の許可が必要です。</string>
+  <string name="shareplugin_text_saved">テキストを受信し、クリップボードに保存しました</string>
+  <string name="share_received_file">\"%s\" を共有</string>
+  <string name="sftp_no_storage_locations_configured">ストレージの場所が設定されていません</string>
+  <string name="sftp_saf_permission_explanation">リモートからファイルにアクセスするには、ストレージの場所を設定する必要があります</string>
+  <string name="sftp_manage_storage_permission_explanation">このデバイスのファイルにリモートからアクセスするには、Override Connect にストレージ管理を許可する必要があります。</string>
+  <string name="sftp_missing_permission_error">パーミッション不足: ファイルシステムへのアクセス</string>
+  <string name="use_digitizer">ペンタブレットとして使用</string>
+  <string name="pref_plugin_telepathy">SMS を送信</string>
+  <string name="pref_plugin_telepathy_desc">デスクトップからテキストメッセージを送信</string>
+  <string name="findmyphone_title">スマートフォンを見つける</string>
+  <string name="findmyphone_title_tablet">タブレットを見つける</string>
+  <string name="findmyphone_title_tv">TV を探す</string>
+  <string name="findmyphone_description">このデバイスを鳴動させて見つける</string>
+  <string name="share_optional_permission_explanation">ファイルを受信するにはストレージへのアクセスを許可する必要があります</string>
+  <string name="share_notifications_explanation">ファイル送受信の進捗情報を確認するには、通知を許可する必要があります。</string>
+  <string name="telepathy_permission_explanation">デスクトップから SMS を送受信するには SMS の権限が必要です</string>
+  <string name="telephony_permission_explanation">デスクトップで通話を表示するために、電話の状態と通話履歴の権限を付与する必要があります</string>
+  <string name="telephony_optional_permission_explanation">電話番号の代わりに連絡先名を見るには、端末の連絡先へのアクセスを許可する必要があります</string>
+  <string name="contacts_permission_explanation">連絡先をデスクトップと共有するには、連絡先の権限を付与する必要があります</string>
+  <string name="contacts_per_device_confirmation">携帯電話に保存されている連絡先はこのデバイスにコピーされ、Override Connect SMS App などのアプリで使用できるようになります。</string>
+  <string name="pref_plugin_mprisreceiver">メディアプレーヤーの操作</string>
+  <string name="pref_plugin_mprisreceiver_desc">他のデバイスからスマートフォンのメディアプレーヤーを操作</string>
+  <string name="pref_plugin_findremotedevice">リモートデバイスを探す</string>
+  <string name="pref_plugin_findremotedevice_desc">リモートデバイスを鳴動させる</string>
+  <string name="ring">鳴らす</string>
+  <string name="pref_plugin_systemvolume">システム音量</string>
+  <string name="pref_plugin_systemvolume_desc">リモートデバイスのシステム音量を操作</string>
+  <string name="no_app_for_opening">このファイルを開くための適切なアプリが見つかりません</string>
+  <string name="send_clipboard">クリップボードを送信</string>
+  <string name="tap_to_execute">タップして実行</string>
+  <string name="receive_notifications_permission_explanation">他のデバイスからの通知を受け取るためには、通知を許可する必要があります。</string>
+  <string name="findmyphone_notifications_explanation">アプリがバックグラウンドで動作しているときに携帯電話を鳴動させるには、通知の許可が必要です。</string>
+  <string name="mpris_keepwatching">再生を続ける</string>
+</resources>

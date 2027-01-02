@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">Skjáfylli</string>
+  <string name="presenter_exit">Fara úr kynningu</string>
+</resources>

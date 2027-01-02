@@ -22,17 +22,17 @@ import org.kde.kdeconnect.app.FakeLastDeviceRepository
 import org.kde.kdeconnect.app.domain.usecase.GetLastDeviceUseCase
 import org.kde.kdeconnect.app.domain.usecase.GetLaunchTargetUseCase
 import org.kde.kdeconnect.app.domain.usecase.SetLastDeviceUseCase
-import org.kde.kdeconnect.core.common.dispatchers.testDispatchers
-import org.kde.kdeconnect.core.connection.FakeDeviceConnections
 import org.kde.kdeconnect.core.connection.usecase.RefreshConnectionsUseCase
-import org.kde.kdeconnect.core.device.FakeDevice
-import org.kde.kdeconnect.core.device.FakeDeviceRepository
-import org.kde.kdeconnect.core.device.FakeLocalDeviceRepository
 import org.kde.kdeconnect.core.device.PairingAnswer
 import org.kde.kdeconnect.core.device.usecase.AnswerPairingUseCase
 import org.kde.kdeconnect.core.device.usecase.ObserveLocalDeviceNameUseCase
-import org.kde.kdeconnect.core.permissions.AppPermission
-import org.kde.kdeconnect.core.permissions.usecase.ApplyGrantedPermissionUseCase
+import org.kde.kdeconnect.core.testing.FakeDevice
+import org.kde.kdeconnect.core.testing.FakeDeviceConnections
+import org.kde.kdeconnect.core.testing.FakeDeviceRepository
+import org.kde.kdeconnect.core.testing.FakeLocalDeviceRepository
+import org.kde.kdeconnect.core.testing.testDispatchers
+import org.kde.kdeconnect.feature.devicelist.domain.model.AppPermission
+import org.kde.kdeconnect.feature.devicelist.domain.usecase.ApplyGrantedPermissionUseCase
 import org.kde.kdeconnect.feature.navigation.deeplink.LaunchRequest
 import org.kde.kdeconnect.feature.navigation.deeplink.LaunchTarget
 

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Запомнени устройства</string>
+  <string name="pairing_duplicate_names">Внимание: Има няколко устройства с едно и също име.</string>
+  <string name="protocol_version_newer">Това устройство използва по-нова версия на протокола</string>
+  <string name="no_wifi">Не сте свързани към Wi-Fi мрежа, така че може да не можете да видите нито едно устройства. Щракнете тук, за да активирате Wi-Fi.</string>
+  <string name="on_non_trusted_message">Не сте в доверена мрежа: автоматичното откриване е деактивирано.</string>
+</resources>

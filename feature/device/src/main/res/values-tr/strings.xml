@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Ayır</string>
+  <string name="cancel_pairing">Eşleşmeyi İptal Et</string>
+  <string name="encryption_info_title">Şifreleme Bilgisi</string>
+  <string name="pair_requested">Eşleşme talep edildi</string>
+  <string name="pair_succeeded">Eşleşme başarılı</string>
+  <string name="request_pairing">Eşleşme isteği</string>
+  <string name="pairing_accept">Onayla</string>
+  <string name="pairing_reject">Reddet</string>
+  <string name="protocol_version">Protokol sürümü:</string>
+  <string name="unreachable_unpaired_description">Aygıt erişilebilir değil ve eşleştirilmemiş</string>
+  <string name="plugins_need_permission">Bazı Eklentiler çalışmak için izne gereksinim duyar (daha fazla bilgi için dokunun):</string>
+  <string name="plugins_need_optional_permission">Bazı eklentilerin özellikleri, izin yetersizliğinden kapalı gelmektedir (daha fazla bilgi için dokunun):</string>
+</resources>

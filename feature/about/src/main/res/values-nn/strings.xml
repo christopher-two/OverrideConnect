@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="report_bug">Meld frå om feil</string>
+  <string name="source_code">Kjeldekode</string>
+  <string name="authors">Opphavspersonar</string>
+  <string name="maintainer_and_developer">Vedlikehaldar og utviklar</string>
+  <string name="developer">Utviklar</string>
+  <string name="apple_support">Støtte for macOS – arbeider med støtte for iOS</string>
+  <string name="bug_fixes_and_general_improvements">Feilrettingar og generelle forbetringar</string>
+  <string name="samoilenko_yuri_task">SFTP-implementering, feilrettingar og generelle forbetringar</string>
+  <string name="aniket_kumar_task">Forbetringar i SMS-tillegget</string>
+  <string name="alex_fiestas_task">Forbetringar i kontakt-tillegget</string>
+  <string name="maxim_leshchenko_task">Forbetringar av brukarflata og denne «om»-sida</string>
+  <string name="holger_kaelberer_task">Fjerntastatur-tillegget og feilrettingar</string>
+  <string name="saikrishna_arcot_task">Støtte for bruk av tastaturet i fjernstyrings­tillegget, feilrettingar og generelle forbetringar</string>
+  <string name="shellwen_chen_task">Forbetra tryggleiken til SFTP, gjort prosjektet lettare å vedlikehalda, feilrettingar og generelle forbetringar</string>
+  <string name="everyone_else">Alle andre som har hjelpt til med utviklinga av Override Connect opp gjennom åra</string>
+</resources>

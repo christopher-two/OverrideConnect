@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="report_bug">Informar de fallo</string>
+  <string name="source_code">Código fuente</string>
+  <string name="authors">Autores</string>
+  <string name="maintainer_and_developer">Mantenedor y desarrollador</string>
+  <string name="developer">Desarrollador</string>
+  <string name="main_developer">Desarrollo principal</string>
+  <string name="development_company">Empresa desarrolladora</string>
+  <string name="apple_support">Soporte para macOS. Trabajando en el soporte para iOS</string>
+  <string name="bug_fixes_and_general_improvements">Corrección de errores y mejoras generales</string>
+  <string name="samoilenko_yuri_task">Implementación de SFTP, corrección de errores y mejoras generales</string>
+  <string name="aniket_kumar_task">Mejoras en el complemento SMS</string>
+  <string name="alex_fiestas_task">Mejoras en el complemento de contactos</string>
+  <string name="maxim_leshchenko_task">Mejoras en la interfaz y la página «Acerca de»</string>
+  <string name="holger_kaelberer_task">Complemento del teclado remoto y corrección de errores</string>
+  <string name="saikrishna_arcot_task">Soporte para usar el teclado en el complemento de entrada remota, corrección de errores y mejoras generales</string>
+  <string name="shellwen_chen_task">Mejoras en la seguridad de SFTP, mejoras en la mantenibilidad del proyecto, corrección de errores y mejoras generales</string>
+  <string name="everyone_else">Todos los demás que han contribuido a Override Connect a lo largo de su historia</string>
+    <string name="about_version_line">Versión %1$s · basado en KDE Connect</string>
+    <string name="scroll_to_top">Ir al principio</string>
+    <string name="scroll_to_bottom">Ir al final</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">У реду</string>
+  <string name="cancel">Откажи</string>
+  <string name="error_not_reachable">Уређај није доступан</string>
+  <string name="notification_channel_default">Остала обавештења</string>
+  <string name="notification_channel_persistent">Стални показатељ</string>
+  <string name="notification_channel_media_control">Управљање медијумима</string>
+  <string name="notification_channel_filetransfer">Долазни пренос фајла</string>
+  <string name="notification_channel_filetransfer_complete">Завршен долазни пренос фајла</string>
+  <string name="notification_channel_filetransfer_upload">Одлазни пренос фајла</string>
+  <string name="notification_channel_filetransfer_error">Грешка преноса фајла</string>
+  <string name="notification_channel_high_priority">Висок приоритет</string>
+  <string name="notification_channel_receivenotification">Обавештења са других уређаја</string>
+  <string name="notification_channel_keepwatching">Наставак пуштања</string>
+</resources>

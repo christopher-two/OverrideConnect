@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">Ógilt heiti tækis</string>
+  <string name="custom_devices_settings_summary">%d tækjum bætt við handvirkt</string>
+  <string name="custom_device_list">Bæta við tækjum eftir auðkennum</string>
+  <string name="device_rename_title">Endurnefna tæki</string>
+  <string name="device_rename_confirm">Endurnefna</string>
+  <string name="no_file_browser">Það eru engir skráavafrar uppsettir.</string>
+  <string name="settings_rename">Heiti tækis</string>
+  <string name="settings_export_logs">Flytja út atvikaskrár Override Connect</string>
+  <string name="setting_persistent_notification">Birta viðvarandi tilkynningu</string>
+  <string name="setting_persistent_notification_oreo">Viðvarandi tilkynning</string>
+  <string name="setting_persistent_notification_description">Ýttu til að gera virkt/óvirkt í stillingum tilkynninga</string>
+  <string name="theme_dialog_title">Veldu þema</string>
+  <string name="enable_bluetooth">Virkja bluetooth (beta)</string>
+</resources>

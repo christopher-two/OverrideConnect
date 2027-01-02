@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_mousepad">தொலை உள்ளீடு</string>
+  <string name="pref_plugin_mpris">பல்லூடக கட்டுப்பாடு</string>
+  <string name="pref_plugin_runcommand">கட்டளையை இயக்கு</string>
+  <string name="device_list_empty">எந்த சாதனமும் இல்லை</string>
+  <string name="open_settings">அமைப்புகளை திற</string>
+  <string name="open_mpris_controls">பல்லூடக கட்டுப்பாடு</string>
+  <string name="device_menu_plugins">செருகுநிரல் அமைப்புகள்</string>
+  <string name="mpris_play">இயக்கு</string>
+  <string name="mpris_pause">பொறு</string>
+  <string name="mpris_previous">முந்தையது</string>
+  <string name="mpris_next">அடுத்தது</string>
+  <string name="share">பகிர்</string>
+  <string name="send_files">கோப்புகளை அனுப்பு</string>
+  <string name="refresh">புதுப்பி</string>
+  <string name="unreachable_description">இந்த இணைக்கப்பட்ட சாதனத்தை கிட்ட முடியவில்லை. அது இதே பிணையத்தில் இணைந்துள்ளதா என்று உறுதி செய்யுங்கள்.</string>
+  <string name="findmyphone_found">கண்டுபிடித்து விட்டேன்</string>
+  <string name="close">மூடு</string>
+  <string name="addcommand_explanation">எக்கட்டளையும் பதிவு செய்யப்படவில்லை</string>
+  <string name="clipboard_toast">பிடிப்புப்பலகையில் நகலெடுக்கப்பட்டது</string>
+  <string name="runcommand_noruncommandplugin">இச்சாதனத்தில் கட்டளைகளை இயக்கும் செருகுநிரல் இயக்கப்படவில்லை.</string>
+  <string name="devices">சாதனங்கள்</string>
+  <string name="location_permission_needed_title">அனுமதி தேவை</string>
+  <string name="plugin_stats">செருகுநிரல் புள்ளிவிவரங்கள்</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Qoşulmuş cihaz üçün klaviatura ilə daxiletmə dəstəklənmir</string>
+  <string name="sendkeystrokes_send_to">Düymələrə vuruşları buraya göndərin:</string>
+  <string name="sendkeystrokes_textbox_hint">Düyməyə vurulmanı ana komputerə göndərin</string>
+  <string name="sendkeystrokes_disabled_toast">Düymə vuruşun göndərilməsi söndürülüb - onu ayarlardan aktiv edin</string>
+  <string name="sendkeystrokes_sent_text">%2s cihazına %1s göndərildi</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Düymə vuruşu kimi göndərmək</string>
+  <string name="right_click">Sağ Klik göndərmək</string>
+  <string name="middle_click">Orta Klik göndərmək</string>
+  <string name="show_keyboard">Klaviaturanı göstərmək</string>
+  <string name="bigscreen_home">Ev</string>
+  <string name="bigscreen_up">Yuxarı</string>
+  <string name="bigscreen_left">Sola</string>
+  <string name="bigscreen_select">Seçim</string>
+  <string name="bigscreen_right">Sağa</string>
+  <string name="bigscreen_down">Aşağı</string>
+  <string name="bigscreen_mic">Mik</string>
+  <string name="bigscreen_optional_permission_explanation">Telefonunuzun mikrofon girişini paylaşmaq üçün telefonun səs girişinə icazə verməlisiniz</string>
+  <string name="bigscreen_speech_extra_prompt">Danışıq</string>
+  <string name="clear_compose">Təmizləmək</string>
+  <string name="send_compose">Göndərin</string>
+  <string name="open_compose_send">Mətn yazın</string>
+</resources>

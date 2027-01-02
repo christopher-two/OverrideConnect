@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">Penotifikasi ponsel</string>
+  <string name="pref_plugin_telephony_desc">Kirim notifikasi untuk panggilan yang masuk</string>
+  <string name="pref_plugin_battery">Laporan baterai</string>
+  <string name="pref_plugin_battery_desc">Status baterai laporkan secara berkala</string>
+  <string name="pref_plugin_connectivity_report">Laporan koneksi</string>
+  <string name="pref_plugin_connectivity_report_desc">Laporkan kekuatan sinyal jaringan dan status</string>
+  <string name="pref_plugin_sftp_desc">Memungkinkan untuk menelusuri sistem file peranti ini secara jarak jauh</string>
+  <string name="pref_plugin_clipboard">Sinkron papan klip</string>
+  <string name="pref_plugin_clipboard_desc">Berbagi konten papan klip</string>
+  <string name="pref_plugin_clipboard_sent">Papan Klip Terkirim</string>
+  <string name="pref_plugin_presenter_desc">Gunakan peranti Anda untuk mengubah slide dalam sebuah presentasi</string>
+  <string name="pref_plugin_remotekeyboard_desc">Terima peristiwa penekanan tombol dari peranti jarak jauh</string>
+  <string name="pref_plugin_mpris_desc">Menyediakan sebuah kendali jarak jauh untuk pemutar media Anda</string>
+  <string name="pref_plugin_runcommand_desc">Pemicu perintah jarak jauh dari ponsel dan tablet Anda</string>
+  <string name="pref_plugin_contacts">Penyinkron Kontak</string>
+  <string name="pref_plugin_contacts_desc">Izinkan menyinkronkan buku kontak pada peranti</string>
+  <string name="pref_plugin_ping">Ping</string>
+  <string name="pref_plugin_ping_desc">Kirim dan terima ping</string>
+  <string name="pref_plugin_notifications">Sinkron notifikasi</string>
+  <string name="pref_plugin_notifications_desc">Akses notifikasi Anda dari peranti lain</string>
+  <string name="pref_plugin_receive_notifications">Terima notifikasi</string>
+  <string name="pref_plugin_receive_notifications_desc">Terima notifikasi dari peranti lain dan menampilkannya pada Android</string>
+  <string name="pref_plugin_sharereceiver">Kirim dan terima</string>
+  <string name="pref_plugin_sharereceiver_desc">Berbagi file dan URL antara peranti</string>
+  <string name="no_permissions">Anda perlu memberikan izin untuk mengakses notifikasi</string>
+  <string name="no_permission_mprisreceiver">Untuk dapat mengendalikan pemutar media, Anda perlu memberikan akses ke notifikasi</string>
+  <string name="send_ping">Kirim ping</string>
+  <string name="remotekeyboard_not_connected">Tidak ada koneksi keyboard jarak jauh yang aktif, buat satu dalam Override Connect</string>
+  <string name="remotekeyboard_connected">Koneksi keyboard jarak jauh telah aktif</string>
+  <string name="remotekeyboard_multiple_connections">Ada lebih dari satu koneksi keyboard jarak jauh, pilih peranti untuk diatur</string>
+  <string name="open_mousepad">Masukan jarak jauh</string>
+  <string name="mouse_receiver_plugin_description">Terima penggerakan mouse jarak jauh</string>
+  <string name="mouse_receiver_plugin_name">Penerima mouse</string>
+  <plurals name="incoming_file_title">
+    <item quantity="other">Menerima %1$d file dari %2$s</item>
+  </plurals>
+  <plurals name="incoming_files_text">
+    <item quantity="other">File: %1s</item>
+  </plurals>
+  <plurals name="outgoing_file_title">
+    <item quantity="other">Mengirim %1$d file ke %2$s</item>
+  </plurals>
+  <plurals name="outgoing_files_text">
+    <item quantity="other">File: %1$s</item>
+  </plurals>
+  <plurals name="received_files_title">
+    <item quantity="other">File yang diterima dari %1$s</item>
+  </plurals>
+  <plurals name="received_files_fail_title">
+    <item quantity="other">Gagal menerima file dari %1$s</item>
+  </plurals>
+  <plurals name="sent_files_title">
+    <item quantity="other">Kiriman file ke %1$s</item>
+  </plurals>
+  <plurals name="send_files_fail_title">
+    <item quantity="other">Gagal mengirim file ke %1$s</item>
+  </plurals>
+  <string name="tap_to_open">Ketuk untuk membuka</string>
+  <string name="received_file_text">Ketuk untuk membuka \'%1s\'</string>
+  <string name="cannot_create_file">Tidak dapat membuat file %s</string>
+  <string name="mpris_notifications_explanation">Izin notifkasi diperlukan untuk menampilkan media jarak jauh dalam bilah notifikasi</string>
+  <string name="shareplugin_text_saved">Teks diterima, tersimpan ke papan klip</string>
+  <string name="share_received_file">Bagikan \"%s\"</string>
+  <string name="sftp_no_storage_locations_configured">Tidak ada lokasi penyimpanan yang dikonfigurasi</string>
+  <string name="sftp_saf_permission_explanation">Untuk mengakses file secara jarak jauh, Anda harus mengkonfigurasi lokasi penyimpanan</string>
+  <string name="pref_plugin_telepathy">Kirim SMS</string>
+  <string name="pref_plugin_telepathy_desc">Kirim teks perpesanan dari desktop Anda</string>
+  <string name="findmyphone_title">Temukan ponsel saya</string>
+  <string name="findmyphone_title_tablet">Temukan tablet saya</string>
+  <string name="findmyphone_title_tv">Temukan TV saya</string>
+  <string name="findmyphone_description">Deringkan peranti ini sehingga Anda dapat menemukannya</string>
+  <string name="telepathy_permission_explanation">Untuk membaca dan menulis SMS dari desktop, Anda harus memberikan perizinan untuk SMS</string>
+  <string name="telephony_permission_explanation">Untuk melihat panggilan ponsel pada desktop Anda harus memberikan perizinan untuk catatan panggilan ponsel dan keadaan ponsel</string>
+  <string name="telephony_optional_permission_explanation">Untuk melihat nama kontak daripada nomor ponsel, Anda harus memberikan akses ke kontak ponsel</string>
+  <string name="contacts_permission_explanation">Untuk membagikan buku kontak dengan desktop, Anda harus memberikan perizinan kontak</string>
+  <string name="pref_plugin_mprisreceiver">Kendali Pemutar Media</string>
+  <string name="pref_plugin_mprisreceiver_desc">Kendalikan pemutar media ponsel Anda dari peranti lainnya</string>
+  <string name="pref_plugin_findremotedevice">Temukan peranti jarak jauh</string>
+  <string name="pref_plugin_findremotedevice_desc">Deringkan peranti jarak jauh Anda</string>
+  <string name="ring">Deringkan</string>
+  <string name="pref_plugin_systemvolume">System volume</string>
+  <string name="pref_plugin_systemvolume_desc">Kendalikan volume sistem pada peranti remot</string>
+  <string name="no_app_for_opening">Tidak menemukan aplikasi yang dapat membuka berkas ini</string>
+  <string name="send_clipboard">Kirim papan klip</string>
+  <string name="tap_to_execute">Ketuk untuk menjalankan</string>
+</resources>

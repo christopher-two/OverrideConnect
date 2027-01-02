@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">கே.டீ.யீ. கனெக்ட் சாதனங்கள்</string>
+  <string name="add_command">கட்டளையைச் சேர்</string>
+  <string name="addcommand_explanation2">கே.டீ.யீ. கனெக்ட் கணினி அமைப்புகளில் நீங்கள் புதிய கட்டளைகளைச் சேர்க்கலாம்</string>
+  <string name="add_command_description">நீங்கள் மேசைக்கணினியிலிருந்து கட்டளைகளை சேர்க்கலாம்</string>
+  <string name="copy_url_to_clipboard">முகவரியை பிடிப்புப்பலகையில் நகலெடு</string>
+  <string name="runcommand_notpaired">சாதனம் இணைக்கப்படவில்லை</string>
+  <string name="runcommand_nosuchdevice">அப்படி எச்சாதனமுமில்லை</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">Графичка таблица</string>
+  <string name="pref_plugin_mousepad">Даљински унос</string>
+  <string name="pref_plugin_mpris">Управљање мултимедијом</string>
+  <string name="pref_plugin_runcommand">Извршавање наредбе</string>
+  <string name="device_list_empty">Нема уређаја</string>
+  <string name="open_settings">Отвори поставке</string>
+  <string name="open_mpris_controls">Контрола мултимедије</string>
+  <string name="device_menu_plugins">Поставке прикључака</string>
+  <string name="mpris_play">Пусти</string>
+  <string name="mpris_pause">Паузирај</string>
+  <string name="mpris_previous">Претходно</string>
+  <string name="mpris_next">Следеће</string>
+  <string name="share">Подели</string>
+  <string name="send_files">Пошаљи фајлове</string>
+  <string name="refresh">Освежи</string>
+  <string name="unreachable_description">Овај упарени уређај није доступан. Проверите да ли је повезан на исту мрежу.</string>
+  <string name="findmyphone_found">Нађен</string>
+  <string name="close">Затвори</string>
+  <string name="addcommand_explanation">Нема регистрованих наредаба</string>
+  <string name="clipboard_toast">Копирано у клипборд</string>
+  <string name="runcommand_noruncommandplugin">Овај уређај нема укључен прикључак „Извршавање наредбе“</string>
+  <string name="devices">Уређаји</string>
+  <string name="location_permission_needed_title">Потребна је дозвола</string>
+  <string name="plugin_stats">Статистика прикључака</string>
+</resources>

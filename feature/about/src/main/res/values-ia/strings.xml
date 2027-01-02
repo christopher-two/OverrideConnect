@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="report_bug">Reporta Bug</string>
+  <string name="source_code">Codice fonte</string>
+  <string name="authors">Autores</string>
+  <string name="maintainer_and_developer">Mantenitor e developpator</string>
+  <string name="developer">Disveloppator</string>
+  <string name="bug_fixes_and_general_improvements">Fixationes de bug e melioramentos general</string>
+  <string name="holger_kaelberer_task">Plugin de claviero remote e correctiones de falta</string>
+  <string name="everyone_else">Alcun altere qui ha contribuite a Override Connect durante le annos</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="add_trusted_network">Aggiungi %1s</string>
+  <string name="empty_trusted_networks_list_text">Non hai aggiunto ancora alcuna rete affidabile</string>
+  <string name="location_permission_needed_desc">Override Connect necessita dell\'autorizzazione alla posizione in background per conoscere la rete Wi-Fi a cui sei connesso anche quando l\'applicazione è in esecuzione sullo sfondo. Questo perché il nome delle reti Wi-Fi nelle tue vicinanze potrebbe essere utilizzata per trovare la tua posizione, anche se questo non è un utilizzo previsto da Override Connect.</string>
+</resources>

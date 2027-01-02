@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">ペアリングされたデバイスはキーボード入力をサポートしていません</string>
+  <string name="sendkeystrokes_send_to">キー入力を送信</string>
+  <string name="sendkeystrokes_textbox_hint">キー入力をホストに送信</string>
+  <string name="sendkeystrokes_disabled_toast">キー入力の送信は無効化されています。設定で有効化してください</string>
+  <string name="sendkeystrokes_sent_text">ファイル %1$s をデバイス %2$s へ送信しました</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">キー入力として送信</string>
+  <string name="left_click">左クリックを送信</string>
+  <string name="right_click">右クリックを送信</string>
+  <string name="middle_click">中クリックを送信</string>
+  <string name="show_keyboard">キーボードを表示</string>
+  <string name="bigscreen_home">ホーム</string>
+  <string name="bigscreen_up">上へ</string>
+  <string name="bigscreen_left">左</string>
+  <string name="bigscreen_select">選択</string>
+  <string name="bigscreen_right">右</string>
+  <string name="bigscreen_down">下へ</string>
+  <string name="bigscreen_mic">マイク</string>
+  <string name="bigscreen_optional_permission_explanation">端末のマイク入力を共有するには、端末の音声入力へのアクセスを許可する必要があります</string>
+  <string name="bigscreen_speech_extra_prompt">発声</string>
+  <string name="clear_compose">クリア</string>
+  <string name="send_compose">送信</string>
+  <string name="open_compose_send">テキストを作成する</string>
+</resources>

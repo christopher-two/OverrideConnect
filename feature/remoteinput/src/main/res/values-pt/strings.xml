@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">O uso do teclado não é suportado pelo dispositivo emparelhado</string>
+  <string name="sendkeystrokes_send_to">Enviar os eventos de teclado para</string>
+  <string name="sendkeystrokes_textbox_hint">Enviar os eventos de teclado para a máquina</string>
+  <string name="sendkeystrokes_disabled_toast">O envio de eventos de teclado está desactivado - active-o na configuração</string>
+  <string name="sendkeystrokes_sent_text">Foi enviado o %1$s para o dispositivo %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Enviar como eventos de teclado</string>
+  <string name="right_click">Enviar um Botão Direito</string>
+  <string name="middle_click">Enviar um Botão do Meio</string>
+  <string name="show_keyboard">Mostrar o Teclado</string>
+  <string name="bigscreen_home">Início</string>
+  <string name="bigscreen_up">Cima</string>
+  <string name="bigscreen_left">Esquerda</string>
+  <string name="bigscreen_select">Seleccionar</string>
+  <string name="bigscreen_right">Direita</string>
+  <string name="bigscreen_down">Baixo</string>
+  <string name="bigscreen_mic">Mic</string>
+  <string name="bigscreen_optional_permission_explanation">Para partilhar os dados provenientes do microfone do seu telefone, terá de dar acesso à entrada de áudio do telefone</string>
+  <string name="bigscreen_speech_extra_prompt">Fala</string>
+  <string name="clear_compose">Limpar</string>
+  <string name="send_compose">Enviar</string>
+  <string name="open_compose_send">Compor o texto</string>
+</resources>

@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">Nombre de dispositivo no válido</string>
+  <string name="custom_devices_settings_summary">%d dispositivos añadidos manualmente</string>
+  <string name="custom_device_list">Añadir dispositivos por IP</string>
+  <string name="device_rename_title">Renombrar dispositivo</string>
+  <string name="device_rename_confirm">Renombrar</string>
+  <string name="no_file_browser">No hay exploradores de archivos instalados.</string>
+  <string name="settings_rename">Nombre del dispositivo</string>
+  <string name="settings_export_logs">Exportar registros de Override Connect</string>
+  <string name="settings_export_logs_text">Generar un archivo con la información de ejecución que puede ayudar a resolver problemas.</string>
+  <string name="setting_persistent_notification">Mostrar notificación persistente</string>
+  <string name="setting_persistent_notification_oreo">Notificación persistente</string>
+  <string name="setting_persistent_notification_description">Pulse para activar/desactivar en las preferencias de notificaciones</string>
+  <string name="bluetooth_permission_needed_desc">Override Connect necesita permiso para conectarse a dispositivos cercanos para mostrar dispositivos vinculados por Bluetooth como disponibles en Override Connect.</string>
+  <string name="theme_dialog_title">Elegir tema</string>
+  <string name="theme_appearance_title">Apariencia</string>
+  <string name="theme_color_source_title">Origen del color</string>
+  <string name="theme_color_source_wallpaper">Fondo de pantalla</string>
+  <string name="theme_color_source_custom">Color personalizado</string>
+  <string name="theme_seed_color_title">Color base</string>
+  <string name="theme_palette_style_title">Estilo de paleta</string>
+  <string name="theme_contrast_title">Contraste</string>
+  <string name="theme_spec_title">Especificación de color</string>
+  <string name="theme_spec_2021">2021</string>
+  <string name="theme_spec_2025">2025</string>
+  <string name="theme_seed_kde_blue">Azul KDE</string>
+  <string name="theme_seed_purple">Morado</string>
+  <string name="theme_seed_blue">Azul</string>
+  <string name="theme_seed_teal">Verde azulado</string>
+  <string name="theme_seed_green">Verde</string>
+  <string name="theme_seed_orange">Naranja</string>
+  <string name="theme_seed_red">Rojo</string>
+  <string name="theme_seed_pink">Rosa</string>
+  <string name="theme_seed_indigo">Índigo</string>
+  <string name="theme_seed_brown">Marrón</string>
+  <string-array name="theme_contrast_list">
+    <item>Predeterminado</item>
+    <item>Medio</item>
+    <item>Alto</item>
+    <item>Reducido</item>
+  </string-array>
+  <string-array name="theme_palette_style_list">
+    <item>Tonal</item>
+    <item>Neutro</item>
+    <item>Vibrante</item>
+    <item>Expresivo</item>
+    <item>Arcoíris</item>
+    <item>Ensalada de frutas</item>
+    <item>Monocromo</item>
+    <item>Fidelidad</item>
+    <item>Contenido</item>
+  </string-array>
+  <string name="enable_bluetooth">Activar Bluetooth (beta)</string>
+    <string name="theme_label_auto">Auto</string>
+    <string name="theme_label_light">Claro</string>
+    <string name="theme_label_dark">Oscuro</string>
+    <string name="theme_label_black">Negro</string>
+    <string name="settings_this_phone_section">Este teléfono</string>
+    <string name="settings_connection_section">Conexión</string>
+    <string name="settings_help_section">Ayuda</string>
+    <string name="settings_per_device_footer">Las opciones de cada dispositivo están en sus Plugins.</string>
+    <string name="bluetooth_beta_summary">Beta</string>
+    <string name="trusted_networks_summary_all">Se permiten todas las redes</string>
+    <string name="trusted_networks_summary_some">Solo redes de confianza</string>
+</resources>

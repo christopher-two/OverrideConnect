@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">Ritplatta</string>
+  <string name="pref_plugin_mousepad">Extern inmatning</string>
+  <string name="pref_plugin_mpris">Multimediakontroller</string>
+  <string name="pref_plugin_runcommand">Kör kommando</string>
+  <string name="device_list_empty">Inga apparater</string>
+  <string name="open_settings">Öppna inställningarna</string>
+  <string name="open_mpris_controls">Kontroll av multimedia</string>
+  <string name="device_menu_plugins">Inställningar av insticksprogram</string>
+  <string name="mpris_play">Spela</string>
+  <string name="mpris_pause">Paus</string>
+  <string name="mpris_previous">Föregående</string>
+  <string name="mpris_next">Nästa</string>
+  <string name="share">Dela</string>
+  <string name="send_files">Skicka filer</string>
+  <string name="refresh">Uppdatera</string>
+  <string name="unreachable_description">Den här parkopplade apparaten kan inte nås. Försäkra dig om att den är ansluten till samma nätverk.</string>
+  <string name="findmyphone_found">Hittade den</string>
+  <string name="close">Stäng</string>
+  <string name="addcommand_explanation">Det finns inga kommandon registrerade</string>
+  <string name="clipboard_toast">Kopierad till klippbordet</string>
+  <string name="runcommand_noruncommandplugin">Apparaten har inte insticksprogrammet Kör kommando aktiverat</string>
+  <string name="devices">Apparater</string>
+  <string name="location_permission_needed_title">Rättighet krävs</string>
+  <string name="plugin_stats">Insticksprogramstatistik</string>
+</resources>

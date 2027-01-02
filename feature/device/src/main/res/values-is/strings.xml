@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Afpara</string>
+  <string name="cancel_pairing">Hætta við pörun</string>
+  <string name="encryption_info_title">Upplýsingar um dulritun</string>
+  <string name="pair_requested">Beðið um pörun</string>
+  <string name="pair_succeeded">Pörun tókst</string>
+  <string name="request_pairing">Biðja um pörun</string>
+  <string name="pairing_accept">Samþykkja</string>
+  <string name="pairing_reject">Hafna</string>
+  <string name="protocol_version">Útgáfa samskiptamáta:</string>
+  <string name="plugins_need_permission">Sumar viðbætur þurfa viðbótarheimildir til að virka (ýttu til að sjá frekari upplýsingar):</string>
+  <string name="plugins_need_optional_permission">Sumar viðbætur eru með óvirka eiginleika vegna skorts á heimildum (ýttu til að sjá frekari upplýsingar):</string>
+</resources>

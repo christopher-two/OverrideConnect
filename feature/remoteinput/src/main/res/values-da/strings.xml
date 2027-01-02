@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="right_click">Send højreklik</string>
+  <string name="middle_click">Send midterklik</string>
+  <string name="show_keyboard">Vis tastatur</string>
+</resources>

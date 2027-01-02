@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Override Connect įrenginiai</string>
+  <string name="add_command">Pridėti komandą</string>
+  <string name="addcommand_explanation2">Galite pridėti naujas komandas Override Connect sistemos nuostatose</string>
+  <string name="add_command_description">Galite pridėti komandas darbalaukyje</string>
+  <string name="copy_url_to_clipboard">Kopijuoti URL į iškarpinę</string>
+  <string name="runcommand_notpaired">Device is not paired</string>
+  <string name="runcommand_nosuchdevice">Nėra tokio įrenginio</string>
+</resources>

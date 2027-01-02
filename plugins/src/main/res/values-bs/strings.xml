@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">Telefonski obavještavač</string>
+  <string name="pref_plugin_battery">Baterijski izvještaj</string>
+  <string name="pref_plugin_battery_desc">Periodično javi baterijski status</string>
+  <string name="pref_plugin_clipboard">Sinhronizovanje sandučića</string>
+  <string name="pref_plugin_clipboard_desc">Podijeli sadržaj sandučića</string>
+  <string name="pref_plugin_ping">Ping</string>
+  <string name="pref_plugin_ping_desc">Šalji i primaj ping-ove</string>
+  <string name="pref_plugin_notifications">Sinhronizovano obavještenje</string>
+  <string name="pref_plugin_notifications_desc">Pristupite vašim notifikacijama sa drugog uređaja</string>
+  <string name="no_permissions">Morate odobriti dopuštenje da pristupite notifikacijama</string>
+  <string name="send_ping">Pošalji ping</string>
+  <string name="received_file_text">Kucni za otvaranje \'%1s\'</string>
+  <string name="shareplugin_text_saved">Primljeni tekst, spašen u ormarić</string>
+</resources>

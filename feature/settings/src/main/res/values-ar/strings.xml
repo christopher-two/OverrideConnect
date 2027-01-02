@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">اسم جهاز غير صالح</string>
+  <string name="custom_devices_settings_summary">%d أجهزة مضافة يدويًا</string>
+  <string name="custom_device_list">أضف أجهزة بعنوان IP</string>
+  <string name="device_rename_title">أعد تسمية الجهاز</string>
+  <string name="device_rename_confirm">أعد التّسمية</string>
+  <string name="no_file_browser">لا متصفّحات ملفّات مثبّتة.</string>
+  <string name="settings_rename">اسم الجهاز</string>
+  <string name="settings_export_logs">صدّر سجل جسر كِيدِي</string>
+  <string name="settings_export_logs_text">أنشئ ملفًا يحتوي على معلومات التنفيذ التي يمكن أن تساعد في استكشاف المشكلات وإصلاحها.</string>
+  <string name="setting_persistent_notification">أظهر الإشعارات المستمرّة</string>
+  <string name="setting_persistent_notification_oreo">الإشعارات المستمرّة</string>
+  <string name="setting_persistent_notification_description">اطرق للتمكين/التعطيل في إعدادات الإشعارات</string>
+  <string name="bluetooth_permission_needed_desc">يحتاج جسر كِيدِي إلى إذن للاتصال بالأجهزة القريبة لإتاحة الأجهزة المقترنة باستخدام البلوتوث في جسر كِيدِي.</string>
+  <string name="theme_dialog_title">اختر سمة</string>
+  <string name="enable_bluetooth">مكّن بلوتوث (تجريبي)</string>
+</resources>

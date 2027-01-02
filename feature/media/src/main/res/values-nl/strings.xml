@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Terugspoelen</string>
+  <string name="mpris_ff">Snel vooruit</string>
+  <string name="mpris_loop">Lus</string>
+  <string name="mpris_shuffle">Willekeurig afspelen</string>
+  <string name="mpris_volume">Volume</string>
+  <string name="no_players_connected">Geen spelers gevonden</string>
+  <string name="mpris_stop">Stop de huidige speler</string>
+  <string name="mute">Dempen</string>
+  <string name="mpris_open_url">Hier doorgaan met afspelen</string>
+  <string name="cant_open_url">Kan URL niet openen om door te gaan met afspelen</string>
+</resources>

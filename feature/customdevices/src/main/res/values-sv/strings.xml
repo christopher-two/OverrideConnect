@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Egen apparat borttagen</string>
+  <string name="custom_device_list_help">Om apparaten inte detekteras automatiskt kan dess IP-adress eller värddatornamn läggas till genom att klicka på knappen nedan.</string>
+  <string name="undo">Ångra</string>
+  <string name="add_device_dialog_title">Lägg till apparat</string>
+  <string name="add_device_hint">Värddatornamn eller IP-adress</string>
+  <string name="ping_result">Skickade paket på %1$d millisekunder</string>
+  <string name="ping_failed">Kunde inte skicka paket till apparaten</string>
+  <string name="ping_in_progress">Skickar paket…</string>
+  <string name="device_host_invalid">Värddatorn är ogiltig. Använd ett giltigt värddatornamn, IPv4 eller IPv6</string>
+  <string name="device_host_duplicate">Värddatorn finns redan i listan</string>
+</resources>

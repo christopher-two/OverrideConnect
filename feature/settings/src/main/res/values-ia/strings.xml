@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_rename_confirm">Renomina</string>
+  <string name="settings_rename">Nomine de dispositivo</string>
+  <string name="settings_export_logs">Exporta registros (log) de Override Connect</string>
+  <string name="theme_dialog_title">Selige thema</string>
+</resources>

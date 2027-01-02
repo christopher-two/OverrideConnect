@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Vlastné zariadenie odstránené</string>
+  <string name="custom_device_list_help">Ak vaše zariadenie nie je automaticky zistené, môžete pridať jeho adresu IP alebo názov hostiteľa kliknutím na plávajúce tlačidlo</string>
+  <string name="undo">Vrátiť späť</string>
+  <string name="add_device_dialog_title">Pridanie zariadenia</string>
+  <string name="add_device_hint">Názov hostiteľa alebo adresa IP</string>
+  <string name="ping_result">Ping za %1$d milisekúnd</string>
+  <string name="ping_failed">Nepodarilo sa odoslať balík</string>
+  <string name="ping_in_progress">Pinguje sa…</string>
+  <string name="device_host_invalid">Hostiteľ je neplatný. Použite platný názov hostiteľa, IPv4 alebo IPv6</string>
+  <string name="device_host_duplicate">Hostiteľ už existuje v zozname</string>
+</resources>

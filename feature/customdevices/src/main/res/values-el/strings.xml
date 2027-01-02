@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Η προσαρμοσμένη λίστα διαγράφηκε</string>
+  <string name="undo">Αναίρεση</string>
+  <string name="add_device_dialog_title">Προσθήκη συσκευής</string>
+  <string name="add_device_hint">Όνομα ή IP διεύθυνση</string>
+</resources>

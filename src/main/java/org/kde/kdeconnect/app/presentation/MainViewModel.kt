@@ -19,8 +19,8 @@ import org.kde.kdeconnect.core.connection.usecase.RefreshConnectionsUseCase
 import org.kde.kdeconnect.core.device.PairingAnswer
 import org.kde.kdeconnect.core.device.usecase.AnswerPairingUseCase
 import org.kde.kdeconnect.core.device.usecase.ObserveLocalDeviceNameUseCase
-import org.kde.kdeconnect.core.permissions.AppPermission
-import org.kde.kdeconnect.core.permissions.usecase.ApplyGrantedPermissionUseCase
+import org.kde.kdeconnect.feature.devicelist.domain.model.AppPermission
+import org.kde.kdeconnect.feature.devicelist.domain.usecase.ApplyGrantedPermissionUseCase
 import org.kde.kdeconnect.feature.navigation.deeplink.LaunchRequest
 import org.kde.kdeconnect.feature.navigation.deeplink.LaunchTarget
 

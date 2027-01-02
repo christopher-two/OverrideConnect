@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">முறையற்ற சாதன பெயர்</string>
+  <string name="custom_device_list">IP முகவரி மூலம் சாதனங்களைச் சேர்</string>
+  <string name="device_rename_title">"சாதனத்தின் பெயரை மாற்று "</string>
+  <string name="device_rename_confirm">மறுபெயரிடு</string>
+  <string name="no_file_browser">எந்த கோப்பு உலாவியும் நிறுவப்படவில்லை.</string>
+  <string name="settings_rename">சாதனத்தின் பெயர்</string>
+  <string name="setting_persistent_notification">விடாப்பிடி அறிவிப்பைக் காட்டு</string>
+  <string name="setting_persistent_notification_oreo">விடாப்பிடி அறிவிப்பு</string>
+  <string name="setting_persistent_notification_description">அறிவிப்பு அமைப்புகளில் இயக்க/முடக்க தட்டவும்</string>
+  <string name="theme_dialog_title">நிறத்திட்டத்தை தேர்வுசெய்</string>
+</resources>

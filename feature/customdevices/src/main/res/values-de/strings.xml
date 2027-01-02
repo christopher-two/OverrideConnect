@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Benutzerdefiniertes Gerät gelöscht</string>
+  <string name="custom_device_list_help">Falls Ihr Gerät nicht automatisch erkannt wird, können Sie es über die IP-Adresse oder den Gerätenamen hinzufügen. Klicken Sie dafür auf den Knopf unten</string>
+  <string name="undo">Rückgängig</string>
+  <string name="add_device_dialog_title">Gerät hinzufügen</string>
+  <string name="add_device_hint">Rechnername oder IP-Adresse</string>
+  <string name="ping_result">Ping-Dauer: %1$d Millisekunden</string>
+  <string name="ping_failed">Gerät kann nicht angepingt werden</string>
+  <string name="ping_in_progress">Ping läuft …</string>
+  <string name="device_host_invalid">Rechnername ist ungültig. Verwenden Sie einen gültigen Rechnernamen, eine IPv4- oder IPv6-Adresse</string>
+  <string name="device_host_duplicate">Rechnername ist bereits in der Liste</string>
+</resources>

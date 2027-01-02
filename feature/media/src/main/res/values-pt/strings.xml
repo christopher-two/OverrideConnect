@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Recuar</string>
+  <string name="mpris_ff">Avançar</string>
+  <string name="mpris_loop">Ciclo</string>
+  <string name="mpris_shuffle">Aleatório</string>
+  <string name="mpris_volume">Volume</string>
+  <string name="no_players_connected">Não foram encontrados leitores</string>
+  <string name="mpris_stop">Parar o leitor actual</string>
+  <string name="mute">Silenciar</string>
+  <string name="mpris_open_url">Continuar a tocar aqui</string>
+  <string name="cant_open_url">Não é possível abrir o URL para continuar a tocar</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">Neplatný názov zariadenia</string>
+  <string name="custom_devices_settings_summary">%d zariadení pridaných manuálne</string>
+  <string name="custom_device_list">Pridať zariadenia podľa adries IP</string>
+  <string name="device_rename_title">Premenovanie zariadenia</string>
+  <string name="device_rename_confirm">Premenovať</string>
+  <string name="no_file_browser">Nie sú nainštalované žiadne prehliadače.</string>
+  <string name="settings_rename">Názov zariadenia</string>
+  <string name="settings_export_logs">Nastavenia Override Connect</string>
+  <string name="settings_export_logs_text">Vygenerovať súbor s informáciami o vykonaní, ktorý môže pomôcť pri riešení problémov.</string>
+  <string name="setting_persistent_notification">Zobrazovať trvalé oznámenie</string>
+  <string name="setting_persistent_notification_oreo">Trvalé oznámenie</string>
+  <string name="setting_persistent_notification_description">Ťuknutím povolíte/zakážete nastavenia v upozornení</string>
+  <string name="bluetooth_permission_needed_desc">Override Connect potrebuje oprávnenie na pripojenie k blízkym zariadeniam, aby boli zariadenia spárované cez Bluetooth dostupné v Override Connect.</string>
+  <string name="theme_dialog_title">Vybrať tému</string>
+  <string name="enable_bluetooth">Povoliť Bluetooth (beta)</string>
+</resources>

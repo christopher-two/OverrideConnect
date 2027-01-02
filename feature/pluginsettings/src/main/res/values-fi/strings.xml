@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="clipboard_preference_title_skip_sensitive">Sivuuta arkaluontoisen leikepöydän tahdistaminen</string>
+  <string name="clipboard_preference_summary_skip_sensitive">Älä tahdista salasanoja tai muuta arkaluontoiseksi merkittyä sisältöä automaattisesti</string>
+  <string name="remotekeyboard_editing_only_title">Käsittele etänäppäimet vain muokattaessa</string>
+  <string name="mousepad_sensitivity_settings_title">Aseta kosketuslevyn herkkyys</string>
+  <string name="mousepad_mouse_buttons_title">Näytä hiiripainikkeet</string>
+  <string name="mousepad_acceleration_profile_settings_title">Aseta osoittimen kiihdytys</string>
+  <string name="mousepad_scroll_direction_title">Käänteinen vierityssuunta</string>
+  <string name="mousepad_scroll_sensitivity_title">Vieritysherkkyys</string>
+  <string name="gyro_mouse_enabled_title">Käytä gyroskooppihiirtä</string>
+  <string name="gyro_mouse_sensitivity_title">Gyroskoopin herkkyys</string>
+  <string name="bigscreen_hide_mouse_input">Piilota hiiren ja näppäimistön etäsyötepainike</string>
+  <string name="bigscreen_show_home_title">Näytä Koti-painike</string>
+  <string name="bigscreen_show_back_title">Näytä Takaisin-painike</string>
+  <string name="bigscreen_show_close_title">Näytä sulkemispainike</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Vasen napsautus</item>
+    <item>Oikea napsautus</item>
+    <item>Keskinapsautus</item>
+    <item>Ei toimintoa</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Hitain</item>
+    <item>Hitainta suurempi</item>
+    <item>Oletus</item>
+    <item>Oletusta suurempi</item>
+    <item>Nopein</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Ei kiihdytystä</item>
+    <item>Heikoin</item>
+    <item>Heikompi</item>
+    <item>Keskinkertainen</item>
+    <item>Vahvempi</item>
+    <item>Vahvin</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">Tällä moduulilla muut sovellukset voivat jakaa tekstikatkelmia yhdistetylle koneelle lähetettyinä näppäinpainalluksina</string>
+  <string name="sendkeystrokes_pref_category_title">Lähetä näppäinpainalluksia</string>
+  <string name="sendkeystrokes_pref_enabled">Salli näppäinpainallusten lähettäminen</string>
+  <string name="sendkeystrokes_pref_enabled_summary">Kuuntele dataa, jonka MIME-tyyppi on ”text/x-keystrokes”</string>
+  <string name="sendkeystrokes_safe_text_enabled">Lähetä turvallinen teksti välittömästi</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Lähetä lyhyet vain numeeriset jonot vahvistuksetta</string>
+  <string name="mpris_time_settings_title">Kelauspainikkeet</string>
+  <string name="mpris_time_settings_summary">Säädä painettaessa tapahtuvan kelauksen kestoa</string>
+  <string-array name="mpris_time_entries">
+    <item>10 sekuntia</item>
+    <item>20 sekuntia</item>
+    <item>30 sekuntia</item>
+    <item>1 minuutti</item>
+    <item>2 minuuttia</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Näytä mediasäädinilmoitukset</string>
+  <string name="mpris_notification_settings_summary">Sallii mediasoitintesi hallinnan Override Connectia avaamatta</string>
+  <string name="plugin_settings_with_name">%s-asetukset</string>
+  <string name="share_notification_preference">Äänekkäät ilmoitukset</string>
+  <string name="share_notification_preference_summary">Värise ja soita ääni tiedoston saapuessa</string>
+  <string name="share_destination_customize_summary_disabled">Vastaanotetut tiedostot näkyvät Latauksissa</string>
+  <string name="share_destination_customize_summary_enabled">Tiedostot tallennetaan alla olevaan kansioon</string>
+  <string name="filter_apps_info">Valittujen sovellusten ilmoitukset synkronoidaan.</string>
+  <string name="sftp_preference_configured_storage_locations">Asetetut tallennustilat</string>
+  <string name="sftp_preference_add_storage_location_title">Lisää tallennustila</string>
+  <string name="sftp_preference_edit_storage_location">Muokkaa tallennustilaa</string>
+  <string name="sftp_storage_preference_storage_location">Tallennustila</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Tämä sijainti on jo asetettu</string>
+  <string name="sftp_storage_preference_click_to_select">valitse napsauttamalla</string>
+  <string name="sftp_storage_preference_display_name">Näyttönimi</string>
+  <string name="sftp_storage_preference_display_name_already_used">Tämä näyttönimi on jo käytössä</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">Näyttönimi ei voi olla tyhjä</string>
+  <string name="sftp_action_mode_menu_delete">Poista</string>
+  <string name="digitizer_preference_title_hide_draw_button">Piilota piirtämiskuvake</string>
+  <string name="digitizer_preference_summary_hide_draw_button">Piilottaa piirtämiskuvakkeen kokonaan, jolloin sormella ei voi piirtää. Käytä vain, jos laite tukee piirtokynäsyötettä.</string>
+  <string name="digitizer_preference_title_draw_button_side">”Piirrä sormella” -painikkeen kylki</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Ylävasen</item>
+    <item>Yläoikea</item>
+    <item>Alavasen</item>
+    <item>Alaoikea</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Estetyt numerot</string>
+  <string name="telephony_pref_blocked_dialog_desc">Älä näytä soittoja näistä numeroista. Anna numero per rivi</string>
+  <string name="runcommand_category_device_controls_title">Laiteohjaimet</string>
+  <string name="runcommand_device_controls_summary">Jos laite tukee laiteohjaimia, määrittämäsi komennot ilmestyvät tähän.</string>
+  <string name="runcommand_name_as_title_title">Nämä otsikkona nimi</string>
+  <string name="extra_options">Lisäasetukset</string>
+  <string name="privacy_options">Yksityisyysasetukset</string>
+  <string name="set_privacy_options">Aseta yksityisyysasetukset</string>
+  <string name="block_contents">Estä ilmoitusten sisältö</string>
+  <string name="block_images">Estä ilmoitusten kuvat</string>
+  <string name="set_group_message_as_mms_title">Lähetä ryhmämultimediaviesti</string>
+  <string name="set_long_text_as_mms_title">Lähetä pitkä teksti multimediaviestinä</string>
+  <string name="convert_to_mms_after_title">Muunna multimediaviestiksi</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>Yhden viestin jälkeen</item>
+    <item>Kahden viestin jälkeen</item>
+    <item>Kolmen viestin jälkeen</item>
+    <item>Neljän viestin jälkeen</item>
+    <item>Viiden viestin jälkeen</item>
+  </string-array>
+  <string name="double_tap_to_drag">Vedä kaksoisnapauttamalla</string>
+  <string name="hold_to_drag">Vedä pitämällä pohjassa</string>
+  <string name="findmyphone_camera_explanation">Kameran käyttöoikeus sallii väläytettävän salamaa puhelinta etsittäessä</string>
+  <string name="findmyphone_open_settings_for_camera">Salli sovellusasetuksissa kameralle oikeus käyttää salamaa</string>
+  <string name="mpris_keepwatching_settings_title">Jatka toistoa</string>
+  <string name="mpris_keepwatching_settings_summary">Näytä hiljainen ilmoitus toiston jatkamisesta laitteella median sulkeuduttua</string>
+  <string name="pref_presenter_enable_volume_keys_title">Vaihda dioja äänenvoimakkuuspainikkeilla</string>
+  <string name="pref_presenter_sensitivity_title">Osoitinherkkyys</string>
+  <string name="pref_presenter_enable_volume_keys_summary">Valmiustilassa tätä ei tueta Android-versioissa 13–15</string>
+  <string name="pref_mpris_volume_control_title">Äänenvoimakkuuden laitepainikkeet</string>
+  <string name="pref_mpris_volume_control_summary">Hallitse yhdistetyn laitteen äänenvoimakkuutta tämän puhelimen laitepainikkein</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Toetsenbordinvoer wordt niet ondersteund door het gepaarde apparaat</string>
+  <string name="sendkeystrokes_send_to">Toetsaanslagen verzenden naar</string>
+  <string name="sendkeystrokes_textbox_hint">Toetsaanslagen verzenden naar host</string>
+  <string name="sendkeystrokes_disabled_toast">Verzenden van toetsaanslagen is uitgeschakeld - schakel het in in de instellingen</string>
+  <string name="sendkeystrokes_sent_text">%1$s verzenden naar apparaat %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Als toetsaanslagen verzenden</string>
+  <string name="left_click">Linker muisklik verzenden</string>
+  <string name="right_click">Verstuur een rechter muisklik</string>
+  <string name="middle_click">Verstuur een middelste muisklik</string>
+  <string name="show_keyboard">Toetsenbord tonen</string>
+  <string name="show_mouse_and_keyboard">Muis en toetsenbord tonen</string>
+  <string name="digitizer_draw_button">Tekenen met vinger</string>
+  <string name="bigscreen_home">Home</string>
+  <string name="bigscreen_close">Sluiten</string>
+  <string name="bigscreen_up">Omhoog</string>
+  <string name="bigscreen_left">Links</string>
+  <string name="bigscreen_select">Selecteren</string>
+  <string name="bigscreen_right">Rechts</string>
+  <string name="bigscreen_down">Omlaag</string>
+  <string name="bigscreen_back">Terug</string>
+  <string name="bigscreen_mic">Mic</string>
+  <string name="bigscreen_optional_permission_explanation">Om microfooninvoer vanaf uw telefoon te delen moet u toegang geven tot de geluidsinvoer van de telefoon</string>
+  <string name="bigscreen_speech_extra_prompt">Spraak</string>
+  <string name="clear_compose">Wissen</string>
+  <string name="send_compose">Verzenden</string>
+  <string name="open_compose_send">Tekst opstellen</string>
+  <string name="enable_fullscreen">Volledig scherm inschakelen</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Override Connect 裝置</string>
+  <string name="add_command">增加一行命令</string>
+  <string name="addcommand_explanation2">您可以在 Override Connect 系統設定中新增命令</string>
+  <string name="add_command_description">您可以在電腦上增加命令</string>
+  <string name="copy_url_to_clipboard">將 URL 複製到剪貼簿</string>
+  <string name="add_to_home_screen">新增到主畫面</string>
+  <string name="runcommand_notpaired">裝置未配對</string>
+  <string name="runcommand_nosuchdevice">沒有這樣的裝置</string>
+  <string name="runcommand_stop">停止目前指令</string>
+  <string name="runcommand_clear_output">清除輸出</string>
+</resources>

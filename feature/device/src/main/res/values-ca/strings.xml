@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Desaparella</string>
+  <string name="cancel_pairing">Cancel·la l\'aparellament</string>
+  <string name="encryption_info_title">Informació de l\'encriptatge</string>
+  <string name="pair_requested">S\'ha demanat aparellar</string>
+  <string name="pair_succeeded">S\'ha aparellat correctament</string>
+  <string name="request_pairing">Demana aparellar</string>
+  <string name="pairing_accept">Accepta</string>
+  <string name="pairing_reject">Rebutja</string>
+  <string name="protocol_version">Versió del protocol:</string>
+  <string name="unreachable_unpaired_description">No es pot accedir al dispositiu i no està aparellat</string>
+  <string name="plugins_need_permission">Alguns connectors necessiten permisos per a funcionar (toqueu per a més informació):</string>
+  <string name="plugins_need_optional_permission">Alguns connectors tenen característiques desactivades per la falta de permís (toqueu per a més informació):</string>
+</resources>

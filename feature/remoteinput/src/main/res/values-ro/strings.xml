@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Apăsarea de taste nu e susținută de către dispozitivul asociat</string>
+  <string name="sendkeystrokes_send_to">Trimite apăsări de taste către</string>
+  <string name="sendkeystrokes_textbox_hint">Trimite apăsări de taste către gazdă</string>
+  <string name="sendkeystrokes_disabled_toast">Trimiterea de apăsări de taste e dezactivată – activați-o în configurări</string>
+  <string name="sendkeystrokes_sent_text">Trimis %1$s către dispozitivul %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Trimite ca apăsări de taste</string>
+  <string name="left_click">Trimite clic stâng</string>
+  <string name="right_click">Trimite clic drept</string>
+  <string name="middle_click">Trimite clic mijlociu</string>
+  <string name="show_keyboard">Arată tastatura</string>
+  <string name="show_mouse_and_keyboard">Arată mausul și tastatura</string>
+  <string name="digitizer_draw_button">Desenează cu degetul</string>
+  <string name="bigscreen_home">Acasă</string>
+  <string name="bigscreen_up">Sus</string>
+  <string name="bigscreen_left">Stânga</string>
+  <string name="bigscreen_select">Alege</string>
+  <string name="bigscreen_right">Dreapta</string>
+  <string name="bigscreen_down">Jos</string>
+  <string name="bigscreen_back">Înapoi</string>
+  <string name="bigscreen_mic">Mic</string>
+  <string name="bigscreen_optional_permission_explanation">Pentru a partaja microfonul de la telefon, trebuie să permiteți accesul laintrarea de sunet a telefonului dumneavoastră.</string>
+  <string name="bigscreen_speech_extra_prompt">Vorbire</string>
+  <string name="clear_compose">Curăță</string>
+  <string name="send_compose">Expediază</string>
+  <string name="open_compose_send">Compune textul</string>
+  <string name="enable_fullscreen">Activează ecranul complet</string>
+</resources>

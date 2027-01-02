@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Keri tagasi</string>
+  <string name="mpris_ff">Kiiresti edasi</string>
+  <string name="mpris_volume">Helitugevus</string>
+  <string name="no_players_connected">Ühtegi mängijat ei leitud</string>
+  <string name="mpris_stop">Peata aktiivne mängija</string>
+  <string name="mute">Tumm</string>
+  <string name="mpris_open_url">Jätka esitamist siin</string>
+  <string name="cant_open_url">URL-i avamine esitamise jätkamiseks nurjus</string>
+</resources>

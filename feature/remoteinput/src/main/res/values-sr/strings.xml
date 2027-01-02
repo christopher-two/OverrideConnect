@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Упарени уређај не подржава унос тастатуром</string>
+  <string name="sendkeystrokes_send_to">Пошаљи притиске тастера на</string>
+  <string name="sendkeystrokes_textbox_hint">Пошаљи притиске тастера домаћину</string>
+  <string name="sendkeystrokes_disabled_toast">Слање притисака тастера је искључено — укључите га у поставкама</string>
+  <string name="sendkeystrokes_sent_text">„%1$s“ послато на уређај %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Пошаљи као притиске тастера</string>
+  <string name="left_click">Пошаљи леви клик</string>
+  <string name="right_click">Пошаљи десни клик</string>
+  <string name="middle_click">Пошаљи средњи клик</string>
+  <string name="show_keyboard">Прикажи тастатуру</string>
+  <string name="show_mouse_and_keyboard">Прикажи миш и тастатуру</string>
+  <string name="digitizer_draw_button">Цртај прстом</string>
+  <string name="bigscreen_home">Домаћи екран</string>
+  <string name="bigscreen_close">Затвори</string>
+  <string name="bigscreen_up">Горе</string>
+  <string name="bigscreen_left">Лево</string>
+  <string name="bigscreen_select">Изабери</string>
+  <string name="bigscreen_right">Десно</string>
+  <string name="bigscreen_down">Доле</string>
+  <string name="bigscreen_back">Назад</string>
+  <string name="bigscreen_mic">Микрофон</string>
+  <string name="bigscreen_optional_permission_explanation">Да бисте делили улаз микрофона са телефона, морате дати приступ звучном улазу телефона</string>
+  <string name="bigscreen_speech_extra_prompt">Говор</string>
+  <string name="clear_compose">Очисти</string>
+  <string name="send_compose">Пошаљи</string>
+  <string name="open_compose_send">Састави текст</string>
+  <string name="enable_fullscreen">Укључи режим целог екрана</string>
+</resources>

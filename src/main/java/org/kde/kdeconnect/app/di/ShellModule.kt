@@ -21,7 +21,7 @@ import org.kde.kdeconnect.app.presentation.MainViewModel
 import org.kde.kdeconnect.app.presentation.PluginPermissionViewModel
 import org.kde.kdeconnect.core.connection.DeviceConnections
 import org.kde.kdeconnect.core.device.PairingNotifier
-import org.kde.kdeconnect.core.navigation.AppScreens
+import org.kde.kdeconnect.plugins.AppScreens
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModelOf

@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="remotekeyboard_editing_only_title">Работете с отдалечените клавиши само при редактиране</string>
+  <string name="mousepad_sensitivity_settings_title">Настройка на чувствителността на тъчпада</string>
+  <string name="mousepad_mouse_buttons_title">Показване на бутони на мишката</string>
+  <string name="mousepad_acceleration_profile_settings_title">Задаване на ускорение на показалеца</string>
+  <string name="mousepad_scroll_direction_title">Обръщане на посоката на превъртане</string>
+  <string name="mousepad_scroll_sensitivity_title">Чувствителност на превъртането</string>
+  <string name="gyro_mouse_enabled_title">Активиране на жироскопската мишка</string>
+  <string name="gyro_mouse_sensitivity_title">Чувствителност на жироскопа</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Щракване с ляв бутон</item>
+    <item>Щракване с десен бутон</item>
+    <item>Щракване със среден бутон</item>
+    <item>Не</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Най-бавно</item>
+    <item>Над най-бавното</item>
+    <item>По подразбиране</item>
+    <item>Над стандартното</item>
+    <item>Най-бърз</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Без ускорение</item>
+    <item>Най-слабо</item>
+    <item>По-бавно</item>
+    <item>Средно</item>
+    <item>По-силно</item>
+    <item>Най-силно</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">Този модул позволява на други приложения да споделят текстови сегменти като натискания на клавиши, коитоще се изпраща до свързания хост</string>
+  <string name="sendkeystrokes_pref_category_title">Изпращане клавишни набирания</string>
+  <string name="sendkeystrokes_pref_enabled">Активиране на изпращане на клавишни набирания</string>
+  <string name="sendkeystrokes_pref_enabled_summary">Следене за данни с mime тип \"text/x-keystrokes\"</string>
+  <string name="sendkeystrokes_safe_text_enabled">Изпращане на безопасен текст незабавно</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Изпращане на кратки само цифрови низове без потвърждение</string>
+  <string name="mpris_time_settings_title">Бутони за превъртане напред/назад</string>
+  <string name="mpris_time_settings_summary">Регулиране на времето за превъртане напред/назад при натискане</string>
+  <string-array name="mpris_time_entries">
+    <item>10 секунди</item>
+    <item>20 секунди</item>
+    <item>30 секунди</item>
+    <item>1 минута</item>
+    <item>2 минути</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Показване на известие за управление на медиите</string>
+  <string name="mpris_notification_settings_summary">Разрешаване на управлението на медийните плейъри, без да отваряте Override Connect</string>
+  <string name="plugin_settings_with_name">%s настройки</string>
+  <string name="share_notification_preference">Шумни известия</string>
+  <string name="share_notification_preference_summary">Вибриране и възпроизвеждане на звук при получаване на файл</string>
+  <string name="share_destination_customize_summary_disabled">Получените файлове ще се появят в Download</string>
+  <string name="share_destination_customize_summary_enabled">Файловете ще се съхраняват в директорията по-долу</string>
+  <string name="filter_apps_info">Известията ще се синхронизират за избраните приложения.</string>
+  <string name="sftp_preference_configured_storage_locations">Конфигурирани места за съхранение</string>
+  <string name="sftp_preference_add_storage_location_title">Добавяне на място за съхранение</string>
+  <string name="sftp_preference_edit_storage_location">Редактиране на място за съхранение</string>
+  <string name="sftp_storage_preference_storage_location">Място за съхранение</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Това местоположение вече е конфигурирано</string>
+  <string name="sftp_storage_preference_click_to_select">кликнете за избор</string>
+  <string name="sftp_storage_preference_display_name">Показвано име</string>
+  <string name="sftp_storage_preference_display_name_already_used">Това име на дисплея вече се използва</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">Името на дисплея не може да бъде празно</string>
+  <string name="sftp_action_mode_menu_delete">Изтриване</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Top left</item>
+    <item>Top right</item>
+    <item>Bottom left</item>
+    <item>Bottom right</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Блокирани номера</string>
+  <string name="runcommand_category_device_controls_title">Контроли на устройство</string>
+  <string name="runcommand_device_controls_summary">Ако устройството ви поддържа Контроли, конфигурираните от вас команди ще се появяват там.</string>
+  <string name="runcommand_name_as_title_title">Показване на името като заглавие</string>
+  <string name="extra_options">Допълнителни опции</string>
+  <string name="privacy_options">Опции за поверителност</string>
+  <string name="set_privacy_options">Задаване на опции за поверителност</string>
+  <string name="block_contents">Блокиране на съдържанието на известията</string>
+  <string name="block_images">Блокиране на изображения в известията</string>
+  <string name="set_group_message_as_mms_title">Изпращане на групови MMS</string>
+  <string name="set_long_text_as_mms_title">Изпращане на дълъг текст като MMS</string>
+  <string name="convert_to_mms_after_title">Конвертиране в MMS</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>След едно съобщение</item>
+    <item>След две съобщения</item>
+    <item>След три съобщения</item>
+    <item>След четири съобщения</item>
+    <item>След пет съобщения</item>
+  </string-array>
+  <string name="double_tap_to_drag">Двойно докосване за влачене</string>
+  <string name="hold_to_drag">Задържане за влачене</string>
+  <string name="mpris_keepwatching_settings_title">Продължаване на възпроизвеждането</string>
+  <string name="mpris_keepwatching_settings_summary">Показване на безшумно известие за продължаване на възпроизвеждането на това устройство след затваряне на медия</string>
+</resources>

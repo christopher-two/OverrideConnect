@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Kohandatud seade kustutati</string>
+  <string name="undo">Võta tagasi</string>
+  <string name="add_device_dialog_title">Seadme lisamine</string>
+  <string name="add_device_hint">Masinanimi või IP-aadress</string>
+</resources>

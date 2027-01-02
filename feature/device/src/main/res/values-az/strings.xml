@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Ayırmaq</string>
+  <string name="cancel_pairing">Qoşulmanı ləğv edin</string>
+  <string name="encryption_info_title">Şifrələmə məlumatı</string>
+  <string name="pair_requested">Qoşulma soruşuldu</string>
+  <string name="request_pairing">Qoşulma tələbi</string>
+  <string name="pairing_accept">Qəbul etmək</string>
+  <string name="pairing_reject">İmtina etmək</string>
+  <string name="plugins_need_permission">Bəzi qoşmaların işləməsi üçün icazələr lazımdır (daha çox məlumat üçün toxunun):</string>
+  <string name="plugins_need_optional_permission">Bəzi qoşmalarda icazə çatışmamazlığı səbəbindən bir sıra imkanlar söndürülmüşdür (daha çox məlumat üçün toxunun)</string>
+</resources>

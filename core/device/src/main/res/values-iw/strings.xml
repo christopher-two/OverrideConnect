@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">נגמר הזמן</string>
+  <string name="error_clocks_not_match">שעוני המכשירים לא תואמים</string>
+  <string name="error_canceled_by_user">בוטל על ידי המשתמש</string>
+  <string name="error_canceled_by_other_peer">בוטל מהצד השני</string>
+  <string name="permission_explanation">תוסף זה צריך הרשאות כדי לעבוד</string>
+  <string name="optional_permission_explanation">יש להעניק הרשאות נוספות כדי להפעיל את כל היכולות</string>
+  <string name="runcommand_notreachable">המכשיר לא נגיש</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Устройства на Override Connect</string>
+  <string name="add_command">Добавяне на команда</string>
+  <string name="addcommand_explanation2">Можете да добавите нови команди в системните настройки на Override Connect</string>
+  <string name="add_command_description">Можете да добавяте команди на работния плот</string>
+  <string name="copy_url_to_clipboard">Копиране на URL в клипборда</string>
+  <string name="runcommand_notpaired">Устройството не е сдвоено</string>
+  <string name="runcommand_nosuchdevice">Няма такова устройство</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="unknown_device">Okänd apparat</string>
+  <string name="share_to">Dela med…</string>
+  <string name="unreachable_share_toast">Webbadressen delas nästa gången apparaten ansluts.</string>
+</resources>

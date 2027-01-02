@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="report_bug">Nahlásiť chybu</string>
+  <string name="source_code">Zdrojový kód</string>
+  <string name="authors">Tvorcovia</string>
+  <string name="maintainer_and_developer">Správca a vývojár</string>
+  <string name="developer">Vývojár</string>
+  <string name="apple_support">Podpora macOS. Práca na podpore iOS</string>
+  <string name="bug_fixes_and_general_improvements">Opravy chýb a všeobecné vylepšenia</string>
+  <string name="samoilenko_yuri_task">Implementácia SFTP, opravy chýb a všeobecné vylepšenia</string>
+  <string name="aniket_kumar_task">Vylepšenia zásuvného modulu SMS</string>
+  <string name="alex_fiestas_task">Vylepšenia zásuvného modulu kontaktov</string>
+  <string name="maxim_leshchenko_task">Vylepšenia rozhrania a táto stránka O aplikácii</string>
+  <string name="holger_kaelberer_task">Zásuvný modul vzdialenej klávesnice a opravy chýb</string>
+  <string name="saikrishna_arcot_task">Podpora používania klávesnice v zásuvnom module vzdialeného vstupu, opravy chýb a všeobecné vylepšenia</string>
+  <string name="shellwen_chen_task">Vylepšenie bezpečnosti SFTP, vylepšenie udržiavateľnosti tohto projektu, opravy chýb a všeobecné vylepšenia</string>
+  <string name="everyone_else">Všetci ostatní, ktorí v priebehu rokov prispeli do Override Connect</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">Denumire nevalidă a dispozitivului</string>
+  <string name="custom_devices_settings_summary">Dispozitive %d adăugate manual</string>
+  <string name="custom_device_list">Adaugă dispozitive după IP</string>
+  <string name="device_rename_title">Redenumește dispozitivul</string>
+  <string name="device_rename_confirm">Redenumește</string>
+  <string name="no_file_browser">Nu e niciun navigator de fișiere instalat.</string>
+  <string name="settings_rename">Denumire dispozitiv</string>
+  <string name="settings_export_logs">Exportă jurnale Override Connect</string>
+  <string name="settings_export_logs_text">Generează un fișier cu informații despre execuție ce pot ajuta la depanarea defectelor.</string>
+  <string name="setting_persistent_notification">Arată notificare persistentă</string>
+  <string name="setting_persistent_notification_oreo">Notificare persistentă</string>
+  <string name="setting_persistent_notification_description">Atingeți pentru a activa/dezactiva în configurările notificării</string>
+  <string name="bluetooth_permission_needed_desc">Override Connect necesită permisiunea de a se conecta la dispozitive din apropiere pentru a face dispozitivele asociate prin Bluetooth disponibile în Override Connect.</string>
+  <string name="theme_dialog_title">Alege tematica</string>
+  <string name="enable_bluetooth">Activează Bluetooth (beta)</string>
+</resources>

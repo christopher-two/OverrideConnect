@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="settings">Innstillingar</string>
+  <string name="trusted_networks">Tiltrudde nettverk</string>
+  <string name="pref_plugin_bigscreen">TV-fjernkontroll</string>
+  <string name="licenses">Lisensar</string>
+  <string name="about">Om</string>
+</resources>

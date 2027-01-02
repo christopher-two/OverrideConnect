@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">Teikneplate</string>
+  <string name="pref_plugin_mousepad">Fjernstyring</string>
+  <string name="pref_plugin_mpris">Medieavspelingsstyring</string>
+  <string name="pref_plugin_runcommand">Køyr kommando</string>
+  <string name="device_list_empty">Ingen einingar</string>
+  <string name="open_settings">Opna innstillingar</string>
+  <string name="open_mpris_controls">Medieavspelingsstyring</string>
+  <string name="device_menu_plugins">Programtillegg-oppsett</string>
+  <string name="mpris_play">Spel</string>
+  <string name="mpris_pause">Pause</string>
+  <string name="mpris_previous">Førre</string>
+  <string name="mpris_next">Neste</string>
+  <string name="share">Del</string>
+  <string name="send_files">Send filer</string>
+  <string name="refresh">Oppdater</string>
+  <string name="unreachable_description">Får ikkje kontakt med den para eininga. Sjå til at ho er kopla til same nettverk.</string>
+  <string name="findmyphone_found">Fann han</string>
+  <string name="close">Lukk</string>
+  <string name="addcommand_explanation">Ingen kommandoar er registrerte</string>
+  <string name="clipboard_toast">Kopiert til utklippstavla</string>
+  <string name="runcommand_noruncommandplugin">Eininga har ikkje «Køyr kommando»-tillegget slått på</string>
+  <string name="devices">Einingar</string>
+  <string name="location_permission_needed_title">Krev utvida løyve</string>
+  <string name="plugin_stats">Programtillegg-statistikk</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Zurückspulen</string>
+  <string name="mpris_ff">Vorspulen</string>
+  <string name="mpris_loop">Wiederholen</string>
+  <string name="mpris_shuffle">Mischen</string>
+  <string name="mpris_volume">Lautstärke</string>
+  <string name="no_players_connected">Keine Medienspieler gefunden</string>
+  <string name="mpris_stop">Die aktuelle Medienwiedergabe beenden</string>
+  <string name="mute">Stummschalten</string>
+  <string name="mpris_open_url">Wiedergabe hier fortsetzen</string>
+  <string name="cant_open_url">Die URL zum Fortsetzen der Wiedergabe kann nicht geöffnet werden</string>
+</resources>

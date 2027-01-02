@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Zapamćeni uređaji</string>
+  <string name="protocol_version_newer">Ovaj uređaj koristi noviju verziju protokola</string>
+</resources>

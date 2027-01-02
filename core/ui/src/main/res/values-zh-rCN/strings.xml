@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">数位板</string>
+  <string name="pref_plugin_mousepad">远程输入</string>
+  <string name="pref_plugin_mpris">多媒体控制</string>
+  <string name="pref_plugin_runcommand">运行命令</string>
+  <string name="device_list_empty">无设备</string>
+  <string name="open_settings">打开设置</string>
+  <string name="open_mpris_controls">多媒体控制</string>
+  <string name="device_menu_plugins">插件设置</string>
+  <string name="mpris_play">播放</string>
+  <string name="mpris_pause">暂停</string>
+  <string name="mpris_previous">上一曲</string>
+  <string name="mpris_next">下一曲</string>
+  <string name="share">分享</string>
+  <string name="send_files">发送文件</string>
+  <string name="refresh">刷新</string>
+  <string name="unreachable_description">此配对设备不可达。请确认它已经连接到与您相同的网络。</string>
+  <string name="findmyphone_found">已发现</string>
+  <string name="close">关闭</string>
+  <string name="addcommand_explanation">没有已注册的命令</string>
+  <string name="clipboard_toast">已复制到剪贴板</string>
+  <string name="runcommand_noruncommandplugin">此设备没有启用“运行命令插件”</string>
+  <string name="devices">设备</string>
+  <string name="location_permission_needed_title">需要权限</string>
+  <string name="plugin_stats">插件状态</string>
+</resources>

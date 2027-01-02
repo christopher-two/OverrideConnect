@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Rebobina</string>
+  <string name="mpris_ff">Avantia velocemente</string>
+  <string name="mpris_loop">Anella</string>
+  <string name="mpris_shuffle">Shuffle (miscer)</string>
+  <string name="mpris_volume">Volumine</string>
+  <string name="no_players_connected">Necun Jocatores trovate</string>
+  <string name="mute">Surdina</string>
+  <string name="mpris_open_url">Continua a executar hic</string>
+  <string name="cant_open_url">Non pote aperir URL per continuar a executar</string>
+</resources>

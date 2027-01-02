@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Посебан уређај је обрисан</string>
+  <string name="custom_device_list_help">Ако ваш уређај није аутоматски откривен, можете додати његову ИП адресу или име домаћина кликом на дугме испод</string>
+  <string name="undo">Опозови</string>
+  <string name="add_device_dialog_title">Додај уређај</string>
+  <string name="add_device_hint">Име домаћина или ИП адреса</string>
+  <string name="ping_result">Време пинга: %1$d ms</string>
+  <string name="ping_failed">Не могу да пингујем уређај</string>
+  <string name="ping_in_progress">Пингујем…</string>
+  <string name="device_host_invalid">Домаћин није исправан. Употребите исправно име домаћина, ИПв4 или ИПв6 адресу</string>
+  <string name="device_host_duplicate">Домаћин већ постоји на списку</string>
+</resources>

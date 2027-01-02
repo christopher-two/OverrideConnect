@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Malparigi</string>
+  <string name="cancel_pairing">Nuligi parigon</string>
+  <string name="encryption_info_title">Ĉifrada Informo</string>
+  <string name="pair_requested">Parigo alpetiĝis</string>
+  <string name="pair_succeeded">Parigo sukcesis</string>
+  <string name="request_pairing">Peti parigon</string>
+  <string name="pairing_accept">Akcepti</string>
+  <string name="pairing_reject">Malakcepti</string>
+  <string name="protocol_version">Protokolversio:</string>
+  <string name="plugins_need_permission">Iuj Kromaĵoj bezonas permesojn por funkcii (frapu por pliaj informoj):</string>
+  <string name="plugins_need_optional_permission">Iuj kromprogramoj havas funkciojn malŝaltitaj pro manko de permeso (frapu por pliaj informoj):</string>
+</resources>

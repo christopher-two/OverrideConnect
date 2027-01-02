@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Dispozitive Override Connect</string>
+  <string name="add_command">Adaugă o comandă</string>
+  <string name="addcommand_explanation2">Puteți adăuga noi comenzi în configurările de sistem Override Connect</string>
+  <string name="add_command_description">Puteți adăuga comenzi pe calculatorul de birou</string>
+  <string name="copy_url_to_clipboard">Copiază URL în clipboard</string>
+  <string name="runcommand_notpaired">Dispozitivul nu e asociat</string>
+  <string name="runcommand_nosuchdevice">Nu există un asemenea dispozitiv</string>
+</resources>

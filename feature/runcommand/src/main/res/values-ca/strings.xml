@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Dispositius del Override Connect</string>
+  <string name="add_command">Afegeix una ordre</string>
+  <string name="addcommand_explanation2">Podeu afegir ordres noves a l\'Arranjament del sistema del Override Connect</string>
+  <string name="add_command_description">Podeu afegir ordres per a l\'escriptori</string>
+  <string name="copy_url_to_clipboard">Copia l\'URL al porta-retalls</string>
+  <string name="add_to_home_screen">Afegeix a la pantalla inicial</string>
+  <string name="runcommand_notpaired">El dispositiu no està aparellat</string>
+  <string name="runcommand_nosuchdevice">El dispositiu no existeix</string>
+  <string name="runcommand_stop">Atura l\'ordre actual</string>
+  <string name="runcommand_clear_output">Neteja la sortida</string>
+</resources>

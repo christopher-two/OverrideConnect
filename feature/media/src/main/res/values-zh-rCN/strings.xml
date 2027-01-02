@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">倒退</string>
+  <string name="mpris_ff">快进</string>
+  <string name="mpris_loop">循环播放</string>
+  <string name="mpris_shuffle">随机播放</string>
+  <string name="mpris_volume">音量</string>
+  <string name="no_players_connected">未找到播放器</string>
+  <string name="mpris_stop">停止但前播放器</string>
+  <string name="mute">静音</string>
+  <string name="mpris_open_url">继续在此播放</string>
+  <string name="cant_open_url">无法大概 URL 继续播放</string>
+</resources>

@@ -24,8 +24,18 @@ class DependencyRulesTest {
     }
 
     @Test
+    fun `only the app knows Koin, and the others get what they need when they are made`() = checkRule { source ->
+        val koin = source.imports.filter { it.startsWith("org.koin.") }
+        when {
+            !source.isIn("app") -> koin
+            !source.isIn("app/di") -> koin.filter { it.startsWith("org.koin.dsl.") || it.startsWith("org.koin.core.module.") }
+            else -> emptyList()
+        }.takeIf { it.isNotEmpty() }?.joinToString()
+    }
+
+    @Test
     fun `only the core network knows how the requests are made`() = checkRule { source ->
-        val isAllowed = source.isIn("core/network") || source.path == "core/di/CoreModule.kt"
+        val isAllowed = source.isIn("core/network") || source.path == "app/di/CoreModule.kt"
         source.imports.filter { !isAllowed && it.startsWith("io.ktor.") || it.startsWith("okhttp3.") }
             .takeIf { it.isNotEmpty() }?.joinToString()
             ?: source.find(Regex("""\b(Https?URLConnection|openConnection\(|openStream\(|DefaultHttpClient)"""))

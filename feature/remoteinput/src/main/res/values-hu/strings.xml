@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="sendkeystrokes_send_to">Billentyűleütések küldése ide:</string>
+  <string name="sendkeystrokes_textbox_hint">Billentyűleütések küldése a gazdagépnek</string>
+  <string name="sendkeystrokes_disabled_toast">Billentyűleütések küldése kikapcsolva - kapcsolja be a beállításokban</string>
+  <string name="sendkeystrokes_sent_text">%1$s küldése a(z) %2$s eszköznek</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Küldés billentyűleütésként</string>
+  <string name="right_click">Jobb kattintás küldése</string>
+  <string name="middle_click">Középső kattintás küldése</string>
+  <string name="show_keyboard">Billentyűzet megjelenítése</string>
+  <string name="bigscreen_home">Kezdőképernyő</string>
+  <string name="bigscreen_up">Fel</string>
+  <string name="bigscreen_left">Balra</string>
+  <string name="bigscreen_select">Kiválasztás</string>
+  <string name="bigscreen_right">Jobbra</string>
+  <string name="bigscreen_down">Le</string>
+  <string name="bigscreen_mic">Mikrofon</string>
+  <string name="bigscreen_optional_permission_explanation">A telefon mikrofonbemenetének megosztásához hozzáférést kell biztosítania a telefon hangbemenetéhez</string>
+  <string name="bigscreen_speech_extra_prompt">Beszéljen</string>
+  <string name="clear_compose">Törlés</string>
+  <string name="send_compose">Küldés</string>
+  <string name="open_compose_send">Szöveg írása</string>
+</resources>

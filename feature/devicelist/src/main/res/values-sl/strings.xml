@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Naprave, ki so zapomnjene</string>
+  <string name="pairing_missing_local_network_permission">Manjkajoče dovoljenje za dostop do bližnjih naprav, aplikacija ne bo delovala.</string>
+  <string name="pairing_duplicate_names">POZOR: Obstaja več naprav z istim imenom.</string>
+  <string name="protocol_version_newer">Ta naprava uporablja novejšo različico protokola</string>
+  <string name="no_wifi">Niste povezani z omrežjem Wi-Fi, zato morda ne boste mogli videti nobene naprave. Kliknite tukaj, če želite omogočiti Wi-Fi.</string>
+  <string name="on_non_trusted_message">Ni v zaupanja vrednem omrežju: samodejno odkrivanje je onemogočeno.</string>
+  <string name="no_notifications">Obvestila so onemogočena, ne boste prejemali obvestil o dohodnih zahtevah za uparjanje.</string>
+</resources>

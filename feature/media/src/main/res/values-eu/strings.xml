@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Atzera eraman</string>
+  <string name="mpris_ff">Aurrera eraman</string>
+  <string name="mpris_loop">Begizta</string>
+  <string name="mpris_shuffle">Nahasi</string>
+  <string name="mpris_volume">Bolumena</string>
+  <string name="no_players_connected">Ez da jotzailerik aurkitu</string>
+  <string name="mpris_stop">Gelditu uneko jotzailea</string>
+  <string name="mute">Isilarazi</string>
+  <string name="mpris_open_url">Jarraitu hemen jotzen</string>
+  <string name="cant_open_url">Ezin da ireki URLa jotzen jarraitzeko</string>
+</resources>

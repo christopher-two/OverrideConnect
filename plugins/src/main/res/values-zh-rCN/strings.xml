@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">来电通知</string>
+  <string name="pref_plugin_telephony_desc">发送来电通知</string>
+  <string name="pref_plugin_battery">电池报告</string>
+  <string name="pref_plugin_battery_desc">定期报告电池状态</string>
+  <string name="pref_plugin_connectivity_report">连接报告</string>
+  <string name="pref_plugin_connectivity_report_desc">报告网络信号强度和状态</string>
+  <string name="pref_plugin_digitizer_desc">使用您的设备作为带有压感的数位板</string>
+  <string name="pref_plugin_sftp">文件系统访问</string>
+  <string name="pref_plugin_sftp_desc">允许远程浏览设备的文件系统</string>
+  <string name="pref_plugin_clipboard">剪贴板同步</string>
+  <string name="pref_plugin_clipboard_desc">共享剪贴板内容</string>
+  <string name="pref_plugin_clipboard_sent">剪贴板已发送</string>
+  <string name="pref_plugin_mousepad_desc_nontv">将您的手机或平板电脑用作触摸板和键盘</string>
+  <string name="pref_plugin_presenter">演示遥控</string>
+  <string name="pref_plugin_presenter_desc">使用移动设备切换幻灯片</string>
+  <string name="pref_plugin_remotekeyboard_ime">键盘接收器 (通过安卓键盘)</string>
+  <string name="pref_plugin_remotekeyboard_accessibility">键盘接收器 (通过无障碍辅助)</string>
+  <string name="pref_plugin_remotekeyboard_desc">从远程设备接收按键事件</string>
+  <string name="pref_plugin_mpris_desc">遥控媒体播放器</string>
+  <string name="pref_plugin_runcommand_desc">触发您的手机或平板电脑的远程命令</string>
+  <string name="pref_plugin_contacts">联系人同步</string>
+  <string name="pref_plugin_contacts_desc">允许同步设备的通讯录</string>
+  <string name="pref_plugin_ping">Ping</string>
+  <string name="pref_plugin_ping_desc">发送和接受 Ping</string>
+  <string name="pref_plugin_notifications">通知同步</string>
+  <string name="pref_plugin_notifications_desc">从其他设备访问您的通知</string>
+  <string name="pref_plugin_receive_notifications">接收通知</string>
+  <string name="pref_plugin_receive_notifications_desc">从其他设备接收通知并显示在 Android 上</string>
+  <string name="pref_plugin_sharereceiver">发送和接收</string>
+  <string name="pref_plugin_sharereceiver_desc">在设备间共享文件和链接</string>
+  <string name="pref_plugin_inputdevicesreceiver">共享输入设备</string>
+  <string name="pref_plugin_inputdevicesreceiver_desc">与远程设备共享鼠标和键盘</string>
+  <string name="open_accessibility_settings">打开无障碍辅助设置</string>
+  <string name="open_input_settings">打开键盘设置</string>
+  <string name="no_permissions">您需要授予权限以访问通知</string>
+  <string name="no_permission_mprisreceiver">为了控制您的媒体播放器，您需要授予访问通知的权限</string>
+  <string name="no_permissions_remotekeyboard_ime">要接收按键输入，您需要将 Override Connect 远程键盘激活为 Android 的输入法</string>
+  <string name="no_permissions_remotekeyboard_accessibility">要接收按键输入，您需要授予无障碍辅助权限。</string>
+  <string name="send_ping">发送 Ping</string>
+  <string name="remotekeyboard_not_connected">没有活动的远程键盘链接，请在 Override Connect 中连接</string>
+  <string name="remotekeyboard_connected">远程键盘连接已启用</string>
+  <string name="remotekeyboard_multiple_connections">发现多个远程键盘连接，请选择要配置的设备</string>
+  <string name="open_mousepad">远程输入</string>
+  <string name="open_mousepad_tv">电视遥控器</string>
+  <string name="mouse_receiver_plugin_description">接收远程鼠标移动</string>
+  <string name="mouse_receiver_plugin_name">鼠标接收器</string>
+  <string name="mouse_receiver_no_permissions">要接收远程触摸输入，您需要授予无障碍辅助权限。</string>
+  <string name="unknown_sender">未知发送者</string>
+  <plurals name="incoming_file_title">
+    <item quantity="other">正在从 %2$s 接收 %1$d 个文件</item>
+  </plurals>
+  <plurals name="incoming_files_text">
+    <item quantity="other">(%3$d 个文件中的第 %2$d 个)：%1$s</item>
+  </plurals>
+  <plurals name="outgoing_file_title">
+    <item quantity="other">正在发送 %1$d 个文件到 %2$s</item>
+  </plurals>
+  <plurals name="outgoing_files_text">
+    <item quantity="other">(%3$d 个文件中的 %2$d 个)：%1$s</item>
+  </plurals>
+  <plurals name="received_files_title">
+    <item quantity="other">已从 %1$s 接收了 %2$d 个文件</item>
+  </plurals>
+  <plurals name="received_files_fail_title">
+    <item quantity="other">从 %1$s 接收的 %3$d 个文件中的 %2$d 个失败</item>
+  </plurals>
+  <plurals name="sent_files_title">
+    <item quantity="other">已发送 %2$d 个文件到 %1$s</item>
+  </plurals>
+  <plurals name="send_files_fail_title">
+    <item quantity="other">发送给 %1$s 的 %3$d 个文件中的 %2$d 个失败</item>
+  </plurals>
+  <string name="tap_to_open">点击打开</string>
+  <string name="received_file_text">点击打开“%1s”</string>
+  <string name="cannot_create_file">无法创建文件 %s</string>
+  <string name="mpris_notifications_explanation">在通知栏中显示远程媒体需要通知权限</string>
+  <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
+  <string name="shareplugin_text_saved">已收到文本，存至剪贴板</string>
+  <string name="share_received_file">分享 \"%s\"</string>
+  <string name="sftp_no_storage_locations_configured">未配置存储位置</string>
+  <string name="sftp_saf_permission_explanation">要远程访问文件，您需要配置存储位置</string>
+  <string name="sftp_manage_storage_permission_explanation">要允许远程访问此设备上的文件，您必须允许 Override Connect 管理它的存储。</string>
+  <string name="sftp_missing_permission_error">缺少权限：文件系统访问</string>
+  <string name="sftp_could_not_determine_ip">无法确定本地 IP 地址</string>
+  <string name="use_digitizer">用作数位板</string>
+  <string name="pref_plugin_telepathy">发送短消息</string>
+  <string name="pref_plugin_telepathy_desc">从桌面发送短消息</string>
+  <string name="findmyphone_title">找到我的手机</string>
+  <string name="findmyphone_title_tablet">找到我的平板电脑</string>
+  <string name="findmyphone_title_tv">查找我的电视</string>
+  <string name="findmyphone_description">让设备响铃从而找到它</string>
+  <string name="share_optional_permission_explanation">要接收文件，您必须允许存储访问权限</string>
+  <string name="share_notifications_explanation">要查看发送和接收文件时的进度，您需要允许通知</string>
+  <string name="telepathy_permission_explanation">从计算机桌面读取、写入短消息需要向应用程序授予 SMS 权限</string>
+  <string name="telephony_permission_explanation">要桌面上查看手机通话记录，您需要授予访问通话记录和手机状态的权限</string>
+  <string name="telephony_optional_permission_explanation">要查看联系人姓名而非电话号码，您需要授予访问手机通讯录的权限</string>
+  <string name="contacts_permission_explanation">要与桌面共享通讯薄，您需要给予联系人权限</string>
+  <string name="contacts_per_device_confirmation">您的手机联系人将被复制到此设备，以便让 Override Connect 短信应用和其他应用使用。</string>
+  <string name="pref_plugin_mprisreceiver">控制媒体播放器</string>
+  <string name="pref_plugin_mprisreceiver_desc">从其他设备控制您的手机的播放器</string>
+  <string name="runcommand_widget_no_device">点击标题来选择设备。</string>
+  <string name="pref_plugin_findremotedevice">查找远程设备</string>
+  <string name="pref_plugin_findremotedevice_desc">让远程设备响铃</string>
+  <string name="ring">响铃</string>
+  <string name="pref_plugin_systemvolume">系统音量</string>
+  <string name="pref_plugin_systemvolume_desc">在远程设备上控制系统音量</string>
+  <string name="no_app_for_opening">没有找到合适的应用程序打开此文件</string>
+  <string name="send_clipboard">发送剪贴板</string>
+  <string name="tap_to_execute">轻触执行</string>
+  <string name="receive_notifications_permission_explanation">需要允许通知才能从其他设备接收通知</string>
+  <string name="findmyphone_notifications_explanation">需要通知权限，这样当应用程序处于后台时手机可以发出铃声</string>
+  <string name="mpris_keepwatching">继续播放</string>
+</resources>

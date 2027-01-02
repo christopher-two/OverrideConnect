@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">Telefonibekendtgørelse</string>
+  <string name="pref_plugin_battery">Batterirapport</string>
+  <string name="pref_plugin_battery_desc">Rapportér batteristatus periodisk</string>
+  <string name="pref_plugin_sftp_desc">Muliggør at gennemsøge denne enheds filsystem eksternt</string>
+  <string name="pref_plugin_clipboard">Synk. af udklipsholder</string>
+  <string name="pref_plugin_clipboard_desc">Del indholdet af udklipsholderen</string>
+  <string name="pref_plugin_remotekeyboard_desc">Modtag tastetryk-hændelser fra eksterne enheder</string>
+  <string name="pref_plugin_mpris_desc">Giver en fjernbetjening til din medieafspiller</string>
+  <string name="pref_plugin_runcommand_desc">Kør eksterne kommandoer fra din telefon eller tablet</string>
+  <string name="pref_plugin_ping">Ping</string>
+  <string name="pref_plugin_ping_desc">Send og modtag ping</string>
+  <string name="pref_plugin_notifications">Synk. af bekendtgørelser</string>
+  <string name="pref_plugin_notifications_desc">Tilgå dine bekendtgørelser fra andre enheder</string>
+  <string name="pref_plugin_receive_notifications">Modtag bekendtgørelser</string>
+  <string name="pref_plugin_receive_notifications_desc">Modtag bekendtgørelser fra den anden enhed og vis dem på Android</string>
+  <string name="pref_plugin_sharereceiver">Del og modtag</string>
+  <string name="pref_plugin_sharereceiver_desc">Del filer og URL\'er mellem enheder</string>
+  <string name="no_permissions">Du skal give tilladelse for at tilgå bekendtgørelser</string>
+  <string name="send_ping">Send ping</string>
+  <string name="remotekeyboard_not_connected">Der er ingen aktiv ekstern tastaturforbindelse. Opret en i Override Connect</string>
+  <string name="remotekeyboard_connected">Ekstern tastaturforbindelse er aktiv</string>
+  <string name="remotekeyboard_multiple_connections">Der er mere end en ekstern tastaturforbindelse, vælg den enhed der skal konfigureres</string>
+  <string name="open_mousepad">Eksternt input</string>
+  <string name="received_file_text">Tap for at åbne \"%1s\"</string>
+  <string name="shareplugin_text_saved">Modtog tekst, gemt til udklipsholder</string>
+  <string name="pref_plugin_telepathy">Send SMS</string>
+  <string name="pref_plugin_telepathy_desc">Send SMS-beskeder fra din desktop</string>
+  <string name="findmyphone_title">Find min telefon</string>
+  <string name="findmyphone_title_tablet">Find min tablet</string>
+  <string name="findmyphone_description">Ringer til denne enhed, så du kan finde den.</string>
+  <string name="telepathy_permission_explanation">For at læse og skrive sms\'er fra din desktop, skal du give tilladelse til sms</string>
+  <string name="telephony_optional_permission_explanation">For at se et kontaktnavn i stedet for et telefonnummer, skal du give adgang til telefonens kontakter</string>
+</resources>

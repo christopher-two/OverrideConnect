@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">El dispositiu aparellat no permet l\'entrada de teclat</string>
+  <string name="sendkeystrokes_send_to">Envia les pulsacions de tecla a</string>
+  <string name="sendkeystrokes_textbox_hint">Envia les pulsacions de tecla a la màquina</string>
+  <string name="sendkeystrokes_disabled_toast">L\'enviament de les pulsacions de tecla està inhabilitat -habiliteu-lo a la configuració-</string>
+  <string name="sendkeystrokes_sent_text">Envia %1$s al dispositiu %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Envia com a pulsacions de tecla</string>
+  <string name="left_click">Envia un clic esquerre</string>
+  <string name="right_click">Envia un clic dret</string>
+  <string name="middle_click">Envia un clic del mig</string>
+  <string name="show_keyboard">Mostra el teclat</string>
+  <string name="show_mouse_and_keyboard">Mostra el ratolí i el teclat</string>
+  <string name="digitizer_draw_button">Dibuixeu fent servir un dit</string>
+  <string name="bigscreen_home">Inici</string>
+  <string name="bigscreen_close">Tanca</string>
+  <string name="bigscreen_up">Amunt</string>
+  <string name="bigscreen_left">Esquerra</string>
+  <string name="bigscreen_select">Selecció</string>
+  <string name="bigscreen_right">Dreta</string>
+  <string name="bigscreen_down">Avall</string>
+  <string name="bigscreen_back">Enrere</string>
+  <string name="bigscreen_mic">Micròfon</string>
+  <string name="bigscreen_optional_permission_explanation">Per a compartir l\'entrada del micròfon del telèfon cal donar accés a l\'entrada d\'àudio del telèfon</string>
+  <string name="bigscreen_speech_extra_prompt">Veu</string>
+  <string name="clear_compose">Neteja</string>
+  <string name="send_compose">Envia</string>
+  <string name="open_compose_send">Redacta text</string>
+  <string name="enable_fullscreen">Activa la pantalla completa</string>
+</resources>

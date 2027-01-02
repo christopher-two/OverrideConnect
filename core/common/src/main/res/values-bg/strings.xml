@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">Добре</string>
+  <string name="cancel">Отказ</string>
+  <string name="error_not_reachable">Устройството е недостъпно</string>
+  <string name="notification_channel_default">Други известия</string>
+  <string name="notification_channel_persistent">Постоянен индикатор</string>
+  <string name="notification_channel_media_control">Контрол на медиите</string>
+  <string name="notification_channel_filetransfer">Прехвърляне на входящ файл</string>
+  <string name="notification_channel_filetransfer_upload">Прехвърляне на изходящ файл</string>
+  <string name="notification_channel_filetransfer_error">Грешка при прехвърляне на файл</string>
+  <string name="notification_channel_high_priority">Висок приоритет</string>
+  <string name="notification_channel_receivenotification">Известия от други устройства</string>
+  <string name="notification_channel_keepwatching">Продължаване на възпроизвеждането</string>
+</resources>

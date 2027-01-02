@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">Pantalla completa</string>
+  <string name="presenter_exit">Surt de la presentació</string>
+  <string name="presenter_change_zoom">Canvia el zoom</string>
+  <string name="presenter_show_timer">Mostra el temporitzador</string>
+  <string name="presenter_reset_timer">Reinicia el temporitzador</string>
+  <string name="presenter_zoom">Zoom</string>
+  <string name="presenter_zoom_in">Amplia</string>
+  <string name="presenter_zoom_out">Allunya</string>
+</resources>

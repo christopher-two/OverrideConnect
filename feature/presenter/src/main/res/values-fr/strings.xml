@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">Plein écran</string>
+  <string name="presenter_exit">Quitter la présentation</string>
+  <string name="presenter_change_zoom">Modifier le zoom</string>
+  <string name="presenter_show_timer">Afficher le chronomètre</string>
+  <string name="presenter_reset_timer">Réinitialiser le chronomètre</string>
+  <string name="presenter_zoom">Zoom</string>
+  <string name="presenter_zoom_in">Zoom avant</string>
+  <string name="presenter_zoom_out">Zoom arrière</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_mousepad">Remote input</string>
+  <string name="pref_plugin_mpris">Multimedia controls</string>
+  <string name="pref_plugin_runcommand">Run Command</string>
+  <string name="device_list_empty">No devices</string>
+  <string name="open_settings">Open settings</string>
+  <string name="open_mpris_controls">Multimedia control</string>
+  <string name="device_menu_plugins">Plugin settings</string>
+  <string name="mpris_play">Play</string>
+  <string name="mpris_pause">Pause</string>
+  <string name="mpris_previous">Previous</string>
+  <string name="mpris_next">Next</string>
+  <string name="share">Share</string>
+  <string name="send_files">Send files</string>
+  <string name="refresh">Refresh</string>
+  <string name="unreachable_description">This paired device is not reachable. Make sure it is connected to your same network.</string>
+  <string name="findmyphone_found">Found it</string>
+  <string name="close">Close</string>
+  <string name="addcommand_explanation">There are no commands registered</string>
+  <string name="clipboard_toast">Copied to clipboard</string>
+  <string name="runcommand_noruncommandplugin">This device does not have the Run Command Plugin enabled</string>
+  <string name="devices">Devices</string>
+  <string name="location_permission_needed_title">Permission required</string>
+  <string name="plugin_stats">Plugin stats</string>
+</resources>

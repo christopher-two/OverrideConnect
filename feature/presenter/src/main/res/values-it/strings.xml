@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">Schermo intero</string>
+  <string name="presenter_exit">Esci dalla presentazione</string>
+  <string name="presenter_change_zoom">Modifica l\'ingrandimento</string>
+  <string name="presenter_show_timer">Mostra il timer</string>
+  <string name="presenter_reset_timer">Reimposta il timer</string>
+  <string name="presenter_zoom">Ingrandimento</string>
+  <string name="presenter_zoom_in">Ingrandisci</string>
+  <string name="presenter_zoom_out">Rimpicciolisci</string>
+</resources>

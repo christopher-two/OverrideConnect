@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="remotekeyboard_editing_only_title">編集中にのみリモートキーを取り扱う</string>
+  <string name="mousepad_sensitivity_settings_title">タッチパッドの感度を設定</string>
+  <string name="mousepad_mouse_buttons_title">マウスボタンを表示</string>
+  <string name="mousepad_acceleration_profile_settings_title">ポインタの速度を設定</string>
+  <string name="mousepad_scroll_direction_title">スクロールの方向を反転</string>
+  <string name="mousepad_scroll_sensitivity_title">スクロールの感度</string>
+  <string name="gyro_mouse_enabled_title">ジャイロマウスを有効化</string>
+  <string name="gyro_mouse_sensitivity_title">ジャイロスコープの感度</string>
+  <string-array name="mousepad_tap_entries">
+    <item>左クリック</item>
+    <item>右クリック</item>
+    <item>中クリック</item>
+    <item>なし</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>とても遅め</item>
+    <item>遅め</item>
+    <item>デフォルト</item>
+    <item>デフォルト以上</item>
+    <item>高速</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>加速なし</item>
+    <item>最弱</item>
+    <item>弱</item>
+    <item>中</item>
+    <item>強</item>
+    <item>最強</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">このモジュールは他のアプリがテキストのセグメントを接続されたホストにキー入力として共有できるようにします</string>
+  <string name="sendkeystrokes_pref_category_title">キー入力を送信</string>
+  <string name="sendkeystrokes_pref_enabled">キー入力の送信を有効化</string>
+  <string name="sendkeystrokes_pref_enabled_summary">MIME タイプが \'text/x-keystrokes\' のデータを受け付ける</string>
+  <string name="sendkeystrokes_safe_text_enabled">安全なテキストをすぐに送信する</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">確認なしで短い数値のみの文字列を送信する</string>
+  <string name="mpris_time_settings_title">早送り/巻き戻しボタン</string>
+  <string name="mpris_time_settings_summary">押した時に早送り/巻き戻しする時間を調整</string>
+  <string-array name="mpris_time_entries">
+    <item>10 秒</item>
+    <item>20 秒</item>
+    <item>30 秒</item>
+    <item>1 分</item>
+    <item>2 分</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">メディア操作の通知を表示</string>
+  <string name="mpris_notification_settings_summary">Override Connect を開かずにメディアプレーヤーをコントロール可能にします</string>
+  <string name="plugin_settings_with_name">%s 設定</string>
+  <string name="share_notification_preference">音声付きの通知</string>
+  <string name="share_notification_preference_summary">ファイル受信時に振動し、音声を再生します</string>
+  <string name="share_destination_customize_summary_disabled">受信したファイルは Downloads に保存されます</string>
+  <string name="share_destination_customize_summary_enabled">ファイルは以下のディレクトリに保存されます</string>
+  <string name="filter_apps_info">選択されたアプリケーションの通知が同期されます。</string>
+  <string name="sftp_preference_configured_storage_locations">設定されたストレージの場所</string>
+  <string name="sftp_preference_add_storage_location_title">ストレージの場所を追加</string>
+  <string name="sftp_preference_edit_storage_location">ストレージの場所を編集</string>
+  <string name="sftp_storage_preference_storage_location">ストレージの場所</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">この場所は既に設定されています</string>
+  <string name="sftp_storage_preference_click_to_select">クリックして選択</string>
+  <string name="sftp_storage_preference_display_name">表示名</string>
+  <string name="sftp_storage_preference_display_name_already_used">この表示名は既に使用されています</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">表示名は空にできません</string>
+  <string name="sftp_action_mode_menu_delete">削除</string>
+  <string name="digitizer_preference_title_hide_draw_button">描画ボタンを非表示</string>
+  <string name="digitizer_preference_summary_hide_draw_button">描画ボタンを完全に非表示にします。これにより指描きはできなくなります。スタイラスペンに対応している場合のみ有効にしてください。</string>
+  <string name="digitizer_preference_title_draw_button_side">指描きボタンの位置</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>左上</item>
+    <item>右上</item>
+    <item>左下</item>
+    <item>右下</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">ブロックされた番号</string>
+  <string name="runcommand_category_device_controls_title">デバイスの操作</string>
+  <string name="runcommand_device_controls_summary">あなたのデバイスが「デバイスの操作」をサポートする場合、設定したコマンドがそこに表示されます。</string>
+  <string name="runcommand_name_as_title_title">名前をタイトルとして表示</string>
+  <string name="extra_options">追加オプション</string>
+  <string name="privacy_options">プライバシーオプション</string>
+  <string name="set_privacy_options">プライバシーオプションを設定</string>
+  <string name="block_contents">通知の内容をブロック</string>
+  <string name="block_images">通知の画像をブロック</string>
+  <string name="set_group_message_as_mms_title">グループ MMS を送信</string>
+  <string name="set_long_text_as_mms_title">長いテキストを MMS として送信する</string>
+  <string name="convert_to_mms_after_title">MMS に変換</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>1 つのメッセージの後</item>
+    <item>2 つのメッセージの後</item>
+    <item>3 つのメッセージの後</item>
+    <item>4 つのメッセージの後</item>
+    <item>5 つのメッセージの後</item>
+  </string-array>
+  <string name="double_tap_to_drag">タブルタップしてドラッグ</string>
+  <string name="hold_to_drag">長押ししてドラッグ</string>
+  <string name="findmyphone_camera_explanation">カメラ権限があれば、スマートフォンを見つけるときにフラッシュライトを点滅させることができます</string>
+  <string name="findmyphone_open_settings_for_camera">フラッシュライトを使用するにはアプリ設定でカメラ権限を付与してください</string>
+  <string name="mpris_keepwatching_settings_title">再生を続ける</string>
+  <string name="mpris_keepwatching_settings_summary">メディアを閉じた後、このデバイスで続けて再生するためのサイレント通知を表示する</string>
+  <string name="pref_presenter_enable_volume_keys_title">音量キーでスライドを移動</string>
+  <string name="pref_presenter_sensitivity_title">ポインタ感度</string>
+  <string name="pref_presenter_enable_volume_keys_summary">Android 13 ~ 15 では画面ロック中の操作に対応していません。</string>
+</resources>

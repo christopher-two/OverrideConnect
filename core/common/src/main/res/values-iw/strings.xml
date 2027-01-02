@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">אישור</string>
+  <string name="cancel">ביטול</string>
+  <string name="error_not_reachable">המכשיר לא זמין</string>
+  <string name="notification_channel_default">התראות אחרות</string>
+  <string name="notification_channel_persistent">מחוון קבוע</string>
+  <string name="notification_channel_media_control">בקרת מדיה</string>
+  <string name="notification_channel_filetransfer">קובץ נכנס</string>
+  <string name="notification_channel_filetransfer_complete">העברת קובץ נכנס הושלמה</string>
+  <string name="notification_channel_filetransfer_upload">העברת קבצים יוצאת</string>
+  <string name="notification_channel_filetransfer_error">שגיאת העברת קובץ</string>
+  <string name="notification_channel_high_priority">עדיפות גבוהה</string>
+  <string name="notification_channel_receivenotification">התראות ממכשירים אחרים</string>
+  <string name="notification_channel_keepwatching">להמשיך לנגן</string>
+</resources>

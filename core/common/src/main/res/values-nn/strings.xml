@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">OK</string>
+  <string name="cancel">Avbryt</string>
+  <string name="error_not_reachable">Får ikkje kontakt med eininga</string>
+  <string name="notification_channel_default">Andre varslingar</string>
+  <string name="notification_channel_persistent">Evigvarande varsling</string>
+  <string name="notification_channel_media_control">Medieavspelingsstyring</string>
+  <string name="notification_channel_filetransfer">Innkommande filoverføring</string>
+  <string name="notification_channel_filetransfer_complete">Innkommande filoverføring fullført</string>
+  <string name="notification_channel_filetransfer_upload">Utgåande filoverføring</string>
+  <string name="notification_channel_filetransfer_error">Feil ved filoverføring</string>
+  <string name="notification_channel_high_priority">Høg prioritet</string>
+  <string name="notification_channel_receivenotification">Varslingar frå andre einingar</string>
+  <string name="notification_channel_keepwatching">Hald fram avspeling</string>
+</resources>

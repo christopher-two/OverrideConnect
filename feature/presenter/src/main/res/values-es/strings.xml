@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">Pantalla completa</string>
+  <string name="presenter_exit">Salir de la presentación</string>
+  <string name="presenter_change_zoom">Cambiar zoom</string>
+  <string name="presenter_show_timer">Mostrar temporizador</string>
+  <string name="presenter_reset_timer">Reiniciar temporizador</string>
+  <string name="presenter_zoom">Zoom</string>
+  <string name="presenter_zoom_in">Aumentar zoom</string>
+  <string name="presenter_zoom_out">Reducir zoom</string>
+  <string name="presenter_volume_keys_subtitle">Las teclas de volumen también cambian las diapositivas</string>
+  <string name="presenter_next_slide">Siguiente diapositiva</string>
+  <string name="presenter_back">Atrás</string>
+  <string name="presenter_hold_to_point">Mantén para señalar</string>
+</resources>

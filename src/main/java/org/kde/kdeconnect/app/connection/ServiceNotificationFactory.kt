@@ -11,11 +11,14 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import org.kde.kdeconnect.app.entry.SendFilesActivity
 import org.kde.kdeconnect.core.common.notifications.NotificationChannels
+import org.kde.kdeconnect.core.designsystem.R as DesignSystemR
 import org.kde.kdeconnect.core.device.ToolScreen
-import org.kde.kdeconnect.core.navigation.AppScreens
-import org.kde.kdeconnect.feature.share.presentation.sendfiles.SendFilesActivity
 import org.kde.kdeconnect.core.common.notifications.NotificationChannelIds
+import org.kde.kdeconnect.core.ui.R as UiR
+import org.kde.kdeconnect.plugins.AppScreens
+import org.kde.kdeconnect.plugins.R as PluginsR
 import org.kde.kdeconnect.plugins.clipboard.ClipboardFloatingActivity
 import org.kde.kdeconnect.plugins.clipboard.ClipboardPlugin
 import org.kde.kdeconnect.app.MainActivity
@@ -46,10 +49,10 @@ class ServiceNotificationFactory(
         }
         // With more than one there is no telling for which one they would be
         devices.singleOrNull()?.let { device ->
-            notification.addAction(R.string.send_files, sendFilesIntent(device.id))
+            notification.addAction(UiR.string.send_files, sendFilesIntent(device.id))
             if (device.hasCommands) {
                 val intent = appScreens.tool(device.id, ToolScreen.RunCommand)
-                notification.addAction(R.string.pref_plugin_runcommand, intent)
+                notification.addAction(UiR.string.pref_plugin_runcommand, intent)
             }
         }
         return notification.build()
@@ -57,7 +60,7 @@ class ServiceNotificationFactory(
 
     private fun createBase(contentIntent: Intent) =
         NotificationCompat.Builder(context, NotificationChannelIds.PERSISTENT).apply {
-            setSmallIcon(R.drawable.ic_notification)
+            setSmallIcon(PluginsR.drawable.ic_notification)
             setOngoing(true)
             setContentIntent(contentIntent.toPendingIntent())
             // MIN so it's not shown in the status bar before Oreo, on Oreo it will be bumped to LOW
@@ -68,7 +71,7 @@ class ServiceNotificationFactory(
             setGroup(NotificationChannels.SERVICE_GROUP)
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
                 // Pre-oreo, the notification will have an empty title line without this
-                setContentTitle(context.getString(R.string.app_name))
+                setContentTitle(context.getString(DesignSystemR.string.app_name))
             }
         }
 

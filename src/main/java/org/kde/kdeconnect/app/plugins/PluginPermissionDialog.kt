@@ -10,7 +10,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import org.kde.kdeconnect.app.presentation.PluginPermissionViewModel
 import org.kde.kdeconnect.core.designsystem.icons.AppIcons
-import org.kde.kdeconnect.core.device.PluginKeys
+import org.kde.kdeconnect.core.protocol.PluginKeys
 import org.koin.compose.viewmodel.koinViewModel
 
 /** What a plugin has to say about a permission it lacks, until the plugins are features with their own dialogs. */

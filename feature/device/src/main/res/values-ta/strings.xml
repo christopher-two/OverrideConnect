@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">இணைப்பை துண்டி</string>
+  <string name="cancel_pairing">இணைப்பதை ரத்துசெய்</string>
+  <string name="encryption_info_title">மறையாக்க விவரங்கள்</string>
+  <string name="pair_requested">இணைப்பு கோரப்பட்டது</string>
+  <string name="request_pairing">இணைப்பு கோரு</string>
+  <string name="pairing_accept">ஏற்றுக்கொள்</string>
+  <string name="pairing_reject">மறு</string>
+  <string name="plugins_need_permission">சில செருகுநிரல்கள் இயங்க அனுமதிகள் தேவை (மேலும் விவரங்களுக்குத் தட்டவும்):</string>
+  <string name="plugins_need_optional_permission">அனுமதி இல்லாததால் சில செருகுநிரல்களின் அம்சங்கள் முடங்கியுள்ளன (மேலும் விவரங்களுக்கு தட்டவும்):</string>
+</resources>

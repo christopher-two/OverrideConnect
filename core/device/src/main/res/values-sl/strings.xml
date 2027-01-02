@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">Čas je potekel</string>
+  <string name="error_clocks_not_match">Ure naprave niso sinhronizirane</string>
+  <string name="error_canceled_by_user">Preklical uporabnik</string>
+  <string name="error_canceled_by_other_peer">Preklican od drugega vrstnika</string>
+  <string name="permission_explanation">Ti vtičniki potrebujejo dovoljenja za delovanje</string>
+  <string name="optional_permission_explanation">Če želite omogočiti vse funkcije, morate podeliti dodatna dovoljenja</string>
+  <string name="runcommand_notreachable">Naprava ni dosegljiva</string>
+</resources>

@@ -20,12 +20,12 @@ Esta guía documenta el estado real del proyecto **Override Connect Android** tr
 | KSP | Plugin **2.3.16**; procesador `classindexksp` **1.2** | `gradle/libs.versions.toml` (`kspPlugin`, `classindexksp`) |
 | JVM del daemon Gradle | Toolchain **25** (`toolchainVersion=25`) con URLs de descarga automática (Foojay) | `gradle/gradle-daemon-jvm.properties` |
 | JDK en CI | OpenJDK **21** instalado en la imagen | `.gitlab-ci.yml` |
-| `compileSdk` | **37.1** | `build.gradle.kts` |
-| `targetSdk` | **37** | `build.gradle.kts` |
-| `minSdk` | **24** | `build.gradle.kts` |
-| Java source/target | **11** | `build.gradle.kts` (`compileOptions`) |
-| Kotlin `jvmTarget` | **11** (`JvmTarget.JVM_11`) | `build.gradle.kts` |
-| Core library desugaring | Activado (`isCoreLibraryDesugaringEnabled = true`) con `com.android.tools:desugar_jdk_libs_nio:2.1.5` | `build.gradle.kts`, `libs.versions.toml` |
+| `compileSdk` | **37.1** | `gradle/libs.versions.toml` |
+| `targetSdk` | **37** | `gradle/libs.versions.toml` |
+| `minSdk` | **24** | `gradle/libs.versions.toml` |
+| Java source/target | **11** | `gradle/libs.versions.toml` (`java`) |
+| Kotlin `jvmTarget` | **11** | Lo toma AGP de `compileOptions` |
+| Core library desugaring | Activado (`isCoreLibraryDesugaringEnabled = true`) con `com.android.tools:desugar_jdk_libs_nio:2.1.5` | `build-logic`, `libs.versions.toml` |
 | `namespace` / `applicationId` | `org.kde.kdeconnect_tp` | `build.gradle.kts` |
 | `versionCode` / `versionName` | `13708` / `1.37.8` | `build.gradle.kts` |
 | Android SDK Build Tools | Sin versión fijada explícitamente; la usada por AGP 9.5.3 | `build.gradle.kts` |
@@ -57,13 +57,13 @@ Contenido real de `gradle.properties`:
 
 ### 1.4 ¿Por qué `minSdk = 24`?
 
-Las librerías AndroidX del catálogo exigen API 23 como mínimo. El rediseño con Material 3 Expressive subió el valor a 24 en `build.gradle.kts`. No se debe bajar sin revisar el manifiesto fusionado y los requisitos de las dependencias.
+Las librerías AndroidX del catálogo exigen API 23 como mínimo. El rediseño con Material 3 Expressive subió el valor a 24 en `gradle/libs.versions.toml`. No se debe bajar sin revisar el manifiesto fusionado y los requisitos de las dependencias.
 
 ---
 
 ## 2. Dependencias actuales
 
-Las versiones se declaran en `gradle/libs.versions.toml` y se consumen con `libs.*` en `build.gradle.kts`.
+Las versiones se declaran en `gradle/libs.versions.toml` y se consumen con `libs.*` en el `build.gradle.kts` de cada módulo.
 
 ### 2.1 Compose y AndroidX
 
@@ -111,7 +111,7 @@ No se usa BOM de Compose: las versiones están fijadas explícitamente en el cat
 
 | Dependencia | Versión | Uso / notas |
 |---|---|---|
-| `org.kde.invent.sredman:android-smsmms` | **`kdeconnect-1-21-0`** | Dependencia externa `android-smsmms` para SMS/MMS (comentario en `build.gradle.kts`) |
+| `org.kde.invent.sredman:android-smsmms` | **`kdeconnect-1-21-0`** | Dependencia externa `android-smsmms` para SMS/MMS (comentario en `plugins/build.gradle.kts`) |
 | `com.klinkerapps:logger` | **1.0.3** | Logging de la librería SMS/MMS |
 
 > ProGuard/R8 mantiene `com.google.android.mms.**` porque la librería SMS/MMS usa casts y reflexión; R8 rompe `PduPersister` y provocaría un crash en `SMSPlugin.onCreate()`.
@@ -131,8 +131,8 @@ Plugins de Gradle activos: `android-application` (AGP 9.5.3), `ksp` (2.3.16), `d
 
 ### 2.5 Descubrimiento de plugins con KSP
 
-- Se aplica el plugin `com.google.devtools.ksp` y la dependencia `ksp(libs.classindexksp)` (`classindexksp:1.2`).
-- `build.gradle.kts` configura:
+- El módulo `plugins` aplica `com.google.devtools.ksp` y la dependencia `ksp(libs.classindexksp)` (`classindexksp:1.2`).
+- `plugins/build.gradle.kts` configura:
 
   ```kotlin
   ksp {
@@ -141,7 +141,7 @@ Plugins de Gradle activos: `android-application` (AGP 9.5.3), `ksp` (2.3.16), `d
   }
   ```
 
-- Los plugins se anotan con `@LoadablePlugin` y `PluginFactory` los descubre vía la clase generada `com.albertvaka.classindexksp.LoadablePlugin`. Si añades un plugin nuevo, la anotación es obligatoria para que aparezca en `PluginFactory`.
+- Los plugins se anotan con `@LoadablePlugin` y la app pasa a `PluginFactory` la lista generada, `com.albertvaka.classindexksp.LoadablePlugin`. Un plugin nuevo necesita la anotación y su definición en `app/di/PluginsModule.kt`; `PluginsModuleTest` avisa si falta.
 
 ### 2.6 Dependencias de testing
 
@@ -179,17 +179,45 @@ Se mantienen en cambio `androidx.media`, `androidx.core:core-ktx`, `androidx.doc
 
 ## 3. Estructura de build
 
-### 3.1 Módulo y source sets
+### 3.1 Módulos y source sets
 
-El proyecto es un único módulo Gradle (`rootProject.name = "override-connect"`), sin módulos `include(...)`.
+La app es el módulo raíz. Los demás son bibliotecas, con su código en `<módulo>/src/main/java/org/kde/kdeconnect/<módulo>`. Los motivos y quién depende de quién están en la [decisión 0002](decisions/0002-modulos-de-gradle.md).
 
-| Source set | Ruta | Contenido / particularidades |
+| Módulo | Contenido |
+|---|---|
+| raíz (`src`) | La app: inyección de dependencias, actividades, servicio, navegación y manifiesto |
+| `core/common` | Dispatchers, preferencias, avisos, archivos y sensores |
+| `core/protocol` | Paquetes, datos de un dispositivo y claves de los plugins |
+| `core/security` | Claves, certificados, sockets cifrados y equipos emparejados |
+| `core/connection` | Enlaces LAN y Bluetooth |
+| `core/device` | Dispositivos, emparejamiento y contrato de plugin |
+| `core/network` | Peticiones a internet |
+| `core/picture` | Carga de imágenes y su color |
+| `core/designsystem` | Tema, tokens, iconos y componentes |
+| `core/ui` | Base de las actividades, shell y piezas compartidas |
+| `core/testing` | Dobles de prueba y stubs de Android. Solo lo usan las pruebas |
+| `plugins` | Protocolo de los 24 plugins |
+| `feature/*` | Una función con sus capas `domain`, `data` y `presentation`. `feature/navigation` tiene las rutas |
+
+`build-logic` es un build aparte con los plugins de convención, para no repetir la configuración:
+
+| Alias (`libs.plugins.kdeconnect.…`) | Qué hace |
+|---|---|
+| `androidApplication`, `androidLibrary` | SDK, Java, desugaring y lint. En las bibliotecas, también el `namespace` según la carpeta |
+| `compose` | Activa Compose y añade sus dependencias básicas |
+| `feature` | Biblioteca con Compose, pruebas y lo que usa cualquier ViewModel |
+| `testing` | Dependencias de las pruebas y `core/testing` |
+| `signingExtras`, `sshdFixes` | Solo de la app, secciones 3.3 y 3.5 |
+
+Para crear un módulo: su carpeta con un `build.gradle.kts`, su `include` en `settings.gradle.kts` y su dependencia en el de la app. `ModuleRulesTest` avisa si falta algo. Las clases se registran en `app/di`.
+
+La app tiene además:
+
+| Source set | Ruta | Contenido |
 |---|---|---|
-| `main` | `src/main` | Código y recursos de la app (Kotlin en `src/main/java`, salvo `CollectionsBackport.java`). Además, `sourceSets["main"].res.directories += "$projectDir/build/dependency-license-res"` añade el recurso generado por el license report. |
-| `debug` | `src/debug` | `AndroidManifest.xml` con `QuitActivity` (`Theme.NoDisplay`, sin UI), `QuitActivity.kt`, recursos/strings de debug (`Debug Override Connect`), iconos y shortcuts de debug |
-| `test` | `src/test` | Tests unitarios JVM, mocks y stubs de Android (`android.util.Log`, `android.os.SystemClock`). No hay `src/androidTest`. |
-
-No hay configuración adicional de `testOptions` ni de `sourceSets` para `test`/`debug`; las rutas son las convencionales de AGP.
+| `main` | `src/main` | Sus recursos incluyen `build/dependency-license-res`, con el texto de las licencias |
+| `debug` | `src/debug` | `QuitActivity`, el catálogo de componentes (`app/showcase`), textos, iconos y accesos directos de depuración |
+| `test` | `src/test` | Pruebas de la app y de la arquitectura |
 
 ### 3.2 `buildFeatures`, `BuildConfig` y recursos
 
@@ -197,13 +225,12 @@ En `build.gradle.kts`:
 
 ```kotlin
 buildFeatures {
-    compose = true
     buildConfig = true
 }
 ```
 
-- **No** está activado `viewBinding`.
-- `buildConfig = true` es necesario para usos como `BuildConfig.APPLICATION_ID` en `RunCommandWidgetProvider` y `BuildConfig.VERSION_NAME` en `LogRepositoryImpl` (exportación de registros).
+- Compose lo activa la convención `kdeconnect.compose`. **No** está activado `viewBinding`.
+- `buildConfig = true` es solo de la app. Los demás módulos reciben por parámetro lo que necesitan de ella, como la versión.
 - `androidResources { generateLocaleConfig = true }` genera la configuración regional de la app a partir de los recursos de idioma.
 - `packaging.resources.merges` incluye `META-INF/DEPENDENCIES`, `META-INF/LICENSE`, `META-INF/LICENSE.md` y `META-INF/NOTICE` para evitar conflictos de empaquetado con SSHD/MINA y otras dependencias.
 
@@ -222,12 +249,12 @@ buildFeatures {
 - Reglas: `proguard-android-optimize.txt` + `proguard-rules.pro`.
 - **No hay `signingConfig` de release** en `build.gradle.kts`, por lo que `assembleRelease` genera un APK **unsigned**.
 - `proguard-rules.pro` incluye `-dontobfuscate`, mantiene `SourceFile`/`LineNumberTable`/`Signature`/anotaciones, y keeps para:
-  - `org.kde.kdeconnect.**`
+  - `org.kde.kdeconnect.**`, menos las clases `R` de los módulos: si se conservaran, ningún recurso contaría como sobrante
   - `org.apache.sshd.**` (SSHD + MINA usan reflexión)
   - `com.google.android.mms.**` (android-smsmms usa reflexión/casts)
   - `* extends java.lang.Throwable` con `allowshrinking` (para no fusionar excepciones en crashes)
 
-**Tarea auxiliar de firma**: `androidComponents.onVariants` registra `copySigningExtraOutputs<Variant>` (por ejemplo `copySigningExtraOutputsRelease`). Solo actúa si existe la propiedad Gradle `android.injected.apk.location` (la usa el asistente *Generate Signed APK/Bundle* de Android Studio) y copia `mapping.txt` y `native-debug-symbols.zip` junto al APK/bundle. La tarea queda enganchada con `finalizedBy` a `assemble<Variant>` y `bundle<Variant>`.
+**Tarea auxiliar de firma**: la convención `kdeconnect.signingExtras` registra `copySigningExtraOutputs<Variant>` (por ejemplo `copySigningExtraOutputsRelease`). Solo actúa si existe la propiedad Gradle `android.injected.apk.location` (la usa el asistente *Generate Signed APK/Bundle* de Android Studio) y copia `mapping.txt` y `native-debug-symbols.zip` junto al APK/bundle. La tarea queda enganchada con `finalizedBy` a `assemble<Variant>` y `bundle<Variant>`.
 
 ### 3.4 License report
 
@@ -236,11 +263,13 @@ buildFeatures {
 
   ```kotlin
   licenseReport {
-      configurations = arrayOf("releaseRuntimeClasspath", "coreLibraryDesugaring")
+      projects = arrayOf(project)
+      configurations = arrayOf("licensedLibraries", "coreLibraryDesugaring")
       renderers = arrayOf<ReportRenderer>(TextReportRenderer())
   }
   ```
 
+- `licensedLibraries` tiene las bibliotecas de `releaseRuntimeClasspath` sin los módulos del proyecto, que el informe no sabe leer.
 - La tarea `generateLicenseReport` se personaliza para escribir `build/dependency-license-res/raw/license` concatenando `COPYING` y `build/reports/dependency-license/THIRD-PARTY-NOTICES.txt`.
 - `preBuild` depende de `generateLicenseReport`, así que cualquier build (`assemble*`, `test*`, etc.) regenera el recurso de licencias antes de compilar.
 - El directorio `build/dependency-license-res` se añade a los recursos de `main`, por lo que el texto queda disponible como recurso `raw/license` para la pantalla de licencias.
@@ -248,7 +277,7 @@ buildFeatures {
 
 ### 3.5 Instrumentación ASM de Apache SSHD
 
-`build.gradle.kts` define dos `AsmClassVisitorFactory` y los registra para **todas las variantes** con `InstrumentationScope.ALL`:
+La convención `kdeconnect.sshdFixes`, de `build-logic`, tiene dos `AsmClassVisitorFactory` y los registra para **todas las variantes** con `InstrumentationScope.ALL`:
 
 1. **`FixPosixFilePermissionClassVisitorFactory`**
    - Instrumenta solo `org.apache.sshd.sftp.common.SftpHelper`.
@@ -259,7 +288,7 @@ buildFeatures {
 2. **`FixCollectionsClassVisitorFactory`**
    - Instrumenta clases cuyo nombre empieza por `org.apache.sshd`.
    - Sustituye llamadas estáticas a `java.util.Collections.unmodifiableNavigableSet`, `unmodifiableSet`, `unmodifiableNavigableMap` y `emptyNavigableMap` por las implementaciones de `org.kde.kdeconnect.core.common.collections.CollectionsBackport`, porque esas APIs no existen por debajo de API 26.
-   - Ese archivo no tiene usos en el código: su nombre solo está escrito en `build.gradle.kts`. `ClassNamesTest` avisa si deja de existir.
+   - Ese archivo no tiene usos en el código: su nombre solo está escrito en `build-logic`. `ClassNamesTest` avisa si deja de existir.
    - El build imprime `Replace Collections.<método> call with CollectionsBackport.<método> from <clase> success.` cuando reemplaza una llamada.
 
 No elimines ni desactives estos visitors sin revisar el comportamiento de SFTP/SSHD en API 23–25.
@@ -293,23 +322,23 @@ lint {
 
 | Comando | Resultado esperado | Artefactos / reportes |
 |---|---|---|
-| `./gradlew testDebugUnitTest` | `BUILD SUCCESSFUL`; en el estado actual **584 tests**, 0 fallos, 0 errores, 0 omitidos | HTML: `build/reports/tests/testDebugUnitTest/index.html`; XML: `build/test-results/testDebugUnitTest/*.xml` |
-| `./gradlew assembleDebug` | `BUILD SUCCESSFUL`; APK debug firmado con `debug.keystore` y sufijo `.debug` | `build/outputs/apk/debug/override-connect-debug.apk` y `output-metadata.json` |
-| `./gradlew assembleRelease` | `BUILD SUCCESSFUL`; APK release minificado y con recursos reducidos, **unsigned** (sin `signingConfig` release) | `build/outputs/apk/release/override-connect-release-unsigned.apk`, `output-metadata.json`, `build/outputs/apk/release/baselineProfiles/`, mapping en `build/outputs/mapping/release/mapping.txt` |
-| `./gradlew lintDebug` | La tarea termina y escribe el reporte; no falla por errores de lint (`abortOnError = false`). El reporte de referencia actual muestra **559 errores y 157 avisos** (555 son `MissingTranslation`) | `build/reports/lint-results-debug.html`, `.txt`, `.xml` y `.sarif` |
+| `./gradlew testDebugUnitTest` | `BUILD SUCCESSFUL`; en el estado actual **596 tests**, 0 fallos, 0 errores, 0 omitidos | En la carpeta `build` de cada módulo. HTML: `reports/tests/testDebugUnitTest/index.html`; XML: `test-results/testDebugUnitTest/*.xml` |
+| `./gradlew :assembleDebug` | `BUILD SUCCESSFUL`; APK debug firmado con `debug.keystore` y sufijo `.debug` | `build/outputs/apk/debug/override-connect-debug.apk` y `output-metadata.json` |
+| `./gradlew :assembleRelease` | `BUILD SUCCESSFUL`; APK release minificado y con recursos reducidos, **unsigned** (sin `signingConfig` release) | `build/outputs/apk/release/override-connect-release-unsigned.apk`, `output-metadata.json`, `build/outputs/apk/release/baselineProfiles/`, mapping en `build/outputs/mapping/release/mapping.txt` |
+| `./gradlew :lintDebug` | La tarea termina y escribe el reporte; no falla por errores de lint (`abortOnError = false`). El reporte de referencia actual muestra **504 errores y 199 avisos** (500 son `MissingTranslation`), de todos los módulos. Un aviso de una biblioteca sale una vez por cada módulo que la usa | `build/reports/lint-results-debug.html`, `.txt`, `.xml` y `.sarif` |
 | `./gradlew generateLicenseReport` | Regenera el aviso de terceros y `build/dependency-license-res/raw/license` (también se ejecuta vía `preBuild`) | `build/reports/dependency-license/THIRD-PARTY-NOTICES.txt`, `build/dependency-license-res/raw/license` |
 
 Comandos útiles adicionales:
 
 ```bash
 # Ejecutar una sola clase de test
-./gradlew testDebugUnitTest --tests "org.kde.kdeconnect.core.device.DeviceTest"
+./gradlew :core:device:testDebugUnitTest --tests "org.kde.kdeconnect.core.device.DeviceTest"
 
 # Comprobar solo las reglas de arquitectura y de interfaz
-./gradlew testDebugUnitTest --tests "org.kde.kdeconnect.architecture.*"
+./gradlew :testDebugUnitTest --tests "org.kde.kdeconnect.architecture.*"
 
 # Limpiar y reconstruir
-./gradlew clean assembleDebug testDebugUnitTest
+./gradlew clean :assembleDebug testDebugUnitTest
 
 # Lint de una variante concreta (por ejemplo release, aunque checkReleaseBuilds=false)
 ./gradlew lintRelease
@@ -329,16 +358,16 @@ Frameworks declarados: **JUnit 4**, **MockK**, **Robolectric** y **AndroidX Test
 |---|---|
 | Núcleo (`core`, `app`) | `DeviceTest`, `DeviceRepositoryImplTest`, `DeviceStatsTest`, `NetworkPacketTest`, `PairingHandlerTest`, `CertificateReaderTest`, `DeviceCertificateTest`, `TlsSocketsTest` (conexiones TLS reales entre dos identidades), `TrustedDevicesTest`, `LocalDeviceTest`, `DeviceNameFetcherTest`, `HttpClientImplTest`, `DeviceNameFilterTest`, `SafeTextCheckerTest`, `ConnectedDevicesTest`, `AppModulesTest` |
 | Enlaces (`core/connection`) | `BoundedLineReaderTest`, `InetAddressesTest`, `LanLinkTest`, `LanConnectionOpenerTest`, `ConnectionRateLimiterTest`, `MdnsDiscoveryTest` (Robolectric, `@LooperMode(PAUSED)`), `BluetoothLinkTest`, `ConnectionMultiplexerTest`, `DeviceLinksTest` |
-| Reglas (`architecture`) | `LayerRulesTest`, `FileRulesTest`, `ComposeRulesTest`, `CoroutineRulesTest`, `DependencyRulesTest`, `ResourceRulesTest`, `ClassNamesTest` |
+| Reglas (`architecture`) | `LayerRulesTest`, `FileRulesTest`, `ComposeRulesTest`, `CoroutineRulesTest`, `DependencyRulesTest`, `ResourceRulesTest`, `ModuleRulesTest`, `ManifestRulesTest`, `ClassNamesTest` |
 | Plugins | `BatteryPluginTest`, `ClipboardPluginTest`, `ConnectivityReportPluginTest`, `FindMyPhonePluginTest`, `PingPluginTest`, `RemoteKeyboardIMEPluginTest` (`@RunWith(AndroidJUnit4::class)`), `RunCommandPluginTest`, `CommandTitlePreferenceTest`, `SystemVolumePluginTest`, `FileNamesTest`, `VideoAddressTest`; SMS: `MessageReaderTest` (con `FakeMessagesProvider`), `MessageRequestJsonTest`, `PhoneNumberMatcherTest`, `ApnReaderTest`; SFTP: `SafFileSystemTest` (con `FakeDocumentsProvider`), `SafSharedFoldersTest`, `StorageInfoPreferencesTest`, `NativeStorageFileSystemFactoryTest`, `SimplePasswordAuthenticatorTest` |
 
 Características de la infraestructura de tests:
 
 - **Stubs de Android en el source set de test** (se compilan junto a los tests para JVM local, sin Android runtime):
-  - `src/test/java/android/util/Log.java`: implementación de `Log.d/i/w/e` que escribe a stdout.
-  - `src/test/java/android/os/SystemClock.java`: `elapsedRealtime()` basado en `System.currentTimeMillis()`.
-- **`MockContext`** (`src/test/java/org/kde/kdeconnect/MockContext.kt`): crea un `Context` con MockK, devuelve `MockSharedPreference` para `getSharedPreferences(any(), MODE_PRIVATE)`, y define `packageName = "org.kde.kdeconnect_tp"` y `applicationContext`.
-- **`MockSharedPreference`** (`src/test/java/org/kde/kdeconnect/MockSharedPreference.kt`): `SharedPreferences` en memoria; los edits son inmediatos y `registerOnSharedPreferenceChangeListener`/`unregister...` son no-op (no notifican cambios).
+  - `core/testing/src/main/java/android/util/Log.java`: implementación de `Log.d/i/w/e` que escribe a stdout.
+  - `core/testing/src/main/java/android/os/SystemClock.java`: `elapsedRealtime()` basado en `System.currentTimeMillis()`.
+- **`MockContext`** (`core/testing/src/main/java/org/kde/kdeconnect/core/testing/MockContext.kt`): crea un `Context` con MockK, devuelve `MockSharedPreference` para `getSharedPreferences(any(), MODE_PRIVATE)`, y define `packageName = "org.kde.kdeconnect_tp"` y `applicationContext`.
+- **`MockSharedPreference`** (`core/testing/src/main/java/org/kde/kdeconnect/core/testing/MockSharedPreference.kt`): `SharedPreferences` en memoria; los edits son inmediatos y `registerOnSharedPreferenceChangeListener`/`unregister...` son no-op (no notifican cambios).
 - **`RemoteKeyboardIMEPluginTest`** usa `mockkStatic(DefaultPreferences::class)` y `every { DefaultPreferences.get(context) } returns sharedPreferences`; además usa `AndroidJUnit4`.
 - **`DeviceTest`** crea los dispositivos con `DeviceFactoryImpl` y `MockSharedPreference`.
 - **`FakeIdentity`** es un equipo con sus claves, su certificado y sus emparejados. Crear otro con los mismos archivos equivale a reiniciar la app.
@@ -346,17 +375,19 @@ Características de la infraestructura de tests:
 
 ### 4.3 Comprobación automática de las reglas
 
-Los tests de `src/test/java/org/kde/kdeconnect/architecture` leen el código fuente y fallan con la lista de archivos que incumplen una regla. Se ejecutan con el resto, también en la CI.
+Los tests de `src/test/java/org/kde/kdeconnect/architecture` leen el código fuente de todos los módulos y fallan con la lista de archivos que incumplen una regla. Se ejecutan con el resto, también en la CI.
 
 | Test | Qué comprueba |
 |---|---|
 | `LayerRulesTest` | Dirección de las dependencias entre `app`, `core`, `feature` y `plugins`, y entre las capas de una feature. Un ViewModel solo recibe casos de uso |
 | `FileRulesTest` | Un tipo por archivo y con su nombre, sin nombres genéricos, imports explícitos, sin `TODO`, errores al log y licencia |
-| `ComposeRulesTest` | Colores y formas desde el tema, un `Scaffold` por shell, campos de texto rellenos, barras superiores de altura única, previews y dependencias solo en el `Root` |
+| `ComposeRulesTest` | Colores y formas desde el tema, un `Scaffold` por shell, campos de texto rellenos, barras superiores de altura única, previews |
 | `CoroutineRulesTest` | Dispatchers inyectados y sin hilos creados a mano |
-| `DependencyRulesTest` | Sin instancias globales ni objetos que guarden estado. Ktor solo en `core/network` y sin otros clientes HTTP |
-| `ResourceRulesTest` | Textos sin uso, traducciones sobrantes y claves de preferencias traducibles |
-| `ClassNamesTest` | Las clases escritas como texto en `build.gradle.kts`, los manifiestos y los accesos directos existen |
+| `DependencyRulesTest` | Sin instancias globales ni objetos que guarden estado. Koin solo en la app, y sus módulos en `app/di`. Ktor solo en `core/network` y sin otros clientes HTTP |
+| `ModuleRulesTest` | Quién depende de quién, que cada módulo solo tenga su paquete, Koin solo en la app y la configuración común en `build-logic` |
+| `ResourceRulesTest` | Textos sin uso o en dos módulos, traducciones sobrantes y claves de preferencias traducibles |
+| `ManifestRulesTest` | Las actividades que se abren por su acción tienen la categoría que Android exige |
+| `ClassNamesTest` | Las clases escritas como texto en los archivos de Gradle, los manifiestos y los accesos directos existen |
 
 Una excepción se añade en el `mapOf` de su regla, con el archivo y el motivo. Si deja de hacer falta, el test también falla, así que la lista no se queda anticuada.
 
@@ -370,10 +401,10 @@ No se puede comprobar así, y queda para la revisión: que un archivo tenga una 
 - Ejecuta:
 
   ```bash
-  ./gradlew --no-daemon -Pci --console=plain assembleDebug lintDebug testDebugUnitTest
+  ./gradlew --no-daemon -Pci --console=plain :assembleDebug :lintDebug testDebugUnitTest
   ```
 
-- Publica como artefactos `build/outputs/`.
+- Publica como artefactos `build/outputs/` y los informes de cada módulo.
 
 La propiedad `-Pci` no tiene lógica específica en `build.gradle.kts`; se pasa tal cual al build.
 
@@ -383,7 +414,7 @@ La propiedad `-Pci` no tiene lógica específica en `build.gradle.kts`; se pasa 
 
 ### 5.1 Reglas obligatorias
 
-En `src/main/java` (capa de UI):
+En la capa de UI de la app, `core` y `feature`:
 
 - **No** usar `Fragment`, `DialogFragment` ni `PreferenceFragmentCompat`.
 - **No** usar `ViewBinding` (tampoco está activado en `buildFeatures`).
@@ -392,7 +423,7 @@ En `src/main/java` (capa de UI):
 - **No** usar `AndroidView`/`ComposeView` para incrustar vistas en pantallas Compose (el código actual no los usa).
 - Los diálogos se implementan con `AlertDialog` de Material3 (o diálogos Compose) y los permisos con `rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions())` / `ActivityResultContracts`.
 - Las preferencias se implementan con los componentes de `core/designsystem/components/preferences/` sobre `SharedPreferences`, no con XML de preferencias.
-- Las actividades de UI deben extender `ComposeActivity` (`core/ui/ComposeActivity.kt`) o, si necesitan `ComponentActivity` directamente, encargarse explícitamente de `enableEdgeToEdge()` y de envolver el contenido en `KdeTheme`.
+- Las actividades de UI deben extender `ComposeActivity` (`core/ui/src/main/java/org/kde/kdeconnect/core/ui/ComposeActivity.kt`) o, si necesitan `ComponentActivity` directamente, encargarse explícitamente de `enableEdgeToEdge()` y de envolver el contenido en `KdeTheme`.
 
 `ComposeActivity` ya aplica `enableEdgeToEdge()` antes de `super.onCreate()` y ofrece:
 
@@ -411,24 +442,24 @@ protected fun setComposeContent(content: @Composable () -> Unit) {
 Solo se admite XML fuera de Compose en estos casos:
 
 1. **`RemoteViews` del widget de comandos**:
-   - `src/main/res/layout/widget_remotecommandplugin.xml`
-   - `src/main/res/layout/list_item_entry.xml`
+   - `plugins/src/main/res/layout/widget_remotecommandplugin.xml`
+   - `plugins/src/main/res/layout/list_item_entry.xml`
    - Usados por `RunCommandWidgetProvider.kt` y `RunCommandWidgetDataProvider.kt`. Android no permite `@Composable` dentro de `RemoteViews`.
 2. **XML de plataforma en `res/xml/` y `res/xml-v34/`**:
    - `data_extraction_rules.xml`, `fileprovider_paths.xml`, `network_security_config.xml`, `shortcuts.xml`, `mouse_receiver_service.xml`, `remotecommandplugin_widget.xml`, `remotekeyboardplugin_method.xml`.
 3. **XML del teclado IME**:
-   - `src/main/res/xml/remotekeyboardplugin_keyboard.xml`, cargado con `Keyboard(this, R.xml.remotekeyboardplugin_keyboard)` en `RemoteKeyboardService`.
+   - `plugins/src/main/res/xml/remotekeyboardplugin_keyboard.xml`, cargado con `Keyboard(this, R.xml.remotekeyboardplugin_keyboard)` en `RemoteKeyboardService`.
 4. **Recursos XML normales de Android**: `AndroidManifest.xml`, `values*/strings.xml`, estilos mínimos (`values/styles.xml`), colores/iconos vectoriales, adaptive icons y mipmaps.
 5. **Actividades sin UI**: `ClipboardFloatingActivity` (`ComponentActivity` invisible para portapapeles) y `SendFilesActivity` (`ComponentActivity` que lanza el selector de ficheros), además de `QuitActivity` de debug (`Activity` con `Theme.NoDisplay`). No son pantallas.
 
-No hay más archivos en `src/main/res/layout/` ni `src/main/res/menu/` ni `src/main/res/xml/*_preferences.xml`.
+Ningún módulo tiene más archivos en `res/layout/`, ni `res/menu/`, ni `res/xml/*_preferences.xml`.
 
 ### 5.3 Añadir una pantalla Compose nueva
 
-1. Crearla en su feature: `src/main/java/org/kde/kdeconnect/feature/<x>/presentation/`, con `XState`, `XAction`, `XEvent` y `XViewModel`.
-2. Separar `XRoot` (obtiene el `ViewModel`, recoge el estado y los eventos) de `XScreen` (recibe estado, `onAction` y `PaddingValues`).
+1. Crearla en su feature: `feature/<x>/src/main/java/org/kde/kdeconnect/feature/<x>/presentation/`, con `XState`, `XAction`, `XEvent` y `XViewModel`.
+2. Separar `XRoot` (recibe el `ViewModel`, recoge el estado y los eventos) de `XScreen` (recibe estado, `onAction` y `PaddingValues`).
 3. No añadir un `Scaffold`: lo pone el shell. Usar `stringResource(...)` para todo texto, `MaterialTheme.colorScheme`/`typography` y `collectAsStateWithLifecycle()` para flows.
-4. Para una actividad independiente, extender `ComposeActivity` y llamar a `setComposeContent` en `onCreate`:
+4. Para una actividad independiente, crearla en `app/entry`, extender `ComposeActivity` y llamar a `setComposeContent` en `onCreate`:
 
    ```kotlin
    class FooActivity : ComposeActivity() {
@@ -441,7 +472,7 @@ No hay más archivos en `src/main/res/layout/` ni `src/main/res/menu/` ni `src/m
 
    `setComposeContent` ya aplica edge-to-edge y `KdeTheme`. El contenido va dentro de `StandaloneShell`.
 5. Registrar la actividad en `src/main/AndroidManifest.xml` si es una actividad nueva.
-6. Añadir los textos a `src/main/res/values/strings.xml` y los iconos a `AppIcons` usando `MaterialIcons.Filled` de la librería `com.composables:icons-material-icons-*`; reservar `res/drawable/` para iconos de plataforma (launcher, notificaciones, widget, shortcuts, accesibilidad) y el logo de marca.
+6. Añadir los textos al `src/main/res/values/strings.xml` del módulo que los usa y los iconos a `AppIcons` usando `MaterialIcons.Filled` de la librería `com.composables:icons-material-icons-*`; reservar `res/drawable/` para iconos de plataforma (launcher, notificaciones, widget, shortcuts, accesibilidad) y el logo de marca.
 
 Ejemplo mínimo de pantalla:
 
@@ -487,7 +518,7 @@ Cómo funciona la navegación: [screens-and-navigation.md](screens-and-navigatio
    override fun showFoo(fooId: String) = inMainShell { navigateTo(RouteMain.Foo(fooId)) }
    ```
 
-4. Registrar la pantalla en `app/navigation/MainEntries.kt`. Recibe callbacks, no el controlador:
+4. Registrar la pantalla en `src/main/java/org/kde/kdeconnect/app/navigation/MainEntries.kt`. Recibe callbacks, no el controlador:
 
    ```kotlin
    entry<RouteMain.Foo> { route ->
@@ -517,7 +548,7 @@ No crear XML en `res/xml/*_preferences.xml` ni usar `PreferenceFragmentCompat`.
 
 ### 5.6 Añadir un diálogo de permisos
 
-El proyecto usa **`PluginDialogSpec`** (en `core/device/plugin/PluginDialogSpec.kt`) como descripción agnóstica de UI de un diálogo de plugin, y **`PluginDialogHost`** (en `app/plugins/PluginDialogHost.kt`) para renderizarlo y ejecutar la acción solicitada.
+El proyecto usa **`PluginDialogSpec`** (en `core/device/src/main/java/org/kde/kdeconnect/core/device/plugin/PluginDialogSpec.kt`) como descripción agnóstica de UI de un diálogo de plugin, y **`PluginDialogHost`** (en `src/main/java/org/kde/kdeconnect/app/plugins/PluginDialogHost.kt`) para renderizarlo y ejecutar la acción solicitada.
 
 - Para permisos obligatorios u opcionales de un plugin, sobrescribir `permissionExplanationDialog` u `optionalPermissionExplanationDialog` devolviendo un `PluginDialogSpec`:
 
@@ -533,7 +564,7 @@ El proyecto usa **`PluginDialogSpec`** (en `core/device/plugin/PluginDialogSpec.
 
   `Plugin` ya ofrece `requestPermissionDialog(permissions, reason)` para el caso estándar.
 
-- `PluginDialogHost` se muestra desde `app/plugins/PluginPermissionDialog.kt`. Soporta:
+- `PluginDialogHost` se muestra desde `src/main/java/org/kde/kdeconnect/app/plugins/PluginPermissionDialog.kt`. Soporta:
   - `title`/`titleRes` y `message`/`messageRes`;
   - `positiveButtonRes` (por defecto `R.string.ok`) y `negativeButtonRes` (por defecto `R.string.cancel`);
   - `permissions` (lanzador `RequestMultiplePermissions`);
@@ -547,8 +578,8 @@ El proyecto usa **`PluginDialogSpec`** (en `core/device/plugin/PluginDialogSpec.
 
 ### 5.7 Añadir un componente reutilizable
 
-- Ubicación: `src/main/java/org/kde/kdeconnect/core/designsystem/components/`, un componente por archivo; las filas de ajustes, en `core/designsystem/components/preferences/`. Si conoce modelos de la app, va en `core/ui/components/` o en su feature.
-- Añadirlo a su sección del showcase (`src/debug`, `core/designsystem/showcase`). Radios y espaciados desde `ShapeTokens` y `SpacingTokens`.
+- Ubicación: paquete `core/designsystem/components/` del módulo `core/designsystem`, un componente por archivo; las filas de ajustes, en `core/designsystem/components/preferences/`. Si conoce modelos de la app, va en `core/ui/components/` o en su feature.
+- Añadirlo a su sección del showcase (`src/debug`, `app/showcase`). Radios y espaciados desde `ShapeTokens` y `SpacingTokens`.
 - Convenciones:
   - `@Composable` público con `modifier: Modifier = Modifier` como primer parámetro opcional.
   - Usar `MaterialTheme.colorScheme` y `MaterialTheme.typography`; no hardcodear colores salvo casos justificados.
@@ -590,8 +621,8 @@ Antes de dar por buena una contribución UI, ejecutar:
 
 ```bash
 ./gradlew testDebugUnitTest
-./gradlew assembleDebug
-./gradlew lintDebug
+./gradlew :assembleDebug
+./gradlew :lintDebug
 ```
 
 Comprobaciones rápidas de guardrails:
@@ -599,33 +630,33 @@ Comprobaciones rápidas de guardrails:
 ```bash
 # No debe aparecer nada de AppCompat/Preference/RecyclerView/etc. en el código:
 grep -rnE 'androidx\.fragment|androidx\.preference|androidx\.appcompat|com\.google\.android\.material|androidx\.recyclerview|androidx\.swiperefreshlayout|androidx\.gridlayout|ViewBinding|setContentView|R\.layout\.' \
-  src/main/java --include='*.kt'
+  --include='*.kt' src core feature plugins
 
 # Resultado esperado: solo R.layout en los dos archivos de RemoteViews del widget:
-#   plugins/runcommand/RunCommandWidgetProvider.kt
-#   plugins/runcommand/RunCommandWidgetDataProvider.kt
+#   plugins/src/main/java/org/kde/kdeconnect/plugins/runcommand/RunCommandWidgetProvider.kt
+#   plugins/src/main/java/org/kde/kdeconnect/plugins/runcommand/RunCommandWidgetDataProvider.kt
 
 # No usar AndroidView/ComposeView:
-grep -rnE '\bAndroidView\b|\bComposeView\b' src/main/java --include='*.kt'
+grep -rnE '\bAndroidView\b|\bComposeView\b' --include='*.kt' src core feature plugins
 
 # No debe haber viewBinding en el build:
-grep -n 'viewBinding' build.gradle.kts
+grep -rn 'viewBinding' --include='*.kts' --include='*.kt' . | grep -v /build/
 
 # Solo deben quedar los dos layouts del widget:
-find src/main/res/layout -type f | sort
+find . -path '*/src/main/res/layout/*' -type f | sort
 
 # XML de preferencias y menús XML eliminados:
-find src/main/res/menu -type f 2>/dev/null
-find src/main/res/xml -name '*preferences*.xml' -type f
+find . -path '*/src/main/res/menu/*' -type f
+find . -path '*/src/main/res/xml/*' -name '*preferences*.xml' -type f
 
 # R.xml solo debe aparecer para el teclado IME (y referencias de manifiesto/plataforma):
-grep -rn 'R\.xml\.' src/main/java --include='*.kt'
+grep -rn 'R\.xml\.' --include='*.kt' src core feature plugins
 # Esperado: RemoteKeyboardService.kt -> R.xml.remotekeyboardplugin_keyboard
 ```
 
 Notas:
 
-- `Fragment` como palabra suelta aparece en `plugins/mpris/VideoAddress.kt` por “URL fragment”; por eso el grep de guardrail busca paquetes `androidx.fragment` y no la palabra aislada.
+- `Fragment` como palabra suelta aparece en `plugins/src/main/java/org/kde/kdeconnect/plugins/mpris/VideoAddress.kt` por “URL fragment”; por eso el grep de guardrail busca paquetes `androidx.fragment` y no la palabra aislada.
 - Revisar en `build/reports/lint-results-debug.html` que no aparezcan `UnusedResources` nuevos. Los errores/warnings históricos de lint (traducciones, `NewApi`, etc.) están fuera del alcance de una PR de UI salvo que la introduzca.
 
 ---
@@ -658,7 +689,7 @@ Usar el año y titular correspondientes (existen archivos heredados con otros au
 
 ### 6.2 Strings y traducciones
 
-- Añadir los textos nuevos en `src/main/res/values/strings.xml` (inglés como idioma fuente).
+- Añadir los textos nuevos en el `src/main/res/values/strings.xml` del módulo que los usa, o en el común si los usan varios (inglés como idioma fuente).
 - En Compose usar `stringResource(...)`, `stringArrayResource(...)`; en código no composable, `context.getString(...)`.
 - **No editar manualmente** los `values-*/strings.xml` de traducciones: las traducciones se mantienen por locale y el script `StaticMessages.sh` (a2po/gettext). Las cadenas nuevas aparecerán como `MissingTranslation` en lint hasta que se integren las traducciones; es deuda esperada del proyecto.
 - Evitar texto visible hardcodeado en composables nuevos. (Hay algunos restos históricos en pantallas existentes, pero las nuevas contribuciones deben usar recursos.)
@@ -666,7 +697,7 @@ Usar el año y titular correspondientes (existen archivos heredados con otros au
 
 ### 6.3 Tema, edge-to-edge y estilos
 
-- El tema real de la UI es **`KdeTheme`** (`core/designsystem/theme/KdeTheme.kt`): Material3, colores dinámicos en API 31+, modo claro/oscuro/sistema/negro y actualización en caliente al cambiar la preferencia `ThemePreferences.KEY_APP_THEME` (`theme_pref`) en `DefaultPreferences`.
+- El tema real de la UI es **`KdeTheme`** (`core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/theme/KdeTheme.kt`): Material3, colores dinámicos en API 31+, modo claro/oscuro/sistema/negro y actualización en caliente al cambiar la preferencia `ThemePreferences.KEY_APP_THEME` (`theme_pref`) en `DefaultPreferences`.
 - `values/styles.xml` contiene solo estilos mínimos de ventana basados en el tema de plataforma `@android:style/Theme.Material.Light.NoActionBar` (`KdeConnectThemeBase`, `KdeConnectTheme`, `KdeConnectTheme.NoActionBar`) y `Theme.Transparent` para la actividad flotante del portapapeles. No reintroducir temas `Theme.AppCompat.*` ni `Theme.MaterialComponents.*`.
 - `ComposeActivity` aplica **edge-to-edge** (`enableEdgeToEdge()`) y `KdeTheme`; las pantallas deben consumir el `padding` de `Scaffold` y/o usar `Modifier.safeDrawingPadding()` / insets cuando dibujen junto a barras del sistema. `KdeTheme` ajusta la apariencia de las barras de estado/navegación según el tema claro/oscuro.
 - No usar atributos de tema de AppCompat/Material XML (`?attr/colorPrimary`, `?attr/colorSurface`, etc.) en recursos XML; en `RemoteViews`, usar atributos de plataforma (`?android:attr/colorBackground`, `?android:attr/colorAccent`, `?android:attr/textAppearanceMedium`, etc.) como hacen los layouts del widget.
@@ -676,7 +707,7 @@ Usar el año y titular correspondientes (existen archivos heredados con otros au
 
 - Patrón actual: ViewModel con estado expuesto como `StateFlow`. En código nuevo, sigue el patrón del [plan de refactorización](plans/refactorizacion-arquitectura.md): casos de uso, `State`, `Action` y `Event` y consumo desde Compose con `collectAsStateWithLifecycle()` (33 usos en el código).
 - Mantener el estado de UI inmutable en `data class` (por ejemplo `TrustedNetworksState`) y actualizar con `_flow.update { ... }`; exponer con `asStateFlow()`.
-- Observar los dispositivos con `DeviceRepository.observeDevices()`. Registrar listeners de `Device`/`SharedPreferences` y limpiarlos en `onCleared()` o `DisposableEffect { onDispose { ... } }`. Para callbacks que llegan fuera del hilo principal, convertirlos en `Flow` en la capa `data`, como `core/device/DeviceObservers.kt`.
+- Observar los dispositivos con `DeviceRepository.observeDevices()`. Registrar listeners de `Device`/`SharedPreferences` y limpiarlos en `onCleared()` o `DisposableEffect { onDispose { ... } }`. Para callbacks que llegan fuera del hilo principal, convertirlos en `Flow` en la capa `data`, como `core/device/src/main/java/org/kde/kdeconnect/core/device/DeviceObservers.kt`.
 - Estado transitorio de UI (diálogos, selección) con `remember`/`rememberSaveable`; para flows de `Device` (`nameFlow`, `isReachableFlow`) usar `collectAsStateWithLifecycle()`.
 - Los `ViewModel` de pantalla se obtienen con `viewModel()` de `androidx.lifecycle.viewmodel.compose`; en los destinos de `NavDisplay` quedan scopeados a cada entry gracias a `rememberViewModelStoreNavEntryDecorator()`, y `MainActivity` usa `by viewModels()`.
 
@@ -693,7 +724,7 @@ Usar el año y titular correspondientes (existen archivos heredados con otros au
 
 ### 6.6 Pruebas
 
-- Nuevos tests unitarios en `src/test/java` espejando el paquete de la clase bajo prueba.
+- Nuevos tests unitarios en `src/test/java` de su módulo, espejando el paquete de la clase bajo prueba.
 - Usar JUnit 4 y MockK; `MockContext`/`MockSharedPreference` para dependencias de `Context`/`SharedPreferences`; `mockkStatic(DefaultPreferences::class)` cuando la clase bajo prueba llame a `DefaultPreferences.get(...)`.
 - En tests que usan MockK estático/objetos, llamar a `unmockkAll()` en `@After` para no contaminar otros tests.
 - Usar Robolectric solo si realmente se necesita comportamiento del framework Android (como `MdnsDiscoveryTest`); si no, preferir JVM puro con stubs/mocks.
@@ -712,8 +743,8 @@ Usar el año y titular correspondientes (existen archivos heredados con otros au
 **Solución**:
 
 - Mantener `minSdk = 24`, el valor actual.
-- Si se actualiza Navigation 3 u otra librería AndroidX y sube el mínimo, actualizar `minSdk` en `build.gradle.kts` (y revisar los `Build.VERSION_CODES` guards del código).
-- No cambiar versiones sueltas fuera de `gradle/libs.versions.toml`; usar el catálogo y ejecutar `./gradlew testDebugUnitTest assembleDebug`.
+- Si se actualiza Navigation 3 u otra librería AndroidX y sube el mínimo, actualizar `minSdk` en `gradle/libs.versions.toml` (y revisar los `Build.VERSION_CODES` guards del código).
+- No cambiar versiones sueltas fuera de `gradle/libs.versions.toml`; usar el catálogo y ejecutar `./gradlew testDebugUnitTest :assembleDebug`.
 
 ### 7.2 Recursos/atributos de tema no encontrados tras eliminar AppCompat/Material XML
 
@@ -726,7 +757,7 @@ Usar el año y titular correspondientes (existen archivos heredados con otros au
 - En `styles.xml`, usar solo atributos `android:` de plataforma o `@android:style/...` (como el `KdeConnectThemeBase` actual).
 - En layouts de `RemoteViews`, usar atributos de plataforma (`?android:attr/colorBackground`, `?android:attr/colorAccent`, `?android:attr/textAppearanceMedium`, etc.).
 - En pantallas nuevas, no crear estilos XML: usar `MaterialTheme.colorScheme`/`typography` dentro de `KdeTheme`.
-- Si un recurso XML heredado referencia un attr eliminado, migrarlo a Compose o sustituirlo por el equivalente de plataforma; ejecutar `./gradlew lintDebug` y revisar el reporte.
+- Si un recurso XML heredado referencia un attr eliminado, migrarlo a Compose o sustituirlo por el equivalente de plataforma; ejecutar `./gradlew :lintDebug` y revisar el reporte.
 
 ### 7.3 Tests que usan `DefaultPreferences`
 
@@ -736,7 +767,7 @@ Usar el año y titular correspondientes (existen archivos heredados con otros au
 
 - `DefaultPreferences.get(context)` llama a `context.getSharedPreferences("${context.packageName}_preferences", MODE_PRIVATE)`; un `Context` mockeado sin `packageName` o sin `getSharedPreferences` devuelve `null`/falla.
 - `MockSharedPreference` no notifica listeners (son no-op) y sus escrituras son inmediatas; no sirve para probar reactividad de `OnSharedPreferenceChangeListener`.
-- En tests JVM no están las clases reales de Android (`android.util.Log`, `android.os.SystemClock` tienen stubs en `src/test/java/android/...`).
+- En tests JVM no están las clases reales de Android (`android.util.Log`, `android.os.SystemClock` tienen stubs en `core/testing/src/main/java/android/...`).
 
 **Solución**:
 
@@ -768,7 +799,7 @@ Usar el año y titular correspondientes (existen archivos heredados con otros au
 
 ### 7.5 Lint con errores/warnings
 
-**Síntoma**: `./gradlew lintDebug` genera cientos de incidencias y se esperaba una salida limpia.
+**Síntoma**: `./gradlew :lintDebug` genera cientos de incidencias y se esperaba una salida limpia.
 
 **Causa**: la configuración actual tiene `abortOnError = false` y `checkReleaseBuilds = false`; el reporte incluye deuda histórica (traducciones faltantes, `NewApi`, etc.). La tarea termina aunque haya errores.
 
@@ -777,7 +808,7 @@ Usar el año y titular correspondientes (existen archivos heredados con otros au
 - Abrir `build/reports/lint-results-debug.html` o `.txt` y filtrar por los archivos tocados.
 - Mantener `UnusedResources` en 0: si se añade un recurso/string/drawable sin uso, eliminarlo.
 - Los `MissingTranslation`/`MissingQuantity` son esperados al añadir strings nuevos hasta que se actualicen las traducciones; no editar los `values-*` manualmente.
-- Para comprobar un fallo concreto de lint, usar `./gradlew lintDebug` y revisar la severidad; no asumir que `abortOnError=false` significa que el reporte esté vacío.
+- Para comprobar un fallo concreto de lint, usar `./gradlew :lintDebug` y revisar la severidad; no asumir que `abortOnError=false` significa que el reporte esté vacío.
 
 ### 7.6 APK release unsigned o falta de `mapping.txt`
 
@@ -795,7 +826,7 @@ Usar el año y titular correspondientes (existen archivos heredados con otros au
 
 **Síntoma**: `ClassCastException` con `j$/nio/file/attribute/PosixFilePermission` o `NoSuchMethodError` al llamar a `Collections.unmodifiableNavigableSet`/`unmodifiableSet`/etc. en dispositivos API 23–25.
 
-**Causa**: desugaring de `java.nio` en Android < 26 y APIs de `Collections` ausentes. El proyecto lo parchea con los dos visitors ASM de `build.gradle.kts`.
+**Causa**: desugaring de `java.nio` en Android < 26 y APIs de `Collections` ausentes. El proyecto lo parchea con los dos visitors ASM de `build-logic`.
 
 **Solución**:
 
@@ -813,7 +844,7 @@ Usar el año y titular correspondientes (existen archivos heredados con otros au
 **Solución**:
 
 - Anotar la clase del plugin con `@LoadablePlugin`, de `org.kde.kdeconnect.core.device.plugin`.
-- Ejecutar `./gradlew clean assembleDebug` para forzar la regeneración KSP; revisar que `ksp` siga configurado con el argumento `com.albertvaka.classindexksp.annotations`.
+- Ejecutar `./gradlew clean :assembleDebug` para forzar la regeneración KSP; revisar que `ksp` siga configurado en `plugins/build.gradle.kts` con el argumento `com.albertvaka.classindexksp.annotations`.
 - Verificar que el plugin tiene constructor sin argumentos y que `PluginFactory` puede instanciarlo.
 
 ### 7.9 Problemas de JDK/Gradle o memoria
@@ -844,15 +875,15 @@ Usar el año y titular correspondientes (existen archivos heredados con otros au
 
 ## Referencias rápidas
 
-- Configuración de build: `build.gradle.kts`, `settings.gradle.kts`, `gradle/libs.versions.toml`, `gradle.properties`, `gradle/wrapper/gradle-wrapper.properties`, `gradle/gradle-daemon-jvm.properties`
+- Configuración de build: `build.gradle.kts`, `build-logic/`, `settings.gradle.kts`, `gradle/libs.versions.toml`, `gradle.properties`, `gradle/wrapper/gradle-wrapper.properties`, `gradle/gradle-daemon-jvm.properties`
 - CI: `.gitlab-ci.yml`
 - Reglas R8: `proguard-rules.pro`
-- Base Compose: `src/main/java/org/kde/kdeconnect/core/ui/ComposeActivity.kt`
-- Tema: `src/main/java/org/kde/kdeconnect/core/designsystem/theme/KdeTheme.kt`, `core/designsystem/theme/ThemePreferences.kt`
-- Navegación: `feature/navigation/`, `app/navigation/`, `core/ui/shell/`, `app/MainActivity.kt`
-- Preferencias: `core/common/preferences/DefaultPreferences.kt`, `core/designsystem/components/preferences/`
+- Base Compose: `core/ui/src/main/java/org/kde/kdeconnect/core/ui/ComposeActivity.kt`
+- Tema: `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/theme/KdeTheme.kt`, `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/theme/ThemePreferences.kt`
+- Navegación: `feature/navigation/`, `app/navigation/`, `core/ui/shell/`, `src/main/java/org/kde/kdeconnect/app/MainActivity.kt`
+- Preferencias: `core/common/src/main/java/org/kde/kdeconnect/core/common/preferences/DefaultPreferences.kt`, `core/designsystem/components/preferences/`
 - Ajustes de plugins: `feature/pluginsettings/`
-- Diálogos de permisos: `core/device/plugin/PluginDialogSpec.kt`, `app/plugins/`
+- Diálogos de permisos: `core/device/src/main/java/org/kde/kdeconnect/core/device/plugin/PluginDialogSpec.kt`, `app/plugins/`
 - Widgets/XML permitido: `res/layout/widget_remotecommandplugin.xml`, `res/layout/list_item_entry.xml`, `res/xml/`
-- Patrón de tests: `src/test/java/org/kde/kdeconnect/core/device/DeviceTest.kt`, `MockContext.kt`, `MockSharedPreference.kt`, `src/test/java/android/`
+- Patrón de tests: `core/device/src/test/java/org/kde/kdeconnect/core/device/DeviceTest.kt`, `MockContext.kt`, `MockSharedPreference.kt`, `core/testing/src/main/java/android/`
 - Catálogo de componentes: `docs/compose-components.md`

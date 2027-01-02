@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Разкачване</string>
+  <string name="cancel_pairing">Прекъсване на сдвояването</string>
+  <string name="encryption_info_title">Информация за криптиране</string>
+  <string name="pair_requested">Заявено е сдвояване</string>
+  <string name="pair_succeeded">Сдвояването е успешно</string>
+  <string name="request_pairing">Заявка за сдвояване</string>
+  <string name="pairing_accept">Приемане</string>
+  <string name="pairing_reject">Отхвърляне</string>
+  <string name="protocol_version">Версия на протокол:</string>
+  <string name="plugins_need_permission">Някои плъгини се нуждаят от разрешения, за да работят (докоснете за повече информация):</string>
+  <string name="plugins_need_optional_permission">Някои плъгини имат деактивирани функции поради липса на разрешение (докоснете за повече информация):</string>
+</resources>

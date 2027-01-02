@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Custom device deleted</string>
+  <string name="undo">Undo</string>
+  <string name="add_device_dialog_title">Add device</string>
+  <string name="add_device_hint">Hostname or IP address</string>
+</resources>

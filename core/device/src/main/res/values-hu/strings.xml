@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">Időtúllépés</string>
+  <string name="error_canceled_by_user">Megszakítva a felhasználó által</string>
+  <string name="error_canceled_by_other_peer">A másik partner megszakította</string>
+  <string name="permission_explanation">Ez a bővítmény engedélyeket kér a működéshez</string>
+  <string name="optional_permission_explanation">További engedélyeket kell biztosítania az összes funkció bekapcsolásához</string>
+  <string name="runcommand_notreachable">Az eszköz nem érhető el</string>
+</resources>

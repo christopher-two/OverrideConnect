@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Persukti atgal</string>
+  <string name="mpris_ff">Persukti pirmyn</string>
+  <string name="mpris_loop">Kartoti iš naujo</string>
+  <string name="mpris_shuffle">Maišyti</string>
+  <string name="mpris_volume">Garsumas</string>
+  <string name="no_players_connected">Nerasta jokių leistuvių</string>
+  <string name="mpris_stop">Stabdyti dabartinę leistuvę</string>
+  <string name="mute">Nutildyti</string>
+  <string name="mpris_open_url">Tęsti atkūrimą čia</string>
+  <string name="cant_open_url">Nepavyksta atverti URL, kad būtų tęsiamas atkūrimas</string>
+</resources>

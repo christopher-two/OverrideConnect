@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">OK</string>
+  <string name="cancel">キャンセル</string>
+  <string name="error_not_reachable">デバイスに到達できません</string>
+  <string name="notification_channel_default">他の通知</string>
+  <string name="notification_channel_persistent">常駐インジケーター</string>
+  <string name="notification_channel_media_control">メディアの操作</string>
+  <string name="notification_channel_filetransfer">ファイル受信</string>
+  <string name="notification_channel_filetransfer_complete">ファイル受信完了</string>
+  <string name="notification_channel_filetransfer_upload">ファイル送信</string>
+  <string name="notification_channel_filetransfer_error">ファイル転送エラー</string>
+  <string name="notification_channel_high_priority">高い優先度</string>
+  <string name="notification_channel_receivenotification">他のデバイスからの通知</string>
+  <string name="notification_channel_keepwatching">再生を続ける</string>
+</resources>

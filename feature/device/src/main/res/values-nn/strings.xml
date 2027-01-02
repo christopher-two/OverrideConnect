@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Løys paring</string>
+  <string name="cancel_pairing">Avbryt paring</string>
+  <string name="encryption_info_title">Krypteringsinfo</string>
+  <string name="pair_requested">Paringsførespurnad</string>
+  <string name="pair_succeeded">Paring fullført</string>
+  <string name="request_pairing">Be om paring</string>
+  <string name="pairing_accept">Godta</string>
+  <string name="pairing_reject">Avvis</string>
+  <string name="protocol_version">Protokollversjon:</string>
+  <string name="plugins_need_permission">Nokre av tillegga treng utvida løyva for å fungera (trykk på dei for meir informasjon):</string>
+  <string name="plugins_need_optional_permission">På grunn av manglande løyve vil desse funksjonane ikkje verka (trykk på dei for meir informasjon):</string>
+</resources>

@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">Telefon-Integration</string>
+  <string name="pref_plugin_telephony_desc">Bei eingehenden Anrufen benachrichtigen</string>
+  <string name="pref_plugin_battery">Akkubericht</string>
+  <string name="pref_plugin_battery_desc">Den Akkustand periodisch berichten</string>
+  <string name="pref_plugin_connectivity_report">Verbindungsbericht</string>
+  <string name="pref_plugin_connectivity_report_desc">Signalstärke und Status des Netzwerks anzeigen</string>
+  <string name="pref_plugin_digitizer_desc">Verwenden Sie ihr Gerät als druckempfindliches Grafiktablett</string>
+  <string name="pref_plugin_sftp">Dateisystemzugriff</string>
+  <string name="pref_plugin_sftp_desc">Ermöglicht den verbundenen Geräten das Durchsuchen des Dateisystems dieses Geräts</string>
+  <string name="pref_plugin_clipboard">Synchronisierung der Zwischenablage</string>
+  <string name="pref_plugin_clipboard_desc">Den Inhalt der Zwischenablage teilen</string>
+  <string name="pref_plugin_clipboard_sent">Zwischenablage versendet</string>
+  <string name="pref_plugin_mousepad_desc_nontv">Verwenden Sie Ihr Telefon oder Tablet als Touchpad und Tastatur</string>
+  <string name="pref_plugin_presenter">Präsentationsfernbedienung</string>
+  <string name="pref_plugin_presenter_desc">Verwenden Sie Ihr Gerät zum Folienwechsel in einer Präsentation</string>
+  <string name="pref_plugin_remotekeyboard_ime">Tastaturempfänger (über Android-Tastatur)</string>
+  <string name="pref_plugin_remotekeyboard_accessibility">Tastaturempfänger (über Eingabehilfen)</string>
+  <string name="pref_plugin_remotekeyboard_desc">Tasteneingaben ferner Geräte empfangen</string>
+  <string name="pref_plugin_mpris_desc">Die Medienwiedergabe verbundener Geräte steuern</string>
+  <string name="pref_plugin_runcommand_desc">Konsolen-Befehle auf verbundenen Geräten ausführen</string>
+  <string name="pref_plugin_contacts">Synchronisierung der Kontakte</string>
+  <string name="pref_plugin_contacts_desc">Das Adressbuch des Geräts synchronisieren</string>
+  <string name="pref_plugin_ping">Ping</string>
+  <string name="pref_plugin_ping_desc">Pings senden und empfangen</string>
+  <string name="pref_plugin_notifications">Synchronisierung der Benachrichtigungen</string>
+  <string name="pref_plugin_notifications_desc">Von anderen Geräten auf Benachrichtigungen zugreifen</string>
+  <string name="pref_plugin_receive_notifications">Benachrichtigungen empfangen</string>
+  <string name="pref_plugin_receive_notifications_desc">Benachrichtigungen des anderen Geräts empfangen und in Android anzeigen</string>
+  <string name="pref_plugin_sharereceiver">Teilen und Empfangen</string>
+  <string name="pref_plugin_sharereceiver_desc">Dateien und Webadressen zwischen Geräten teilen</string>
+  <string name="pref_plugin_inputdevicesreceiver">Eingabegeräte teilen</string>
+  <string name="pref_plugin_inputdevicesreceiver_desc">Maus und Tastatur mit dem fernen Gerät teilen</string>
+  <string name="open_accessibility_settings">Eingabehilfen-Einstellungen öffnen</string>
+  <string name="open_input_settings">Tastatureinstellungen öffnen</string>
+  <string name="no_permissions">Sie müssen die Berechtigung zum Zugriff auf Benachrichtigungen erteilen</string>
+  <string name="no_permission_mprisreceiver">Um die Medienwiedergabe steuern zu können, müssen Sie Zugriff auf die Benachrichtigungen gewähren</string>
+  <string name="no_permissions_remotekeyboard_ime">Um Tasteneingaben empfangen zu können, muss die Override Connect-Tastatur als Android-Eingabemethode aktiviert werden</string>
+  <string name="no_permissions_remotekeyboard_accessibility">Um Tasteneingaben empfangen zu können, müssen Sie Eingabehilfen-Berechtigungen gewähren</string>
+  <string name="send_ping">Ping senden</string>
+  <string name="remotekeyboard_not_connected">Es besteht keine Verbindung zu einer fernen Tastatur. Bitte stellen Sie eine Verbindung in Override Connect her.</string>
+  <string name="remotekeyboard_connected">Verbindung zu ferner Tastatur ist aktiv</string>
+  <string name="remotekeyboard_multiple_connections">Es besteht mehr als eine Verbindung zu einer fernen Tastatur. Um Ihre Konfiguration anzupassen, wählen Sie bitte ein Gerät aus</string>
+  <string name="open_mousepad">Ferneingabe</string>
+  <string name="open_mousepad_tv">TV-Fernbedienung</string>
+  <string name="mouse_receiver_plugin_description">Ferne Mausbewegungen empfangen</string>
+  <string name="mouse_receiver_plugin_name">Maus-Empfänger</string>
+  <string name="mouse_receiver_no_permissions">Um ferne Touch-Eingaben zu empfangen, müssen Sie Eingabehilfen-Berechtigungen gewähren</string>
+  <string name="unknown_sender">Unbekannter Sender</string>
+  <plurals name="incoming_file_title">
+    <item quantity="one">%1$d Datei wird von %2$s empfangen</item>
+    <item quantity="other">%1$d Dateien werden von %2$s empfangen</item>
+  </plurals>
+  <plurals name="incoming_files_text">
+    <item quantity="one">Datei: %1s</item>
+    <item quantity="other">(Datei %2$d von %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="outgoing_file_title">
+    <item quantity="one">%1$d Datei wird an %2$s gesendet</item>
+    <item quantity="other">%1$d Dateien werden an %2$s gesendet</item>
+  </plurals>
+  <plurals name="outgoing_files_text">
+    <item quantity="one">Datei: %1$s</item>
+    <item quantity="other">(Datei %2$d von %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="received_files_title">
+    <item quantity="one">Datei von %1$s empfangen</item>
+    <item quantity="other">%2$d Dateien von %1$s empfangen</item>
+  </plurals>
+  <plurals name="received_files_fail_title">
+    <item quantity="one">Die Datei von %1$s wurde nicht empfangen</item>
+    <item quantity="other">%2$d der %3$d Dateien von %1$s wurden nicht empfangen</item>
+  </plurals>
+  <plurals name="sent_files_title">
+    <item quantity="one">Datei wurde an %1$s gesendet</item>
+    <item quantity="other">%2$d Dateien wurden an %1$s gesendet</item>
+  </plurals>
+  <plurals name="send_files_fail_title">
+    <item quantity="one">Die Datei kann nicht an %1$s gesendet werden</item>
+    <item quantity="other">%2$d der %3$d Dateien können nicht an %1$s gesendet werden</item>
+  </plurals>
+  <string name="tap_to_open">Zum Öffnen tippen</string>
+  <string name="received_file_text">Tippen, um „%1s“ zu öffnen</string>
+  <string name="cannot_create_file">Die Datei %s kann nicht erstellt werden</string>
+  <string name="mpris_notifications_explanation">Die Berechtigung für Benachrichtigungen ist notwendig, um ferne Medien im Benachrichtigungsfenster anzuzeigen.</string>
+  <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
+  <string name="shareplugin_text_saved">Text empfangen und in die Zwischenablage kopiert</string>
+  <string name="share_received_file">„%s“ teilen</string>
+  <string name="sftp_no_storage_locations_configured">Keine Speicherorte eingerichtet</string>
+  <string name="sftp_saf_permission_explanation">Um aus der Ferne auf Ihre Dateien zugreifen zu können, müssen Sie Speicherorte einrichten</string>
+  <string name="sftp_manage_storage_permission_explanation">Um Fernzugriff auf Dateien auf diesem Gerät zu erlauben, müssen Sie Override Connect erlauben, den Speicher zu verwalten.</string>
+  <string name="sftp_missing_permission_error">Fehlende Berechtigung: Dateisystemzugriff</string>
+  <string name="sftp_could_not_determine_ip">Lokale IP-Adresse kann nicht ermittelt werden</string>
+  <string name="use_digitizer">Als Zeichentablett verwenden</string>
+  <string name="pref_plugin_telepathy">SMS senden</string>
+  <string name="pref_plugin_telepathy_desc">SMS von Ihrem Rechner senden</string>
+  <string name="findmyphone_title">Mein Telefon suchen</string>
+  <string name="findmyphone_title_tablet">Mein Tablet suchen</string>
+  <string name="findmyphone_title_tv">Meinen Fernseher suchen</string>
+  <string name="findmyphone_description">Lässt das Gerät klingeln, damit Sie es finden können</string>
+  <string name="share_optional_permission_explanation">Um Dateien zu empfangen, müssen Sie Speicherzugriff erlauben</string>
+  <string name="share_notifications_explanation">Um den Fortschritt beim Senden und Empfangen von Dateien zu sehen, müssen Sie Benachrichtigungen erlauben</string>
+  <string name="telepathy_permission_explanation">Um SMS vom Rechner aus zu lesen und zu versenden, müssen Sie Zugriff auf die SMS-Funktion erlauben</string>
+  <string name="telephony_permission_explanation">Um eingehende Anrufe auf der Arbeitsfläche anzuzeigen, müssen Sie Zugriff auf die Anrufliste und den Telefonstatus erlauben</string>
+  <string name="telephony_optional_permission_explanation">Um einen Namen anstelle der Telefonnummer anzuzeigen, müssen Sie Zugriff auf das Adressbuch erlauben</string>
+  <string name="contacts_permission_explanation">Um Ihr Adressbuch mit der Arbeitsfläche zu teilen, müssen Sie Zugriff auf die Kontakte erlauben</string>
+  <string name="contacts_per_device_confirmation">Ihre Telefonkontakte werden auf dieses Gerät übertragen, damit sie von der „Override Connect“-SMS-App und anderen Apps verwendet werden können.</string>
+  <string name="pref_plugin_mprisreceiver">Steuerung der Medienwiedergabe</string>
+  <string name="pref_plugin_mprisreceiver_desc">Ein verbundenes Gerät zum Steuern der lokalen Medienwiedergabe verwenden</string>
+  <string name="runcommand_widget_no_device">Klicken Sie auf den Titel, um ein Gerät auszuwählen.</string>
+  <string name="pref_plugin_findremotedevice">Fernes Gerät finden</string>
+  <string name="pref_plugin_findremotedevice_desc">Fernes Gerät anklingeln</string>
+  <string name="ring">Klingeln</string>
+  <string name="pref_plugin_systemvolume">Systemlaustärke</string>
+  <string name="pref_plugin_systemvolume_desc">Die Systemlautstärke verbundener Geräte steuern</string>
+  <string name="no_app_for_opening">Es wurde keine passende App zum Öffnen dieser Datei gefunden</string>
+  <string name="send_clipboard">Zwischenablage senden</string>
+  <string name="tap_to_execute">Tippen, um auszuführen</string>
+  <string name="receive_notifications_permission_explanation">Benachrichtigungen müssen erlaubt sein, um sie von anderen Geräten empfangen zu können</string>
+  <string name="findmyphone_notifications_explanation">Die Berechtigung für Benachrichtigungen wird benötigt, damit das Telefon klingeln kann, wenn die App im Hintergrund ist</string>
+  <string name="mpris_keepwatching">Wiedergabe fortsetzen</string>
+</resources>

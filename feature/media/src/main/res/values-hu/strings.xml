@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Visszatekerés</string>
+  <string name="mpris_ff">Gyors előretekerés</string>
+  <string name="mpris_loop">Ismétlés</string>
+  <string name="mpris_shuffle">Keverés</string>
+  <string name="mpris_volume">Hangerő</string>
+  <string name="no_players_connected">Nem találhatók lejátszók</string>
+  <string name="mpris_stop">Az aktuális lejátszó leállítása</string>
+  <string name="mute">Némítás</string>
+  <string name="mpris_open_url">Lejátszás folytatása itt</string>
+  <string name="cant_open_url">Nem lehet megnyitni az URL-t a lejátszás folytatásához</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">رجوع</string>
+  <string name="mpris_ff">تقدّم سريع</string>
+  <string name="mpris_loop">حلقة</string>
+  <string name="mpris_shuffle">اخلط</string>
+  <string name="mpris_volume">المستوى</string>
+  <string name="no_players_connected">لم يُعثر على مشغّلات</string>
+  <string name="mpris_stop">أوقف المشغل الحالي</string>
+  <string name="mute">اكتم</string>
+  <string name="mpris_open_url">استمر في التشغيل هنا</string>
+  <string name="cant_open_url">تعذر فتح العنوان للاستمرار في التشغيل</string>
+</resources>

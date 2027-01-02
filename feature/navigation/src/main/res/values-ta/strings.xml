@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="settings">அமைப்புகள்</string>
+  <string name="trusted_networks">நம்பகமான பிணையங்கள்</string>
+  <string name="licenses">உரிமங்கள்</string>
+  <string name="about">இதுபற்றி</string>
+</resources>

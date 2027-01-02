@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="clipboard_preference_title_skip_sensitive">Ikkje synkroniser sensitivt innhald</string>
+  <string name="clipboard_preference_summary_skip_sensitive">Ikkje synkroniser passord og anna innhald merkt som sensitivt</string>
+  <string name="remotekeyboard_editing_only_title">Handter eksterne tastetrykk berre ved redigering</string>
+  <string name="mousepad_sensitivity_settings_title">Vel følsemd for styreplate</string>
+  <string name="mousepad_mouse_buttons_title">Vis museknappar</string>
+  <string name="mousepad_acceleration_profile_settings_title">Vel peikarakselerasjon</string>
+  <string name="mousepad_scroll_direction_title">Omvend rulleretning</string>
+  <string name="mousepad_scroll_sensitivity_title">Rullefølsemd</string>
+  <string name="gyro_mouse_enabled_title">Slå på gyromus</string>
+  <string name="gyro_mouse_sensitivity_title">Gyroskop-følsemd</string>
+  <string name="bigscreen_hide_mouse_input">Gøym knapp for mus- og tastaturbruk på ekstern eining</string>
+  <string name="bigscreen_show_home_title">Vis heim-knapp</string>
+  <string name="bigscreen_show_back_title">Vis tilbake-knapp</string>
+  <string name="bigscreen_show_close_title">Vis lukkeknapp</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Venstreklikk</item>
+    <item>Høgreklikk</item>
+    <item>Midtklikk</item>
+    <item>Ingenting</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Saktast</item>
+    <item>Raskare enn saktast</item>
+    <item>Standard</item>
+    <item>Raskare enn standard</item>
+    <item>Raskast</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Ingen akselerasjon</item>
+    <item>Svakast</item>
+    <item>Svakare</item>
+    <item>Middels</item>
+    <item>Sterkare</item>
+    <item>Sterkast</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">Lèt andre appar dela tekstbitar som tastetrykk, som vert sende til den tilkopla verten</string>
+  <string name="sendkeystrokes_pref_category_title">Send tastetrykk</string>
+  <string name="sendkeystrokes_pref_enabled">Slå på sending av tastetrykk</string>
+  <string name="sendkeystrokes_pref_enabled_summary">Lytt etter data med MIME-typen «text/x-keystrokes»</string>
+  <string name="sendkeystrokes_safe_text_enabled">Send sikker tekst med ein gong</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Send korte tekstar med berre siffer utan stadfesting</string>
+  <string name="mpris_time_settings_title">Spoleknappar</string>
+  <string name="mpris_time_settings_summary">Juster kor langt spoleknappane skal spola</string>
+  <string-array name="mpris_time_entries">
+    <item>10 sekund</item>
+    <item>20 sekund</item>
+    <item>30 sekund</item>
+    <item>1 minutt</item>
+    <item>2 minutt</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Vis varsling med avspelingskontrollar</string>
+  <string name="mpris_notification_settings_summary">Tillat å kontrollera mediespelarar utan å opna Override Connect</string>
+  <string name="plugin_settings_with_name">%s-innstillingar</string>
+  <string name="share_notification_preference">Lydvarsling</string>
+  <string name="share_notification_preference_summary">Vibrer og spel ein lyd ved mottak av filer</string>
+  <string name="share_destination_customize_summary_disabled">Mottekne filer vert lagra i nedlastingsmappa</string>
+  <string name="share_destination_customize_summary_enabled">Mottekne filer vert lagra i mappa nedanfor</string>
+  <string name="filter_apps_info">Varslingar vert synkroniserte for dei valde appane.</string>
+  <string name="sftp_preference_configured_storage_locations">Oppsette lagringsområde</string>
+  <string name="sftp_preference_add_storage_location_title">Legg til lagringsområde</string>
+  <string name="sftp_preference_edit_storage_location">Rediger lagringsområde</string>
+  <string name="sftp_storage_preference_storage_location">Lagringsområde</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Dette lagringsområdet er alt sett opp</string>
+  <string name="sftp_storage_preference_click_to_select">trykk for å velja</string>
+  <string name="sftp_storage_preference_display_name">Visingsnamn</string>
+  <string name="sftp_storage_preference_display_name_already_used">Dette visingsnamnet er alt i bruk</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">Visiningsnamnet kan ikkje vera tomt</string>
+  <string name="sftp_action_mode_menu_delete">Slett</string>
+  <string name="digitizer_preference_title_hide_draw_button">Gøym teikneknapp</string>
+  <string name="digitizer_preference_summary_hide_draw_button">Gøymer heilt teikne­knappen, slik at teikning med fingeren ikkje vert mogleg. Berre slå på dette dersom eininga støttar digitalpenn.</string>
+  <string name="digitizer_preference_title_draw_button_side">Side av «Teikn med finger»-knapp</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Oppe til venstre</item>
+    <item>Oppe til høgre</item>
+    <item>Nede til venstre</item>
+    <item>Nede til høgre</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Blokkerte nummer</string>
+  <string name="runcommand_category_device_controls_title">Einingsstyring</string>
+  <string name="runcommand_device_controls_summary">Vis eininga støttar einingsstyring, vil kommandoar du har sette opp, visast her.</string>
+  <string name="runcommand_name_as_title_title">Vis namn som tittel</string>
+  <string name="extra_options">Tilleggsval</string>
+  <string name="privacy_options">Personverninstillingar</string>
+  <string name="set_privacy_options">Vel personverninnstillingar</string>
+  <string name="block_contents">Blokker varslingsinnhald</string>
+  <string name="block_images">Blokker bilete i varslingar</string>
+  <string name="set_group_message_as_mms_title">Send gruppe-MMS</string>
+  <string name="set_long_text_as_mms_title">Send lang tekst som MMS</string>
+  <string name="convert_to_mms_after_title">Gjer om til MMS</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>Etter éi melding</item>
+    <item>Etter to meldingar</item>
+    <item>Etter tre meldingar</item>
+    <item>Etter fire meldingar</item>
+    <item>Etter fem meldingar</item>
+  </string-array>
+  <string name="double_tap_to_drag">Dobbelttrykk for å dra</string>
+  <string name="hold_to_drag">Hald for å dra</string>
+  <string name="findmyphone_camera_explanation">Kameraløyvet gjer det mogleg å blinka med lommelykta for å finna telefonen</string>
+  <string name="findmyphone_open_settings_for_camera">Gje kameraløyve i appinnstillingane for å kunna bruka lommelykta</string>
+  <string name="mpris_keepwatching_settings_title">Hald fram avspeling</string>
+  <string name="mpris_keepwatching_settings_summary">Vis ei stille varsling om framhald av medie­avspeling på eininga etter avspelingsstopp</string>
+  <string name="pref_presenter_enable_volume_keys_title">Bruk lydstyrke-knappane for å byta lysbilete</string>
+  <string name="pref_presenter_sensitivity_title">Peikarfølsemd</string>
+  <string name="pref_presenter_enable_volume_keys_summary">Bruk i standby-modus er ikkje støtta på Android versjon 13–15</string>
+  <string name="pref_mpris_volume_control_title">Fysiske lydstyrke-knappar</string>
+  <string name="pref_mpris_volume_control_summary">Styr lydstyrken til den tilkopla eininga via dei fysiske lydstyrke-knappane på telefonen</string>
+</resources>

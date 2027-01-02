@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">Grafický tablet</string>
+  <string name="pref_plugin_mousepad">Vzdálený vstup</string>
+  <string name="pref_plugin_mpris">Ovládání multimédií</string>
+  <string name="pref_plugin_runcommand">Spustit příkaz</string>
+  <string name="device_list_empty">Žádná zařízení</string>
+  <string name="open_settings">Otevřít nastavení</string>
+  <string name="open_mpris_controls">Ovládání multimédií</string>
+  <string name="device_menu_plugins">Nastavení modulů</string>
+  <string name="mpris_play">Přehrát</string>
+  <string name="mpris_pause">Pozastavit</string>
+  <string name="mpris_previous">Předchozí</string>
+  <string name="mpris_next">Následující</string>
+  <string name="share">Sdílet</string>
+  <string name="send_files">Odeslat soubory</string>
+  <string name="refresh">Obnovit</string>
+  <string name="unreachable_description">Toto spárované zařízení je nedosažitelné. Ujistěte se, že běží ve stejné síti.</string>
+  <string name="findmyphone_found">Nalezeno</string>
+  <string name="close">Zavřít</string>
+  <string name="addcommand_explanation">Nejsou registrovány žádné příkazy</string>
+  <string name="clipboard_toast">Zkopírováno do schránky</string>
+  <string name="runcommand_noruncommandplugin">Toto zařízení nemá povolený modul pro spouštění příkazů</string>
+  <string name="devices">Zařízení</string>
+  <string name="location_permission_needed_title">Získán přístup</string>
+  <string name="plugin_stats">Statistiky modulů</string>
+</resources>

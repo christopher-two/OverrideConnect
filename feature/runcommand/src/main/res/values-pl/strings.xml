@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Urządzenia Override Connect</string>
+  <string name="add_command">Dodaj polecenie</string>
+  <string name="addcommand_explanation2">Nowe polecenie można dodać w ustawieniach systemowych Override Connect</string>
+  <string name="add_command_description">Możesz dodawać polecenia na pulpicie</string>
+  <string name="copy_url_to_clipboard">Skopiuj adres URL do schowka</string>
+  <string name="runcommand_notpaired">Urządzenie jest niesparowane</string>
+  <string name="runcommand_nosuchdevice">Nie ma takiego urządzenia</string>
+  <string name="runcommand_stop">Zatrzymaj bieżące polecenie</string>
+  <string name="runcommand_clear_output">Wyczyść wynik</string>
+</resources>

@@ -10,47 +10,47 @@ Ruta base del código: `src/main/java/org/kde/kdeconnect/`.
 
 | Componente | Archivo | Visibilidad | Propósito |
 |---|---|---|---|
-| `KdeTheme` | `core/designsystem/theme/KdeTheme.kt` | Público | Tema Material3 con modo claro/oscuro/negro, colores dinámicos y barras del sistema |
-| `KdeTopAppBar` | `core/designsystem/components/KdeTopAppBar.kt` | Público | Barra superior Material3 con botón de navegación opcional (`navIconOnClick: (() -> Unit)? = null`), título/subtítulo y acciones |
-| `KdeTopBarIconButton` | `core/designsystem/components/KdeTopBarIconButton.kt` | Público | Botón redondo de la barra superior: volver, menú y acciones |
-| `KdeOverflowMenu` | `core/designsystem/components/KdeOverflowMenu.kt` | Público | Botón de tres puntos que abre un `KdeDropdownMenu` |
-| `KdeDropdownMenu` | `core/designsystem/components/KdeDropdownMenu.kt` | Público | Menú centrado bajo su ancla |
-| `KdeMenuItem` | `core/designsystem/components/KdeMenuItem.kt` | Público | Datos de una entrada de menú: texto, selección opcional y acción |
+| `KdeTheme` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/theme/KdeTheme.kt` | Público | Tema Material3 con modo claro/oscuro/negro, colores dinámicos y barras del sistema |
+| `KdeTopAppBar` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeTopAppBar.kt` | Público | Barra superior Material3 con botón de navegación opcional (`navIconOnClick: (() -> Unit)? = null`), título/subtítulo y acciones |
+| `KdeTopBarIconButton` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeTopBarIconButton.kt` | Público | Botón redondo de la barra superior: volver, menú y acciones |
+| `KdeOverflowMenu` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeOverflowMenu.kt` | Público | Botón de tres puntos que abre un `KdeDropdownMenu` |
+| `KdeDropdownMenu` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeDropdownMenu.kt` | Público | Menú centrado bajo su ancla |
+| `KdeMenuItem` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeMenuItem.kt` | Público | Datos de una entrada de menú: texto, selección opcional y acción |
 | `KdeGroup`, `KdeSwitch`, `KdeToggleGroup`, `KdeShapeBadge`, `KdeRowIcon`, `KdeRowAction`, `KdeThickSlider` | `core/designsystem/components/`, un archivo por componente | Público | Piezas expresivas de filas, grupos y controles |
-| `segmentShape` | `core/designsystem/shapes/SegmentShape.kt` | Público | Esquinas de una fila según su posición en la lista |
+| `segmentShape` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/shapes/SegmentShape.kt` | Público | Esquinas de una fila según su posición en la lista |
 | `ShapeTokens`, `SpacingTokens` | `core/designsystem/theme/` | Público | Radios y espaciados de la app |
-| `KdeTextField` | `core/designsystem/components/KdeTextField.kt` | Público | Campo de texto relleno y redondeado de la app, sin línea inferior, con mensaje de error opcional |
-| `MainShell` | `feature/navigation/wrappers/MainShell.kt` | Interno | Shell de la aplicación: el `Scaffold`, la barra superior, las pestañas y el menú del botón |
+| `KdeTextField` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeTextField.kt` | Público | Campo de texto relleno y redondeado de la app, sin línea inferior, con mensaje de error opcional |
+| `MainShell` | `feature/navigation/src/main/java/org/kde/kdeconnect/feature/navigation/wrappers/MainShell.kt` | Interno | Shell de la aplicación: el `Scaffold`, la barra superior, las pestañas y el menú del botón |
 | `CompactNavigationBar` / `SideNavigation` | `feature/navigation/wrappers/` | Interno | Pestañas del shell: barra flotante en pantallas estrechas, panel lateral en las anchas |
-| `KdeFabMenu` / `KdeFabMenuItem` | `core/designsystem/components/KdeFabMenu.kt` | Público | FAB menu estilo Material 3 Expressive inspirado en DanoninoApp: scrim, items pill con icono y etiqueta, `BackHandler` |
-| `AppIcons` | `core/designsystem/icons/AppIcons.kt` | Público | Catálogo central de iconos basado en `MaterialIcons.Filled` de `com.composables:icons-material-icons-*` |
-| `KdeCard` | `core/designsystem/components/KdeCard.kt` | Público | Tarjeta Material3 clicable de ancho completo |
-| `KdeText` | `core/designsystem/components/KdeTexts.kt` | Privado | Base interna de textos con estilo, color, alineación, líneas y clic |
-| `KdeBodyMediumText` | `core/designsystem/components/KdeTexts.kt` | Público | Texto `bodyMedium` con opciones comunes |
-| `KdeTitleMediumText` | `core/designsystem/components/KdeTexts.kt` | Público | Texto `titleMedium` con opciones comunes |
-| `SectionHeader` | `core/designsystem/components/SectionHeader.kt` | Público | Encabezado de sección estilizado con márgenes estándar |
-| `DeviceDisconnectedOverlay` | `core/ui/components/DeviceDisconnectedOverlay.kt` | Público | Superposición bloqueante de "dispositivo no disponible" |
-| `PluginDialogHost` | `app/plugins/PluginDialogHost.kt` | Interno | Dibuja un `PluginDialogSpec` y gestiona permisos, intents o ajustes del plugin |
-| `KdePortraitThemePreviews` | `core/designsystem/previews/KdePortraitThemePreviews.kt` | Público | Anotación multipreview retrato claro/oscuro |
-| `KdeThemePreviews` | `core/designsystem/previews/KdeThemePreviews.kt` | Público | Anotación multipreview retrato/landscape claro/oscuro |
-| `PreferenceCategory` | `core/designsystem/components/preferences/PreferenceCategory.kt` | Público | Título de categoría de preferencias con semática de encabezado |
-| `LongSummaryPreferenceCategory` | `core/designsystem/components/preferences/LongSummaryPreferenceCategory.kt` | Público | Categoría con título y resumen descriptivo largo |
-| `PreferenceRow` | `core/designsystem/components/preferences/PreferenceRow.kt` | Público | Fila genérica de preferencia con título, resumen, estado y contenido final |
-| `SwitchPreferenceRow` | `core/designsystem/components/preferences/SwitchPreferenceRow.kt` | Público | Fila de preferencia con interruptor |
-| `ListPreferenceRow` | `core/designsystem/components/preferences/ListPreferenceRow.kt` | Público | Fila de preferencia con diálogo de selección única |
-| `SliderPreferenceRow` | `core/designsystem/components/preferences/SliderPreferenceRow.kt` | Público | Fila de preferencia con deslizador entero y valor numérico |
-| `EditTextPreferenceRow` | `core/designsystem/components/preferences/EditTextPreferenceRow.kt` | Público | Fila de preferencia con diálogo de edición de texto |
-| `ChoiceDialog` | `core/designsystem/components/preferences/ChoiceDialog.kt` | Público | Diálogo para elegir una opción de una lista |
-| `PluginStatsDialog` | `core/ui/components/PluginStatsDialog.kt` | Público | Estadísticas de los plugins de un dispositivo |
-| `DeviceType.icon` | `core/ui/components/DeviceTypeIcon.kt` | Público | Icono de un tipo de dispositivo |
-| `pluginIcon` | `core/ui/components/PluginIcon.kt` | Público | Icono de un plugin por su clave |
-| `StandaloneShell` | `core/ui/shell/StandaloneShell.kt` | Público | Shell de una actividad que se abre desde otra app |
-| `ScreenChromeEffect` | `core/ui/shell/ScreenChromeEffect.kt` | Público | Título y acciones que una pantalla pone en la barra del shell |
-| `VolumeKeyEffect` | `core/ui/input/VolumeKeyEffect.kt` | Público | Recibe las teclas de volumen mientras la pantalla está a la vista |
+| `KdeFabMenu` / `KdeFabMenuItem` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeFabMenu.kt` | Público | FAB menu estilo Material 3 Expressive inspirado en DanoninoApp: scrim, items pill con icono y etiqueta, `BackHandler` |
+| `AppIcons` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/icons/AppIcons.kt` | Público | Catálogo central de iconos basado en `MaterialIcons.Filled` de `com.composables:icons-material-icons-*` |
+| `KdeCard` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeCard.kt` | Público | Tarjeta Material3 clicable de ancho completo |
+| `KdeText` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeTexts.kt` | Privado | Base interna de textos con estilo, color, alineación, líneas y clic |
+| `KdeBodyMediumText` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeTexts.kt` | Público | Texto `bodyMedium` con opciones comunes |
+| `KdeTitleMediumText` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeTexts.kt` | Público | Texto `titleMedium` con opciones comunes |
+| `SectionHeader` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/SectionHeader.kt` | Público | Encabezado de sección estilizado con márgenes estándar |
+| `DeviceDisconnectedOverlay` | `core/ui/src/main/java/org/kde/kdeconnect/core/ui/components/DeviceDisconnectedOverlay.kt` | Público | Superposición bloqueante de "dispositivo no disponible" |
+| `PluginDialogHost` | `src/main/java/org/kde/kdeconnect/app/plugins/PluginDialogHost.kt` | Interno | Dibuja un `PluginDialogSpec` y gestiona permisos, intents o ajustes del plugin |
+| `KdePortraitThemePreviews` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/previews/KdePortraitThemePreviews.kt` | Público | Anotación multipreview retrato claro/oscuro |
+| `KdeThemePreviews` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/previews/KdeThemePreviews.kt` | Público | Anotación multipreview retrato/landscape claro/oscuro |
+| `PreferenceCategory` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/preferences/PreferenceCategory.kt` | Público | Título de categoría de preferencias con semática de encabezado |
+| `LongSummaryPreferenceCategory` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/preferences/LongSummaryPreferenceCategory.kt` | Público | Categoría con título y resumen descriptivo largo |
+| `PreferenceRow` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/preferences/PreferenceRow.kt` | Público | Fila genérica de preferencia con título, resumen, estado y contenido final |
+| `SwitchPreferenceRow` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/preferences/SwitchPreferenceRow.kt` | Público | Fila de preferencia con interruptor |
+| `ListPreferenceRow` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/preferences/ListPreferenceRow.kt` | Público | Fila de preferencia con diálogo de selección única |
+| `SliderPreferenceRow` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/preferences/SliderPreferenceRow.kt` | Público | Fila de preferencia con deslizador entero y valor numérico |
+| `EditTextPreferenceRow` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/preferences/EditTextPreferenceRow.kt` | Público | Fila de preferencia con diálogo de edición de texto |
+| `ChoiceDialog` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/preferences/ChoiceDialog.kt` | Público | Diálogo para elegir una opción de una lista |
+| `PluginStatsDialog` | `core/ui/src/main/java/org/kde/kdeconnect/core/ui/components/PluginStatsDialog.kt` | Público | Estadísticas de los plugins de un dispositivo |
+| `DeviceType.icon` | `core/ui/src/main/java/org/kde/kdeconnect/core/ui/components/DeviceTypeIcon.kt` | Público | Icono de un tipo de dispositivo |
+| `pluginIcon` | `core/ui/src/main/java/org/kde/kdeconnect/core/ui/components/PluginIcon.kt` | Público | Icono de un plugin por su clave |
+| `StandaloneShell` | `core/ui/src/main/java/org/kde/kdeconnect/core/ui/shell/StandaloneShell.kt` | Público | Shell de una actividad que se abre desde otra app |
+| `ScreenChromeEffect` | `core/ui/src/main/java/org/kde/kdeconnect/core/ui/shell/ScreenChromeEffect.kt` | Público | Título y acciones que una pantalla pone en la barra del shell |
+| `VolumeKeyEffect` | `core/ui/src/main/java/org/kde/kdeconnect/core/ui/input/VolumeKeyEffect.kt` | Público | Recibe las teclas de volumen mientras la pantalla está a la vista |
 | `KeepScreenOnEffect`, `HideSystemBarsEffect` | `core/ui/window/` | Público | Pantalla encendida y barras del sistema ocultas |
-| `PictureImage` | `core/ui/image/PictureImage.kt` | Público | Dibuja una `Picture`, la imagen que usan los dominios |
-| `View.announceForAccessibility` | `core/ui/accessibility/AccessibilityAnnouncement.kt` | Público | Anuncio para el lector de pantalla |
-| `gridTileShape` | `core/designsystem/shapes/GridTileShape.kt` | Público | Forma de un mosaico según su posición en la cuadrícula |
+| `PictureImage` | `core/ui/src/main/java/org/kde/kdeconnect/core/ui/image/PictureImage.kt` | Público | Dibuja una `Picture`, la imagen que usan los dominios |
+| `View.announceForAccessibility` | `core/ui/src/main/java/org/kde/kdeconnect/core/ui/accessibility/AccessibilityAnnouncement.kt` | Público | Anuncio para el lector de pantalla |
+| `gridTileShape` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/shapes/GridTileShape.kt` | Público | Forma de un mosaico según su posición en la cuadrícula |
 | Componentes de una feature | `feature/<x>/presentation/components/` | `internal` | Tarjetas, filas y hojas propias de su pantalla |
 
 ---
@@ -84,10 +84,10 @@ Ruta base del código: `src/main/java/org/kde/kdeconnect/`.
 
 ### Showcase
 
-`ShowcaseActivity` (`src/debug`, paquete `core.designsystem.showcase`) muestra colores, tipografía, formas, controles, filas y campos. Solo existe en la compilación de depuración:
+`ShowcaseActivity` (`src/debug`, paquete `app.showcase`) muestra colores, tipografía, formas, controles, filas y campos. Solo existe en la compilación de depuración:
 
 ```bash
-adb shell am start -n org.kde.kdeconnect_tp.debug/org.kde.kdeconnect.core.designsystem.showcase.ShowcaseActivity
+adb shell am start -n org.kde.kdeconnect_tp.debug/org.kde.kdeconnect.app.showcase.ShowcaseActivity
 ```
 
 Un componente nuevo del sistema visual se añade a su sección.
@@ -96,7 +96,7 @@ Un componente nuevo del sistema visual se añade a su sección.
 
 ### 1.1 `KdeTheme`
 
-Archivo: `core/designsystem/theme/KdeTheme.kt`
+Archivo: `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/theme/KdeTheme.kt`
 
 ```kotlin
 @Composable
@@ -143,7 +143,7 @@ KdeTheme {
 KdeTheme(context = LocalContext.current) { /* ... */ }
 ```
 
-Relación con edge-to-edge: `ComposeActivity` (`core/ui/ComposeActivity.kt`) llama a
+Relación con edge-to-edge: `ComposeActivity` (`core/ui/src/main/java/org/kde/kdeconnect/core/ui/ComposeActivity.kt`) llama a
 `enableEdgeToEdge()` en `onCreate` y envuelve el contenido con `KdeTheme(this) { content() }`
 a través de `setComposeContent`.
 
@@ -151,7 +151,7 @@ a través de `setComposeContent`.
 
 ### 1.2 `KdeTopAppBar`
 
-Archivo: `core/designsystem/components/KdeTopAppBar.kt`
+Archivo: `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeTopAppBar.kt`
 
 ```kotlin
 @OptIn(ExperimentalMaterial3Api::class)
@@ -199,7 +199,7 @@ KdeTopAppBar(
 
 ### 1.3 `KdeOverflowMenu`, `KdeDropdownMenu` y `KdeMenuItem`
 
-Archivos: `core/designsystem/components/KdeOverflowMenu.kt`, `KdeDropdownMenu.kt` y `KdeMenuItem.kt`
+Archivos: `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeOverflowMenu.kt`, `KdeDropdownMenu.kt` y `KdeMenuItem.kt`
 
 ```kotlin
 data class KdeMenuItem(
@@ -223,7 +223,7 @@ fun KdeOverflowMenu(items: List<KdeMenuItem>)
 
 ### 1.5 `KdeTextField`
 
-Archivo: `core/designsystem/components/KdeTextField.kt`
+Archivo: `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeTextField.kt`
 
 ```kotlin
 @Composable
@@ -251,7 +251,7 @@ fun KdeTextField(
 
 ### 1.6 `KdeFabMenu`
 
-Archivos: `core/designsystem/components/KdeFabMenu.kt`, `KdeFabMenuItem.kt` y `KdeFabMenuScrim.kt`.
+Archivos: `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeFabMenu.kt`, `KdeFabMenuItem.kt` y `KdeFabMenuScrim.kt`.
 
 El shell lo coloca; una pantalla solo declara sus acciones en `ScreenChrome.fabMenuItems`. El shell y la navegación están en [screens-and-navigation.md](screens-and-navigation.md), sección 2.
 
@@ -282,7 +282,7 @@ fun BoxScope.KdeFabMenu(
 
 ### 2.1 `KdeCard`
 
-Archivo: `core/designsystem/components/KdeCard.kt`
+Archivo: `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeCard.kt`
 
 ```kotlin
 @Composable
@@ -322,7 +322,7 @@ KdeCard(
 
 ### 2.2 Textos (`KdeText` y variantes)
 
-Archivo: `core/designsystem/components/KdeTexts.kt`
+Archivo: `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeTexts.kt`
 
 ```kotlin
 @Composable
@@ -372,7 +372,7 @@ KdeBodyMediumText(
 
 ### 2.3 `SectionHeader`
 
-Archivo: `core/designsystem/components/SectionHeader.kt`
+Archivo: `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/SectionHeader.kt`
 
 ```kotlin
 @Composable
@@ -385,7 +385,7 @@ fun SectionHeader(title: String)
   y `Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp)`.
 - Preview privado `SectionHeaderPreview` con `@KdePortraitThemePreviews`.
 
-**Ejemplo** (de `feature/devicelist/presentation/DeviceListRoot.kt`)
+**Ejemplo** (de `feature/devicelist/src/main/java/org/kde/kdeconnect/feature/devicelist/presentation/DeviceListRoot.kt`)
 
 ```kotlin
 SectionHeader(title = stringResource(id = R.string.category_connected_devices))
@@ -395,7 +395,7 @@ SectionHeader(title = stringResource(id = R.string.category_connected_devices))
 
 ### 2.4 `DeviceDisconnectedOverlay`
 
-Archivo: `core/ui/components/DeviceDisconnectedOverlay.kt`
+Archivo: `core/ui/src/main/java/org/kde/kdeconnect/core/ui/components/DeviceDisconnectedOverlay.kt`
 
 ```kotlin
 @Composable
@@ -433,13 +433,13 @@ Scaffold(...) { padding ->
 
 ### 2.5 `PluginDialogHost`
 
-Archivo: `app/plugins/PluginDialogHost.kt`. La firma y el comportamiento están en [plugins.md](plugins.md), sección 4.3. Lo usa `PluginPermissionDialog`, y `PluginDialogSheet` es la hoja que se ve.
+Archivo: `src/main/java/org/kde/kdeconnect/app/plugins/PluginDialogHost.kt`. La firma y el comportamiento están en [plugins.md](plugins.md), sección 4.3. Lo usa `PluginPermissionDialog`, y `PluginDialogSheet` es la hoja que se ve.
 
 ---
 
 ### 2.6 Anotaciones de previews
 
-Archivos: `core/designsystem/previews/KdePortraitThemePreviews.kt` y `KdeThemePreviews.kt`
+Archivos: `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/previews/KdePortraitThemePreviews.kt` y `KdeThemePreviews.kt`
 
 ```kotlin
 @Preview(name = "Portrait - Light", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_NO)
@@ -651,7 +651,7 @@ Son `internal` y viven en `feature/<x>/presentation/components/`, uno por archiv
   (patrón similar a DanoninoApp).
 - `KdeTopAppBar` requiere `@OptIn(ExperimentalMaterial3Api::class)`.
 - `combinedClickable` en varias pantallas requiere `@OptIn(ExperimentalFoundationApi::class)`.
-- Todos los iconos Compose se obtienen de `AppIcons` (`core/designsystem/icons/AppIcons.kt`), que
+- Todos los iconos Compose se obtienen de `AppIcons` (`core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/icons/AppIcons.kt`), que
   expone `ImageVector` de `MaterialIcons.Filled` de la librería
   `com.composables:icons-material-icons-cmp` + `com.composables:icons-material-icons-filled-cmp`
   (la misma librería de iconos usada en Jukskani). No se usa `androidx.compose.material.icons`.

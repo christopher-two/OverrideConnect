@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">Bine</string>
+  <string name="cancel">Renunță</string>
+  <string name="error_not_reachable">Dispozitivul nu e accesibil</string>
+  <string name="notification_channel_default">Alte notificări</string>
+  <string name="notification_channel_persistent">Indicator persistent</string>
+  <string name="notification_channel_media_control">Control multimedia</string>
+  <string name="notification_channel_filetransfer">Transfer de fișiere de intrare</string>
+  <string name="notification_channel_filetransfer_complete">Transfer de fișiere de intrare încheiat</string>
+  <string name="notification_channel_filetransfer_upload">Transfer de fișiere de ieșire</string>
+  <string name="notification_channel_filetransfer_error">Eroare la transferul fișierului</string>
+  <string name="notification_channel_high_priority">Prioritate ridicată</string>
+  <string name="notification_channel_receivenotification">Notificări de pe alte dispozitive</string>
+  <string name="notification_channel_keepwatching">Continuă redarea</string>
+</resources>

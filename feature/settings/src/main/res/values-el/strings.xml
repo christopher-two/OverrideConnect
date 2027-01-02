@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">Μη έγκυρο όνομα συσκευής</string>
+  <string name="custom_device_list">Προσθήκη συσκευών ανά IP</string>
+  <string name="device_rename_title">Μετονομασία συσκευής</string>
+  <string name="device_rename_confirm">Μετονομασία</string>
+  <string name="no_file_browser">Δεν υπάρχουν εγκατεστημένοι περιηγητές αρχείων.</string>
+  <string name="settings_rename">Όνομα συσκευής</string>
+  <string name="setting_persistent_notification">Εμφάνιση μόνιμων ειδοποιήσεων</string>
+  <string name="setting_persistent_notification_oreo">Μόνιμες ειδοποιήσεις</string>
+  <string name="setting_persistent_notification_description">Χτύπημα για (απ)ενεργοποίηση στις ρυμίσεις ειδοποιήσεων</string>
+  <string name="theme_dialog_title">Επιλογή θέματος</string>
+</resources>

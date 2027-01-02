@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">Ogiltigt apparatnamn</string>
+  <string name="custom_devices_settings_summary">%d apparater manuellt tillagda</string>
+  <string name="custom_device_list">Lägg till apparater enligt IP-adress</string>
+  <string name="device_rename_title">Byt namn på apparat</string>
+  <string name="device_rename_confirm">Byt namn</string>
+  <string name="no_file_browser">Det finns inga filbläddrare installerade.</string>
+  <string name="settings_rename">Apparatnamn</string>
+  <string name="settings_export_logs">Exportera loggar från Override Connect</string>
+  <string name="settings_export_logs_text">Generera en fil med körinformation som kan hjälpa till att felsöka problem.</string>
+  <string name="setting_persistent_notification">Visa permanent underrättelse</string>
+  <string name="setting_persistent_notification_oreo">Permanent underrättelse</string>
+  <string name="setting_persistent_notification_description">Tryck för att aktivera eller inaktivera i underrättelseinställningarna</string>
+  <string name="bluetooth_permission_needed_desc">Override Connect behöver behörighet för att ansluta till närliggande apparater för att göra apparater som är parkopplade med Blåtand tillgängliga i Override Connect.</string>
+  <string name="theme_dialog_title">Välj tema</string>
+  <string name="enable_bluetooth">Aktivera Blåtand (beta)</string>
+</resources>

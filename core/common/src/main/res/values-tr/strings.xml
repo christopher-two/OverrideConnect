@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">Tamam</string>
+  <string name="cancel">İptal</string>
+  <string name="error_not_reachable">Aygıt ulaşılabilir değil</string>
+  <string name="notification_channel_default">Diğer bildirimler</string>
+  <string name="notification_channel_persistent">Kalıcı gösterge</string>
+  <string name="notification_channel_media_control">Ortam denetimi</string>
+  <string name="notification_channel_filetransfer">Gelen dosya aktarımı</string>
+  <string name="notification_channel_filetransfer_complete">Gelen dosya aktarımı tamamlandı</string>
+  <string name="notification_channel_filetransfer_upload">Giden dosya aktarımı</string>
+  <string name="notification_channel_filetransfer_error">Dosya aktarımı hatası</string>
+  <string name="notification_channel_high_priority">Yüksek öncelik</string>
+  <string name="notification_channel_receivenotification">Diğer aygıtlardan gelen bildirimler</string>
+  <string name="notification_channel_keepwatching">Oynamayı Sürdür</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Vnos s tipkovnice ni podprt na sparjeni napravi</string>
+  <string name="sendkeystrokes_send_to">Pošlji pritiske tipk na</string>
+  <string name="sendkeystrokes_textbox_hint">Pošlji pritiske tipk gostitelju</string>
+  <string name="sendkeystrokes_disabled_toast">Pošiljanje pritiskov tipk je onemogočeno - omogočite jih v nastavitvah</string>
+  <string name="sendkeystrokes_sent_text">Poslano %1$s na napravo %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Pošlji kot pritiske tipk</string>
+  <string name="left_click">Pošlji levi klik</string>
+  <string name="right_click">Pošlji desni klik</string>
+  <string name="middle_click">Pošlji sredinski klik</string>
+  <string name="show_keyboard">Pokaži tipkovnico</string>
+  <string name="show_mouse_and_keyboard">Pokaži muško in tipkovnico</string>
+  <string name="digitizer_draw_button">Nariši s prstom</string>
+  <string name="bigscreen_home">Domov</string>
+  <string name="bigscreen_close">Zapri</string>
+  <string name="bigscreen_up">Gor</string>
+  <string name="bigscreen_left">Levo</string>
+  <string name="bigscreen_select">Izberi</string>
+  <string name="bigscreen_right">Desno</string>
+  <string name="bigscreen_down">Dol</string>
+  <string name="bigscreen_back">Nazaj</string>
+  <string name="bigscreen_mic">Mikrofon</string>
+  <string name="bigscreen_optional_permission_explanation">Če želite deliti vhod mikrofona iz telefona, morate imeti dostop do avdio vhoda telefona</string>
+  <string name="bigscreen_speech_extra_prompt">Govor</string>
+  <string name="clear_compose">Očisti</string>
+  <string name="send_compose">Pošlji</string>
+  <string name="open_compose_send">Sestavite besedilo</string>
+  <string name="enable_fullscreen">Omogoči celotni zaslon</string>
+</resources>

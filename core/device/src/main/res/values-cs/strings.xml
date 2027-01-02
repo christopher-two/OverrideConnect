@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">Čas vypršel</string>
+  <string name="error_clocks_not_match">Hodiny zařízení jsou rozsynchronizované</string>
+  <string name="error_canceled_by_user">Přerušeno uživatelem</string>
+  <string name="error_canceled_by_other_peer">Přerušeno druhým uživatelem</string>
+  <string name="permission_explanation">Tento modul potřebuje pro práci povolení</string>
+  <string name="optional_permission_explanation">Pro zpřístupnění všech funkcí potřebujete další oprávnění</string>
+  <string name="runcommand_notreachable">Zařízení je nedostupné</string>
+</resources>

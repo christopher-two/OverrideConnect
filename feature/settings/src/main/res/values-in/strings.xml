@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">Nama peranti tidak valid</string>
+  <string name="custom_device_list">Tambahkan peranti dengan IP</string>
+  <string name="device_rename_title">Ubah nama peranti</string>
+  <string name="device_rename_confirm">Ubah Nama</string>
+  <string name="no_file_browser">Tidak adanya penelusur file yang terinstal.</string>
+  <string name="settings_rename">Nama perangkat</string>
+  <string name="setting_persistent_notification">Tampilkan notifikasi kukuh</string>
+  <string name="setting_persistent_notification_oreo">Notifikasi kukuh</string>
+  <string name="setting_persistent_notification_description">Ketuk untuk memfungsikan/menonfungsikan dalam pengaturan Notifikasi</string>
+  <string name="theme_dialog_title">Pilih tema</string>
+  <string name="enable_bluetooth">Aktifkan Bluetooth (beta)</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="report_bug">Akats baten berri eman</string>
+  <string name="source_code">Sorburu kodea</string>
+  <string name="authors">Egileak</string>
+  <string name="maintainer_and_developer">Arduraduna eta garatzailea</string>
+  <string name="developer">Garatzailea</string>
+  <string name="apple_support">macOS-ren euskarria. iOS-en euskarria lantzen</string>
+  <string name="bug_fixes_and_general_improvements">Akatsen konponketa eta hobekuntza orokorrak</string>
+  <string name="samoilenko_yuri_task">SFTP inplementatzea, akatsen konponketa eta hobekuntza orokorrak</string>
+  <string name="aniket_kumar_task">SMS pluginaren hobekuntzak</string>
+  <string name="alex_fiestas_task">Kontaktuen pluginaren hobekuntzak</string>
+  <string name="maxim_leshchenko_task">Erabiltzaile-interfazean hobekuntzak eta Honi buru orria hau</string>
+  <string name="holger_kaelberer_task">Urruneko teklatuaren plugina eta akatsen konponketa</string>
+  <string name="saikrishna_arcot_task">Urruneko sarrerako pluginean teklatua erabiltzeko euskarria, akatsen konponketa eta hobekuntza orokorrak</string>
+  <string name="shellwen_chen_task">SFTPren segurtasuna hobetu, proiektu honen mantentze-gaitasuna hobetu, akatsak konpondu eta hobekuntza orokorrak</string>
+  <string name="everyone_else">Urteetan Override Connect-ekin lagundu duten gainerako guztiak</string>
+</resources>

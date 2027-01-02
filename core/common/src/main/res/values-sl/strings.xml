@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">V redu</string>
+  <string name="cancel">Prekliči</string>
+  <string name="error_not_reachable">Naprava ni dosegljiva</string>
+  <string name="notification_channel_default">Ostala obvestila</string>
+  <string name="notification_channel_persistent">Trajni indikator</string>
+  <string name="notification_channel_media_control">Nadzor medija</string>
+  <string name="notification_channel_filetransfer">Prenos datotek sem</string>
+  <string name="notification_channel_filetransfer_complete">Prenos datotek sem dokončan</string>
+  <string name="notification_channel_filetransfer_upload">Prenos datotek tja</string>
+  <string name="notification_channel_filetransfer_error">Napaka pri prenosu datoteke</string>
+  <string name="notification_channel_high_priority">Visoka prednost</string>
+  <string name="notification_channel_receivenotification">Obvestila ostalih naprav</string>
+  <string name="notification_channel_keepwatching">Nadaljuj s predvajanjem</string>
+</resources>

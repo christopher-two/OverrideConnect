@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Özel aygıt silindi</string>
+  <string name="custom_device_list_help">Aygıtınız kendiliğinden algılanmazsa aşağıdaki düğmeye tıklayarak IP adresini veya ana bilgisayar adını ekleyebilirsiniz</string>
+  <string name="undo">Geri al</string>
+  <string name="add_device_dialog_title">Aygıt ekle</string>
+  <string name="add_device_hint">Makine adı veya IP adresi</string>
+  <string name="ping_result">%1$d milisaniye içinde pinglendi</string>
+  <string name="ping_failed">Aygıt pinglenemedi</string>
+  <string name="ping_in_progress">Pingleniyor…</string>
+  <string name="device_host_invalid">Makine geçersiz. Geçerli bir makine adı kullanın; IPv4 veya IPv6 gibi</string>
+  <string name="device_host_duplicate">Makine listede hâlihazırda var</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="unknown_device">Bİlinmeyen aygıt</string>
+  <string name="share_to">Şuraya Paylaş…</string>
+  <string name="unreachable_share_toast">URL, aygıtın bir sonraki bağlanışında paylaşılacak.</string>
+</resources>

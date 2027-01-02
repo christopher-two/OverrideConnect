@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Peranti Override Connect</string>
+  <string name="add_command">Tambahkan sebuah perintah</string>
+  <string name="addcommand_explanation2">Anda dapat menambahkan perintah baru dalam System Settings Override Connect</string>
+  <string name="add_command_description">Anda dapat menambahkan perintah pada desktop</string>
+  <string name="copy_url_to_clipboard">Salin URL ke clipboard</string>
+  <string name="runcommand_notpaired">Peranti tidak tersanding</string>
+  <string name="runcommand_nosuchdevice">Di sini tidak ada peranti seperti itu</string>
+</resources>

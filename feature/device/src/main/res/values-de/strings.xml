@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Entkoppeln</string>
+  <string name="cancel_pairing">Kopplung abbrechen</string>
+  <string name="encryption_info_title">Verschlüsselungsinformationen</string>
+  <string name="pair_requested">Kopplung angefordert</string>
+  <string name="pair_succeeded">Kopplung erfolgreich</string>
+  <string name="request_pairing">Kopplung anfordern</string>
+  <string name="pairing_accept">Annehmen</string>
+  <string name="pairing_reject">Ablehnen</string>
+  <string name="protocol_version">Protokollversion:</string>
+  <string name="unreachable_unpaired_description">Gerät ist nicht erreichbar und nicht gekoppelt</string>
+  <string name="plugins_need_permission">Einige Module benötigen zusätzliche Berechtigungen, tippen Sie für weitere Details:</string>
+  <string name="plugins_need_optional_permission">Einige Module haben eingeschränkte Funktionen aufgrund fehlender Berechtigungen, tippen Sie für weitere Informationen:</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="unknown_device">Gailu ezezaguna</string>
+  <string name="share_to">Partekatu honekin…</string>
+  <string name="unreachable_share_toast">URLa gailua konektatuta dagoen hurrengo aldian partekatuko da.</string>
+</resources>

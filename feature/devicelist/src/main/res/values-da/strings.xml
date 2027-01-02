@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Huskede enheder</string>
+  <string name="protocol_version_newer">Denne enhed bruger en nyere protokolversion</string>
+</resources>

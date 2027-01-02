@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">מכשירי Override Connect</string>
+  <string name="add_command">הוספת פקודה</string>
+  <string name="addcommand_explanation2">אפשר להוסיף פקודות חדשות בהגדרות המערכת של Override Connect</string>
+  <string name="add_command_description">אפשר להוסיף פקודות בשולחן העבודה</string>
+  <string name="copy_url_to_clipboard">העתקת כתובת ללוח הגזירים</string>
+  <string name="add_to_home_screen">הוספה למסך הבית</string>
+  <string name="runcommand_notpaired">המכשיר לא מצומד</string>
+  <string name="runcommand_nosuchdevice">אין כזה מכשיר</string>
+  <string name="runcommand_stop">עצירת הפקודה הנוכחית</string>
+  <string name="runcommand_clear_output">איפוס הפלט</string>
+</resources>

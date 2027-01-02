@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Kelaa takaisin</string>
+  <string name="mpris_ff">Pikakelaa</string>
+  <string name="mpris_loop">Silmukka</string>
+  <string name="mpris_shuffle">Sekoita</string>
+  <string name="mpris_volume">Äänenvoimakkuus</string>
+  <string name="no_players_connected">Soittimia ei löytynyt</string>
+  <string name="mpris_stop">Pysäytä nykyinen soitin</string>
+  <string name="mute">Vaimenna</string>
+  <string name="mpris_open_url">Jatka toistoa tästä</string>
+  <string name="cant_open_url">Verkko-osoitetta ei voi avata toiston jatkamiseksi</string>
+</resources>

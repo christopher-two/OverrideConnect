@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="settings">Ρυθμίσεις</string>
+  <string name="trusted_networks">Έμπιστα δίκτυα</string>
+  <string name="licenses">Άδειες χρήσης</string>
+  <string name="about">Σχετικά</string>
+</resources>

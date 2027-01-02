@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Override Connecti seadmed</string>
+  <string name="add_command">Lisa käsk</string>
+  <string name="addcommand_explanation2">Uusi käske saab lisada Süsteemi seadistustes Override Connecti all</string>
+  <string name="add_command_description">Käske saab lisada töölaual</string>
+  <string name="copy_url_to_clipboard">Kopeeri URL lõikepuhvrisse</string>
+  <string name="runcommand_notpaired">Seade pole paaritatud</string>
+  <string name="runcommand_nosuchdevice">Sellist seadet ei ole</string>
+</resources>

@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="remotekeyboard_editing_only_title">Kaugklahvide käitlemine ainult redigeerimisel</string>
+  <string name="mousepad_sensitivity_settings_title">Puutepadja tundlikkuse määramine</string>
+  <string name="mousepad_acceleration_profile_settings_title">Osutusseadme kiirenduse määramine</string>
+  <string name="mousepad_scroll_direction_title">Vastupidi kerimise suund</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Left click</item>
+    <item>Right click</item>
+    <item>Middle click</item>
+    <item>Nothing</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Kõige aeglasem</item>
+    <item>Kõige aeglasemast kiirem</item>
+    <item>Vaikimisi</item>
+    <item>Keskmisest kiirem</item>
+    <item>Kõige kiirem</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Kiirendus puudub</item>
+    <item>Kõige nõrgem</item>
+    <item>Nõrgem</item>
+    <item>Keskmine</item>
+    <item>Tugev</item>
+    <item>Kõige tugevam</item>
+  </string-array>
+  <string name="mpris_time_settings_title">Edasi-tagasikerimise nupud</string>
+  <string name="mpris_time_settings_summary">Kiire edasi-tagasikerimise aja kohandamine vajutamisel</string>
+  <string-array name="mpris_time_entries">
+    <item>10 sekundit</item>
+    <item>20 sekundit</item>
+    <item>30 sekundit</item>
+    <item>1 minut</item>
+    <item>2 minutit</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Meedia juhtimise märguannete näitamine</string>
+  <string name="mpris_notification_settings_summary">Meediamängija juhtimise võimaldamine ilma Override Connecti avamata</string>
+  <string name="plugin_settings_with_name">%s seadistused</string>
+  <string name="share_notification_preference">Mürarikkad märguanded</string>
+  <string name="share_notification_preference_summary">Vibreerimine ja heli esitamine faili saamisel</string>
+  <string name="share_destination_customize_summary_disabled">Saadud failid salvestatakse kataloogi Allalaaditud</string>
+  <string name="share_destination_customize_summary_enabled">Failid salvestatakse allmääratud kataloogi</string>
+  <string name="filter_apps_info">Valitud rakenduste märguanded sünkroonitakse</string>
+  <string name="sftp_preference_configured_storage_locations">Seadistatud salvestuskohad</string>
+  <string name="sftp_preference_add_storage_location_title">Salvestuskoha lisamine</string>
+  <string name="sftp_preference_edit_storage_location">Salvestuskoha muutmine</string>
+  <string name="sftp_storage_preference_storage_location">Salvestuskoht</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">See asukoht on juba seadistatud</string>
+  <string name="sftp_storage_preference_click_to_select">"klõpsa valimiseks "</string>
+  <string name="sftp_storage_preference_display_name">Näidatav nimi</string>
+  <string name="sftp_storage_preference_display_name_already_used">See nimi on juba kasutusel</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">Näidatav nimi ei tohi olla andmata</string>
+  <string name="sftp_action_mode_menu_delete">Kustuta</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Top left</item>
+    <item>Top right</item>
+    <item>Bottom left</item>
+    <item>Bottom right</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Blokitud numbrid</string>
+  <string name="extra_options">Erivalikud</string>
+  <string name="privacy_options">Privaatsuse valikud</string>
+  <string name="set_privacy_options">Privaatsusvalikute määramine</string>
+  <string name="block_contents">Märguannete sisu blokkimine</string>
+  <string name="block_images">Märguannete piltide blokkimine</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>After one message</item>
+    <item>After two messages</item>
+    <item>After three messages</item>
+    <item>After four messages</item>
+    <item>After five messages</item>
+  </string-array>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="app_name">Override Connect</string>
+  <string name="category_connected_devices">Verbonden apparaten</string>
+</resources>

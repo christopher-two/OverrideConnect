@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Override Connect apparater</string>
+  <string name="add_command">Lägg till ett kommando</string>
+  <string name="addcommand_explanation2">Du kan lägga till nya kommandon i Override Connects systeminställningar</string>
+  <string name="add_command_description">Du kan lägga till kommandon på skrivbordet</string>
+  <string name="copy_url_to_clipboard">Kopiera webbadress till klippbordet</string>
+  <string name="runcommand_notpaired">Apparat inte parkopplad</string>
+  <string name="runcommand_nosuchdevice">Det finns ingen sådan apparat</string>
+  <string name="runcommand_stop">Stoppa pågående kommando</string>
+  <string name="runcommand_clear_output">Rensa utmatning</string>
+</resources>

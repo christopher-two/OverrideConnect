@@ -21,13 +21,13 @@ Las herramientas de los plugins también son pantallas de la app. Solo son activ
 
 ### 1.1 Actividades declaradas en el manifiesto
 
-Todas las actividades de UI heredan de `ComposeActivity` (`core/ui/ComposeActivity.kt`), salvo `ClipboardFloatingActivity` y `SendFilesActivity` (que heredan directamente de `ComponentActivity` y no tienen UI Compose) y `QuitActivity` (solo debug, `Activity`).
+Todas las actividades de UI heredan de `ComposeActivity` (`core/ui/src/main/java/org/kde/kdeconnect/core/ui/ComposeActivity.kt`), salvo `ClipboardFloatingActivity` y `SendFilesActivity` (que heredan directamente de `ComponentActivity` y no tienen UI Compose) y `QuitActivity` (solo debug, `Activity`).
 
 `ComposeActivity` aplica `enableEdgeToEdge()` en `onCreate` y expone `setComposeContent { ... }`, que envuelve el contenido en `KdeTheme(this)`.
 
 | Actividad | Paquete / archivo | Atributos relevantes del manifiesto |
 |---|---|---|
-| `MainActivity` | `app/MainActivity.kt` | `exported=true`, `launchMode=singleTop`; filtro `QS_TILE_PREFERENCES`. El alias `org.kde.kdeconnect.ui.MainActivity`, su nombre anterior, tiene `MAIN`+`LAUNCHER` y la meta-data `android.app.shortcuts` → `@xml/shortcuts`, para que los iconos y accesos directos ya puestos sigan funcionando |
+| `MainActivity` | `src/main/java/org/kde/kdeconnect/app/MainActivity.kt` | `exported=true`, `launchMode=singleTop`; filtro `QS_TILE_PREFERENCES`. El alias `org.kde.kdeconnect.ui.MainActivity`, su nombre anterior, tiene `MAIN`+`LAUNCHER` y la meta-data `android.app.shortcuts` → `@xml/shortcuts`, para que los iconos y accesos directos ya puestos sigan funcionando |
 | `FindMyPhoneActivity` | `feature/findmyphone/presentation/` | `configChanges=orientation\|screenSize`, `excludeFromRecents=true`, `launchMode=singleInstance` |
 | `ClipboardFloatingActivity` | `plugins/clipboard/` | `theme=@style/Theme.Transparent`, `excludeFromRecents=true` |
 | `ShareActivity` | `feature/share/presentation/` | `exported=true`; filtros `SEND` y `SEND_MULTIPLE` (`mimeType=*/*`); meta-data `chooser_target_service` → `ShareChooserTargetService` |
@@ -274,7 +274,7 @@ Ruta `RouteMain.Settings`. `SettingsScreen` tiene cuatro secciones: este teléfo
 - **`RouteMain.Licenses`**: `LicensesRoot`. Lee `R.raw.license` fuera del hilo principal. La barra tiene acciones para ir al principio y al final.
 - **`RouteApp.EasterEgg`**: `EasterEggScreen`, a pantalla completa. Un icono que se mantiene derecho con el acelerómetro; una pulsación larga lo cambia. `EasterEggWindow` impide que gire la pantalla e invierte las barras del sistema. Es una pantalla sin datos, así que no tiene ViewModel.
 
-Para aparecer en la lista de autores, añade tu nombre en `feature/about/data/repository/Contributors.kt`.
+Para aparecer en la lista de autores, añade tu nombre en `feature/about/src/main/java/org/kde/kdeconnect/feature/about/data/repository/Contributors.kt`.
 
 ### 3.5 `TrustedNetworksScreen`
 
@@ -317,7 +317,7 @@ Comportamiento:
 
 ### 3.7 Herramientas de un dispositivo
 
-Cada una es una ruta con `deviceId`. `app/navigation/OpenTool.kt` traduce un `ToolScreen` a su ruta, tanto desde la pantalla del dispositivo como desde un intent. Si el dispositivo deja de estar accesible, `DeviceDisconnectedOverlay` cubre la pantalla.
+Cada una es una ruta con `deviceId`. `src/main/java/org/kde/kdeconnect/app/navigation/OpenTool.kt` traduce un `ToolScreen` a su ruta, tanto desde la pantalla del dispositivo como desde un intent. Si el dispositivo deja de estar accesible, `DeviceDisconnectedOverlay` cubre la pantalla.
 
 #### Comandos: `feature/runcommand`
 
@@ -413,7 +413,7 @@ El widget y los controles del sistema no son Compose: `RunCommandWidgetProvider`
 
 ### 5.4 `FindMyPhoneActivity`
 
-Archivo: `feature/findmyphone/presentation/FindMyPhoneActivity.kt` (`ComposeActivity`, `configChanges=orientation|screenSize`, `excludeFromRecents=true`, `label=@string/findmyphone_title`, `launchMode=singleInstance`).
+Archivo: `src/main/java/org/kde/kdeconnect/app/entry/FindMyPhoneActivity.kt` (`ComposeActivity`, `configChanges=orientation|screenSize`, `excludeFromRecents=true`, `label=@string/findmyphone_title`, `launchMode=singleInstance`).
 
 - Extra: `EXTRA_DEVICE_ID = "deviceId"`; si falta, `finish()`.
 - Ventana:
@@ -427,7 +427,7 @@ Archivo: `feature/findmyphone/presentation/FindMyPhoneActivity.kt` (`ComposeActi
 
 ### 5.5 `ClipboardFloatingActivity`
 
-Archivo: `plugins/clipboard/ClipboardFloatingActivity.kt`
+Archivo: `plugins/src/main/java/org/kde/kdeconnect/plugins/clipboard/ClipboardFloatingActivity.kt`
 
 - **No tiene UI Compose ni pantalla visible** (`ComponentActivity` directa; sin `setContent`). `theme=@style/Theme.Transparent`, `excludeFromRecents=true`.
 - Comentario de clase: actividad para acceder al portapapeles en Android 10+ elevándose sobre otras apps; invisible, sin interacción; se dispara desde notificación persistente, mosaico de Ajustes rápidos o `ClipboardListener`; requiere permisos privilegiados opcionales (`READ_LOGS`/`SYSTEM_ALERT_WINDOW` por `adb` según el comentario).
@@ -555,15 +555,15 @@ Ver la tabla de la sección 2.1.
 
 | Pantalla / composable | Archivo | Propósito |
 |---|---|---|
-| `DeviceListRoot` / `DeviceListScreen` | `feature/devicelist/presentation/DeviceListRoot.kt` | Lista de dispositivos, avisos y actualización |
-| `DeviceRoot` / `DeviceScreen` | `feature/device/presentation/DeviceRoot.kt` | Un dispositivo: conectado, por emparejar o fuera de alcance |
-| `SettingsRoot` / `SettingsScreen` | `feature/settings/presentation/SettingsRoot.kt` | Ajustes generales |
-| `AboutRoot` / `AboutScreen` | `feature/about/presentation/about/AboutRoot.kt` | Versión, enlaces y autores |
-| `LicensesRoot` / `LicensesScreen` | `feature/about/presentation/licenses/LicensesRoot.kt` | Licencias |
-| `EasterEggScreen` | `feature/about/presentation/easteregg/EasterEggScreen.kt` | Huevo de Pascua |
-| `PluginListRoot` / `PluginListScreen` | `feature/pluginlist/presentation/PluginListRoot.kt` | Plugins de un dispositivo |
-| `TrustedNetworksScreen` | `feature/trustednetworks/presentation/TrustedNetworksRoot.kt` | Gestión de redes WiFi de confianza |
-| `CustomDevicesRoot` / `CustomDevicesScreen` | `feature/customdevices/presentation/CustomDevicesRoot.kt` | Lista de hosts personalizados, alta/edición, swipe y deshacer |
+| `DeviceListRoot` / `DeviceListScreen` | `feature/devicelist/src/main/java/org/kde/kdeconnect/feature/devicelist/presentation/DeviceListRoot.kt` | Lista de dispositivos, avisos y actualización |
+| `DeviceRoot` / `DeviceScreen` | `feature/device/src/main/java/org/kde/kdeconnect/feature/device/presentation/DeviceRoot.kt` | Un dispositivo: conectado, por emparejar o fuera de alcance |
+| `SettingsRoot` / `SettingsScreen` | `feature/settings/src/main/java/org/kde/kdeconnect/feature/settings/presentation/SettingsRoot.kt` | Ajustes generales |
+| `AboutRoot` / `AboutScreen` | `feature/about/src/main/java/org/kde/kdeconnect/feature/about/presentation/about/AboutRoot.kt` | Versión, enlaces y autores |
+| `LicensesRoot` / `LicensesScreen` | `feature/about/src/main/java/org/kde/kdeconnect/feature/about/presentation/licenses/LicensesRoot.kt` | Licencias |
+| `EasterEggScreen` | `feature/about/src/main/java/org/kde/kdeconnect/feature/about/presentation/easteregg/EasterEggScreen.kt` | Huevo de Pascua |
+| `PluginListRoot` / `PluginListScreen` | `feature/pluginlist/src/main/java/org/kde/kdeconnect/feature/pluginlist/presentation/PluginListRoot.kt` | Plugins de un dispositivo |
+| `TrustedNetworksScreen` | `feature/trustednetworks/src/main/java/org/kde/kdeconnect/feature/trustednetworks/presentation/TrustedNetworksRoot.kt` | Gestión de redes WiFi de confianza |
+| `CustomDevicesRoot` / `CustomDevicesScreen` | `feature/customdevices/src/main/java/org/kde/kdeconnect/feature/customdevices/presentation/CustomDevicesRoot.kt` | Lista de hosts personalizados, alta/edición, swipe y deshacer |
 | `RunCommandRoot` | `feature/runcommand/presentation/commands/` | Comandos remotos y su salida |
 | `PresenterRoot` | `feature/presenter/presentation/` | Mando de presentaciones |
 | `TouchpadRoot` | `feature/remoteinput/presentation/touchpad/` | Ratón y teclado |
@@ -580,7 +580,7 @@ Ver la tabla de la sección 2.1.
 
 | Actividad | Archivo | UI / propósito |
 |---|---|---|
-| `MainActivity` | `app/MainActivity.kt` | Contenedor de `KdeConnectApp`; resuelve intents y permisos iniciales, y guarda la navegación |
+| `MainActivity` | `src/main/java/org/kde/kdeconnect/app/MainActivity.kt` | Contenedor de `KdeConnectApp`; resuelve intents y permisos iniciales, y guarda la navegación |
 | `ShareActivity` | `feature/share/presentation/` | Destino de `ACTION_SEND` y `SEND_MULTIPLE` |
 | `SendFilesActivity` | `feature/share/presentation/sendfiles/` | **Sin UI**: abre el selector de archivos y envía |
 | `SendKeystrokesActivity` | `feature/remoteinput/presentation/keystrokes/` | Recibe texto `text/x-keystrokes` y lo teclea en el dispositivo |
@@ -594,12 +594,12 @@ Ver la tabla de la sección 2.1.
 
 | Componente | Archivo | Papel |
 |---|---|---|
-| `RemoteKeyboardService` | `plugins/remotekeyboardime/RemoteKeyboardService.kt` | IME de plataforma (`KeyboardView` + XML); teclas para ocultar, ajustes, cambiar teclado y estado; abre `MainActivity` |
-| `RunCommandWidgetProvider` | `plugins/runcommand/RunCommandWidgetProvider.kt` | AppWidget `RemoteViews`; abre `RunCommandWidgetConfigActivity` y ejecuta comandos |
-| `CommandsRemoteViewsService` / `RunCommandWidgetDataProvider` | `plugins/runcommand/RunCommandWidgetDataProvider.kt` | Adaptador `RemoteViews` de la lista de comandos del widget |
-| `RunCommandControlsProviderService` | `plugins/runcommand/RunCommandControlsProviderService.kt` | Controles de dispositivo Android; abre `MainActivity` |
-| `ClipboardTileService` | `plugins/clipboard/ClipboardTileService.kt` | Mosaico de Ajustes rápidos; lanza `ClipboardFloatingActivity` |
-| `ShareChooserTargetService` | `feature/share/presentation/ShareChooserTargetService.kt` | Direct Share; lanza `ShareActivity` con `EXTRA_DEVICE_ID` |
+| `RemoteKeyboardService` | `plugins/src/main/java/org/kde/kdeconnect/plugins/remotekeyboardime/RemoteKeyboardService.kt` | IME de plataforma (`KeyboardView` + XML); teclas para ocultar, ajustes, cambiar teclado y estado; abre `MainActivity` |
+| `RunCommandWidgetProvider` | `plugins/src/main/java/org/kde/kdeconnect/plugins/runcommand/RunCommandWidgetProvider.kt` | AppWidget `RemoteViews`; abre `RunCommandWidgetConfigActivity` y ejecuta comandos |
+| `CommandsRemoteViewsService` / `RunCommandWidgetDataProvider` | `plugins/src/main/java/org/kde/kdeconnect/plugins/runcommand/RunCommandWidgetDataProvider.kt` | Adaptador `RemoteViews` de la lista de comandos del widget |
+| `RunCommandControlsProviderService` | `plugins/src/main/java/org/kde/kdeconnect/plugins/runcommand/RunCommandControlsProviderService.kt` | Controles de dispositivo Android; abre `MainActivity` |
+| `ClipboardTileService` | `plugins/src/main/java/org/kde/kdeconnect/plugins/clipboard/ClipboardTileService.kt` | Mosaico de Ajustes rápidos; lanza `ClipboardFloatingActivity` |
+| `ShareChooserTargetService` | `src/main/java/org/kde/kdeconnect/app/entry/ShareChooserTargetService.kt` | Direct Share; lanza `ShareActivity` con `EXTRA_DEVICE_ID` |
 | `KdeConnectAccessibilityService` | `KdeConnectAccessibilityService.kt` | Servicio de accesibilidad con overlay `ImageView` del puntero remoto; no es pantalla Compose |
-| `MprisMediaNotificationReceiver` | `plugins/mpris/MprisMediaNotificationReceiver.kt` | Gestiona acciones de notificación y botones multimedia MPRIS |
-| `FindMyPhoneReceiver` | `plugins/findmyphone/FindMyPhoneReceiver.kt` | Acción `foundIt` para detener sonido/linterna |
+| `MprisMediaNotificationReceiver` | `plugins/src/main/java/org/kde/kdeconnect/plugins/mpris/MprisMediaNotificationReceiver.kt` | Gestiona acciones de notificación y botones multimedia MPRIS |
+| `FindMyPhoneReceiver` | `plugins/src/main/java/org/kde/kdeconnect/plugins/findmyphone/FindMyPhoneReceiver.kt` | Acción `foundIt` para detener sonido/linterna |

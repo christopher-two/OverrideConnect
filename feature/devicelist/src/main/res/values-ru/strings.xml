@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Известные устройства</string>
+  <string name="pairing_missing_local_network_permission">Нет разрешения на доступ к устройствам поблизости, приложение не будет работать.</string>
+  <string name="pairing_duplicate_names">Предупреждение: существует несколько устройств с одним и тем же именем.</string>
+  <string name="protocol_version_newer">Это устройство использует более новую версию протокола</string>
+  <string name="no_wifi">Устройства могут быть недоступны, так как отсутствует подключение к сети Wi-Fi. Нажмите здесь для включения Wi-Fi.</string>
+  <string name="on_non_trusted_message">Сеть не является доверенной: автообнаружение отключено.</string>
+  <string name="no_notifications">Уведомления отключены, вы не будете получать уведомления о входящих запросах на сопряжение.</string>
+</resources>

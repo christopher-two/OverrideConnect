@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Retroceder</string>
+  <string name="mpris_ff">Cara a adiante</string>
+  <string name="mpris_loop">Bucle</string>
+  <string name="mpris_shuffle">Desordenar</string>
+  <string name="mpris_volume">Volume</string>
+  <string name="no_players_connected">Non se atoparon reprodutores.</string>
+  <string name="mpris_stop">Deter o reprodutor actual</string>
+  <string name="mute">Silenciar</string>
+  <string name="mpris_open_url">Continuar reproducindo aquí</string>
+  <string name="cant_open_url">Non é posíbel abrir o URL para continuar reproducindo</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="unknown_device">不明なデバイス</string>
+  <string name="share_to">共有先...</string>
+  <string name="unreachable_share_toast">URL は次回デバイスに接続された際に共有されます。</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="unknown_device">未知设备</string>
+  <string name="share_to">分享到…</string>
+  <string name="unreachable_share_toast">此 URL 将在设备下次连接时被分享。</string>
+</resources>

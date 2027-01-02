@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="report_bug">回報問題</string>
+  <string name="source_code">原始碼</string>
+  <string name="authors">作者群</string>
+  <string name="maintainer_and_developer">維護者和開發者</string>
+  <string name="developer">開發者</string>
+  <string name="apple_support">macOS 支援。正在開發 iOS 支援</string>
+  <string name="bug_fixes_and_general_improvements">錯誤修正與一般改進</string>
+  <string name="samoilenko_yuri_task">SFTP 的實作、錯誤修正與一般改進</string>
+  <string name="aniket_kumar_task">簡訊外掛程式的改善</string>
+  <string name="alex_fiestas_task">聯絡人外掛程式的改善</string>
+  <string name="maxim_leshchenko_task">使用者介面的改善，以及此「關於」頁面</string>
+  <string name="holger_kaelberer_task">遠端鍵盤外掛程式與問題修正</string>
+  <string name="saikrishna_arcot_task">支援在遠端輸入外掛程式中使用鍵盤、錯誤修正和一般改進</string>
+  <string name="shellwen_chen_task">改善 SFTP 的安全性、改善此專案的可維護性，錯誤修正和一般改進</string>
+  <string name="everyone_else">這些年來為 Override Connect 做出貢獻的所有其他人</string>
+</resources>

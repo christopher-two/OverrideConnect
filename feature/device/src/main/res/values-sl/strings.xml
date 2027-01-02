@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Razkleni par</string>
+  <string name="cancel_pairing">Prekliči uparjanje</string>
+  <string name="encryption_info_title">Informacija o šifriranju</string>
+  <string name="pair_requested">Zahtevan je par</string>
+  <string name="pair_succeeded">Uparjanje je uspelo</string>
+  <string name="request_pairing">Zahtevaj uparjanje</string>
+  <string name="pairing_accept">Sprejmi</string>
+  <string name="pairing_reject">Zavrni</string>
+  <string name="protocol_version">Protokol različice:</string>
+  <string name="unreachable_unpaired_description">Naprava ni dosegljiva in ni uparjena</string>
+  <string name="plugins_need_permission">Nekateri vtičniki potrebujejo dovoljenja za delovanje (tapnite za več informacij):</string>
+  <string name="plugins_need_optional_permission">Nekateri vtičniki imajo funkcije onemogočene zaradi pomanjkanja dovoljenj (tapnite za več informacij):</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">Nome de dispositivo incorrecto</string>
+  <string name="custom_devices_settings_summary">%d dispositivos engadidos manualmente</string>
+  <string name="custom_device_list">Engadir dispositivos por IP</string>
+  <string name="device_rename_title">Renomear o dispositivo</string>
+  <string name="device_rename_confirm">Renomear</string>
+  <string name="no_file_browser">Non hai navegadores de ficheiros instalados.</string>
+  <string name="settings_rename">Nome do dispositivo</string>
+  <string name="settings_export_logs">Exportar os rexistros de Override Connect</string>
+  <string name="settings_export_logs_text">Xerar un ficheiro con información de execución que pode axudar a solucionar problemas.</string>
+  <string name="setting_persistent_notification">Amosar unha notificación persistente</string>
+  <string name="setting_persistent_notification_oreo">Notificación persistente</string>
+  <string name="setting_persistent_notification_description">Toque para activar ou desactivar na configuración de notificacións</string>
+  <string name="bluetooth_permission_needed_desc">Override Connect require permisos para conectarse a dispositivos próximos para poñer dispositivos emparellados mediante Bluetooth a disposición de Override Connect.</string>
+  <string name="theme_dialog_title">Escoller un tema</string>
+  <string name="enable_bluetooth">Activar o Bluetooth (beta)</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">ხელით მითითებული მოწყობილობა წაშლილია</string>
+  <string name="undo">დაბრუნება</string>
+  <string name="add_device_dialog_title">მოწყობილობის დამატება</string>
+  <string name="add_device_hint">ჰოსტის სახელი ან IP მისამართი</string>
+  <string name="ping_failed">მოწყობილობა არ იპინგება</string>
+</resources>

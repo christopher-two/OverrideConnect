@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Назад</string>
+  <string name="mpris_ff">Вперёд</string>
+  <string name="mpris_loop">Повторять</string>
+  <string name="mpris_shuffle">Перемешать</string>
+  <string name="mpris_volume">Громкость</string>
+  <string name="no_players_connected">Медиапроигрывателей не найдено</string>
+  <string name="mpris_stop">Остановить текущее воспроизведение</string>
+  <string name="mute">Выключить звук</string>
+  <string name="mpris_open_url">Продолжить воспроизведения отсюда</string>
+  <string name="cant_open_url">Не удалось открыть URL для продолжения воспроизведения</string>
+</resources>

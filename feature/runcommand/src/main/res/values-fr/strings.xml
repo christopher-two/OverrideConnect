@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Périphériques Override Connect</string>
+  <string name="add_command">Ajouter une commande</string>
+  <string name="addcommand_explanation2">Vous pouvez ajouter de nouvelles commandes dans la configuration système de Override Connect</string>
+  <string name="add_command_description">Vous pouvez ajouter des commandes sur votre ordinateur</string>
+  <string name="copy_url_to_clipboard">Copier l\'URL dans le presse-papiers</string>
+  <string name="add_to_home_screen">Ajouter à l\'écran d\'accueil</string>
+  <string name="runcommand_notpaired">Le périphérique n\'est pas associé</string>
+  <string name="runcommand_nosuchdevice">Ce périphérique n\'existe pas</string>
+  <string name="runcommand_stop">Interrompre la commande courante</string>
+  <string name="runcommand_clear_output">Effacer la sortie</string>
+</resources>

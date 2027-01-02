@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">Puhelinilmoitukset</string>
+  <string name="pref_plugin_telephony_desc">Lähetä ilmoitukset saapuvista puheluista</string>
+  <string name="pref_plugin_battery">Akkuraportti</string>
+  <string name="pref_plugin_battery_desc">Raportoi akun tila säännöllisesti</string>
+  <string name="pref_plugin_connectivity_report">Verkkoyhteysraportti</string>
+  <string name="pref_plugin_connectivity_report_desc">Ilmoita kentän voimakkuus ja tila</string>
+  <string name="pref_plugin_digitizer_desc">Käytä laitetta paineen tunnistavana piirtopöytänä</string>
+  <string name="pref_plugin_sftp">Tiedostojärjestelmän käyttö</string>
+  <string name="pref_plugin_sftp_desc">Mahdollistaa tämän laitteen tiedostojärjestelmän etäselaamisen</string>
+  <string name="pref_plugin_clipboard">Leikepöydän synkronointi</string>
+  <string name="pref_plugin_clipboard_desc">Jaa leikepöydän sisältö</string>
+  <string name="pref_plugin_clipboard_sent">Leikepöytä lähetetty</string>
+  <string name="pref_plugin_mousepad_desc_nontv">Käytä puhelinta tai tablettia kosketuslevynä ja näppäimistönä</string>
+  <string name="pref_plugin_presenter">Esityskaukosäädin</string>
+  <string name="pref_plugin_presenter_desc">Käytä laitettasi esitysdiojen vaihtamiseen</string>
+  <string name="pref_plugin_remotekeyboard_ime">Näppäimistövastaanotin (Android-näppäimistön kautta)</string>
+  <string name="pref_plugin_remotekeyboard_accessibility">Näppäimistövastaanotin (esteettömyysominaisuuden kautta)</string>
+  <string name="pref_plugin_remotekeyboard_desc">Vastaanottaa etälaitteiden näppäinpainallustapahtumat</string>
+  <string name="pref_plugin_mpris_desc">Mahdollistaa mediasoittimen etäohjauksen</string>
+  <string name="pref_plugin_runcommand_desc">Suorita komentoja etänä puhelimelta tai tabletilta</string>
+  <string name="pref_plugin_contacts">Yhteystietosynkronointi</string>
+  <string name="pref_plugin_contacts_desc">Sallii laitteen yhteystietojen synkronoinnin</string>
+  <string name="pref_plugin_ping">Tiedustelupaketti</string>
+  <string name="pref_plugin_ping_desc">Lähetä ja vastaanota tiedustelupaketteja</string>
+  <string name="pref_plugin_notifications">Ilmoitusten synkronointi</string>
+  <string name="pref_plugin_notifications_desc">Näe ilmoituksesi muissa laitteissa</string>
+  <string name="pref_plugin_receive_notifications">Vastaanota ilmoituksia</string>
+  <string name="pref_plugin_receive_notifications_desc">Vastaanota ilmoituksia toiselta laitteelta ja näytä ne Androidissa</string>
+  <string name="pref_plugin_sharereceiver">Jako ja vastaanottaminen</string>
+  <string name="pref_plugin_sharereceiver_desc">Jaa tiedostoja ja osoitteita laitteiden välillä</string>
+  <string name="pref_plugin_inputdevicesreceiver">Jaa syötelaitteita</string>
+  <string name="pref_plugin_inputdevicesreceiver_desc">Jaa hiiri ja näppäimistö etälaitteen kanssa</string>
+  <string name="open_accessibility_settings">Avaa esteettömyysasetukset</string>
+  <string name="open_input_settings">Avaa näppäimistöasetukset</string>
+  <string name="no_permissions">Ilmoitusten näkemiseksi sinun on annettava käyttöoikeus ilmoituksiin</string>
+  <string name="no_permission_mprisreceiver">Hallitaksesi mediasoittimiasi sinun on annettava käyttöoikeudet ilmoituksiin</string>
+  <string name="no_permissions_remotekeyboard_ime">Näppäinpainallusten vastaanottamiseksi Override Connectin etänäppäimistö on aktivoitava Android-syötetavaksi</string>
+  <string name="no_permissions_remotekeyboard_accessibility">Näppäinpainallusten vastaanottamiseksi on annettava esteettömyyden käyttöoikeus</string>
+  <string name="send_ping">Lähetä tiedustelupaketti</string>
+  <string name="remotekeyboard_not_connected">Etänäppäimistöyhteyksiä ei ole käytössä: muodosta yhteys Override Connectissa</string>
+  <string name="remotekeyboard_connected">Etänäppäimistöyhteys on käytössä</string>
+  <string name="remotekeyboard_multiple_connections">Etänäppäimistöyhteyksiä on useampia: valitse asetettava laite</string>
+  <string name="open_mousepad">Kauko-ohjaus</string>
+  <string name="open_mousepad_tv">TV-kaukosäädin</string>
+  <string name="mouse_receiver_plugin_description">Vastaanota etähiiren liike</string>
+  <string name="mouse_receiver_plugin_name">Hiirivastaanotin</string>
+  <string name="mouse_receiver_no_permissions">Etäkosketussyötteen vastaanottamiseksi on annettava esteettömyyden käyttöoikeus</string>
+  <string name="unknown_sender">Tuntematon lähettäjä</string>
+  <plurals name="incoming_file_title">
+    <item quantity="one">Vastaanotetaan %1$d tiedosto lähettäjältä %2$s</item>
+    <item quantity="other">Vastaanotetaan %1$d tiedostoa lähettäjältä %2$s</item>
+  </plurals>
+  <plurals name="incoming_files_text">
+    <item quantity="one">Tiedosto: %1s</item>
+    <item quantity="other">(Tiedosto %2$d / %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="outgoing_file_title">
+    <item quantity="one">Lähetetään %1$d tiedosto laitteeseen %2$s</item>
+    <item quantity="other">Lähetetään %1$d tiedostoa laitteeseen %2$s</item>
+  </plurals>
+  <plurals name="outgoing_files_text">
+    <item quantity="one">Tiedosto: %1$s</item>
+    <item quantity="other">(Tiedosto %2$d/%3$d) : %1$s</item>
+  </plurals>
+  <plurals name="received_files_title">
+    <item quantity="one">Vastaanotettiin tiedosto lähettäjältä %1$s</item>
+    <item quantity="other">Vastaanotettiin %2$d tiedostoa lähettäjältä %1$s</item>
+  </plurals>
+  <plurals name="received_files_fail_title">
+    <item quantity="one">Ei voitu vastaanottaa tiedostoa lähettäjältä %1$s</item>
+    <item quantity="other">Ei voitu vastaanottaa %2$d/%3$d tiedostoa lähettäjältä %1$s</item>
+  </plurals>
+  <plurals name="sent_files_title">
+    <item quantity="one">Tiedosto lähetetty laitteeseen %1$s</item>
+    <item quantity="other">%2$d tiedostoa lähetetty laitteeseen %1$s</item>
+  </plurals>
+  <plurals name="send_files_fail_title">
+    <item quantity="one">Tiedoston lähetys laitteelle %1$s epäonnistui</item>
+    <item quantity="other">%2$d/%3$d tiedoston lähetys laitteelle %1$s epäonnistui</item>
+  </plurals>
+  <string name="tap_to_open">Avaa napauttamalla</string>
+  <string name="received_file_text">Avaa ”%1s” napauttamalla</string>
+  <string name="cannot_create_file">Ei voida luoda tiedostoa %s</string>
+  <string name="mpris_notifications_explanation">Ilmoituskäyttöoikeus vaaditaan etämedian näyttämiseksi ilmoitussovelmassa</string>
+  <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
+  <string name="shareplugin_text_saved">Vastaanotettiin tekstiä, tallennettiin leikepöydälle</string>
+  <string name="share_received_file">Jaa ”%s”</string>
+  <string name="sftp_no_storage_locations_configured">Tallennustiloja ei ole asetettu</string>
+  <string name="sftp_saf_permission_explanation">Tallennustilat on asetettava etätiedostojen käyttämiseksi</string>
+  <string name="sftp_manage_storage_permission_explanation">Tiedostojen etäkäytön sallimiseksi tällä laitteella Override Connectin on annettava hallita talletustilaa.</string>
+  <string name="sftp_missing_permission_error">Käyttöoikeuksia puuttuu: tiedostojärjestelmän käyttö</string>
+  <string name="sftp_could_not_determine_ip">Paikallista IP-osoitetta ei voitu tunnistaa</string>
+  <string name="use_digitizer">Käytä piirtopöytänä</string>
+  <string name="pref_plugin_telepathy">Lähetä tekstiviesti</string>
+  <string name="pref_plugin_telepathy_desc">Lähetä tekstiviestejä työpöydältäsi</string>
+  <string name="findmyphone_title">Löydä puhelimeni</string>
+  <string name="findmyphone_title_tablet">Löydä tablettini</string>
+  <string name="findmyphone_title_tv">Etsi televeisioni</string>
+  <string name="findmyphone_description">Laittaa laitteen soimaan, jotta voit löytää sen.</string>
+  <string name="share_optional_permission_explanation">Talletustilan käyttö on sallittava tiedostojen vastaanottamiseksi</string>
+  <string name="share_notifications_explanation">Ilmoitukset on otetettava käyttöön, jotta tiedostojen siirron etenemisen voi näyttää</string>
+  <string name="telepathy_permission_explanation">Lukeaksesi ja lähettääksesi tekstiviestejä työpöydältä sinun on annettava käyttöoikeudet tekstiviesteihin</string>
+  <string name="telephony_permission_explanation">Puhelujen näyttäminen työpöydällä vaatii käyttöoikeuden puhelulokiin ja puhelimen tilaan</string>
+  <string name="telephony_optional_permission_explanation">Puhelimen yhteystietoihin on annettava käyttöoikeudet, jotta voit nähdä yhteystiedoissa nimet puhelinnumerojen sijaan</string>
+  <string name="contacts_permission_explanation">Käyttääksesi yhteystietoja työpöydältä sinun on annettava yhteystietojen käyttöoikeudet</string>
+  <string name="contacts_per_device_confirmation">Puhelimen yhteystiedot kopioidaan tälle laitteelle, jotta Override Connectin tekstiviesti- ja muut sovellukset voivat käyttää niitä.</string>
+  <string name="pref_plugin_mprisreceiver">Mediasoittimen hallinta</string>
+  <string name="pref_plugin_mprisreceiver_desc">Hallitse puhelimesi mediasoittimia toiselta laitteelta</string>
+  <string name="runcommand_widget_no_device">Valitse laite napsauttamalla otsikkoa.</string>
+  <string name="pref_plugin_findremotedevice">Etsi etälaite</string>
+  <string name="pref_plugin_findremotedevice_desc">Soita etälaitteeseen</string>
+  <string name="ring">Soita</string>
+  <string name="pref_plugin_systemvolume">Järjestelmän äänenvoimakkuus</string>
+  <string name="pref_plugin_systemvolume_desc">Säädä etälaitteen järjestelmän äänenvoimakkuutta</string>
+  <string name="no_app_for_opening">Tämän tiedoston avaamiseen sopivaa sovellusta ei löytynyt</string>
+  <string name="send_clipboard">Lähetä leikepöytä</string>
+  <string name="tap_to_execute">Suorita napauttamalla</string>
+  <string name="receive_notifications_permission_explanation">Ilmoitukset tulee sallia, jotta niitä voi vastaanottaa muilta laitteilta</string>
+  <string name="findmyphone_notifications_explanation">Ilmoituskäyttöoikeus vaaditaan, jotta puhelin voisi soida sovelluksen toimiessa taustalla</string>
+  <string name="mpris_keepwatching">Jatka toistoa</string>
+</resources>

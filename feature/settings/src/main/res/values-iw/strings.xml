@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">שם המכשיר שגוי</string>
+  <string name="custom_devices_settings_summary">%d התקנים נוספו ידנית</string>
+  <string name="custom_device_list">הוספת מכשירים לפי IP</string>
+  <string name="device_rename_title">שינוי שם מכשיר</string>
+  <string name="device_rename_confirm">שינוי שם</string>
+  <string name="no_file_browser">לא מותקנים מנהלי קבצים.</string>
+  <string name="settings_rename">שם המכשיר</string>
+  <string name="settings_export_logs">ייצוא היומנים של Override Connect</string>
+  <string name="settings_export_logs_text">ליצור קובץ עם פרטי הפעלה שיכול לסייע בפתרון תקלות.</string>
+  <string name="setting_persistent_notification">הצגת התראה קבועה</string>
+  <string name="setting_persistent_notification_oreo">התראה קבועה</string>
+  <string name="setting_persistent_notification_description">יש להקיש כדי להפעיל/להשבית בהגדרות ההתראות</string>
+  <string name="bluetooth_permission_needed_desc">Override Connect זקוק להרשאה להתחבר להתקנים קרובים כדי שהתקנים שצומדו עם בלוטות׳ יהיו זמינים ב־Override Connect.</string>
+  <string name="theme_dialog_title">בחירת ערכת עיצוב</string>
+  <string name="enable_bluetooth">הפעלת בלוטות׳ (בטא)</string>
+</resources>

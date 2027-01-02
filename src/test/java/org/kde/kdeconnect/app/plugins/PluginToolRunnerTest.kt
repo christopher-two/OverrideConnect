@@ -10,13 +10,13 @@ import io.mockk.mockk
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import org.kde.kdeconnect.core.device.FakeDevice
-import org.kde.kdeconnect.core.device.FakeDeviceRepository
 import org.kde.kdeconnect.core.device.PluginToolId
 import org.kde.kdeconnect.core.device.PluginToolTarget
 import org.kde.kdeconnect.core.device.ToolScreen
 import org.kde.kdeconnect.core.device.plugin.Plugin
 import org.kde.kdeconnect.core.device.plugin.PluginUiButton
+import org.kde.kdeconnect.core.testing.FakeDevice
+import org.kde.kdeconnect.core.testing.FakeDeviceRepository
 
 class PluginToolRunnerTest {
 

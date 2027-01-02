@@ -20,14 +20,15 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Before
 import org.junit.Test
-import org.kde.kdeconnect.MockContext
 import org.kde.kdeconnect.app.plugins.PluginToolRunner
 import org.kde.kdeconnect.app.presentation.MainViewModel
 import org.kde.kdeconnect.app.connection.ServiceNotificationFactory
 import org.kde.kdeconnect.app.presentation.PluginPermissionViewModel
 import org.kde.kdeconnect.core.connection.ConnectionReceiver
 import org.kde.kdeconnect.core.device.DeviceNameFetcher
-import org.kde.kdeconnect.core.navigation.AppScreens
+import org.kde.kdeconnect.core.protocol.PluginKeys
+import org.kde.kdeconnect.core.testing.MockContext
+import org.kde.kdeconnect.plugins.AppScreens
 import org.kde.kdeconnect.plugins.clipboard.ClipboardListener
 import org.kde.kdeconnect.plugins.connectivityreport.ConnectivityListener
 import org.kde.kdeconnect.plugins.notifications.AppDatabase
@@ -41,7 +42,6 @@ import org.kde.kdeconnect.core.connection.NetworkAvailabilityImpl
 import org.kde.kdeconnect.core.connection.NetworkTrustPolicy
 import org.kde.kdeconnect.core.device.DeviceRepository
 import org.kde.kdeconnect.core.device.DeviceRepositoryImpl
-import org.kde.kdeconnect.core.device.PluginKeys
 import org.kde.kdeconnect.feature.about.presentation.about.AboutViewModel
 import org.kde.kdeconnect.feature.about.presentation.licenses.LicensesViewModel
 import org.kde.kdeconnect.feature.customdevices.presentation.CustomDevicesViewModel

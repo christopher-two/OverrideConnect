@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Tekst frå tastaturet er ikkje støtta av den para eininga</string>
+  <string name="sendkeystrokes_send_to">Send tastetrykk til</string>
+  <string name="sendkeystrokes_textbox_hint">Send tastetrykk til verten</string>
+  <string name="sendkeystrokes_disabled_toast">Sending av tastetrykk er slått av. Du kan slå det på i innstillingane.</string>
+  <string name="sendkeystrokes_sent_text">Sende %1$s til eininga %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Send som tastetrykk</string>
+  <string name="left_click">Send venstreklikk</string>
+  <string name="right_click">Send høgreklikk</string>
+  <string name="middle_click">Send midtklikk</string>
+  <string name="show_keyboard">Vis tastatur</string>
+  <string name="show_mouse_and_keyboard">Vis mus og tastatur</string>
+  <string name="digitizer_draw_button">Teikn med fingeren</string>
+  <string name="bigscreen_home">Heim</string>
+  <string name="bigscreen_close">Lukk</string>
+  <string name="bigscreen_up">Opp</string>
+  <string name="bigscreen_left">Venstre</string>
+  <string name="bigscreen_select">Vel</string>
+  <string name="bigscreen_right">Høgre</string>
+  <string name="bigscreen_down">Ned</string>
+  <string name="bigscreen_back">Tilbake</string>
+  <string name="bigscreen_mic">Mikrofon</string>
+  <string name="bigscreen_optional_permission_explanation">For å kunna dela mikrofon­lyd frå telefonen må du gje appen mikrofontilgang</string>
+  <string name="bigscreen_speech_extra_prompt">Tale</string>
+  <string name="clear_compose">Tøm</string>
+  <string name="send_compose">Send</string>
+  <string name="open_compose_send">Skriv tekst</string>
+  <string name="enable_fullscreen">Bruk fullskjerm</string>
+</resources>

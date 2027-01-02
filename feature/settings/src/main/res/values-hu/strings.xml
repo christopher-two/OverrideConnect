@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">Érvénytelen eszköznév</string>
+  <string name="custom_device_list">Eszközök hozzáadása IP-cím alapján</string>
+  <string name="device_rename_title">Eszköz átnevezése</string>
+  <string name="device_rename_confirm">Átnevezés</string>
+  <string name="no_file_browser">Nincsenek fájlkezelők telepítve.</string>
+  <string name="settings_rename">Eszköznév</string>
+  <string name="setting_persistent_notification">Állandó értesítések megjelenítése</string>
+  <string name="setting_persistent_notification_oreo">Állandó értesítés</string>
+  <string name="setting_persistent_notification_description">Koppintson az Értesítésbeállítások bekapcsolásához/kikapcsolásához</string>
+  <string name="theme_dialog_title">Témaválasztás</string>
+</resources>

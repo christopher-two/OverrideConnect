@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="add_trusted_network">Lisää %1s</string>
+  <string name="empty_trusted_networks_list_text">Luotettuja verkkoja ei ole vielä lisätty</string>
+  <string name="location_permission_needed_desc">Override Connect tarvitsee taustasijaintioikeudet tietääkseen myös sovelluksen olleessa taustalla, mihin langattomaan verkkoon on kirjauduttu. Ympärilläsi olevien langattomien verkkojen nimiä voi käyttää sijaintisi selvittämiseen, vaikka Override Connect ei tietoa siihen käytäkään.</string>
+</resources>

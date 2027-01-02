@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Apparaten van Override Connect</string>
+  <string name="add_command">Een commando toevoegen</string>
+  <string name="addcommand_explanation2">U kunt nieuwe commando\'s in de instellingen voor het Override Connect-systeem toevoegen</string>
+  <string name="add_command_description">U kunt commando\'s toevoegen op het bureaublad</string>
+  <string name="copy_url_to_clipboard">URL-adres kopiëren naar klembord</string>
+  <string name="add_to_home_screen">Aan hoofdscherm toevoegen</string>
+  <string name="runcommand_notpaired">Apparaat is niet gepaard</string>
+  <string name="runcommand_nosuchdevice">Dit apparaat bestaat niet</string>
+  <string name="runcommand_stop">De huidige opdracht stoppen</string>
+  <string name="runcommand_clear_output">Uitvoer wissen</string>
+</resources>

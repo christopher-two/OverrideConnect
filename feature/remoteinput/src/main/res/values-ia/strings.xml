@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="sendkeystrokes_sent_text">"Inviate %1$s   a  dispositivo %2$s"</string>
+  <string name="left_click">Invia Click sinistre</string>
+  <string name="show_keyboard">Monstra Claviero</string>
+  <string name="show_mouse_and_keyboard">Monstra Mus e Claviero</string>
+  <string name="bigscreen_home">Domo o initio</string>
+  <string name="bigscreen_up">In alto</string>
+  <string name="bigscreen_left">Sinistra</string>
+  <string name="bigscreen_select">Selige</string>
+  <string name="bigscreen_right">Dextera</string>
+  <string name="bigscreen_down">A basso</string>
+  <string name="bigscreen_back">Retro</string>
+  <string name="bigscreen_mic">Mic</string>
+  <string name="bigscreen_speech_extra_prompt">Voce</string>
+  <string name="clear_compose">Clara</string>
+  <string name="send_compose">Invia</string>
+  <string name="open_compose_send">Compone texto</string>
+  <string name="enable_fullscreen">Habilita Schermo plen</string>
+</resources>

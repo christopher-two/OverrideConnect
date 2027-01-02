@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">விருப்ப சாதனம் நீக்கப்பட்டது</string>
+  <string name="undo">செயல்நீக்கு</string>
+  <string name="add_device_dialog_title">சாதனத்தைச் சேர்</string>
+  <string name="add_device_hint">புரவன் பெயர் அல்லது IP முகவரி</string>
+</resources>

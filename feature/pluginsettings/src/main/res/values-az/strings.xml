@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="remotekeyboard_editing_only_title">Məsafədəki düymələri yalnız redaktə edərkən idarə edin</string>
+  <string name="mousepad_sensitivity_settings_title">Toxunma panelinin həsassləğını təyin edin</string>
+  <string name="mousepad_mouse_buttons_title">Siçan düymələrini göstərmək</string>
+  <string name="mousepad_acceleration_profile_settings_title">Kursorun sürətini təyin edin</string>
+  <string name="mousepad_scroll_direction_title">Sürüşdürmənin əks istiqaməti</string>
+  <string name="gyro_mouse_enabled_title">Qiroskoplu siçanı qoşun</string>
+  <string name="gyro_mouse_sensitivity_title">Qiroskopun həssaslığı</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Sol toxunuş</item>
+    <item>Sağ toxunuş</item>
+    <item>Orta toxunuş</item>
+    <item>Heç nə</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Ən yavaş</item>
+    <item>Ən yavaşın üstü</item>
+    <item>Standart</item>
+    <item>Standartın üstü</item>
+    <item>Ən tez</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Sürətlənmə yoxdur</item>
+    <item>Ən zəif</item>
+    <item>Zəif</item>
+    <item>Orta</item>
+    <item>Güclü</item>
+    <item>Ən güclü</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">Bu modul, düyməyə vurmaqla, qoşulmuş ana komputerə göndərərərk başqa tətbiqlərin mətn hissəsininlərini mübadilə etməyə imkan verir</string>
+  <string name="sendkeystrokes_pref_category_title">Düymələrə vuruşları göndərin</string>
+  <string name="sendkeystrokes_pref_enabled">Düyməyə vuruşun göndərilməsini aktiv edin</string>
+  <string name="sendkeystrokes_pref_enabled_summary">\'text/x-keystrokes\' mime növü ilə verilənləri dinləyin</string>
+  <string name="sendkeystrokes_safe_text_enabled">Təhlükəsiz mətni dərhal göndərin</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Yalnız qısa nömrəli sətirləri təsdiqləmədən göndərin</string>
+  <string name="mpris_time_settings_title">İrəli/Geri düymələri</string>
+  <string name="mpris_time_settings_summary">Basıldığında sürətli irəli/geriyə üçün vaxtı ayarlamaq</string>
+  <string-array name="mpris_time_entries">
+    <item>10 saniyə</item>
+    <item>20 saniyə</item>
+    <item>30 saniyə</item>
+    <item>1 dəqiqə</item>
+    <item>2 dəqiqə</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Media idarəetmə bildirişlərini göstərmək</string>
+  <string name="mpris_notification_settings_summary">Override Connect açmadan media oynadıcınızın idarəsinə icazə vermək</string>
+  <string name="plugin_settings_with_name">%s ayarları</string>
+  <string name="share_notification_preference">Səsli bildirişlər</string>
+  <string name="share_notification_preference_summary">Fayl qəbul edilərkən vibrasiya və səsli bildiriş</string>
+  <string name="share_destination_customize_summary_disabled">Alınan fayllar Yüklənənlər\'də saxlanılacaq</string>
+  <string name="share_destination_customize_summary_enabled">Fayllar aşağıdakı qovluqda saxlanılacaq</string>
+  <string name="filter_apps_info">Bildirişlər seçilmiş tətbiqlər üçün eyniləşdiriləcəkdir</string>
+  <string name="sftp_preference_configured_storage_locations">Saxlama yerini tənzimləmək</string>
+  <string name="sftp_preference_add_storage_location_title">Saxlama yeri əlavə etmək</string>
+  <string name="sftp_preference_edit_storage_location">Saxlama yerinə düzəliş</string>
+  <string name="sftp_storage_preference_storage_location">Saxlama yeri</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Bu yer artıq tənzimlənib</string>
+  <string name="sftp_storage_preference_click_to_select">klikləyərək seçin</string>
+  <string name="sftp_storage_preference_display_name">Görünən adı</string>
+  <string name="sftp_storage_preference_display_name_already_used">Bu ad artıq istifadə olunub</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">Görünən ad boş ola bilməz</string>
+  <string name="sftp_action_mode_menu_delete">Silmək</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Top left</item>
+    <item>Top right</item>
+    <item>Bottom left</item>
+    <item>Bottom right</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Əngəllənmiş nömrələr</string>
+  <string name="runcommand_category_device_controls_title">Cihazın idarə edilməsi</string>
+  <string name="runcommand_device_controls_summary">Əgər cihazınız idarəetməni dəstəkləyirsə, təyin etdiyiniz əmrlər burada görünəcək.</string>
+  <string name="runcommand_name_as_title_title">Adı başlıq kimi göstərin</string>
+  <string name="extra_options">Əlavə seçimlər</string>
+  <string name="privacy_options">Məxfilik seçimləri</string>
+  <string name="set_privacy_options">Məxfilik seçimlərini quraşdırın</string>
+  <string name="block_contents">Bildirişlərin məzmununu bloklamaq</string>
+  <string name="block_images">Bildirişlərin şəkillərini bloklamaq</string>
+  <string name="set_group_message_as_mms_title">MMS qrupu göndərmək</string>
+  <string name="set_long_text_as_mms_title">Uzun mətni MMS kimi göndərmək</string>
+  <string name="convert_to_mms_after_title">MMS\'ə çevirmək</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>Bir ismarıcdan sonra</item>
+    <item>İki ismarıcdan sonra</item>
+    <item>Üş ismarıcdan sonra1</item>
+    <item>Dörd ismarıcdan sonra1</item>
+    <item>Beş ismarıcdan sonra1</item>
+  </string-array>
+</resources>

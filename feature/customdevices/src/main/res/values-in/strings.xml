@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Perangkat kustom yang dihapus</string>
+  <string name="undo">Urungkan</string>
+  <string name="add_device_dialog_title">Tambahkan peranti</string>
+  <string name="add_device_hint">Alamat IP atau hostname</string>
+</resources>

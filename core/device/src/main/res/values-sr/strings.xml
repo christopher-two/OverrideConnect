@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">Истекло је време</string>
+  <string name="error_clocks_not_match">Сатови уређаја нису синхронизовани</string>
+  <string name="error_canceled_by_user">Корисник отказао</string>
+  <string name="error_canceled_by_other_peer">Отказала друга страна</string>
+  <string name="permission_explanation">Овај прикључак тражи дозволе да би радио.</string>
+  <string name="optional_permission_explanation">Морате дати допунске дозволе за активирање свих функција.</string>
+  <string name="runcommand_notreachable">Уређај није доступан</string>
+</resources>

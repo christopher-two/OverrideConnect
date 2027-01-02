@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="unknown_device">מכשיר לא ידוע</string>
+  <string name="share_to">שיתוף אל…</string>
+  <string name="unreachable_share_toast">הכתובת תשותף בפעם הבאה שהמכשיר יהיה מחובר.</string>
+</resources>

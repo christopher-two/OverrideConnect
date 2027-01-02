@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="clipboard_preference_title_skip_sensitive">Hoppa över känslig klippbordssynkronisering</string>
+  <string name="clipboard_preference_summary_skip_sensitive">Synkronisera inte automatiskt lösenord eller annat innehåll markerat som känsligt</string>
+  <string name="remotekeyboard_editing_only_title">Hantera bara externa tangenter vid redigering</string>
+  <string name="mousepad_sensitivity_settings_title">Ställ in tryckplattans känslighet</string>
+  <string name="mousepad_mouse_buttons_title">Visa musknappar</string>
+  <string name="mousepad_acceleration_profile_settings_title">Ställ in pekaracceleration</string>
+  <string name="mousepad_scroll_direction_title">Omvänd rullningsriktning</string>
+  <string name="mousepad_scroll_sensitivity_title">Rullningskänslighet</string>
+  <string name="gyro_mouse_enabled_title">Aktivera gyroskopisk mus</string>
+  <string name="gyro_mouse_sensitivity_title">Gyroskop-känslighet</string>
+  <string name="bigscreen_hide_mouse_input">Dölj musens och tangentbordets fjärrinmatningsknapp</string>
+  <string name="bigscreen_show_home_title">Visa hemknapp</string>
+  <string name="bigscreen_show_back_title">Visa bakåtknapp</string>
+  <string name="bigscreen_show_close_title">Visa stängningsknapp</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Vänsterklick</item>
+    <item>Högerklick</item>
+    <item>Mittenklick</item>
+    <item>Ingenting</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Långsammaste</item>
+    <item>Ovanför långsammaste</item>
+    <item>Normal</item>
+    <item>Ovanför normal</item>
+    <item>Snabbaste</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Ingen acceleration</item>
+    <item>Minsta</item>
+    <item>Mindre</item>
+    <item>Medium</item>
+    <item>Större</item>
+    <item>Störst</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">Modulen låter andra program att dela textsegment som tangentnedtryckningar vilka skickas till den anslutna värddatorn</string>
+  <string name="sendkeystrokes_pref_category_title">Skicka tangentnedtryckningar</string>
+  <string name="sendkeystrokes_pref_enabled">Aktivera skicka tangentnedtryckningar</string>
+  <string name="sendkeystrokes_pref_enabled_summary">Lyssna på data med Mime-typen \'text/x-keystrokes\'</string>
+  <string name="sendkeystrokes_safe_text_enabled">Skicka säker text omedelbart</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Skicka bara korta numeriska strängar utan att bekräfta</string>
+  <string name="mpris_time_settings_title">Framåt- och bakåt-knappar</string>
+  <string name="mpris_time_settings_summary">Justera tiden för att snabbspola framåt eller tillbaka om nertryckt</string>
+  <string-array name="mpris_time_entries">
+    <item>10 sekunder</item>
+    <item>20 sekunder</item>
+    <item>30 sekunder</item>
+    <item>1 minut</item>
+    <item>2 minuter</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Visa underrättelser om mediastyrning</string>
+  <string name="mpris_notification_settings_summary">Tillåt att styra mediaspelare utan att Override Connect öppnas</string>
+  <string name="plugin_settings_with_name">Inställningar av %s</string>
+  <string name="share_notification_preference">Ljudliga underrättelser</string>
+  <string name="share_notification_preference_summary">Vibrera och spela ett ljud när en fil tas emot</string>
+  <string name="share_destination_customize_summary_disabled">Mottagna filer hamnar i Nerladdningar</string>
+  <string name="share_destination_customize_summary_enabled">Filer lagras i katalogen nedan</string>
+  <string name="filter_apps_info">Underrättelser synkroniseras för markerade applikationer.</string>
+  <string name="sftp_preference_configured_storage_locations">Anpassa lagringsplatser</string>
+  <string name="sftp_preference_add_storage_location_title">Lägg till lagringsplats</string>
+  <string name="sftp_preference_edit_storage_location">Redigera lagringsplats</string>
+  <string name="sftp_storage_preference_storage_location">Lagringsplats</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Platsen har redan ställts in</string>
+  <string name="sftp_storage_preference_click_to_select">klicka för att välja</string>
+  <string name="sftp_storage_preference_display_name">Namn att visa</string>
+  <string name="sftp_storage_preference_display_name_already_used">Namn att visa används redan</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">Namn att visa kan inte vara tomt</string>
+  <string name="sftp_action_mode_menu_delete">Ta bort</string>
+  <string name="digitizer_preference_title_hide_draw_button">Dölj ritknappen</string>
+  <string name="digitizer_preference_summary_hide_draw_button">Döljer ritknappen helt, vilket gör det omöjligt att rita med fingret. Aktivera det bara om apparaten stöder penninmatning.</string>
+  <string name="digitizer_preference_title_draw_button_side">Sida på knappen \"Rita med ett finger\"</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Överst till vänster</item>
+    <item>Överst till höger</item>
+    <item>Nederst till vänster</item>
+    <item>Nederst till höger</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Blockerade nummer</string>
+  <string name="runcommand_category_device_controls_title">Apparatkontroller</string>
+  <string name="runcommand_device_controls_summary">Om apparaten stöder apparatkontroller, visas kommandon som har ställts in där.</string>
+  <string name="runcommand_name_as_title_title">Visa namn som rubrik</string>
+  <string name="extra_options">Extra alternativ</string>
+  <string name="privacy_options">Integritetsalternativ</string>
+  <string name="set_privacy_options">Ställ in integritetsalternativ</string>
+  <string name="block_contents">Blockera underrättelsernas innehåll</string>
+  <string name="block_images">Blockera bilder i underrättelser</string>
+  <string name="set_group_message_as_mms_title">Skicka grupp-MMS</string>
+  <string name="set_long_text_as_mms_title">Skicka lång text som MMS</string>
+  <string name="convert_to_mms_after_title">Konvertera till MMS</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>Efter ett meddelande</item>
+    <item>Efter två meddelanden</item>
+    <item>Efter tre meddelanden</item>
+    <item>Efter fyra meddelanden</item>
+    <item>Efter fem meddelanden</item>
+  </string-array>
+  <string name="double_tap_to_drag">Dubbeltryck för att dra</string>
+  <string name="hold_to_drag">Håll för att dra</string>
+  <string name="findmyphone_camera_explanation">Kamerarättighet tillåter att blixtljuset blinkar vid försök att hitta telefonen</string>
+  <string name="findmyphone_open_settings_for_camera">Ge kamerarättigheter i programinställningarna för att använda blixtljuset</string>
+  <string name="mpris_keepwatching_settings_title">Fortsätt spela</string>
+  <string name="mpris_keepwatching_settings_summary">Visa en tyst underrättelse för att fortsätta spela på apparaten efter att media har stängts.</string>
+  <string name="pref_presenter_enable_volume_keys_title">Volymtangenter byter bilder</string>
+  <string name="pref_presenter_sensitivity_title">Pekarkänslighet</string>
+  <string name="pref_presenter_enable_volume_keys_summary">Viloläge stöds inte på Android-versioner mellan 13 och 15</string>
+  <string name="pref_mpris_volume_control_title">Maskinvaruvolymknappar</string>
+  <string name="pref_mpris_volume_control_summary">Styr den anslutna enhetens medievolym med telefonens maskinvaruknappar</string>
+</resources>

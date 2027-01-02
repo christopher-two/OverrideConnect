@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">ملء الشّاشة</string>
+  <string name="presenter_exit">اخرج من العرض التقديمي</string>
+  <string name="presenter_change_zoom">غيّر التكبير</string>
+  <string name="presenter_show_timer">أظهر المؤقت</string>
+  <string name="presenter_reset_timer">صفّر المؤقت</string>
+  <string name="presenter_zoom">التكبير</string>
+  <string name="presenter_zoom_in">قرّب</string>
+  <string name="presenter_zoom_out">بعّد</string>
+</resources>

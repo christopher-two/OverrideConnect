@@ -31,9 +31,9 @@ Esta carpeta reúne la documentación técnica del proyecto tras la migración c
 
 ```bash
 ./gradlew testDebugUnitTest
-./gradlew assembleDebug
-./gradlew assembleRelease
-./gradlew lintDebug
+./gradlew :assembleDebug
+./gradlew :assembleRelease
+./gradlew :lintDebug
 ```
 
 La última verificación deja `UnusedResources: 0` en lint y todos los tests en verde.

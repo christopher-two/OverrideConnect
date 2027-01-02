@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="report_bug">Bug rapporteren</string>
+  <string name="source_code">Broncode</string>
+  <string name="authors">Auteurs</string>
+  <string name="maintainer_and_developer">Onderhouder en ontwikkelaar</string>
+  <string name="developer">Ontwikkelaar</string>
+  <string name="apple_support">macOS ondersteuning. Werken aan iOS ondersteuning</string>
+  <string name="bug_fixes_and_general_improvements">Bugreparaties en algemene verbeteringen</string>
+  <string name="samoilenko_yuri_task">SFTP implementatie, reparaties van bugs en algemene verbeteringen</string>
+  <string name="aniket_kumar_task">Verbeteringen aan SMS-plug-in</string>
+  <string name="alex_fiestas_task">Verbeteringen aan contactpersoon-plug-in</string>
+  <string name="maxim_leshchenko_task">Verbeteringen aan UI en deze info over pagina</string>
+  <string name="holger_kaelberer_task">"Plug-in voor toetsenbord op afstand  en reparaties"</string>
+  <string name="saikrishna_arcot_task">Ondersteuning voor gebruik van toetsenbord in de plug-in voor invoer op afstand, bugreparaties en algemene verbeteringen</string>
+  <string name="shellwen_chen_task">Verbeter de beveiliging van SFTP, verbeter de onderhoudbaarheid van dit project, reparaties van bugs en algemene verbeteringen</string>
+  <string name="everyone_else">Ieder ander die over de jaren heeft bijgedragen aan Override Connect</string>
+</resources>

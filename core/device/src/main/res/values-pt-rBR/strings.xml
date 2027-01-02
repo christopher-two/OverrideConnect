@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">Tempo limite expirou</string>
+  <string name="error_clocks_not_match">Os relógios dos dispositivos estão dessincronizados</string>
+  <string name="error_canceled_by_user">Cancelado pelo usuário</string>
+  <string name="error_canceled_by_other_peer">Cancelado pelo outro dispositivo</string>
+  <string name="permission_explanation">Este plugin precisa de permissões para funcionar</string>
+  <string name="optional_permission_explanation">Você precisa conceder permissões extras para ativar todas as funções</string>
+  <string name="runcommand_notreachable">Dispositivo não acessível</string>
+</resources>

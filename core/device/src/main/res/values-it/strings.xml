@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">Richiesta scaduta</string>
+  <string name="error_clocks_not_match">Gli orologi dei dispositivi non sono sincronizzati</string>
+  <string name="error_canceled_by_user">Annullata dall\'utente</string>
+  <string name="error_canceled_by_other_peer">Annullata dal dispositivo remoto</string>
+  <string name="permission_explanation">Questa estensione ha bisogno di permessi per funzionare</string>
+  <string name="optional_permission_explanation">Devi concedere permessi aggiuntivi per abilitare tutte le funzioni</string>
+  <string name="runcommand_notreachable">Il dispositivo non è raggiungibile</string>
+</resources>

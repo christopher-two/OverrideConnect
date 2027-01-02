@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Panaikinti suporavimą</string>
+  <string name="encryption_info_title">Šifravimo informacija</string>
+  <string name="pair_requested">Užklaustas suporavimas</string>
+  <string name="request_pairing">Užklausti suporuoti</string>
+  <string name="pairing_accept">Priimti</string>
+  <string name="pairing_reject">Atmesti</string>
+  <string name="plugins_need_permission">Kai kurie papildiniai tam, kad veiktų, reikalauja leidimų (bakstelėkite išsamesnei informacijai):</string>
+  <string name="plugins_need_optional_permission">Kai kurių papildinių ypatybės, dėl leidimų trūkumo, buvo išjungtos (bakstelėkite išsamesnei informacijai):</string>
+</resources>

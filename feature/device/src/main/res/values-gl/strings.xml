@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Desemparellarse</string>
+  <string name="cancel_pairing">Cancelar o emparellamento</string>
+  <string name="encryption_info_title">Información do cifrado</string>
+  <string name="pair_requested">Solicitude de emparellamento</string>
+  <string name="pair_succeeded">Emparellouse</string>
+  <string name="request_pairing">Solicitar emparellarse</string>
+  <string name="pairing_accept">Aceptar</string>
+  <string name="pairing_reject">Rexeitar</string>
+  <string name="protocol_version">Versión do protocolo:</string>
+  <string name="plugins_need_permission">Algúns complementos necesitan permisos para funcionar (toque para máis información):</string>
+  <string name="plugins_need_optional_permission">Algúns complementos teñen funcionalidades desactivadas por mor dunha falta de permisos (toque para máis información):</string>
+</resources>

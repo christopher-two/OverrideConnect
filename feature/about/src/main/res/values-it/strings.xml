@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="report_bug">Segnala un errore</string>
+  <string name="source_code">Codice sorgente</string>
+  <string name="authors">Autori</string>
+  <string name="maintainer_and_developer">Responsabile e sviluppatore</string>
+  <string name="developer">Sviluppatore</string>
+  <string name="apple_support">Supporto macOS. Lavorazione supporto iOS</string>
+  <string name="bug_fixes_and_general_improvements">Correzione bug e miglioramenti generali</string>
+  <string name="samoilenko_yuri_task">Implementazione SFTP, correzioni di bug e miglioramenti generali</string>
+  <string name="aniket_kumar_task">Miglioramenti all\'estensione SMS</string>
+  <string name="alex_fiestas_task">Miglioramenti all\'estensione dei contatti</string>
+  <string name="maxim_leshchenko_task">Miglioramenti all\'interfaccia utente e questa pagina informativa</string>
+  <string name="holger_kaelberer_task">Estensione della tastiera remota e correzioni di bug</string>
+  <string name="saikrishna_arcot_task">Supporto per l\'utilizzo della tastiera nell\'estensione di inserimento remoto, correzioni di bug e miglioramenti generali</string>
+  <string name="shellwen_chen_task">Migliora la sicurezza di SFTP, migliora la manutenibilità di questo progetto, correzioni di bug e miglioramenti generali</string>
+  <string name="everyone_else">Tutti gli altri che hanno contribuito a Override Connect nel corso degli anni</string>
+</resources>

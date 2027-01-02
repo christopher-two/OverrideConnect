@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Hugsa einingar</string>
+  <string name="pairing_missing_local_network_permission">Manglar løyve for tilgang til einingar i nærleiken. Appen vil ikkje verka.</string>
+  <string name="pairing_duplicate_names">Åtvaring: Det finst fleire einingar med same namn.</string>
+  <string name="protocol_version_newer">Denne eininga brukar ein nyare protokollversjon</string>
+  <string name="no_wifi">Du er ikkje kopla til eit Wi-Fi-nettverk, så du vil ikkje kunna sjå nokon einingar. Trykk her for å slå på Wi-Fi.</string>
+  <string name="on_non_trusted_message">Ikkje på eit tiltrudd nettverk: autooppdaging er slått av.</string>
+  <string name="no_notifications">Varslingar er slåtte av, så du vil ikkje få varsling om parings­førespurnadar.</string>
+</resources>

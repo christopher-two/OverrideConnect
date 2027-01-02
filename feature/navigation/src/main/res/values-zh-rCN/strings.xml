@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="settings">设置</string>
+  <string name="trusted_networks">信任的网络</string>
+  <string name="pref_plugin_bigscreen">电视遥控器</string>
+  <string name="licenses">许可证</string>
+  <string name="about">关于</string>
+</resources>

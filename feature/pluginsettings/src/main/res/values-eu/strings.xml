@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="clipboard_preference_title_skip_sensitive">Arbeleko babes bereziko edukia ez sinkronizatu</string>
+  <string name="clipboard_preference_summary_skip_sensitive">Ez sinkronizatu automatikoki pasahitzak edo babes berezikotzat markatutako beste edukirik</string>
+  <string name="remotekeyboard_editing_only_title">Erabili urruneko teklak editatzean besterik ez</string>
+  <string name="mousepad_sensitivity_settings_title">Ezarri ukimen-saguaren sentikortasuna</string>
+  <string name="mousepad_mouse_buttons_title">Erakutsi saguaren botoiak</string>
+  <string name="mousepad_acceleration_profile_settings_title">Ezarri erakuslearen azelerazio</string>
+  <string name="mousepad_scroll_direction_title">Alderantzikatu korritzearen norabidea</string>
+  <string name="mousepad_scroll_sensitivity_title">Kiribiltze sentikortasuna</string>
+  <string name="gyro_mouse_enabled_title">Gaitu giroskopio-sagua</string>
+  <string name="gyro_mouse_sensitivity_title">Giroskopioaren sentikortasuna</string>
+  <string name="bigscreen_hide_mouse_input">Ezkutatu saguaren eta teklatuaren urrutiko agintearen sarrera-botoia</string>
+  <string name="bigscreen_show_home_title">Erakutsi Etxe botoia</string>
+  <string name="bigscreen_show_back_title">Erakutsi Atzera botoia</string>
+  <string name="bigscreen_show_close_title">Ixteko botoia erakutsi</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Ezkerreko klik</item>
+    <item>Eskuineko klik</item>
+    <item>Erdiko klik</item>
+    <item>Ezer ez</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Motelena</item>
+    <item>Motelena baino azkarrago</item>
+    <item>Lehenetsia</item>
+    <item>Batezbestekoa baino azkarrago</item>
+    <item>Azkarrena</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Azeleraziorik ez</item>
+    <item>Ahulena</item>
+    <item>Ahulagoa</item>
+    <item>Ertaina</item>
+    <item>Sendoagoa</item>
+    <item>Sendoena</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">Modulu honek, beste aplikazioei, konektatutako ostalarira tekla-joaldi gisa bidaliko diren testu-segmentuak partekatzeko aukera eskaintzen die</string>
+  <string name="sendkeystrokes_pref_category_title">Bidali tekla-joaldiak</string>
+  <string name="sendkeystrokes_pref_enabled">Gaitu tekla-joaldiak bidaltzea</string>
+  <string name="sendkeystrokes_pref_enabled_summary">\'text/x-keystrokes\' MIME-motako datuak entzutea</string>
+  <string name="sendkeystrokes_safe_text_enabled">Bidali testu segurua berehala</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Bidali zenbakizko kate laburrak berrespenik gabe</string>
+  <string name="mpris_time_settings_title">Atzera eraman / Aurrera eraman botoiak</string>
+  <string name="mpris_time_settings_summary">Doitu sakatzean aurrera/atzera azkar egin beharreko denbora</string>
+  <string-array name="mpris_time_entries">
+    <item>10 segundo</item>
+    <item>20 segundo</item>
+    <item>30 segundo</item>
+    <item>minutu 1</item>
+    <item>2 minutu</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Erakutsi euskarri kontrolaren jakinarazpena</string>
+  <string name="mpris_notification_settings_summary">Utzi zure euskarri-jotzaileak kontrolatzen Override Connect ireki gabe</string>
+  <string name="plugin_settings_with_name">%s ezarpenak</string>
+  <string name="share_notification_preference">Jakinarazpen zaratatsuak</string>
+  <string name="share_notification_preference_summary">Bibratu eta jo soinua fitxategia jasotzean</string>
+  <string name="share_destination_customize_summary_disabled">Jasotako fitxategiak Deskargak karpetan agertuko dira</string>
+  <string name="share_destination_customize_summary_enabled">Fitxategiak beheko direktorioan gordeko dira</string>
+  <string name="filter_apps_info">Aukeratutako aplikazioen jakinarazpenak sinkronizatuko dira</string>
+  <string name="sftp_preference_configured_storage_locations">Konfiguratutako biltegiratze kokalekuak</string>
+  <string name="sftp_preference_add_storage_location_title">Gehitu biltegiratze kokalekua</string>
+  <string name="sftp_preference_edit_storage_location">Editatu biltegiratze kokalekua</string>
+  <string name="sftp_storage_preference_storage_location">Biltegiratze kokalekua</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Kokaleku hau jada konfiguratuta dago</string>
+  <string name="sftp_storage_preference_click_to_select">klik egin aukeratzeko</string>
+  <string name="sftp_storage_preference_display_name">Azaltzeko izena</string>
+  <string name="sftp_storage_preference_display_name_already_used">Azaltzeko izen hau jada erabilita dago</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">Azaltzeko izena ezin da hutsik egon</string>
+  <string name="sftp_action_mode_menu_delete">Ezabatu</string>
+  <string name="digitizer_preference_title_hide_draw_button">Ezkutatu marrazteko botoia</string>
+  <string name="digitizer_preference_summary_hide_draw_button">Marrazteko botoia erabat ezkutatzen du, hatzekin marraztea ezinezkoa bihurtuz. Gaitu hau zure gailuak arkatz-digitalaren sarrera onartzen badu bakarrik.</string>
+  <string name="digitizer_preference_title_draw_button_side">\"Marraztu hatzarekin\" botoiaren alboa</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Goian ezkerrean</item>
+    <item>Goian eskuinean</item>
+    <item>Behean ezkerrean</item>
+    <item>Behean eskuinean</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Blokeatutako zenbakiak</string>
+  <string name="runcommand_category_device_controls_title">Gailuaren aginteak</string>
+  <string name="runcommand_device_controls_summary">Zure gailuak Gailuen Aginteak onartzen baditu, konfiguratu dituzun komandoak hemen agertuko dira.</string>
+  <string name="runcommand_name_as_title_title">Erakutsi izena titulu gisa</string>
+  <string name="extra_options">Aukera gehigarriak</string>
+  <string name="privacy_options">Pribatutasun aukerak</string>
+  <string name="set_privacy_options">Ezarri zure pribatutasun aukerak</string>
+  <string name="block_contents">Oztopatu jakinarazpenen edukiak</string>
+  <string name="block_images">Oztopatu jakinarazpenen irudiak</string>
+  <string name="set_group_message_as_mms_title">Bidali taldeko MMS</string>
+  <string name="set_long_text_as_mms_title">Bidali testu luzea MMS gisa</string>
+  <string name="convert_to_mms_after_title">Bihurtu MMS</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>Mezu baten ondoren</item>
+    <item>Bi mezu ondoren</item>
+    <item>Hiru mezu ondoren</item>
+    <item>Lau mezu ondoren</item>
+    <item>Bost mezu ondoren</item>
+  </string-array>
+  <string name="double_tap_to_drag">Tak bikoitza arrastatzeko</string>
+  <string name="hold_to_drag">Eutsi arrastatzeko</string>
+  <string name="findmyphone_camera_explanation">Kameraren baimenak telefonoa bilatzean esku-argia keinuka pizteko aukera ematen du</string>
+  <string name="findmyphone_open_settings_for_camera">Eman esku-argia erabiltzeko kameraren baimena aplikazioaren ezarpenetan</string>
+  <string name="mpris_keepwatching_settings_title">Jarraitu jotzen</string>
+  <string name="mpris_keepwatching_settings_summary">Hedabidea itxi ondoren, gailu honetan jotzen jarraitzeko jakinarazpen ixil bat erakutsi.</string>
+  <string name="pref_presenter_enable_volume_keys_title">Bolumen-botoiek diapositibak aldatzen dituzte</string>
+  <string name="pref_presenter_sensitivity_title">Erakuslearen sentikortasuna</string>
+  <string name="pref_presenter_enable_volume_keys_summary">Egonean egotea ez da onartzen Android 13 eta 15 bertsioen artean</string>
+  <string name="pref_mpris_volume_control_title">Bolumen-botoi fisikoak</string>
+  <string name="pref_mpris_volume_control_summary">Konektatutako gailuaren media-bolumena telefono honen botoi fisikoak erabiliz kontrolatu</string>
+</resources>

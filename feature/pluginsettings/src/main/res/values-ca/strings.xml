@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="clipboard_preference_title_skip_sensitive">Omet la sincronització confidencial del porta-retalls</string>
+  <string name="clipboard_preference_summary_skip_sensitive">No sincronitza automàticament les contrasenyes o altre contingut marcat com a confidencial</string>
+  <string name="remotekeyboard_editing_only_title">Fes servir les tecles remotes només en editar</string>
+  <string name="mousepad_sensitivity_settings_title">Estableix la sensibilitat del ratolí tàctil</string>
+  <string name="mousepad_mouse_buttons_title">Mostra els botons del ratolí</string>
+  <string name="mousepad_acceleration_profile_settings_title">Estableix l\'acceleració de l\'apuntador</string>
+  <string name="mousepad_scroll_direction_title">Inverteix la direcció del desplaçament</string>
+  <string name="mousepad_scroll_sensitivity_title">Sensibilitat del desplaçament</string>
+  <string name="gyro_mouse_enabled_title">Activa el ratolí giroscòpic</string>
+  <string name="gyro_mouse_sensitivity_title">Sensibilitat del giroscopi</string>
+  <string name="bigscreen_hide_mouse_input">Oculta el botó d\'entrada remota de ratolí i teclat</string>
+  <string name="bigscreen_show_home_title">Mostra el botó inici</string>
+  <string name="bigscreen_show_back_title">Mostra el botó enrere</string>
+  <string name="bigscreen_show_close_title">Mostra el botó de tancament</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Clic esquerre</item>
+    <item>Clic dret</item>
+    <item>Clic del mig</item>
+    <item>No fer res</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>La més lenta</item>
+    <item>Lenta</item>
+    <item>Predeterminada</item>
+    <item>Ràpida</item>
+    <item>La més ràpida</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Sense acceleració</item>
+    <item>La més feble</item>
+    <item>Feble</item>
+    <item>Mitjana</item>
+    <item>Forta</item>
+    <item>La més forta</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">Aquest mòdul permet que les altres aplicacions comparteixin segments de text com a pulsacions de tecla que s\'enviaran a la màquina connectada</string>
+  <string name="sendkeystrokes_pref_category_title">Envia les pulsacions de tecla</string>
+  <string name="sendkeystrokes_pref_enabled">Activa l\'enviament de les pulsacions de tecla</string>
+  <string name="sendkeystrokes_pref_enabled_summary">Escolta per a les dades amb el tipus MIME «text/x-keystrokes»</string>
+  <string name="sendkeystrokes_safe_text_enabled">Envia immediatament un text segur</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Només envia cadenes curtes numèriques sense confirmació</string>
+  <string name="mpris_time_settings_title">Botons per a avançar o rebobinar</string>
+  <string name="mpris_time_settings_summary">Ajusta el temps per a avançar o rebobinar quan es toca</string>
+  <string-array name="mpris_time_entries">
+    <item>10 segons</item>
+    <item>20 segons</item>
+    <item>30 segons</item>
+    <item>1 minut</item>
+    <item>2 minuts</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Mostra les notificacions dels reproductors</string>
+  <string name="mpris_notification_settings_summary">Permet controlar els reproductors multimèdia sense obrir el Override Connect</string>
+  <string name="plugin_settings_with_name">Configuració del %s</string>
+  <string name="share_notification_preference">Notificacions sonores</string>
+  <string name="share_notification_preference_summary">Vibra i reprodueix un so en rebre un fitxer</string>
+  <string name="share_destination_customize_summary_disabled">Els fitxers rebuts apareixeran a Baixades</string>
+  <string name="share_destination_customize_summary_enabled">Els fitxers seran emmagatzemats al directori de sota</string>
+  <string name="filter_apps_info">Les notificacions se sincronitzaran per a les aplicacions seleccionades.</string>
+  <string name="sftp_preference_configured_storage_locations">Ubicacions d\'emmagatzematge configurades</string>
+  <string name="sftp_preference_add_storage_location_title">Afegeix una ubicació d\'emmagatzematge</string>
+  <string name="sftp_preference_edit_storage_location">Edita una ubicació d\'emmagatzematge</string>
+  <string name="sftp_storage_preference_storage_location">Ubicació d\'emmagatzematge</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Aquesta ubicació ja s\'ha configurat</string>
+  <string name="sftp_storage_preference_click_to_select">clic per a seleccionar</string>
+  <string name="sftp_storage_preference_display_name">Nom a mostrar</string>
+  <string name="sftp_storage_preference_display_name_already_used">Aquest nom a mostrar ja està en ús</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">El nom a mostrar no pot estar buit</string>
+  <string name="sftp_action_mode_menu_delete">Suprimeix</string>
+  <string name="digitizer_preference_title_hide_draw_button">Oculta el botó de dibuixar</string>
+  <string name="digitizer_preference_summary_hide_draw_button">Oculta completament el botó de dibuix, fent impossible el dibuix amb el dit. Activeu-ho només si el vostre dispositiu admet l\'entrada de llapis.</string>
+  <string name="digitizer_preference_title_draw_button_side">El costat del botó «Dibuixa amb un dit»</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Part superior esquerra</item>
+    <item>Part superior dreta</item>
+    <item>Part inferior esquerra</item>
+    <item>Part inferior dreta</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Números blocats</string>
+  <string name="telephony_pref_blocked_dialog_desc">No es mostren les trucades d\'aquests números. Especifiqueu un número per línia</string>
+  <string name="runcommand_category_device_controls_title">Controls del dispositiu</string>
+  <string name="runcommand_device_controls_summary">Si el vostre dispositiu admet controls de dispositiu, les ordres que hàgiu configurat apareixeran allí.</string>
+  <string name="runcommand_name_as_title_title">Mostra el nom com a títol</string>
+  <string name="extra_options">Opcions extres</string>
+  <string name="privacy_options">Opcions de privadesa</string>
+  <string name="set_privacy_options">Establiu les opcions de privadesa</string>
+  <string name="block_contents">Bloca el contingut de les notificacions</string>
+  <string name="block_images">Bloca les imatges a les notificacions</string>
+  <string name="set_group_message_as_mms_title">Envia un MMS de grup</string>
+  <string name="set_long_text_as_mms_title">Envia un text llarg com a MMS</string>
+  <string name="convert_to_mms_after_title">Converteix a MMS</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>Després d\'un missatge</item>
+    <item>Després de dos missatges</item>
+    <item>Després de tres missatges</item>
+    <item>Després de quatre missatges</item>
+    <item>Després de cinc missatges</item>
+  </string-array>
+  <string name="double_tap_to_drag">Toc doble per a arrossegar</string>
+  <string name="hold_to_drag">Mantenir premut per a arrossegar</string>
+  <string name="findmyphone_camera_explanation">El permís de càmera permet que la llanterna s\'encengui en cercar el telèfon</string>
+  <string name="findmyphone_open_settings_for_camera">Atorgueu el permís de càmera a la configuració de l\'aplicació per a utilitzar la llanterna</string>
+  <string name="mpris_keepwatching_settings_title">Continua reproduint</string>
+  <string name="mpris_keepwatching_settings_summary">Mostra una notificació silenciosa per a continuar reproduint en aquest dispositiu després de tancar l\'element multimèdia</string>
+  <string name="pref_presenter_enable_volume_keys_title">Les tecles de volum canvien les dispositives</string>
+  <string name="pref_presenter_sensitivity_title">Sensibilitat del punter</string>
+  <string name="pref_presenter_enable_volume_keys_summary">En repòs no està implementat entre les versions 13 i 15 de l\'Android</string>
+  <string name="pref_mpris_volume_control_title">Tecles de volum de maquinari</string>
+  <string name="pref_mpris_volume_control_summary">Controla el volum multimèdia del dispositiu connectat utilitzant els botons de maquinari d\'aquest telèfon</string>
+</resources>

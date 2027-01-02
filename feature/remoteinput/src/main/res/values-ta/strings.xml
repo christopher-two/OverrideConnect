@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">இணைக்கப்பட்டுள்ள சாதனம், விசைப்பலகை உள்ளீட்டை ஆதரிக்காது</string>
+  <string name="sendkeystrokes_send_to">விசைகளை இங்கே அனுப்பு</string>
+  <string name="sendkeystrokes_textbox_hint">விசைகளை புரவனுக்கு அனுப்பு</string>
+  <string name="sendkeystrokes_disabled_toast">விசைகளை அனுப்புதல் முடங்கியுள்ளது - அமைப்புகளில் இதை இயக்குங்கள்</string>
+  <string name="sendkeystrokes_sent_text">%2$s என்ற சாதனத்துக்கு %1$s அனுப்பப்பட்டது</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">விசைகளாக அனுப்பு</string>
+  <string name="right_click">வலது க்ளிக்கை அனுப்பு</string>
+  <string name="middle_click">நடு க்ளிக்கை அனுப்பு</string>
+  <string name="show_keyboard">விசைப்பலகையைக் காட்டு</string>
+  <string name="bigscreen_home">முகப்பு</string>
+  <string name="bigscreen_up">மேலே</string>
+  <string name="bigscreen_left">இடதுபுறமாக</string>
+  <string name="bigscreen_select">தேர்ந்தெடு</string>
+  <string name="bigscreen_right">வலதுபுறமாக</string>
+  <string name="bigscreen_down">கீழே</string>
+  <string name="bigscreen_mic">ஒலிவாங்கி</string>
+  <string name="bigscreen_optional_permission_explanation">உங்கள் திறன்பேசியிலிருந்து ஒலிவாங்கி உள்ளீட்டைப் பகிர நீங்கள் அதன் ஒலி உள்ளீட்டுக்கு அணுகல் அளிக்க வேண்டும்</string>
+  <string name="bigscreen_speech_extra_prompt">பேச்சு</string>
+  <string name="clear_compose">காலியாக்கு</string>
+  <string name="send_compose">அனுப்பு</string>
+  <string name="open_compose_send">உரையை இயற்று</string>
+</resources>

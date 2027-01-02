@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Відомі пристрої</string>
+  <string name="pairing_missing_local_network_permission">Не вистачає прав доступу до сусідніх пристроїв — програма не працюватиме.</string>
+  <string name="pairing_duplicate_names">Попередження: маємо декілька пристроїв із однією назвою.</string>
+  <string name="protocol_version_newer">На цьому пристрої використовується новіша версія протоколу</string>
+  <string name="no_wifi">Ваш комп\'ютер не з\'єднано із мережею Wi-Fi, отже перегляд пристроїв у мережі неможливий. Натисніть тут, щоб увімкнути Wi-Fi.</string>
+  <string name="on_non_trusted_message">Не є надійною мережею: автовиявлення вимкнено.</string>
+  <string name="no_notifications">Показ сповіщень вимкнено, ви не отримуватимете сповіщень щодо вхідних запитів на пов\'язування пристроїв.</string>
+</resources>

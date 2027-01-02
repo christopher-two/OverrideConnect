@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="copy_url_to_clipboard">Copia URL a area de transferentia</string>
+  <string name="runcommand_notpaired">Dispositivo non es associate</string>
+</resources>

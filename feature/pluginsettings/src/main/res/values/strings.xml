@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2023 Albert Vaca Cintora <albertvaka@gmail.com>
+
+SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+-->
+
+<resources>
+    <string name="clipboard_preference_title_skip_sensitive">Skip sensitive clipboard sync</string>
+    <string name="clipboard_preference_summary_skip_sensitive">Don\'t auto-sync passwords or other content marked as sensitive</string>
+    <string name="remotekeyboard_editing_only_title" translatable="true">Handle remote keys only when editing</string>
+    <string name="mousepad_sensitivity_settings_title">Set touchpad sensitivity</string>
+    <string name="mousepad_mouse_buttons_title">Show mouse buttons</string>
+    <string name="mousepad_acceleration_profile_settings_title">Set pointer acceleration</string>
+    <string name="mousepad_scroll_direction_title">Reverse Scrolling Direction</string>
+    <string name="mousepad_scroll_sensitivity_title">Scroll sensitivity</string>
+    <string name="gyro_mouse_enabled_title">Enable gyroscope mouse</string>
+    <string name="gyro_mouse_sensitivity_title">Gyroscope sensitivity</string>
+    <string name="bigscreen_hide_mouse_input">Hide mouse and keyboard remote input button</string>
+    <string name="bigscreen_show_home_title">Show Home button</string>
+    <string name="bigscreen_show_back_title">Show Back button</string>
+    <string name="bigscreen_show_close_title">Show Close button</string>
+    <string-array name="mousepad_tap_entries">
+        <item>Left click</item>
+        <item>Right click</item>
+        <item>Middle click</item>
+        <item>Nothing</item>
+    </string-array>
+    <string-array name="mousepad_tap_values" translatable="false">
+        <item>left</item>
+        <item>right</item>
+        <item>middle</item>
+        <item>none</item>
+    </string-array>
+    <string-array name="mousepad_sensitivity_entries">
+        <item>Slowest</item>
+        <item>Above Slowest</item>
+        <item>Default</item>
+        <item>Above Default</item>
+        <item>Fastest</item>
+    </string-array>
+    <string-array name="mousepad_acceleration_profile_entries">
+        <item>No Acceleration</item>
+        <item>Weakest</item>
+        <item>Weaker</item>
+        <item>Medium</item>
+        <item>Stronger</item>
+        <item>Strongest</item>
+    </string-array>
+    <string-array name="mousepad_sensitivity_values" translatable="false">
+        <item>slowest</item>
+        <item>aboveSlowest</item>
+        <item>default</item>
+        <item>aboveDefault</item>
+        <item>fastest</item>
+    </string-array>
+    <string-array name="mousepad_acceleration_profile_values" translatable="false">
+        <item>noacceleration</item>
+        <item>weaker</item>
+        <item>weak</item>
+        <item>medium</item>
+        <item>strong</item>
+        <item>stronger</item>
+    </string-array>
+    <string name="mousepad_show_keyboard" translatable="false">Show keyboard initially</string>
+    <string name="sendkeystrokes_pref_category_summary">This module allows other apps to share text segments as keystrokes which will get send to the connected host</string>
+    <string name="sendkeystrokes_pref_category_title">Send Keystrokes</string>
+    <string name="sendkeystrokes_pref_enabled">Enable Keystrokes sending</string>
+    <string name="sendkeystrokes_pref_enabled_summary"><![CDATA[Listen for data with mime type \'text/x-keystrokes\']]></string>
+    <string name="sendkeystrokes_safe_text_enabled">Send safe text immediately</string>
+    <string name="sendkeystrokes_safe_text_enabled_summary">Send short only-numeric strings without confirmation</string>
+    <string name="mpris_time_settings_title">Forward/rewind buttons</string>
+    <string name="mpris_time_settings_summary">Adjust the time to fast forward/rewind when pressed</string>
+    <string-array name="mpris_time_entries">
+        <item>10 seconds</item>
+        <item>20 seconds</item>
+        <item>30 seconds</item>
+        <item>1 minute</item>
+        <item>2 minutes</item>
+    </string-array>
+    <string-array name="mpris_time_entries_values" translatable="false">
+        <item>10000000</item>
+        <item>20000000</item>
+        <item>30000000</item>
+        <item>60000000</item>
+        <item>120000000</item>
+    </string-array>
+    <string name="mpris_notification_settings_title">Show media control notification</string>
+    <string name="mpris_notification_settings_summary">Allow controlling your media players without opening Override Connect</string>
+    <string name="plugin_settings_with_name">%s settings</string>
+    <string name="share_notification_preference">Noisy notifications</string>
+    <string name="share_notification_preference_summary">Vibrate and play a sound when receiving a file</string>
+    <string name="share_destination_customize_summary_disabled">Received files will appear in Downloads</string>
+    <string name="share_destination_customize_summary_enabled">Files will be stored in the directory below</string>
+    <string name="filter_apps_info">Notifications will be synchronized for the selected apps.</string>
+    <string name="sftp_preference_configured_storage_locations">Configured storage locations</string>
+    <string name="sftp_preference_add_storage_location_title">Add storage location</string>
+    <string name="sftp_preference_edit_storage_location">Edit storage location</string>
+    <string name="sftp_storage_preference_storage_location">Storage location</string>
+    <string name="sftp_storage_preference_storage_location_already_configured">This location has already been configured</string>
+    <string name="sftp_storage_preference_click_to_select">click to select</string>
+    <string name="sftp_storage_preference_display_name">Display name</string>
+    <string name="sftp_storage_preference_display_name_already_used">This display name is already used</string>
+    <string name="sftp_storage_preference_display_name_cannot_be_empty">Display name cannot be empty</string>
+    <string name="sftp_action_mode_menu_delete">Delete</string>
+    <string name="digitizer_preference_title_hide_draw_button">Hide draw button</string>
+    <string name="digitizer_preference_summary_hide_draw_button">Completely hides the draw button, making finger drawing impossible. Only enable this if your device supports stylus input.</string>
+    <string name="digitizer_preference_title_draw_button_side">Side of “Draw with finger” button</string>
+    <string-array name="digitizer_preference_values_draw_button_side" translatable="false">
+      <item>top_left</item>
+      <item>top_right</item>
+      <item>bottom_left</item>
+      <item>bottom_right</item>
+    </string-array>
+    <string-array name="digitizer_preference_entries_draw_button_side">
+      <item>Top left</item>
+      <item>Top right</item>
+      <item>Bottom left</item>
+      <item>Bottom right</item>
+    </string-array>
+    <string name="digitizer_preference_value_default_draw_button_side" translatable="false">bottom_left</string>
+    <string name="telephony_pref_blocked_title">Blocked numbers</string>
+    <string name="telephony_pref_blocked_dialog_desc">Don\'t show calls from these numbers. Please specify one number per line</string>
+    <string name="runcommand_category_device_controls_title">Device Controls</string>
+    <string name="runcommand_device_controls_summary">If your device supports Device Controls, commands you have configured will appear there.</string>
+    <string name="runcommand_name_as_title_title">Show name as title</string>
+    <string name="runcommand_name_as_title_summary_on">The title is the name, and the command goes below</string>
+    <string name="runcommand_name_as_title_summary_off">The title is the command, and the name goes below</string>
+    <string name="extra_options">Extra options</string>
+    <string name="privacy_options">Privacy options</string>
+    <string name="set_privacy_options">Set your privacy options</string>
+    <string name="block_contents">Block contents of notifications</string>
+    <string name="block_images">Block images in notifications</string>
+    <string name="set_group_message_as_mms_title">Send group MMS</string>
+    <string name="set_long_text_as_mms_title">Send long text as MMS</string>
+    <string name="convert_to_mms_after_title">Convert to MMS</string>
+    <string-array name="convert_to_mms_after_entries">
+        <item>After one message</item>
+        <item>After two messages</item>
+        <item>After three messages</item>
+        <item>After four messages</item>
+        <item>After five messages</item>
+    </string-array>
+    <string-array name="convert_to_mms_after_values" translatable="false">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string name="mousepad_drag_title">Drag and drop behavior</string>
+  <string name="double_tap_to_drag">Double tap to drag</string>
+  <string name="hold_to_drag">Hold to drag</string>
+    <string name="findmyphone_camera_explanation">Camera permission allows the flashlight to flash when finding your phone</string>
+    <string name="findmyphone_open_settings_for_camera">Grant camera permission in app settings to use the flashlight</string>
+    <string name="mpris_keepwatching_settings_title">Continue playing</string>
+    <string name="mpris_keepwatching_settings_summary">Show a silent notification to continue playing on this device after closing media</string>
+    <string name="pref_presenter_enable_volume_keys_title">Volume keys change slides</string>
+    <string name="pref_presenter_sensitivity_title">Pointer sensitivity</string>
+    <string name="pref_presenter_enable_volume_keys_summary">On standby not supported on Android version between 13 and 15</string>
+    <string name="pref_mpris_volume_control_title">Hardware volume keys</string>
+    <string name="pref_mpris_volume_control_summary">Control the connected device\'s media volume using this phone\'s hardware buttons</string>
+    <string name="plugin_touchpad_title">Touchpad</string>
+    <string name="mousepad_plugin_subtitle">Remote input settings</string>
+    <string name="notifications_plugin_subtitle">Choose what reaches your computer</string>
+    <string name="notifications_only_screen_off">Only when screen is off</string>
+    <string name="notifications_search_apps">Search apps</string>
+    <string name="notifications_all_apps">All apps</string>
+    <string name="share_destination_custom_title">Custom destination</string>
+    <string name="share_destination_folder_title">Destination folder</string>
+    <string name="findmyphone_ringtone_title">Ringtone</string>
+    <string name="findmyphone_flash_title">Flash the flashlight</string>
+    <string name="mousepad_taps_section">Taps</string>
+    <string name="mousepad_tap_fingers_1">1 finger</string>
+    <string name="mousepad_tap_fingers_2">2 fingers</string>
+    <string name="mousepad_tap_fingers_3">3 fingers</string>
+    <string name="mousepad_more_section">More</string>
+    <string name="gyro_mouse_enabled_summary">Move the phone to move the pointer</string>
+  <string name="mpris_lyrics_settings_title">Song lyrics</string>
+  <string name="mpris_lyrics_settings_summary">Look up lyrics on LRCLIB. The song\'s title, artist, album and duration are sent to that service.</string>
+    <string name="mpris_catalog_settings_title">Posters and details of films and series</string>
+    <string name="mpris_catalog_settings_summary">The titles of the videos you watch are sent to TMDB.</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="report_bug">Повідомити про ваду</string>
+  <string name="source_code">Початковий код</string>
+  <string name="authors">Автори</string>
+  <string name="maintainer_and_developer">Супровідник і розробник</string>
+  <string name="developer">Розробник</string>
+  <string name="apple_support">Підтримка macOS. Робота над підтримкою iOS</string>
+  <string name="bug_fixes_and_general_improvements">Налагодження і загальні вдосконалення</string>
+  <string name="samoilenko_yuri_task">Реалізація SFTP, виправлення вад і загальні удосконалення</string>
+  <string name="aniket_kumar_task">Удосконалення додатка SMS</string>
+  <string name="alex_fiestas_task">Удосконалення додатка контактів</string>
+  <string name="maxim_leshchenko_task">Удосконалення інтерфейсу та ця інформаційна сторінка</string>
+  <string name="holger_kaelberer_task">Додаток бездротової клавіатури та виправлення вад</string>
+  <string name="saikrishna_arcot_task">Підтримка використання клавіатури у додатку віддаленого введення, виправлення вад і загальні удосконалення</string>
+  <string name="shellwen_chen_task">Удосконалення захисту SFTP, удосконалення можливості супроводу проєкту, виправлення вад і загальні удосконалення</string>
+  <string name="everyone_else">Усім іншим, хто робив внесок до Override Connect протягом років розробки</string>
+</resources>

@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="clipboard_preference_title_skip_sensitive">საიდუმლო ბუფერის სინქრონიზაციის გამოტოვება</string>
+  <string name="mousepad_sensitivity_settings_title">დააყენეთ თაჩპედის მგრძნობიარობა</string>
+  <string name="mousepad_mouse_buttons_title">თაგუნას ღილაკების ჩვენება</string>
+  <string name="mousepad_acceleration_profile_settings_title">კურსორის აჩქარების დაყენება</string>
+  <string name="mousepad_scroll_direction_title">აწევ-ჩამოწევის მიმართულების რევერსი</string>
+  <string name="mousepad_scroll_sensitivity_title">ჩოჩიის მგრძნობელობა</string>
+  <string name="gyro_mouse_enabled_title">გიროსკოპის თაგუნას დაჩართვა</string>
+  <string name="gyro_mouse_sensitivity_title">გიროსკოპის მგრძნობელობა</string>
+  <string name="bigscreen_show_home_title">საწყისზე დაბრუნების ღილაკის ჩვენება</string>
+  <string name="bigscreen_show_back_title">უკან გადასვლის ღილაკის ჩვენება</string>
+  <string name="bigscreen_show_close_title">დახურვის ღილაკის ჩვენება</string>
+  <string-array name="mousepad_tap_entries">
+    <item>მარცხენა-წკაპი</item>
+    <item>მარჯვენა წკაპი</item>
+    <item>შუა-წკაპი</item>
+    <item>არაფერი</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>ყველაზე ნელი</item>
+    <item>ყველაზე ნელზე ზემოთ</item>
+    <item>ნაგულისხმები</item>
+    <item>ნაგულსიხმებზე ზემოთ</item>
+    <item>უსწრაფესი</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>ამაჩქარებლის გარეშე</item>
+    <item>მინიმალური</item>
+    <item>საშუალოზე დაბალი</item>
+    <item>საშუალო</item>
+    <item>ძლიერი</item>
+    <item>უძლიერესი</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_title">სად გაიგზავნება ღილაკის დაჭერა</string>
+  <string name="sendkeystrokes_pref_enabled">ღილაკის დაჭერის გაგზავნის ჩართვა</string>
+  <string name="mpris_time_settings_title">წინ/გადახვევის ღილაკები</string>
+  <string-array name="mpris_time_entries">
+    <item>10 წამი</item>
+    <item>20 წამი</item>
+    <item>30 წამი</item>
+    <item>1 წუთი</item>
+    <item>2 წუთი</item>
+  </string-array>
+  <string name="plugin_settings_with_name">%s-ის მორგება</string>
+  <string name="share_notification_preference">ხმაურიანი შეტყობინებები</string>
+  <string name="share_destination_customize_summary_enabled">ფაილები ქვემოთ მითითებულ საქაღალდეში იქნება შენახული</string>
+  <string name="sftp_preference_configured_storage_locations">მორგებული საცავის მდებარეობები</string>
+  <string name="sftp_preference_add_storage_location_title">საცავის მდებარეობის დამატება</string>
+  <string name="sftp_preference_edit_storage_location">საცავის მდებარეობის ჩასწორება</string>
+  <string name="sftp_storage_preference_storage_location">საცავის მდებარეობა</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">ეს მდებარეობა უკვე მორგებულია</string>
+  <string name="sftp_storage_preference_click_to_select">მოსანიშნად დააწკაპუნეთ</string>
+  <string name="sftp_storage_preference_display_name">ნაჩვენები სახელი</string>
+  <string name="sftp_storage_preference_display_name_already_used">საჩვენებელი სახელი უკვე გამოიყენება</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">საჩვენებელი სახელი ცარიელი არ შეიძლება იყოს</string>
+  <string name="sftp_action_mode_menu_delete">წაშლა</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>ზედა მარცხენა</item>
+    <item>ზედა მარჯვენა</item>
+    <item>ქვედა მარცხენა</item>
+    <item>ქვედა მარჯვენა</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">დაბლოკილი ნომრები</string>
+  <string name="runcommand_category_device_controls_title">მოწყობილობის კონტროლი</string>
+  <string name="extra_options">დამატებითი პარამეტრები</string>
+  <string name="privacy_options">კონფიდენციალობის პარამეტრები</string>
+  <string name="set_privacy_options">თქვენი კონფიდენციალობის პარამეტრების დაყენება</string>
+  <string name="block_contents">გაფრთხილების შემცველობის დაბლოკვა</string>
+  <string name="block_images">გაფრთხილებებში გამოსახულებების დაბლოკვა</string>
+  <string name="set_group_message_as_mms_title">ჯგუფური MMS-ის გაგზავნა</string>
+  <string name="set_long_text_as_mms_title">გრძელი ტექსტის MMS-ის სახით გაგზავნა</string>
+  <string name="convert_to_mms_after_title">MMS-ად გარდაქმნა</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>ერთი შეტყობინების შემდეგ</item>
+    <item>ორი შეტყობინების შემდეგ</item>
+    <item>სამი შეტყობინების შემდეგ</item>
+    <item>ოთხი შეტყობინების შემდეგ</item>
+    <item>ხუთი შეტყობინების შემდეგ</item>
+  </string-array>
+  <string name="pref_presenter_sensitivity_title">კურსორის მგრძნობელობა</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Yadda saxlanılan cihazlar</string>
+  <string name="protocol_version_newer">Bu cihaz yeni protokol versiyası istifadə edir</string>
+  <string name="no_wifi">"Siz  Wi-Fi şəbəkəsinə qoşulmamısınız, belə ki, siz digər cihazları görə bilməzsiniz. Wi-Fi\'ı aktiv etmək üçün buraya vurun."</string>
+  <string name="on_non_trusted_message">Etibarlı şəbəkədə deyil, avtomatik aşkar edilmə söndürüldü.</string>
+</resources>

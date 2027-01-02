@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
+import org.kde.kdeconnect.core.common.R as CommonR
 import org.kde.kdeconnect.core.designsystem.icons.AppIcons
 import org.kde.kdeconnect.core.device.plugin.PluginDialogSpec
 import org.kde.kdeconnect_tp.R
@@ -88,7 +89,7 @@ internal fun PluginDialogHost(
     val title = dialog.title ?: dialog.titleRes?.let { stringResource(it) } ?: ""
     val message = dialog.message ?: dialog.messageRes?.let { stringResource(it) } ?: ""
     val positiveText = dialog.positiveButtonRes?.let { stringResource(it) }
-        ?: stringResource(R.string.ok)
+        ?: stringResource(CommonR.string.ok)
     val negativeText = dialog.negativeButtonRes?.let { stringResource(R.string.device_not_now) }
 
     val onPositiveClick: () -> Unit = {

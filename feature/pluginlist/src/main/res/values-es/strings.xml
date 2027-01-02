@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="plugins_subtitle">%1$s · toca una fila para configurar</string>
+    <string name="plugins_section_control">Controlar el equipo</string>
+    <string name="plugins_section_sync">Sincronizar</string>
+    <string name="plugins_section_reach">Acceder a este teléfono</string>
+    <string name="plugins_section_other">Otros</string>
+    <string name="plugin_sub_mousepad">Panel táctil y teclado</string>
+    <string name="plugin_sub_mpris">Reproductores y volumen</string>
+    <string name="plugin_sub_notifications">Enviar las alertas de este teléfono</string>
+    <string name="plugin_sub_share">Archivos y enlaces</string>
+    <string name="plugin_sub_findmyphone">Hacerlo sonar desde el ordenador</string>
+    <string name="plugin_sub_sftp">Explorar archivos de forma remota</string>
+</resources>

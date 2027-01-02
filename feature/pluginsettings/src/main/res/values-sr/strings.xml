@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="clipboard_preference_title_skip_sensitive">Не усклађуј осетљив садржај клипборда</string>
+  <string name="clipboard_preference_summary_skip_sensitive">Не усклађуј аутоматски лозинке ни други садржај означен као осетљив</string>
+  <string name="remotekeyboard_editing_only_title">Користи даљинске дугмиће само при уређивању</string>
+  <string name="mousepad_sensitivity_settings_title">Постави осетљивост додирника</string>
+  <string name="mousepad_mouse_buttons_title">Прикажи дугмад миша</string>
+  <string name="mousepad_acceleration_profile_settings_title">Постави убрзање показивача</string>
+  <string name="mousepad_scroll_direction_title">Обрни смер клизања</string>
+  <string name="mousepad_scroll_sensitivity_title">Осетљивост клизања</string>
+  <string name="gyro_mouse_enabled_title">Укључи жироскопски миш</string>
+  <string name="gyro_mouse_sensitivity_title">Осетљивост жироскопа</string>
+  <string name="bigscreen_hide_mouse_input">Сакриј дугме за даљински унос мишем и тастатуром</string>
+  <string name="bigscreen_show_home_title">Прикажи дугме „Домаћи екран“</string>
+  <string name="bigscreen_show_back_title">Прикажи дугме „Назад“</string>
+  <string name="bigscreen_show_close_title">Прикажи дугме „Затвори“</string>
+  <string-array name="mousepad_tap_entries">
+    <item>леви клик</item>
+    <item>десни клик</item>
+    <item>средњи клик</item>
+    <item>ништа</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>најспорије</item>
+    <item>мало спорије</item>
+    <item>подразумевано</item>
+    <item>мало брже</item>
+    <item>најбрже</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>без убрзања</item>
+    <item>најслабије</item>
+    <item>слабије</item>
+    <item>средње</item>
+    <item>јаче</item>
+    <item>најјаче</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">Овај модул омогућава другим програмима да деле делове текста као притиске тастера, који се шаљу повезаном домаћину</string>
+  <string name="sendkeystrokes_pref_category_title">Слање притисака тастера</string>
+  <string name="sendkeystrokes_pref_enabled">Укључи слање притисака тастера</string>
+  <string name="sendkeystrokes_pref_enabled_summary">Ослушкуј податке МИМЕ типа „text/x-keystrokes“</string>
+  <string name="sendkeystrokes_safe_text_enabled">Одмах шаљи безбедан текст</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Шаљи кратке нумеричке низове без потврде</string>
+  <string name="mpris_time_settings_title">Напред/назад дугмад</string>
+  <string name="mpris_time_settings_summary">Подесите време прескакања за напред/назад дугмад</string>
+  <string-array name="mpris_time_entries">
+    <item>10 секунди</item>
+    <item>20 секунди</item>
+    <item>30 секунди</item>
+    <item>1 минут</item>
+    <item>2 минута</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Прикажи обавештења управљања медијумима</string>
+  <string name="mpris_notification_settings_summary">Омогућава управљање медија плејерима без отварања КДЕ‑конекције</string>
+  <string name="plugin_settings_with_name">%s — поставке</string>
+  <string name="share_notification_preference">Бучна обавештења</string>
+  <string name="share_notification_preference_summary">Вибрирај и пусти звук кад примаш фајл</string>
+  <string name="share_destination_customize_summary_disabled">Фајлови се смештају у Downloads</string>
+  <string name="share_destination_customize_summary_enabled">Фајлови се смештају у фасциклу испод</string>
+  <string name="filter_apps_info">Обавештења ће се синхронизовати за изабране апликације.</string>
+  <string name="sftp_preference_configured_storage_locations">Подешене локације складишта</string>
+  <string name="sftp_preference_add_storage_location_title">Додај локацију складишта</string>
+  <string name="sftp_preference_edit_storage_location">Уређивање локације складишта</string>
+  <string name="sftp_storage_preference_storage_location">Локација складишта</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Ова локација је већ подешена</string>
+  <string name="sftp_storage_preference_click_to_select">Кликните за избор</string>
+  <string name="sftp_storage_preference_display_name">Приказно име</string>
+  <string name="sftp_storage_preference_display_name_already_used">Ово приказно име се већ користи</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">Приказно име не може бити празно</string>
+  <string name="sftp_action_mode_menu_delete">Обриши</string>
+  <string name="digitizer_preference_title_hide_draw_button">Сакриј дугме за цртање</string>
+  <string name="digitizer_preference_summary_hide_draw_button">Потпуно скрива дугме за цртање, па цртање прстом постаје немогуће. Укључите ово само ако ваш уређај подржава унос оловком.</string>
+  <string name="digitizer_preference_title_draw_button_side">Страна дугмета „Цртај прстом“</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>горе лево</item>
+    <item>горе десно</item>
+    <item>доле лево</item>
+    <item>доле десно</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Блокирани бројеви</string>
+  <string name="telephony_pref_blocked_dialog_desc">Не приказуј позиве са ових бројева. Задајте један број по реду</string>
+  <string name="runcommand_category_device_controls_title">Управљање уређајима</string>
+  <string name="runcommand_device_controls_summary">Ако ваш уређај подржава „Управљање уређајима“, наредбе које сте подесили појавиће се тамо.</string>
+  <string name="runcommand_name_as_title_title">Прикажи име као наслов</string>
+  <string name="extra_options">Додатне опције</string>
+  <string name="privacy_options">Опције приватности</string>
+  <string name="set_privacy_options">Подесите опције приватности</string>
+  <string name="block_contents">Блокирај садржај обавештења</string>
+  <string name="block_images">Блокирај слике у обавештењима</string>
+  <string name="set_group_message_as_mms_title">Шаљи групни ММС</string>
+  <string name="set_long_text_as_mms_title">Шаљи дугачак текст као ММС</string>
+  <string name="convert_to_mms_after_title">Претвори у ММС</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>после једне поруке</item>
+    <item>после две поруке</item>
+    <item>после три поруке</item>
+    <item>после четири поруке</item>
+    <item>после пет порука</item>
+  </string-array>
+  <string name="double_tap_to_drag">Двапут тапните за превлачење</string>
+  <string name="hold_to_drag">Задржите за превлачење</string>
+  <string name="findmyphone_camera_explanation">Дозвола за камеру омогућава трептање батеријске лампе при тражењу телефона</string>
+  <string name="findmyphone_open_settings_for_camera">Дајте дозволу за камеру у поставкама програма да бисте користили батеријску лампу</string>
+  <string name="mpris_keepwatching_settings_title">Настави пуштање</string>
+  <string name="mpris_keepwatching_settings_summary">Прикажи тихо обавештење за наставак пуштања на овом уређају после затварања медијума</string>
+  <string name="pref_presenter_enable_volume_keys_title">Тастери за јачину звука мењају слајдове</string>
+  <string name="pref_presenter_sensitivity_title">Осетљивост показивача</string>
+  <string name="pref_presenter_enable_volume_keys_summary">У стању приправности није подржано на верзијама Андроида од 13 до 15</string>
+  <string name="pref_mpris_volume_control_title">Хардверски тастери за јачину звука</string>
+  <string name="pref_mpris_volume_control_summary">Управљајте јачином звука медијума на повезаном уређају хардверским дугмадима овог телефона</string>
+</resources>

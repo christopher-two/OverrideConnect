@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">기억하는 장치</string>
+  <string name="pairing_missing_local_network_permission">근처 기기 접근 권한이 없으면 앱을 사용할 수 없습니다.</string>
+  <string name="pairing_duplicate_names">경고: 이름이 같은 장치가 여러 대 있습니다.</string>
+  <string name="protocol_version_newer">이 장치의 프로토콜 버전이 더 새롭습니다</string>
+  <string name="no_wifi">Wi-Fi 네트워크에 연결된 것 같지 않습니다. 다른 장치를 볼 수 없습니다. 여기를 클릭하면 Wi-Fi를 활성화합니다.</string>
+  <string name="on_non_trusted_message">신뢰할 수 없는 네트워크: 자동 발견을 비활성화했습니다.</string>
+  <string name="no_notifications">알림이 비활성화되어 있습니다. 들어오는 페어링 요청 알림을 받을 수 없습니다</string>
+</resources>

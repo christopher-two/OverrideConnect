@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">取消配对</string>
+  <string name="cancel_pairing">取消配对</string>
+  <string name="encryption_info_title">加密信息</string>
+  <string name="pair_requested">已请求配对</string>
+  <string name="pair_succeeded">配对成功</string>
+  <string name="request_pairing">请求配对</string>
+  <string name="pairing_accept">接受</string>
+  <string name="pairing_reject">拒绝</string>
+  <string name="protocol_version">协议版本：</string>
+  <string name="unreachable_unpaired_description">设备无法连接且未配对</string>
+  <string name="plugins_need_permission">某些插件需要权限才能工作 (点击以获取更多信息)：</string>
+  <string name="plugins_need_optional_permission">因缺少权限，某些插件的一些功能已禁用（点击以查看更多信息）：</string>
+</resources>

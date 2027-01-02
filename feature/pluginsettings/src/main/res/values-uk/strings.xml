@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="clipboard_preference_title_skip_sensitive">Пропустити конфіденційну синхронізацію буфера</string>
+  <string name="clipboard_preference_summary_skip_sensitive">Не виконувати автоматично синхронізацію для паролів та інших даних, які позначено як конфіденційні</string>
+  <string name="remotekeyboard_editing_only_title">Обробляти віддалені клавіші лише під час редагування</string>
+  <string name="mousepad_sensitivity_settings_title">Встановити чутливість сенсорної панелі</string>
+  <string name="mousepad_mouse_buttons_title">Показати кнопки миші</string>
+  <string name="mousepad_acceleration_profile_settings_title">Встановити прискорення вказівника</string>
+  <string name="mousepad_scroll_direction_title">Зворотний напрямок гортання</string>
+  <string name="mousepad_scroll_sensitivity_title">Чутливість до гортання</string>
+  <string name="gyro_mouse_enabled_title">Увімкнути гіроскопічну мишу</string>
+  <string name="gyro_mouse_sensitivity_title">Чутливість гіроскопа</string>
+  <string name="bigscreen_hide_mouse_input">Кнопка приховування миші і клавіатури пульту дистанційного керування</string>
+  <string name="bigscreen_show_home_title">Показувати кнопку «Домівка»</string>
+  <string name="bigscreen_show_back_title">Показувати кнопку «Назад»</string>
+  <string name="bigscreen_show_close_title">Показувати кнопку «Закрити»</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Клацання лівою</item>
+    <item>Клацання правою</item>
+    <item>Клацання середньою</item>
+    <item>Нічого</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Найповільніший</item>
+    <item>Швидший за найповільніший</item>
+    <item>Типовий</item>
+    <item>Швидший за типовий</item>
+    <item>Найшвидший</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Немає прискорення</item>
+    <item>Найслабше</item>
+    <item>Слабке</item>
+    <item>Середнє</item>
+    <item>Сильне</item>
+    <item>Найсильніше</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">За допомогою цього модуля інші програми можуть спільно використовувати фрагменти тексту як натискання клавіш, які буде надіслано до з\'єднаного вузла мережі</string>
+  <string name="sendkeystrokes_pref_category_title">Надсилання натискань клавіш</string>
+  <string name="sendkeystrokes_pref_enabled">Увімкнути надсилання натискань клавіш</string>
+  <string name="sendkeystrokes_pref_enabled_summary">Очікувати на дані з типом MIME «text/x-keystrokes»</string>
+  <string name="sendkeystrokes_safe_text_enabled">Надсилати безпечний текст негайно</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Надсилати короткі рядки з цифр без підтвердження</string>
+  <string name="mpris_time_settings_title">Кнопки «Вперед/Назад»</string>
+  <string name="mpris_time_settings_summary">Скоригувати час швидкого гортання вперед або назад при натисканні</string>
+  <string-array name="mpris_time_entries">
+    <item>10 секунд</item>
+    <item>20 секунд</item>
+    <item>30 секунд</item>
+    <item>1 хвилина</item>
+    <item>2 хвилини</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Показувати сповіщення щодо керування відтворенням</string>
+  <string name="mpris_notification_settings_summary">Уможливлює керування відтворенням мультимедійних даних без відкриття Override Connect</string>
+  <string name="plugin_settings_with_name">Параметри %s</string>
+  <string name="share_notification_preference">Звукові сповіщення</string>
+  <string name="share_notification_preference_summary">Вібрація і відтворення звуку у відповідь на отримання файла</string>
+  <string name="share_destination_customize_summary_disabled">Отримані файли зберігатимуться до каталогу «Завантаження»</string>
+  <string name="share_destination_customize_summary_enabled">Файли зберігатимуться у вказаному нижче каталозі</string>
+  <string name="filter_apps_info">Сповіщення буде синхронізовано для позначених програм.</string>
+  <string name="sftp_preference_configured_storage_locations">Налаштовані розташування сховищ</string>
+  <string name="sftp_preference_add_storage_location_title">Додати розташування сховища</string>
+  <string name="sftp_preference_edit_storage_location">Редагувати розташування сховища</string>
+  <string name="sftp_storage_preference_storage_location">Розташування сховища</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Це розташування вже налаштовано</string>
+  <string name="sftp_storage_preference_click_to_select">клацання для позначення</string>
+  <string name="sftp_storage_preference_display_name">Назва дисплея</string>
+  <string name="sftp_storage_preference_display_name_already_used">Цю назву дисплея вже використано</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">Назва дисплея не може бути порожньою</string>
+  <string name="sftp_action_mode_menu_delete">Вилучити</string>
+  <string name="digitizer_preference_title_hide_draw_button">Приховати кнопку малювання</string>
+  <string name="digitizer_preference_summary_hide_draw_button">Повністю приховати кнопку малювання і зробити малювання пальцем неможливим. Позначайте цей пункт, лише якщо на вашому пристрої передбачено можливість користування стилом.</string>
+  <string name="digitizer_preference_title_draw_button_side">Місце кнопки «Малювати пальцем»</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Згори ліворуч</item>
+    <item>Згори праворуч</item>
+    <item>Знизу ліворуч</item>
+    <item>Внизу праворуч</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Заблоковані номери</string>
+  <string name="telephony_pref_blocked_dialog_desc">Не показувати виклики з цих номерів. Будь ласка, вказуйте кожен із номерів у окремому рядку.</string>
+  <string name="runcommand_category_device_controls_title">Керування пристроєм</string>
+  <string name="runcommand_device_controls_summary">Якщо на вашому пристрої передбачено підтримку засобів керування пристроєм, тут буде показано налаштовані вами команди.</string>
+  <string name="runcommand_name_as_title_title">Показувати назву як заголовок</string>
+  <string name="extra_options">Додаткові параметри</string>
+  <string name="privacy_options">Параметри конфіденційності</string>
+  <string name="set_privacy_options">Вкажіть ваші параметри конфіденційності</string>
+  <string name="block_contents">Блокувати вміст сповіщень</string>
+  <string name="block_images">Блокувати зображення у сповіщеннях</string>
+  <string name="set_group_message_as_mms_title">Надіслати групове MMS</string>
+  <string name="set_long_text_as_mms_title">Надіслати довгий текст як MMS</string>
+  <string name="convert_to_mms_after_title">Перетворити на MMS</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>Після одного повідомлення</item>
+    <item>Після двох повідомлень</item>
+    <item>Після трьох повідомлень</item>
+    <item>Після чотирьох повідомлень</item>
+    <item>Після п\'яти повідомлень</item>
+  </string-array>
+  <string name="double_tap_to_drag">Подвійне торкання для перетягування</string>
+  <string name="hold_to_drag">Утримування для перетягування</string>
+  <string name="findmyphone_camera_explanation">Права доступу до камери дозволяють вмикати спалах при пошуку вашого телефону</string>
+  <string name="findmyphone_open_settings_for_camera">Надайте права доступу до камери у параметрах програми, щоб скористатися спалахом</string>
+  <string name="mpris_keepwatching_settings_title">Продовжити відтворення</string>
+  <string name="mpris_keepwatching_settings_summary">Показати беззвучне сповіщення для продовження відтворення на цьому пристрої після закриття носія</string>
+  <string name="pref_presenter_enable_volume_keys_title">Кнопки гучності змінюють слайди</string>
+  <string name="pref_presenter_sensitivity_title">Чутливість вказівника</string>
+  <string name="pref_presenter_enable_volume_keys_summary">Підтримки «При присиплянні» не передбачено у версіях Android від 13 до 15</string>
+  <string name="pref_mpris_volume_control_title">Апаратні клавіші гучності</string>
+  <string name="pref_mpris_volume_control_summary">Керування гучністю відтворення даних на з\'єднаному пристрої за допомогою апаратних кнопок телефону</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="settings">Asetukset</string>
+  <string name="trusted_networks">Luotetut verkot</string>
+  <string name="pref_plugin_bigscreen">TV-kaukosäädin</string>
+  <string name="licenses">Lisenssit</string>
+  <string name="about">Tietoa</string>
+</resources>

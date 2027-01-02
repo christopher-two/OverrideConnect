@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Override Connect Devices</string>
+  <string name="add_command">Add a command</string>
+  <string name="addcommand_explanation2">You can add new commands in the desktop app settings</string>
+  <string name="add_command_description">You can add commands on the desktop</string>
+  <string name="copy_url_to_clipboard">Copy URL to clipboard</string>
+  <string name="runcommand_notpaired">Device is not paired</string>
+  <string name="runcommand_nosuchdevice">There is no such device</string>
+</resources>

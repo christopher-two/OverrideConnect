@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="settings">Nuostatos</string>
+  <string name="trusted_networks">Patikimi tinklai</string>
+  <string name="licenses">Licencijos</string>
+  <string name="about">Apie</string>
+</resources>

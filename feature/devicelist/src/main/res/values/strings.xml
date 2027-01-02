@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2023 Albert Vaca Cintora <albertvaka@gmail.com>
+
+SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+-->
+
+<resources>
+    <string name="category_remembered_devices">Remembered devices</string>
+    <string name="pairing_missing_local_network_permission">Missing permission to access nearby devices, the app will not work.</string>
+    <string name="pairing_duplicate_names">Caution: There are multiple devices with the same name.</string>
+    <string name="protocol_version_newer">This device uses a newer protocol version</string>
+    <string name="no_wifi">You\'re not connected to a Wi-Fi network, so you may not be able to see any devices. Click here to enable Wi-Fi.</string>
+    <string name="on_non_trusted_message">Not on a trusted network: autodiscovery is disabled.</string>
+    <string name="no_notifications">Notifications are disabled, you won\'t receive incoming pairing request notifications.</string>
+    <string name="pairing_visible_as">Visible as %1$s</string>
+    <string name="pairing_connected_battery">Connected · %1$d%%</string>
+    <string name="pairing_open">Open</string>
+    <string name="pairing_pair">Pair</string>
+    <string name="pairing_nearby">Nearby</string>
+    <string name="pairing_nearby_not_paired">Nearby · not paired</string>
+    <string name="pairing_looking_wifi">Looking for devices on this Wi-Fi</string>
+    <string name="pairing_looking_around">Looking around...</string>
+    <string name="pairing_empty_explanation">Open Override Connect on your computer, on the same Wi-Fi.</string>
+    <string name="pairing_add_by_ip">Add device by IP</string>
+</resources>
