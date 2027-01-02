@@ -54,7 +54,7 @@ internal fun SharedPreferences.toTouchpadSettings(context: Context): TouchpadSet
         scrollSensitivity = number(R.string.mousepad_scroll_sensitivity),
         dragsWithDoubleTap = flag(R.string.mousepad_doubletap_drag_enabled_pref, default = true),
         showsMouseButtons = flag(R.string.mousepad_mouse_buttons_enabled_pref, default = true),
-        showsKeyboard = flag(UiR.string.pref_mousepad_show_keyboard, default = true),
+        showsKeyboard = flag(UiR.string.pref_mousepad_show_keyboard, default = false),
         movesWithGyroscope = flag(UiR.string.gyro_mouse_enabled, default = false),
         gyroscopeSensitivity = number(UiR.string.gyro_mouse_sensitivity),
     )

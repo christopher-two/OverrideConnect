@@ -20,7 +20,7 @@ enum class SwitchSetting(override val pluginKey: String, val default: Boolean) :
     DoubleTapToDrag(PluginKeys.MOUSEPAD, default = true),
     ReceiveKeystrokes(PluginKeys.MOUSEPAD, default = true),
     SendSafeTextAtOnce(PluginKeys.MOUSEPAD, default = true),
-    ShowKeyboardAtStart(PluginKeys.MOUSEPAD, default = true),
+    ShowKeyboardAtStart(PluginKeys.MOUSEPAD, default = false),
     TvBack(PluginKeys.MOUSEPAD, default = true),
     TvHome(PluginKeys.MOUSEPAD, default = true),
     TvClose(PluginKeys.MOUSEPAD, default = true),
