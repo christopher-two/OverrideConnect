@@ -19,6 +19,7 @@ import org.junit.Assert
 import org.junit.Before
 import org.junit.Test
 import org.kde.kdeconnect.core.common.dispatchers.AppDispatchers
+import org.kde.kdeconnect.core.connection.bluetooth.BluetoothLink
 import org.kde.kdeconnect.core.connection.lan.LanLink
 import org.kde.kdeconnect.core.connection.lan.LanLinkProvider
 import org.kde.kdeconnect.core.protocol.DeviceInfo
@@ -184,6 +185,24 @@ class DeviceTest {
         Assert.assertEquals(device.name, "Test Device")
         Assert.assertTrue(device.isPaired)
         Assert.assertNotNull(device.deviceInfo.certificate)
+    }
+
+    @Test
+    fun linkWithDifferentCertificateIsRejected() {
+        val device = deviceFactory.createRemembered("testDevice")
+        val lanLink = mockk<LanLink>(relaxed = true) { every { deviceInfo } returns device.deviceInfo }
+        device.addLink(lanLink)
+
+        val otherInfo = device.deviceInfo.copy(certificate = mockk(), name = "Impostor")
+        val bluetoothLink = mockk<BluetoothLink>(relaxed = true) { every { deviceInfo } returns otherInfo }
+        Assert.assertThrows(CertificateException::class.java) { device.addLink(bluetoothLink) }
+
+        verify(exactly = 0) { bluetoothLink.addPacketReceiver(any()) }
+        Assert.assertEquals("Test Device", device.name)
+
+        // The rejected link must not be in use once the good one is gone
+        device.removeLink(lanLink)
+        Assert.assertFalse(device.isReachable)
     }
 
     @Test

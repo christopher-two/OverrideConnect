@@ -8,7 +8,9 @@ package org.kde.kdeconnect.core.connection.lan
 import android.content.Context
 import android.net.Network
 import android.util.Log
+import androidx.annotation.VisibleForTesting
 import androidx.annotation.WorkerThread
+import java.security.cert.CertificateException
 import java.util.concurrent.ConcurrentHashMap
 import javax.net.ssl.SSLSocket
 import kotlin.time.Duration.Companion.milliseconds
@@ -161,15 +163,23 @@ class LanLinkProvider(
     }
 
     /** Uses [socket] from now on to send packets to the device and receive them, with a new link if it had none. */
+    @VisibleForTesting
     @WorkerThread
     @Synchronized
-    private fun addOrUpdateLink(socket: SSLSocket, deviceInfo: DeviceInfo) {
+    internal fun addOrUpdateLink(socket: SSLSocket, deviceInfo: DeviceInfo) {
         val existingLink = links[deviceInfo.id]
         if (existingLink == null) {
             Log.d(TAG, "Creating a new link for device ${deviceInfo.id}")
             val link = LanLink(context, this, deviceInfo, socket, dispatchers, trustedDevices, tlsSockets)
             links[deviceInfo.id] = link
-            onConnectionReceived(link)
+            try {
+                onConnectionReceived(link)
+            } catch (e: CertificateException) {
+                Log.e(TAG, "Link rejected, closing it", e)
+                links.remove(deviceInfo.id, link) // It wasn't added to the device
+                socket.closeSafe()
+                return
+            }
             link.startListening()
             return
         }

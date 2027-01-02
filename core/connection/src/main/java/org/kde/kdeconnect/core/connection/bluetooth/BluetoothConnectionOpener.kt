@@ -10,6 +10,7 @@ import android.bluetooth.BluetoothSocket
 import android.content.Context
 import android.util.Log
 import java.io.Closeable
+import java.security.cert.CertificateException
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
@@ -51,7 +52,8 @@ internal class BluetoothConnectionOpener(
         }
         val link = createLink(socket, connection, deviceInfo)
         // If it fails, the link closes the connection
-        link.sendPacket(identity.createPacket(), addingOnSuccess(link), sendPayloadFromSameThread = true)
+        val onSuccess = addingOnSuccess(link, socket, connection)
+        link.sendPacket(identity.createPacket(), onSuccess, sendPayloadFromSameThread = true)
         true
     }
 
@@ -67,8 +69,20 @@ internal class BluetoothConnectionOpener(
             dispatchers = dispatchers,
         )
 
-    private fun addingOnSuccess(link: BluetoothLink) = object : SendPacketStatusCallback() {
-        override fun onSuccess() = provider.addLink(link)
+    private fun addingOnSuccess(
+        link: BluetoothLink,
+        socket: BluetoothSocket,
+        connection: ConnectionMultiplexer,
+    ) = object : SendPacketStatusCallback() {
+        override fun onSuccess() {
+            try {
+                provider.addLink(link)
+            } catch (e: CertificateException) {
+                // By now [open] counts it as accepted, so it has to be closed here
+                Log.e(TAG, "Link rejected, closing it", e)
+                close(socket, connection)
+            }
+        }
 
         override fun onFailure(e: Throwable) {
             Log.w(TAG, "Couldn't send my identity", e)
@@ -90,11 +104,13 @@ internal class BluetoothConnectionOpener(
             // It comes from the other device, so nothing in it may stop the app
             Log.e(TAG, "Connection lost/disconnected on ${socket.remoteDevice.address}", e)
         } finally {
-            if (!isAccepted) {
-                connection.closeSafe()
-                sockets.remove(socket.remoteDevice, socket)
-            }
+            if (!isAccepted) close(socket, connection)
         }
+    }
+
+    private fun close(socket: BluetoothSocket, connection: Closeable) {
+        connection.closeSafe()
+        sockets.remove(socket.remoteDevice, socket) // Only if it's still this one, not the socket of another link
     }
 
     private companion object {

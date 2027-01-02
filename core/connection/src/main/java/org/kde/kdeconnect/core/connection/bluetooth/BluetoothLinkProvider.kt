@@ -12,6 +12,7 @@ import android.content.Context
 import android.net.Network
 import android.util.Log
 import androidx.core.content.edit
+import java.security.cert.CertificateException
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -99,10 +100,27 @@ class BluetoothLinkProvider(
 
     internal fun hasLink(deviceId: String): Boolean = links.containsKey(deviceId)
 
+    /**
+     * @throws CertificateException if the link was rejected because its certificate is not the one of the device.
+     * The caller has to close its connection.
+     */
+    @Throws(CertificateException::class)
     internal fun addLink(link: BluetoothLink) {
         Log.i(TAG, "addLink to ${link.deviceId}")
-        val oldLink = links.put(link.deviceId, link)
-        onConnectionReceived(link)
+        val oldLink: BluetoothLink?
+        synchronized(links) {
+            oldLink = links[link.deviceId]
+            if (oldLink != null && oldLink.deviceInfo.certificate != link.deviceInfo.certificate) {
+                throw CertificateException("The certificate of the new link to ${link.deviceId} doesn't match")
+            }
+            links[link.deviceId] = link
+        }
+        try {
+            onConnectionReceived(link)
+        } catch (e: CertificateException) {
+            links.remove(link.deviceId, link) // It wasn't added to the device
+            throw e
+        }
         link.startListening()
         if (oldLink != null) {
             Log.i(TAG, "Removing old connection to same device")
