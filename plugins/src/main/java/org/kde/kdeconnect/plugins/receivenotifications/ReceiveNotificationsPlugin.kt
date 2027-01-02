@@ -57,9 +57,7 @@ class ReceiveNotificationsPlugin(
         if (payload != null && payload.payloadSize != 0L) {
             val width = context.resources.getDimensionPixelSize(android.R.dimen.notification_large_icon_width)
             val height = context.resources.getDimensionPixelSize(android.R.dimen.notification_large_icon_height)
-            val input = payload.inputStream
-            largeIcon = BitmapFactory.decodeStream(input)
-            payload.close()
+            largeIcon = payload.use { BitmapFactory.decodeStream(it.inputStream) }
 
             if (largeIcon != null) {
                 // Log.i("NotificationsPlugin", "hasPayload: size=${largeIcon.width}/${largeIcon.height} opti=$width/$height")

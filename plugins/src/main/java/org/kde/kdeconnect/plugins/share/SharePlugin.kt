@@ -28,7 +28,6 @@ import org.kde.kdeconnect.core.protocol.NetworkPacket
 import org.kde.kdeconnect.core.ui.R as UiR
 import org.kde.kdeconnect.plugins.AppScreens
 import org.kde.kdeconnect.plugins.R
-import org.kde.kdeconnect.plugins.share.FilePacketReader.uriToNetworkPacket
 import org.kde.kdeconnect.core.device.plugin.Plugin
 import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
 import org.kde.kdeconnect.core.device.plugin.PluginUiButton
@@ -223,7 +222,9 @@ class SharePlugin(
     /** Returns once the files have been opened. They are sent afterwards. */
     fun sendFiles(uriList: List<Uri>) {
         //Read all the data early, as we only have permissions to do it while the activity is alive
-        val packets = uriList.mapNotNull { uriToNetworkPacket(context, it, PACKET_TYPE_SHARE_REQUEST) }
+        val packets = uriList.mapNotNull {
+            FilePacketReader.uriToNetworkPacket(context, it, PACKET_TYPE_SHARE_REQUEST)
+        }
         if (packets.isEmpty()) return
 
         // If there's an existing batch, try adding the packets to it

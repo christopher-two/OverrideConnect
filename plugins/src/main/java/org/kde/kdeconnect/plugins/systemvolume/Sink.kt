@@ -5,6 +5,7 @@
  */
 package org.kde.kdeconnect.plugins.systemvolume
 
+import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.JsonElement
@@ -31,7 +32,8 @@ class Sink {
         private set
     val maxVolume: Int
     private var enabled: Boolean
-    private val listeners: MutableList<SinkUpdateListener> = mutableListOf()
+    // Listeners come and go while another thread notifies them of the changes
+    private val listeners = CopyOnWriteArrayList<SinkUpdateListener>()
 
     @Throws(SerializationException::class)
     constructor(obj: JsonElement) {
@@ -66,9 +68,7 @@ class Sink {
         }
 
     fun addListener(l: SinkUpdateListener) {
-        if (!listeners.contains(l)) {
-            listeners.add(l)
-        }
+        listeners.addIfAbsent(l)
     }
 
     fun removeListener(l: SinkUpdateListener) {

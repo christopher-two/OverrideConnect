@@ -48,8 +48,8 @@ android {
     namespace = "org.kde.kdeconnect_tp"
     defaultConfig {
         applicationId = "org.kde.kdeconnect_tp"
-        versionCode = 13708
-        versionName = "1.37.8"
+        versionCode = 13709
+        versionName = "1.37.9"
         buildConfigField("String", "TMDB_API_KEY", catalogSetting("tmdb.apiKey", "TMDB_API_KEY", ""))
         buildConfigField("String", "TMDB_API_URL", "\"$catalogApiUrl\"")
         buildConfigField("String", "TMDB_IMAGE_URL", "\"$catalogImageUrl\"")

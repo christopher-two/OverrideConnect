@@ -19,6 +19,8 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import org.kde.kdeconnect.core.designsystem.icons.AppIcons
 import org.kde.kdeconnect.core.designsystem.previews.KdeThemePreviews
 import org.kde.kdeconnect.core.designsystem.theme.KdeTheme
@@ -31,6 +33,8 @@ fun PointerButton(onHold: () -> Unit, onRelease: () -> Unit, modifier: Modifier 
     val haptics = LocalHapticFeedback.current
     val currentOnHold by rememberUpdatedState(onHold)
     val currentOnRelease by rememberUpdatedState(onRelease)
+    // It can still be held when the screen is left, and then the pointer mustn't stay on
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { currentOnRelease() }
     Button(
         onClick = {},
         modifier = modifier
