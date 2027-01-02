@@ -14,7 +14,10 @@ import kotlinx.coroutines.launch
 import org.kde.kdeconnect.core.protocol.NetworkPacket
 import org.kde.kdeconnect.core.protocol.SendPacketStatusCallback
 
-/** Sends the packets of a device one by one, in the order in which they were added, while it's connected. */
+/**
+ * Sends the packets of a device one by one, in the order in which they were added, while it's connected.
+ * [start] and [stop] are not thread safe: the device holds a lock around them.
+ */
 internal class PacketSendQueue(
     private val scope: CoroutineScope,
     private val send: (NetworkPacket, SendPacketStatusCallback) -> Unit,
@@ -24,30 +27,27 @@ internal class PacketSendQueue(
     @Volatile
     private var job: Job? = null
 
-    /** Does nothing if it has already started. */
-    fun start() {
-        val unsent = synchronized(this) {
-            if (job != null) return
-            // Packets that raced with stop() could still be in the channel, don't send them now
-            drain().also {
-                job = scope.launch {
-                    for ((np, callback) in channel) {
-                        send(np, callback)
-                    }
+    /**
+     * Does nothing if it has already started. Returns the packets that were left behind, which the caller has to
+     * [fail].
+     */
+    fun start(): List<QueuedPacket> {
+        if (job != null) return emptyList()
+        // Packets that raced with stop() could still be in the channel, don't send them now
+        return drain().also {
+            job = scope.launch {
+                for ((np, callback) in channel) {
+                    send(np, callback)
                 }
             }
         }
-        fail(unsent)
     }
 
-    /** What is still in the queue fails. */
-    fun stop() {
-        val unsent = synchronized(this) {
-            job?.cancel(CancellationException("Device disconnected"))
-            job = null
-            drain()
-        }
-        fail(unsent)
+    /** Returns what was still in the queue, which the caller has to [fail]. */
+    fun stop(): List<QueuedPacket> {
+        job?.cancel(CancellationException("Device disconnected"))
+        job = null
+        return drain()
     }
 
     fun add(packet: QueuedPacket) {
@@ -64,7 +64,8 @@ internal class PacketSendQueue(
         }
     }
 
-    private fun fail(unsent: List<QueuedPacket>) {
+    /** Not to be called while holding the lock, as it runs the callbacks of the packets. */
+    fun fail(unsent: List<QueuedPacket>) {
         unsent.forEach { (np, callback) ->
             np.payload?.close()
             callback.onFailure(IOException("Device disconnected, packet ${np.type} not sent"))
