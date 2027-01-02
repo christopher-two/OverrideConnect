@@ -7,8 +7,10 @@
 package org.kde.kdeconnect.core.connection
 
 import android.content.Context
+import android.util.Log
 import androidx.annotation.WorkerThread
 import java.io.IOException
+import java.util.concurrent.CopyOnWriteArrayList
 import org.kde.kdeconnect.core.protocol.DeviceInfo
 import org.kde.kdeconnect.core.protocol.NetworkPacket
 import org.kde.kdeconnect.core.protocol.SendPacketStatusCallback
@@ -17,7 +19,8 @@ abstract class BaseLink(
     protected val context: Context,
     val linkProvider: BaseLinkProvider
 ) {
-    private val receivers = mutableListOf<PacketReceiver>()
+    // A link can be disconnected, removing a receiver, while another thread is giving them a packet
+    private val receivers = CopyOnWriteArrayList<PacketReceiver>()
 
     /* To be implemented by each link for pairing handlers */
     abstract val name: String
@@ -32,7 +35,9 @@ abstract class BaseLink(
     }
 
     fun removePacketReceiver(pr: PacketReceiver) {
-        receivers.remove(pr)
+        if (!receivers.remove(pr)) {
+            Log.w("BaseLink", "Tried to remove a packet receiver that wasn't registered")
+        }
     }
 
     // Should be called from a background thread listening for packets
