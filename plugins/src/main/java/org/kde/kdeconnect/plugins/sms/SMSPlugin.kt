@@ -28,9 +28,6 @@ import org.kde.kdeconnect.core.device.plugin.Plugin
 import org.kde.kdeconnect.core.device.plugin.LoadablePlugin
 import org.kde.kdeconnect.core.device.plugin.SettingsScope
 import org.kde.kdeconnect.core.protocol.NetworkPacket
-import org.kde.kdeconnect.core.protocol.PacketPayload
-import java.io.ByteArrayInputStream
-import java.io.IOException
 import org.kde.kdeconnect.plugins.R
 
 @LoadablePlugin
@@ -164,16 +161,10 @@ class SMSPlugin : Plugin() {
     }
 
     private fun sendAttachment(partID: Long, fileName: String) {
-        val file = try {
-            MmsPartStorage(context).readBytes(partID)
-        } catch (e: IOException) {
-            // An empty file tells the computer not to wait for it
-            Log.e(TAG, "Couldn't read the attachment $partID", e)
-            ByteArray(0)
-        }
+        val payload = MmsPartStorage(context).openPayload(partID) ?: return
         val np = NetworkPacket(PACKET_TYPE_SMS_ATTACHMENT_FILE)
         np["filename"] = fileName
-        np.payload = PacketPayload(ByteArrayInputStream(file), file.size.toLong())
+        np.payload = payload
         device.sendPacket(np)
     }
 
