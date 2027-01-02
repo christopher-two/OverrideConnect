@@ -8,5 +8,4 @@
   <string name="mouse_keyboard_receiver_service_description">Recibir movimiento de ratón y entrada de teclado remotos</string>
   <string name="pairing_request_from">Solicitud de vinculación de «%1s»</string>
   <string name="remote_keyboard_service">Teclado remoto de Override Connect</string>
-  <string name="device_not_now">Ahora no</string>
 </resources>

@@ -15,6 +15,8 @@ Fecha: 2027-01-01. Estado: aceptada. Sustituye dos puntos de la [decisión 0001]
 | Pantallas con varios ViewModels (reproductor, acerca de, entrada remota y ajustes de plugins) | Un contrato de la feature, como `PlayerViewModels`, que implementa `app/di/viewmodels` |
 | Servicios, receptores y actividades de `plugins`, que crea Android | El contrato `PluginDependencies`, que entrega la clase `Application` |
 
+Las carpetas de `app/di` siguen las del proyecto: `core`, `plugins`, `feature` (un archivo por feature), `shell` (lo de la propia app) y `viewmodels`. `AppModules.kt` los junta.
+
 Otra app, por ejemplo una con Kotlin Multiplatform, solo tendría que escribir su propia composición.
 
 **Quién depende de quién.**
@@ -27,6 +29,8 @@ app ──> feature/* ──> plugins ──> core/*
 - `core` solo depende de `core`, y sin ciclos.
 - `plugins` solo depende de `core`.
 - Una feature no depende de otra, salvo de `feature/navigation`.
+
+**En la app solo queda lo que une módulos o lo que Android abre.** Inyección, arranque, registro de pantallas, servicio en segundo plano y entradas desde fuera. La lógica va en el módulo al que pertenece, aunque solo la use la app: recordar el último dispositivo está en `core/device`, y los diálogos de permisos, en `feature/pluginsettings`.
 
 **Las actividades que usan Koin están en la app.** Las que se abren desde fuera (compartir, enviar archivos, enlaces de comandos, configurar el widget, enviar teclas y encontrar mi teléfono) están en `app/entry`. Los nombres antiguos siguen funcionando con sus alias.
 

@@ -128,4 +128,5 @@
   <string name="mpris_lyrics_settings_summary">Buscar letras en LRCLIB. Se envían a ese servicio el título, el artista, el álbum y la duración de la canción.</string>
     <string name="mpris_catalog_settings_title">Carátulas y datos de series y películas</string>
     <string name="mpris_catalog_settings_summary">Se envían a TMDB los títulos de los videos que ves.</string>
+  <string name="device_not_now">Ahora no</string>
 </resources>

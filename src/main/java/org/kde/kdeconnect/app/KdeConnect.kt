@@ -11,7 +11,7 @@ import android.os.StrictMode
 import android.os.StrictMode.ThreadPolicy
 import android.os.StrictMode.VmPolicy
 import android.util.Log
-import org.kde.kdeconnect.app.di.PluginDependenciesImpl
+import org.kde.kdeconnect.app.di.plugins.PluginDependenciesImpl
 import org.kde.kdeconnect.app.di.appModules
 import org.kde.kdeconnect.core.common.notifications.NotificationChannels
 import org.kde.kdeconnect.core.common.preferences.DefaultPreferences

@@ -82,7 +82,7 @@ La etapa 4 va antes de las pantallas grandes porque todas leen `Device` directam
 
 - `plugins/<x>` queda como capa de protocolo: recibe y envía paquetes y no importa ninguna feature.
 - `ClipboardFloatingActivity` sigue en su plugin porque no tiene interfaz: solo lee el portapapeles y se cierra.
-- `app/plugins` ejecuta las acciones sin pantalla de los plugins y muestra los diálogos de permisos. Necesita los plugins y los ajustes a la vez, así que se queda en `app`.
+- `core/device` ejecuta las acciones sin pantalla de los plugins (`PluginToolRunner`), y `feature/pluginsettings` muestra los diálogos de permisos. La app los conecta con la pantalla del dispositivo.
 - `DeviceRepository` entrega `Device`, que es mutable y depende de Android. Las features lo convierten en modelos inmutables en su capa `data`.
 
 Quedan para decidir:

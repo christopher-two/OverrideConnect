@@ -12,13 +12,13 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
-import org.kde.kdeconnect.app.domain.usecase.GetLastDeviceUseCase
 import org.kde.kdeconnect.app.domain.usecase.GetLaunchTargetUseCase
-import org.kde.kdeconnect.app.domain.usecase.SetLastDeviceUseCase
 import org.kde.kdeconnect.core.connection.usecase.RefreshConnectionsUseCase
 import org.kde.kdeconnect.core.device.PairingAnswer
 import org.kde.kdeconnect.core.device.usecase.AnswerPairingUseCase
+import org.kde.kdeconnect.core.device.usecase.GetLastDeviceUseCase
 import org.kde.kdeconnect.core.device.usecase.ObserveLocalDeviceNameUseCase
+import org.kde.kdeconnect.core.device.usecase.SetLastDeviceUseCase
 import org.kde.kdeconnect.feature.devicelist.domain.model.AppPermission
 import org.kde.kdeconnect.feature.devicelist.domain.usecase.ApplyGrantedPermissionUseCase
 import org.kde.kdeconnect.feature.navigation.deeplink.LaunchRequest

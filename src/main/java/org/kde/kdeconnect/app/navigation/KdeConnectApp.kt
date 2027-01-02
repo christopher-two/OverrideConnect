@@ -10,8 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import org.kde.kdeconnect.app.entry.SendFilesActivity
-import org.kde.kdeconnect.app.plugins.PluginToolRunner
 import org.kde.kdeconnect.core.connection.usecase.RefreshConnectionsUseCase
+import org.kde.kdeconnect.core.device.PluginToolRunner
 import org.kde.kdeconnect.core.device.ToolScreen
 import org.kde.kdeconnect.core.picture.RemotePictureLoader
 import org.kde.kdeconnect.feature.navigation.controller.NavigationController

@@ -141,7 +141,7 @@ Plugins de Gradle activos: `android-application` (AGP 9.5.3), `ksp` (2.3.16), `d
   }
   ```
 
-- Los plugins se anotan con `@LoadablePlugin` y la app pasa a `PluginFactory` la lista generada, `com.albertvaka.classindexksp.LoadablePlugin`. Un plugin nuevo necesita la anotación y su definición en `app/di/PluginsModule.kt`; `PluginsModuleTest` avisa si falta.
+- Los plugins se anotan con `@LoadablePlugin` y la app pasa a `PluginFactory` la lista generada, `com.albertvaka.classindexksp.LoadablePlugin`. Un plugin nuevo necesita la anotación y su definición en `app/di/plugins/PluginsModule.kt`; `PluginsModuleTest` avisa si falta.
 
 ### 2.6 Dependencias de testing
 
@@ -322,10 +322,10 @@ lint {
 
 | Comando | Resultado esperado | Artefactos / reportes |
 |---|---|---|
-| `./gradlew testDebugUnitTest` | `BUILD SUCCESSFUL`; en el estado actual **596 tests**, 0 fallos, 0 errores, 0 omitidos | En la carpeta `build` de cada módulo. HTML: `reports/tests/testDebugUnitTest/index.html`; XML: `test-results/testDebugUnitTest/*.xml` |
+| `./gradlew testDebugUnitTest` | `BUILD SUCCESSFUL`; en el estado actual **600 tests**, 0 fallos, 0 errores, 0 omitidos | En la carpeta `build` de cada módulo. HTML: `reports/tests/testDebugUnitTest/index.html`; XML: `test-results/testDebugUnitTest/*.xml` |
 | `./gradlew :assembleDebug` | `BUILD SUCCESSFUL`; APK debug firmado con `debug.keystore` y sufijo `.debug` | `build/outputs/apk/debug/override-connect-debug.apk` y `output-metadata.json` |
 | `./gradlew :assembleRelease` | `BUILD SUCCESSFUL`; APK release minificado y con recursos reducidos, **unsigned** (sin `signingConfig` release) | `build/outputs/apk/release/override-connect-release-unsigned.apk`, `output-metadata.json`, `build/outputs/apk/release/baselineProfiles/`, mapping en `build/outputs/mapping/release/mapping.txt` |
-| `./gradlew :lintDebug` | La tarea termina y escribe el reporte; no falla por errores de lint (`abortOnError = false`). El reporte de referencia actual muestra **504 errores y 199 avisos** (500 son `MissingTranslation`), de todos los módulos. Un aviso de una biblioteca sale una vez por cada módulo que la usa | `build/reports/lint-results-debug.html`, `.txt`, `.xml` y `.sarif` |
+| `./gradlew :lintDebug` | La tarea termina y escribe el reporte; no falla por errores de lint (`abortOnError = false`). El reporte de referencia actual muestra **502 errores y 199 avisos** (498 son `MissingTranslation`), de todos los módulos. Un aviso de una biblioteca sale una vez por cada módulo que la usa | `build/reports/lint-results-debug.html`, `.txt`, `.xml` y `.sarif` |
 | `./gradlew generateLicenseReport` | Regenera el aviso de terceros y `build/dependency-license-res/raw/license` (también se ejecuta vía `preBuild`) | `build/reports/dependency-license/THIRD-PARTY-NOTICES.txt`, `build/dependency-license-res/raw/license` |
 
 Comandos útiles adicionales:
@@ -548,7 +548,7 @@ No crear XML en `res/xml/*_preferences.xml` ni usar `PreferenceFragmentCompat`.
 
 ### 5.6 Añadir un diálogo de permisos
 
-El proyecto usa **`PluginDialogSpec`** (en `core/device/src/main/java/org/kde/kdeconnect/core/device/plugin/PluginDialogSpec.kt`) como descripción agnóstica de UI de un diálogo de plugin, y **`PluginDialogHost`** (en `src/main/java/org/kde/kdeconnect/app/plugins/PluginDialogHost.kt`) para renderizarlo y ejecutar la acción solicitada.
+El proyecto usa **`PluginDialogSpec`** (en `core/device/src/main/java/org/kde/kdeconnect/core/device/plugin/PluginDialogSpec.kt`) como descripción agnóstica de UI de un diálogo de plugin, y **`PluginDialogHost`** (en `feature/pluginsettings/src/main/java/org/kde/kdeconnect/feature/pluginsettings/presentation/permission/PluginDialogHost.kt`) para renderizarlo y ejecutar la acción solicitada.
 
 - Para permisos obligatorios u opcionales de un plugin, sobrescribir `permissionExplanationDialog` u `optionalPermissionExplanationDialog` devolviendo un `PluginDialogSpec`:
 
@@ -564,7 +564,7 @@ El proyecto usa **`PluginDialogSpec`** (en `core/device/src/main/java/org/kde/kd
 
   `Plugin` ya ofrece `requestPermissionDialog(permissions, reason)` para el caso estándar.
 
-- `PluginDialogHost` se muestra desde `src/main/java/org/kde/kdeconnect/app/plugins/PluginPermissionDialog.kt`. Soporta:
+- `PluginDialogHost` se muestra desde `feature/pluginsettings/src/main/java/org/kde/kdeconnect/feature/pluginsettings/presentation/permission/PluginPermissionDialog.kt`. Soporta:
   - `title`/`titleRes` y `message`/`messageRes`;
   - `positiveButtonRes` (por defecto `R.string.ok`) y `negativeButtonRes` (por defecto `R.string.cancel`);
   - `permissions` (lanzador `RequestMultiplePermissions`);
@@ -883,7 +883,7 @@ Usar el año y titular correspondientes (existen archivos heredados con otros au
 - Navegación: `feature/navigation/`, `app/navigation/`, `core/ui/shell/`, `src/main/java/org/kde/kdeconnect/app/MainActivity.kt`
 - Preferencias: `core/common/src/main/java/org/kde/kdeconnect/core/common/preferences/DefaultPreferences.kt`, `core/designsystem/components/preferences/`
 - Ajustes de plugins: `feature/pluginsettings/`
-- Diálogos de permisos: `core/device/src/main/java/org/kde/kdeconnect/core/device/plugin/PluginDialogSpec.kt`, `app/plugins/`
+- Diálogos de permisos: `core/device/src/main/java/org/kde/kdeconnect/core/device/plugin/PluginDialogSpec.kt`, `feature/pluginsettings/presentation/permission/`
 - Widgets/XML permitido: `res/layout/widget_remotecommandplugin.xml`, `res/layout/list_item_entry.xml`, `res/xml/`
 - Patrón de tests: `core/device/src/test/java/org/kde/kdeconnect/core/device/DeviceTest.kt`, `MockContext.kt`, `MockSharedPreference.kt`, `core/testing/src/main/java/android/`
 - Catálogo de componentes: `docs/compose-components.md`

@@ -271,7 +271,7 @@ Lo observan `BackgroundService`, los repositorios de las features y `RunCommandW
 data class PluginUiButton(val name: String, val onClick: (parentActivity: Activity) -> Unit)
 data class PluginUiMenuEntry(val name: String, val onClick: (parentActivity: Activity) -> Unit)
 ```
-El repositorio de `feature/device` los convierte en `PluginTool`, que solo tiene un `id`, la clave del plugin y el nombre. `PluginToolRunner` (`app/plugins`) ejecuta la acción o devuelve el `ToolScreen` que hay que abrir. El icono lo elige la interfaz según la clave del plugin. Para permisos, `Plugin` devuelve `PluginDialogSpec` y `PluginDialogHost` (Compose) lo muestra.
+El repositorio de `feature/device` los convierte en `PluginTool`, que solo tiene un `id`, la clave del plugin y el nombre. `PluginToolRunner` (`core/device`) ejecuta la acción o devuelve el `ToolScreen` que hay que abrir. El icono lo elige la interfaz según la clave del plugin. Para permisos, `Plugin` devuelve `PluginDialogSpec` y `PluginDialogHost` (Compose) lo muestra.
 
 ### 5.5 Ciclo de vida, efectos y limpieza
 
@@ -419,8 +419,8 @@ Características:
 - `KdeTopAppBar` ([KdeTopAppBar.kt](../core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeTopAppBar.kt)): `TopAppBar` con título/subtítulo, icono de navegación y `actions`.
 - `KdeOverflowMenu` y `KdeDropdownMenu` ([KdeOverflowMenu.kt](../core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeOverflowMenu.kt)): menú de tres puntos a partir de una lista de `KdeMenuItem`.
 - `KdeCard`, `KdeTextField`, `KdeBodyMediumText`/`KdeTitleMediumText`, `SectionHeader`, `DeviceDisconnectedOverlay`, `PluginDialogHost`.
-- Preferencias Compose en [components/preferences](../src/main/java/org/kde/kdeconnect/core/designsystem/components/preferences/): `PreferenceCategory`, `LongSummaryPreferenceCategory`, `PreferenceRow`, `SwitchPreferenceRow`, `ListPreferenceRow`, `SliderPreferenceRow`, `EditTextPreferenceRow`.
-- Anotaciones de preview: `KdeThemePreviews` (4 modos: portrait/landscape x light/dark) y `KdePortraitThemePreviews` en [previews](../src/main/java/org/kde/kdeconnect/core/designsystem/previews/). Las previews suelen envolver el contenido en `KdeTheme(context = LocalContext.current)`.
+- Preferencias Compose en [components/preferences](../core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/preferences/): `PreferenceCategory`, `LongSummaryPreferenceCategory`, `PreferenceRow`, `SwitchPreferenceRow`, `ListPreferenceRow`, `SliderPreferenceRow`, `EditTextPreferenceRow`.
+- Anotaciones de preview: `KdeThemePreviews` (4 modos: portrait/landscape x light/dark) y `KdePortraitThemePreviews` en [previews](../core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/previews/). Las previews suelen envolver el contenido en `KdeTheme(context = LocalContext.current)`.
 
 ---
 
@@ -458,11 +458,11 @@ El detalle de cada una está en la sección 5 de [screens-and-navigation.md](scr
 Koin se inicia en `KdeConnect.onCreate()` con los módulos de [AppModules.kt](../src/main/java/org/kde/kdeconnect/app/di/AppModules.kt). Entrega `DeviceRepository` y las dependencias de las features ([decisión 0002](decisions/0002-modulos-de-gradle.md)):
 - Koin solo está en la app, con sus módulos en `app/di`. Lo comprueban los tests de `architecture`.
 - Actividades y servicios de la app: `private val deviceRepository: DeviceRepository by inject()`.
-- Plugins: por su constructor, definido en [PluginsModule.kt](../src/main/java/org/kde/kdeconnect/app/di/PluginsModule.kt).
+- Plugins: por su constructor, definido en [PluginsModule.kt](../src/main/java/org/kde/kdeconnect/app/di/plugins/PluginsModule.kt).
 - Servicios, receptores y actividades del módulo `plugins`, que crea Android: [PluginDependencies](../plugins/src/main/java/org/kde/kdeconnect/plugins/PluginDependencies.kt), que entrega la clase `Application`.
 - Pantallas: el registro de rutas llama a `koinViewModel()` y se lo pasa al `XRoot`. Si una feature usa varios, los pide con un contrato propio, como `PlayerViewModels`.
 
-[CoreModule.kt](../src/main/java/org/kde/kdeconnect/app/di/CoreModule.kt) crea una sola vez lo que comparte toda la app: `DeviceKeys`, `DeviceCertificate`, `TlsSockets`, `LocalDevice`, `TrustedDevices`, `DeviceStats`, `PluginFactory`, `AppForeground` y `HttpClient`.
+[CoreModule.kt](../src/main/java/org/kde/kdeconnect/app/di/core/CoreModule.kt) crea una sola vez lo que comparte toda la app: `DeviceKeys`, `DeviceCertificate`, `TlsSockets`, `LocalDevice`, `TrustedDevices`, `DeviceStats`, `PluginFactory`, `AppForeground` y `HttpClient`.
 
 Queda un acceso heredado: `DefaultPreferences.get(context)`, para el archivo de preferencias global. No guarda estado.
 

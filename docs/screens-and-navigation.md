@@ -252,7 +252,7 @@ Ruta `RouteMain.Device(deviceId)`. `deviceEntry(navigationController, onRunTool,
 | No accesible | `UnreachableDeviceContent`, con tirar para actualizar |
 
 - **Herramientas.** Un plugin ofrece acciones que necesitan una `Activity`. La feature solo conoce su nombre, `PluginTool(id, pluginKey, name)`; `app` las ejecuta con `PluginToolRunner`, que busca el `id` con `PluginToolId`. El orden lo decide `ObserveDeviceUseCase`. Si algo suena, la tarjeta de reproducción sustituye a la herramienta multimedia.
-- **Plugins sin permisos.** `RestrictedPluginsCard` los resume y `RestrictedPluginsSheet` los enumera. El diálogo de cada uno es un hueco (`permissionDialog`) que `app` llena con `PluginPermissionDialog`, hasta que los plugins sean features (etapa 7).
+- **Plugins sin permisos.** `RestrictedPluginsCard` los resume y `RestrictedPluginsSheet` los enumera. El diálogo de cada uno es un hueco (`permissionDialog`) que `app` llena con `PluginPermissionDialog`, de `feature/pluginsettings`.
 - **Menú** (`DeviceMenuSheet`): acciones rápidas de los plugins, lista de plugins, cifrado, desemparejar y cancelar el emparejamiento. `DeviceState` decide cuáles caben.
 - **Cifrado** (`EncryptionSheet`): las huellas se leen al abrirlo y se muestran en líneas de 8 bytes.
 - **Emparejamiento.** Los avisos de `PairingHandler` llegan como `PairingEvent`. La notificación de una solicitud se oculta solo mientras la pantalla está a la vista. Rechazar y desemparejar cierran la pantalla; aceptar y cancelar no.
@@ -497,7 +497,7 @@ Ver la sección 3.3. Al volver de redes de confianza se refrescan las conexiones
 | `ACCESS_FINE_LOCATION` | `TrustedNetworksScreen` (`locationPermissionLauncher`) | Al activar "Permitir todas las redes" sin permiso muestra diálogo y solicita permiso; al conceder desactiva `allowAll` y recarga el SSID. |
 | `CAMERA` | `FindMyPhoneSettingsScreen`; `FindMyPhonePlugin.startFlashing` comprueba el permiso | Activar la linterna sin permiso lo pide. Si se niega, un aviso ofrece abrir los ajustes de la app. Si se revoca, el ajuste se apaga. |
 | `RECORD_AUDIO` | `BigscreenRoot` | Sin permiso, `MicrophonePermissionDialog` lo explica y luego se pide. Al concederlo empieza el dictado. |
-| Permisos de plugins (`PluginDialogSpec.permissions`) | Dispositivo → `app/plugins/PluginPermissionDialog` → `PluginDialogHost` | Se muestran para `pluginsWithoutPermissions` y `pluginsWithoutOptionalPermissions`; al aceptar se piden los permisos del spec, se recargan plugins si corresponde y, si incluye `WRITE_EXTERNAL_STORAGE` concedido en API 29+, se abre `OpenDocumentTree` para Share. |
+| Permisos de plugins (`PluginDialogSpec.permissions`) | Dispositivo → `feature/pluginsettings/presentation/permission/PluginPermissionDialog` → `PluginDialogHost` | Se muestran para `pluginsWithoutPermissions` y `pluginsWithoutOptionalPermissions`; al aceptar se piden los permisos del spec, se recargan plugins si corresponde y, si incluye `WRITE_EXTERNAL_STORAGE` concedido en API 29+, se abre `OpenDocumentTree` para Share. |
 | Ajustes especiales de plugins (`intentAction`) | `PluginDialogHost` | Lanza el intent del `PluginDialogSpec`: p. ej. `Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION` (SFTP con `MANAGE_EXTERNAL_STORAGE`), `Settings.ACTION_INPUT_METHOD_SETTINGS` (teclado remoto), `android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS` (notificaciones), `Settings.ACTION_ACCESSIBILITY_SETTINGS` (receptor de ratón). |
 | Ajustes del plugin (`openPluginSettings`) | `PluginDialogHost` | Abre `RouteMain.PluginSettings` (usado por SFTP en modo SAF sin permiso). |
 | Ajustes de la app / sistema | Lista de dispositivos, ajustes (notificaciones en Android 8 o superior), `FindMyPhoneSettingsScreen` | Abren `Settings.ACTION_APPLICATION_DETAILS_SETTINGS` o `ACTION_NOTIFICATION_SETTINGS`/`APP_NOTIFICATION_SETTINGS`. |
@@ -574,7 +574,7 @@ Ver la tabla de la sección 2.1.
 | `PluginSettingsRoot` | `feature/pluginsettings/presentation/settings/` | Ajustes de un plugin |
 | `ShareRoot` | `feature/share/presentation/` | Elegir a qué dispositivo se envía |
 | `DeviceDisconnectedOverlay` | `core/ui/components/` | Cubre la herramienta si el dispositivo deja de estar accesible |
-| `PluginDialogHost` | `app/plugins/` | Dibuja `PluginDialogSpec` y gestiona permisos, intents y ajustes |
+| `PluginDialogHost` | `feature/pluginsettings/presentation/permission/` | Dibuja `PluginDialogSpec` y gestiona permisos, intents y ajustes |
 
 ### 8.3 Actividades independientes
 

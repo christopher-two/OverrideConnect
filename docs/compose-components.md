@@ -30,7 +30,7 @@ Ruta base del código: `src/main/java/org/kde/kdeconnect/`.
 | `KdeTitleMediumText` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeTexts.kt` | Público | Texto `titleMedium` con opciones comunes |
 | `SectionHeader` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/SectionHeader.kt` | Público | Encabezado de sección estilizado con márgenes estándar |
 | `DeviceDisconnectedOverlay` | `core/ui/src/main/java/org/kde/kdeconnect/core/ui/components/DeviceDisconnectedOverlay.kt` | Público | Superposición bloqueante de "dispositivo no disponible" |
-| `PluginDialogHost` | `src/main/java/org/kde/kdeconnect/app/plugins/PluginDialogHost.kt` | Interno | Dibuja un `PluginDialogSpec` y gestiona permisos, intents o ajustes del plugin |
+| `PluginDialogHost` | `feature/pluginsettings/src/main/java/org/kde/kdeconnect/feature/pluginsettings/presentation/permission/PluginDialogHost.kt` | Interno | Dibuja un `PluginDialogSpec` y gestiona permisos, intents o ajustes del plugin |
 | `KdePortraitThemePreviews` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/previews/KdePortraitThemePreviews.kt` | Público | Anotación multipreview retrato claro/oscuro |
 | `KdeThemePreviews` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/previews/KdeThemePreviews.kt` | Público | Anotación multipreview retrato/landscape claro/oscuro |
 | `PreferenceCategory` | `core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/preferences/PreferenceCategory.kt` | Público | Título de categoría de preferencias con semática de encabezado |
@@ -433,7 +433,7 @@ Scaffold(...) { padding ->
 
 ### 2.5 `PluginDialogHost`
 
-Archivo: `src/main/java/org/kde/kdeconnect/app/plugins/PluginDialogHost.kt`. La firma y el comportamiento están en [plugins.md](plugins.md), sección 4.3. Lo usa `PluginPermissionDialog`, y `PluginDialogSheet` es la hoja que se ve.
+Archivo: `feature/pluginsettings/src/main/java/org/kde/kdeconnect/feature/pluginsettings/presentation/permission/PluginDialogHost.kt`. La firma y el comportamiento están en [plugins.md](plugins.md), sección 4.3. Lo usa `PluginPermissionDialog`, y `PluginDialogSheet` es la hoja que se ve.
 
 ---
 

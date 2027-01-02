@@ -183,7 +183,7 @@ data class PluginUiMenuEntry(val name: String, val target: PluginToolTarget)
 - `getUiButtons()`: herramientas que se muestran en la pantalla del dispositivo mientras está accesible.
 - `getUiMenuEntries()`: acciones rápidas del menú del dispositivo, también solo mientras está accesible.
 - `PluginToolTarget.Screen(ToolScreen.X)` pide una pantalla. `src/main/java/org/kde/kdeconnect/app/navigation/OpenTool.kt` la convierte en una ruta, así que el plugin no conoce la pantalla.
-- `PluginToolTarget.Action { ... }` hace algo sin abrir nada, como enviar un ping. Lo ejecuta `PluginToolRunner` (`app/plugins`).
+- `PluginToolTarget.Action { ... }` hace algo sin abrir nada, como enviar un ping. Lo ejecuta `PluginToolRunner` (`core/device`).
 - El icono no lo da el plugin: está en `feature/device/src/main/java/org/kde/kdeconnect/feature/device/presentation/components/PluginToolIcon.kt`, según su clave (`core/protocol/PluginKeys`).
 - Los plugins activos sin permisos se resumen en la misma pantalla. Tocar uno abre su `PluginDialogSpec` con `PluginDialogHost`.
 
@@ -222,7 +222,7 @@ dependencies {
 }
 ```
 
-`classindexksp` (`com.github.albertvaka:classindexksp:1.2`) genera la clase `com.albertvaka.classindexksp.LoadablePlugin`, con las clases anotadas. La app se la pasa a `PluginFactory`, y crea cada plugin con su definición de `app/di/PluginsModule.kt`.
+`classindexksp` (`com.github.albertvaka:classindexksp:1.2`) genera la clase `com.albertvaka.classindexksp.LoadablePlugin`, con las clases anotadas. La app se la pasa a `PluginFactory`, y crea cada plugin con su definición de `app/di/plugins/PluginsModule.kt`.
 
 ### 2.2 `PluginFactory`
 
@@ -324,7 +324,7 @@ DeviceInfo(
 7. **Declarar componentes de plataforma** en `AndroidManifest.xml` si el plugin aporta actividades, servicios, receptores o permisos. Los plugins no tienen manifiestos separados.
 8. **Añadir tests** en `plugins/src/test/java/org/kde/kdeconnect/plugins/<nombre>/` si es posible (JUnit, MockK y Robolectric ya están configurados), y documentar el plugin en este archivo.
 
-9. **Registrarlo** en `app/di/PluginsModule.kt` con `factoryOf(::MyPlugin)`. `PluginsModuleTest` avisa si falta.
+9. **Registrarlo** en `app/di/plugins/PluginsModule.kt` con `factoryOf(::MyPlugin)`. `PluginsModuleTest` avisa si falta.
 
 No hace falta tocar `PluginFactory` ni KSP: el índice se regenera en la compilación.
 
@@ -517,7 +517,7 @@ Por tanto, los diálogos por defecto de permisos requeridos/opcionales:
 
 ### 4.3 Renderizado y flujo de `PluginDialogHost`
 
-`PluginDialogHost` (`app/plugins`) lo dibuja como una hoja inferior (`PluginDialogSheet`):
+`PluginDialogHost` (`feature/pluginsettings/presentation/permission`) lo dibuja como una hoja inferior (`PluginDialogSheet`):
 
 ```kotlin
 @Composable
@@ -525,13 +525,13 @@ internal fun PluginDialogHost(
     dialog: PluginDialogSpec,
     onOpenPluginSettings: () -> Unit,
     onShareFolderPicked: (uri: String) -> Unit,
+    onPermissionsChanged: () -> Unit,
     icon: ImageVector = AppIcons.Lock,
-    deviceRepository: DeviceRepository = koinInject(),
     onFinished: () -> Unit,
 )
 ```
 
-El llamador debe mantenerlo en la composición hasta que se invoque `onFinished()`. `app/plugins/PluginPermissionDialog` obtiene el `PluginDialogSpec` (`plugin.permissionExplanationDialog` u `optionalPermissionExplanationDialog` según `optional`) y sólo elimina el target en `onFinished`.
+El llamador debe mantenerlo en la composición hasta que se invoque `onFinished()`. `feature/pluginsettings/presentation/permission/PluginPermissionDialog` obtiene el `PluginDialogSpec` (`plugin.permissionExplanationDialog` u `optionalPermissionExplanationDialog` según `optional`) y sólo elimina el target en `onFinished`.
 
 Comportamiento:
 
@@ -561,7 +561,7 @@ Notas de implementación:
 - `DeviceDetailsRepositoryImpl` calcula:
   - `pluginsNeedPermissions = device.pluginsWithoutPermissions.values.filter { device.isPluginEnabled(plugin.pluginKey) }`.
   - `pluginsNeedOptionalPermissions = device.pluginsWithoutOptionalPermissions.values.filter { device.isPluginEnabled(plugin.pluginKey) }`.
-- La pantalla del dispositivo los muestra en «necesitan permiso» y «necesitan permiso opcional». Tocar uno abre `app/plugins/PluginPermissionDialog`, que pide el `PluginDialogSpec` al plugin y se lo pasa a `PluginDialogHost`.
+- La pantalla del dispositivo los muestra en «necesitan permiso» y «necesitan permiso opcional». Tocar uno abre `feature/pluginsettings/presentation/permission/PluginPermissionDialog`, que pide el `PluginDialogSpec` al plugin y se lo pasa a `PluginDialogHost`.
 - La lista de plugins no muestra estos diálogos: abre el detalle solo si el plugin está activo y el dispositivo, accesible y emparejado.
 
 ### 4.5 Ejemplos actuales de `PluginDialogSpec` personalizados

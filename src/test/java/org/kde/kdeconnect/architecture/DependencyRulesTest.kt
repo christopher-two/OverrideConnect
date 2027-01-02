@@ -35,7 +35,7 @@ class DependencyRulesTest {
 
     @Test
     fun `only the core network knows how the requests are made`() = checkRule { source ->
-        val isAllowed = source.isIn("core/network") || source.path == "app/di/CoreModule.kt"
+        val isAllowed = source.isIn("core/network") || source.path == "app/di/core/CoreModule.kt"
         source.imports.filter { !isAllowed && it.startsWith("io.ktor.") || it.startsWith("okhttp3.") }
             .takeIf { it.isNotEmpty() }?.joinToString()
             ?: source.find(Regex("""\b(Https?URLConnection|openConnection\(|openStream\(|DefaultHttpClient)"""))

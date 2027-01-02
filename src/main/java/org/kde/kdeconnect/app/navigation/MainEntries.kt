@@ -9,7 +9,6 @@ import androidx.navigation3.runtime.EntryProviderScope
 import org.kde.kdeconnect.app.di.viewmodels.AboutViewModelsImpl
 import org.kde.kdeconnect.app.di.viewmodels.PluginSettingsViewModelsImpl
 import org.kde.kdeconnect.app.di.viewmodels.RemoteInputViewModelsImpl
-import org.kde.kdeconnect.app.plugins.PluginPermissionDialog
 import org.kde.kdeconnect.core.device.PluginToolId
 import org.kde.kdeconnect.core.device.ToolScreen
 import org.kde.kdeconnect.feature.about.presentation.aboutEntry
@@ -19,6 +18,7 @@ import org.kde.kdeconnect.feature.devicelist.presentation.deviceListEntry
 import org.kde.kdeconnect.feature.navigation.controller.NavigationController
 import org.kde.kdeconnect.feature.navigation.routes.RouteMain
 import org.kde.kdeconnect.feature.pluginlist.presentation.pluginListEntry
+import org.kde.kdeconnect.feature.pluginsettings.presentation.permission.PluginPermissionDialog
 import org.kde.kdeconnect.feature.pluginsettings.presentation.settings.pluginSettingsEntry
 import org.kde.kdeconnect.feature.presenter.presentation.presenterEntry
 import org.kde.kdeconnect.feature.remoteinput.presentation.remoteInputEntries
@@ -51,6 +51,7 @@ internal fun EntryProviderScope<RouteMain>.mainEntries(
         onRunTool = onRunTool,
         permissionDialog = { deviceId, plugin, onFinished ->
             PluginPermissionDialog(
+                viewModel = koinViewModel(),
                 deviceId = deviceId,
                 pluginKey = plugin.key,
                 isOptional = plugin.isOptional,
