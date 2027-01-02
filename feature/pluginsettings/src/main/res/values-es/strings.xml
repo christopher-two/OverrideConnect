@@ -129,4 +129,7 @@
     <string name="mpris_catalog_settings_title">Carátulas y datos de series y películas</string>
     <string name="mpris_catalog_settings_summary">Se envían a TMDB los títulos de los videos que ves.</string>
   <string name="device_not_now">Ahora no</string>
+    <string name="runcommand_name_as_title_summary_on">El título es el nombre y la orden va debajo</string>
+    <string name="runcommand_name_as_title_summary_off">El título es la orden y el nombre va debajo</string>
+    <string name="mousepad_drag_title">Comportamiento al arrastrar y soltar</string>
 </resources>

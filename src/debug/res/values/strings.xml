@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<resources>
+<!-- These only rename the debug build, so they are not translated -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
     <string name="app_name">Debug Override Connect</string>
     <string name="quit_app_shortcut">Quit</string>
     <string name="remote_keyboard_service">Debug Override Connect Remote Keyboard</string>
