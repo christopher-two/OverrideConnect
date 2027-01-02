@@ -18,7 +18,7 @@ data class TouchpadSettings(
     /** A second tap that moves drags. Otherwise, a long press does. */
     val dragsWithDoubleTap: Boolean = true,
     val showsMouseButtons: Boolean = true,
-    val showsKeyboard: Boolean = true,
+    val showsKeyboard: Boolean = false,
     val movesWithGyroscope: Boolean = false,
     /** From 0 to 100. */
     val gyroscopeSensitivity: Int = 100,

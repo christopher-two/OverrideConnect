@@ -67,6 +67,12 @@ class PluginSettingsRepositoryImplTest {
     }
 
     @Test
+    fun theKeyboardOfTheTouchpadStartsClosed() = runTest {
+        addPlugin(PluginKeys.MOUSEPAD)
+        assertFalse(valuesOf(PluginKeys.MOUSEPAD).isOn(SwitchSetting.ShowKeyboardAtStart))
+    }
+
+    @Test
     fun whatIsChangedIsSeenAtOnce() = runTest(UnconfinedTestDispatcher()) {
         addPlugin(PluginKeys.PRESENTER)
         val seen = mutableListOf<Int?>()
