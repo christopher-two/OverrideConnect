@@ -8,9 +8,9 @@ package org.kde.kdeconnect.app.navigation
 import android.content.Context
 import android.content.Intent
 import org.kde.kdeconnect.app.MainActivity
+import org.kde.kdeconnect.app.entry.FindMyPhoneActivity
 import org.kde.kdeconnect.core.device.ToolScreen
-import org.kde.kdeconnect.core.navigation.AppScreens
-import org.kde.kdeconnect.feature.findmyphone.presentation.FindMyPhoneActivity
+import org.kde.kdeconnect.plugins.AppScreens
 
 class AppScreensImpl(private val context: Context) : AppScreens {
 

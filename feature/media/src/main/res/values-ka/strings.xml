@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">გადახვევა</string>
+  <string name="mpris_ff">წინ</string>
+  <string name="mpris_loop">მარყუჟი</string>
+  <string name="mpris_shuffle">შემთხვევით</string>
+  <string name="mpris_volume">ტომი</string>
+  <string name="no_players_connected">დამკვრელები ნაპოვნი არაა</string>
+  <string name="mpris_stop">მიმდინარე დამკვრელის გაჩერება</string>
+  <string name="mute">დადუმება</string>
+</resources>

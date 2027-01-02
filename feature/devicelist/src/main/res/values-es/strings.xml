@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Dispositivos recordados</string>
+  <string name="pairing_missing_local_network_permission">Faltan permisos para acceder a dispositivos cercanos, la aplicación no funcionará.</string>
+  <string name="pairing_duplicate_names">Precaución: Hay varios dispositivos con el mismo nombre.</string>
+  <string name="protocol_version_newer">Este dispositivo usa una versión más reciente del protocolo</string>
+  <string name="no_wifi">No está conectado a una red Wi-Fi, por lo que puede que no vea ningún dispositivo. Pulse aquí para activar el Wi-Fi.</string>
+  <string name="on_non_trusted_message">No se encuentra en una red confiable: no se buscarán dispositivos nuevos automáticamente.</string>
+  <string name="no_notifications">Las notificaciones están desactivadas. Las solicitudes de vinculación entrantes no se mostrarán en las notificaciones.</string>
+  <string name="pairing_visible_as">Visible como %1$s</string>
+  <string name="pairing_connected_battery">Conectado · %1$d%%</string>
+  <string name="pairing_open">Abrir</string>
+  <string name="pairing_pair">Emparejar</string>
+  <string name="pairing_nearby">Cercanos</string>
+  <string name="pairing_nearby_not_paired">Cercano · sin emparejar</string>
+  <string name="pairing_looking_wifi">Buscando dispositivos en esta Wi-Fi</string>
+  <string name="pairing_looking_around">Buscando alrededor...</string>
+  <string name="pairing_empty_explanation">Abre Override Connect en tu computadora, en la misma Wi-Fi.</string>
+  <string name="pairing_add_by_ip">Añadir dispositivo por IP</string>
+</resources>

@@ -18,7 +18,8 @@
 
 -dontobfuscate
 -keepattributes SourceFile,LineNumberTable,Signature,*Annotation*
--keep class org.kde.kdeconnect.** {*;}
+# Without the R of each module, or all the resources would count as used
+-keep class !org.kde.kdeconnect.**.R,!org.kde.kdeconnect.**.R$*,org.kde.kdeconnect.** {*;}
 
 # SSHd requires mina, and mina uses reflection so some classes would get deleted
 -keep class org.apache.sshd.** {*;}

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="unknown_device">Neznámé zařízení</string>
+  <string name="share_to">Sdílet s…</string>
+  <string name="unreachable_share_toast">URL bude sdílena při příštím připojení zařízení.</string>
+</resources>

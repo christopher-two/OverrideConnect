@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">確認</string>
+  <string name="cancel">取消</string>
+  <string name="error_not_reachable">裝置無法存取</string>
+  <string name="notification_channel_default">其他通知</string>
+  <string name="notification_channel_persistent">持續性指示器</string>
+  <string name="notification_channel_media_control">多媒體控制</string>
+  <string name="notification_channel_filetransfer">檔案傳入</string>
+  <string name="notification_channel_filetransfer_complete">檔案傳入完成</string>
+  <string name="notification_channel_filetransfer_upload">檔案傳出</string>
+  <string name="notification_channel_filetransfer_error">檔案傳輸錯誤</string>
+  <string name="notification_channel_high_priority">高優先度</string>
+  <string name="notification_channel_receivenotification">其他裝置上的通知</string>
+  <string name="notification_channel_keepwatching">繼續播放</string>
+</resources>

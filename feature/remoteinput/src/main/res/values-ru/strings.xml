@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Ввод с клавиатуры не поддерживается сопряжённым устройством</string>
+  <string name="sendkeystrokes_send_to">Куда посылать нажатия клавиш</string>
+  <string name="sendkeystrokes_textbox_hint">Посылать нажатия клавиш на хост</string>
+  <string name="sendkeystrokes_disabled_toast">Отсылка нажатий клавиш отключена: включите её в параметрах</string>
+  <string name="sendkeystrokes_sent_text">Передать %1$s на устройство %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Послать в виде нажатий клавиш</string>
+  <string name="left_click">Послать нажатие левой кнопки</string>
+  <string name="right_click">Послать нажатие правой кнопки</string>
+  <string name="middle_click">Послать нажатие средней кнопки</string>
+  <string name="show_keyboard">Показать клавиатуру</string>
+  <string name="show_mouse_and_keyboard">Показать мышь и клавиатуру</string>
+  <string name="digitizer_draw_button">Рисование пальцем</string>
+  <string name="bigscreen_home">На домашнюю страницу</string>
+  <string name="bigscreen_close">Закрыть</string>
+  <string name="bigscreen_up">Вверх</string>
+  <string name="bigscreen_left">Влево</string>
+  <string name="bigscreen_select">Выбрать</string>
+  <string name="bigscreen_right">Вправо</string>
+  <string name="bigscreen_down">Вниз</string>
+  <string name="bigscreen_back">Назад</string>
+  <string name="bigscreen_mic">Микрофон</string>
+  <string name="bigscreen_optional_permission_explanation">Для общего использования телефонного микрофона разрешите доступ к вводу аудио в телефоне.</string>
+  <string name="bigscreen_speech_extra_prompt">Речь</string>
+  <string name="clear_compose">Очистить</string>
+  <string name="send_compose">Отправить</string>
+  <string name="open_compose_send">Написание текста</string>
+  <string name="enable_fullscreen">Включить полноэкранный режим</string>
+</resources>

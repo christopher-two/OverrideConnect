@@ -16,7 +16,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
             android:noHistory="true"
             android:theme="@android:style/Theme.NoDisplay" />
         <activity
-            android:name="org.kde.kdeconnect.core.designsystem.showcase.ShowcaseActivity"
+            android:name="org.kde.kdeconnect.app.showcase.ShowcaseActivity"
             android:exported="true"
             android:label="Design system" />
     </application>

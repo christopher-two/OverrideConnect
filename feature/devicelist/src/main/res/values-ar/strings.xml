@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">الأجهزة المتذكَّرة</string>
+  <string name="pairing_missing_local_network_permission">في حالة عدم توفر الإذن بالوصول إلى الأجهزة القريبة، لن يعمل التطبيق.</string>
+  <string name="pairing_duplicate_names">تنبيه: هناك عدة أجهزة تحمل نفس الاسم.</string>
+  <string name="protocol_version_newer">يستخدم هذا الجهاز إصدار ميفاق أحدث</string>
+  <string name="no_wifi">أنت غير متصل بشبكة واي فاي، لذلك قد لا تتمكن من رؤية أي أجهزة. انقر هنا لتمكين واي فاي.</string>
+  <string name="on_non_trusted_message">ليس على شبكة موثوق بها: الاكتشاف الآليّ معطل.</string>
+  <string name="no_notifications">الإشعارات معطلة، لن تتلقى إشعارات طلبات الاقتران الواردة.</string>
+</resources>

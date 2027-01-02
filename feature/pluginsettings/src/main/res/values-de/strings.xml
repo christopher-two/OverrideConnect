@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="clipboard_preference_title_skip_sensitive">Sensible Inhalte der Zwischenablage überspringen</string>
+  <string name="clipboard_preference_summary_skip_sensitive">Passwörter oder andere als sensibel markierte Inhalte nicht automatisch synchronisieren</string>
+  <string name="remotekeyboard_editing_only_title">Entfernte Tasteneingaben nur empfangen, wenn ein Textfeld ausgewählt ist</string>
+  <string name="mousepad_sensitivity_settings_title">Empfindlichkeit des Touchpads festlegen</string>
+  <string name="mousepad_mouse_buttons_title">Maustasten anzeigen</string>
+  <string name="mousepad_acceleration_profile_settings_title">Zeigerbeschleunigung festlegen</string>
+  <string name="mousepad_scroll_direction_title">Bildlaufrichtung umkehren</string>
+  <string name="mousepad_scroll_sensitivity_title">Bildlaufgeschwindigkeit</string>
+  <string name="gyro_mouse_enabled_title">Gyroskop-Maus aktivieren</string>
+  <string name="gyro_mouse_sensitivity_title">Gyroskop-Empfindlichkeit</string>
+  <string name="bigscreen_hide_mouse_input">Knopf für ferne Maus- und Tastatureingaben ausblenden</string>
+  <string name="bigscreen_show_home_title">Home-Knopf anzeigen</string>
+  <string name="bigscreen_show_back_title">Zurück-Knopf anzeigen</string>
+  <string name="bigscreen_show_close_title">„Schließen“-Knopf anzeigen</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Linksklick</item>
+    <item>Rechtsklick</item>
+    <item>Mittelklick</item>
+    <item>Nichts</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Langsamste</item>
+    <item>Langsam</item>
+    <item>Standard</item>
+    <item>Schnell</item>
+    <item>Schnellste</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Keine Beschleunigung</item>
+    <item>Schwächste</item>
+    <item>Schwächer</item>
+    <item>Normal</item>
+    <item>Stärker</item>
+    <item>Stärkste</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">Mit diesem Modul können andere Anwendungen Textsegmente als Tastendrücke teilen, die an den verbundenen Rechner gesendet werden</string>
+  <string name="sendkeystrokes_pref_category_title">Tasteneingaben senden</string>
+  <string name="sendkeystrokes_pref_enabled">Senden von Tasteneingaben aktivieren</string>
+  <string name="sendkeystrokes_pref_enabled_summary">Auf Daten mit dem MIME-Typ „text/x-keystrokes“ warten</string>
+  <string name="sendkeystrokes_safe_text_enabled">Sicheren Text sofort senden</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Kurze Ziffernfolgen ohne Bestätigung senden</string>
+  <string name="mpris_time_settings_title">Knöpfe für Vor–/Zurückspulen</string>
+  <string name="mpris_time_settings_summary">Sprungweite für Vor-/Zurückspulen anpassen</string>
+  <string-array name="mpris_time_entries">
+    <item>10 Sekunden</item>
+    <item>20 Sekunden</item>
+    <item>30 Sekunden</item>
+    <item>1 Minute</item>
+    <item>2 Minuten</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Benachrichtigung zur Medienkontrolle anzeigen</string>
+  <string name="mpris_notification_settings_summary">Die Steuerung der Medienwiedergabe auch dann erlauben, wenn Override Connect nicht geöffnet ist</string>
+  <string name="plugin_settings_with_name">%s-Einstellungen</string>
+  <string name="share_notification_preference">Ausführliche Benachrichtigungen</string>
+  <string name="share_notification_preference_summary">Beim Empfang einer Datei vibrieren und einen Klang abspielen</string>
+  <string name="share_destination_customize_summary_disabled">Empfangene Dateien werden im Ordner „Downloads“ gespeichert</string>
+  <string name="share_destination_customize_summary_enabled">Dateien werden im folgenden Ordner gespeichert</string>
+  <string name="filter_apps_info">Benachrichtigungen der ausgewählten Apps werden synchronisiert.</string>
+  <string name="sftp_preference_configured_storage_locations">Eingerichtete Speicherorte</string>
+  <string name="sftp_preference_add_storage_location_title">Speicherort hinzufügen</string>
+  <string name="sftp_preference_edit_storage_location">Speicherort bearbeiten</string>
+  <string name="sftp_storage_preference_storage_location">Speicherort</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Dieser Ort wurde bereits eingerichtet</string>
+  <string name="sftp_storage_preference_click_to_select">Zum Auswählen klicken</string>
+  <string name="sftp_storage_preference_display_name">Anzeigename</string>
+  <string name="sftp_storage_preference_display_name_already_used">Dieser Anzeigename wird bereits verwendet</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">Der Anzeigename darf nicht leer sein</string>
+  <string name="sftp_action_mode_menu_delete">Löschen</string>
+  <string name="digitizer_preference_title_hide_draw_button">„Mit dem Finger zeichnen“-Knopf verstecken</string>
+  <string name="digitizer_preference_summary_hide_draw_button">Versteckt den „Mit dem Finger zeichnen“-Knopf vollständig, somit ist kein Zeichnen mit dem Finger mehr möglich. Aktivieren Sie diese Einstellung nur, wenn Ihr Gerät Stift-Eingaben unterstützt.</string>
+  <string name="digitizer_preference_title_draw_button_side">Seite des „Mit dem Finger zeichnen“-Knopfs</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Oben links</item>
+    <item>Oben rechts</item>
+    <item>Unten links</item>
+    <item>Unten rechts</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Blockierte Nummern</string>
+  <string name="telephony_pref_blocked_dialog_desc">Keine Anrufe von diesen Telefonnummern anzeigen. Bitte geben Sie eine Nummer pro Zeile ein</string>
+  <string name="runcommand_category_device_controls_title">Gerätesteuerung</string>
+  <string name="runcommand_device_controls_summary">Wenn Ihr Gerät die Gerätesteuerung unterstützt, erscheinen Ihre eingerichteten Befehle dort.</string>
+  <string name="runcommand_name_as_title_title">Den Namen als Titel anzeigen</string>
+  <string name="extra_options">Weitere Einstellungen</string>
+  <string name="privacy_options">Privatsphäre-Einstellungen</string>
+  <string name="set_privacy_options">Privatsphäre-Einstellungen festlegen</string>
+  <string name="block_contents">Inhalt von Benachrichtigungen blockieren</string>
+  <string name="block_images">Bilder in Benachrichtigungen blockieren</string>
+  <string name="set_group_message_as_mms_title">Gruppen-MMS senden</string>
+  <string name="set_long_text_as_mms_title">Langen Text als MMS senden</string>
+  <string name="convert_to_mms_after_title">In MMS umwandeln</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>Nach einer Nachricht</item>
+    <item>Nach zwei Nachrichten</item>
+    <item>Nach drei Nachrichten</item>
+    <item>Nach vier Nachrichten</item>
+    <item>Nach fünf Nachrichten</item>
+  </string-array>
+  <string name="double_tap_to_drag">Doppelklicken, um zu ziehen</string>
+  <string name="hold_to_drag">Halten, um zu ziehen</string>
+  <string name="findmyphone_camera_explanation">Die Kamera-Berechtigung ermöglicht es, den Blitz blinken zu lassen, wenn Sie Ihr Telefon suchen</string>
+  <string name="findmyphone_open_settings_for_camera">Erteilen Sie die Kamera-Berechtigung in den App-Einstellungen, um den Blitz verwenden zu können</string>
+  <string name="mpris_keepwatching_settings_title">Wiedergabe fortsetzen</string>
+  <string name="mpris_keepwatching_settings_summary">Eine stumme Benachrichtigung anzeigen, um nach dem Schließen von Medien die Wiedergabe auf diesem Gerät fortzusetzen</string>
+  <string name="pref_presenter_enable_volume_keys_title">Lautstärketasten wechseln die Folien</string>
+  <string name="pref_presenter_sensitivity_title">Zeigerempfindlichkeit</string>
+  <string name="pref_presenter_enable_volume_keys_summary">Unter den Android-Versionen 13–15 im Standby-Modus nicht unterstützt</string>
+  <string name="pref_mpris_volume_control_title">Hardware-Lautstärketasten</string>
+  <string name="pref_mpris_volume_control_summary">Die Medienlautstärke des verbundenen Geräts mit den Hardware-Tasten dieses Smartphones steuern</string>
+</resources>

@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="clipboard_preference_title_skip_sensitive">Hassas pano içeriğini eşzamanlamayı atla</string>
+  <string name="clipboard_preference_summary_skip_sensitive">Parolaları veya hassas olarak imlenmiş diğer içerikleri kendiliğinden eşzamanlamayın</string>
+  <string name="remotekeyboard_editing_only_title">Yalnızca düzenlerken uzaktan düğmeleri işle</string>
+  <string name="mousepad_sensitivity_settings_title">Dokunmatik yüzey duyarlılığını ayarla</string>
+  <string name="mousepad_mouse_buttons_title">Fare düğmelerini göster</string>
+  <string name="mousepad_acceleration_profile_settings_title">İşaretçi ivmesini ayarla</string>
+  <string name="mousepad_scroll_direction_title">Sarma Yönünü Tersine Çevir</string>
+  <string name="mousepad_scroll_sensitivity_title">Sarma duyarlılığı</string>
+  <string name="gyro_mouse_enabled_title">Jiroskop fareyi etkinleştir</string>
+  <string name="gyro_mouse_sensitivity_title">Jiroskop duyarlılığı</string>
+  <string name="bigscreen_hide_mouse_input">Fare ve klavye uzaktan giriş düğmesini gizle</string>
+  <string name="bigscreen_show_home_title">Ana Ekran düğmesini göster</string>
+  <string name="bigscreen_show_back_title">Geri düğmesini göster</string>
+  <string name="bigscreen_show_close_title">Kapat düğmesini göster</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Sol tık</item>
+    <item>Sağ tık</item>
+    <item>Orta tık</item>
+    <item>Hiçbiri</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>En Yavaş</item>
+    <item>En Yavaşın Üstü</item>
+    <item>Varsayılan</item>
+    <item>Varsayılannın Üstü</item>
+    <item>En Hızlı</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Hızlandırıcı Yok</item>
+    <item>Zayıf</item>
+    <item>Güçsüz</item>
+    <item>Orta</item>
+    <item>Güçlü</item>
+    <item>Kuvvetli</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">Bu modül, diğer uygulamaların metin segmentlerini düğme basımları olarak bağlı olan makineye göndermelerine izin verir.</string>
+  <string name="sendkeystrokes_pref_category_title">Düğme Basımları Gönder</string>
+  <string name="sendkeystrokes_pref_enabled">Düğme basımı göndermeyi etkinleştir</string>
+  <string name="sendkeystrokes_pref_enabled_summary">“text/x-keystrokes” MIME türlü veriyi dinle</string>
+  <string name="sendkeystrokes_safe_text_enabled">Güvenli metni anında gönder</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Onay olmadan yalnızca sayısal kısa dizgeler gönder</string>
+  <string name="mpris_time_settings_title">İleri/geri düğmeleri</string>
+  <string name="mpris_time_settings_summary">Basıldığında hızlı ileri/geri sarma süresini ayarlayın</string>
+  <string-array name="mpris_time_entries">
+    <item>10 saniye</item>
+    <item>20 saniye</item>
+    <item>30 saniye</item>
+    <item>1 dakika</item>
+    <item>2 dakika</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Ortam denetim bildirimini göster</string>
+  <string name="mpris_notification_settings_summary">Override Connect’i açmadan ortam oynatıcılarınızı denetlemenize izin verin</string>
+  <string name="plugin_settings_with_name">%s ayarları</string>
+  <string name="share_notification_preference">Sesli bildirimler</string>
+  <string name="share_notification_preference_summary">Bir dosya alırken, ses çıkar ve titret</string>
+  <string name="share_destination_customize_summary_disabled">Gelen dosyalar İndirilenler’de gözükecektir</string>
+  <string name="share_destination_customize_summary_enabled">Dosyalar aşağıdaki dizinden depolanacaktır</string>
+  <string name="filter_apps_info">Bildirimler, seçili uygulamalar için eşzamanlanacaktır.</string>
+  <string name="sftp_preference_configured_storage_locations">Yapılandırılmış depolama yerleri</string>
+  <string name="sftp_preference_add_storage_location_title">Depolama yeri ekle</string>
+  <string name="sftp_preference_edit_storage_location">Depolama yerini düzenle</string>
+  <string name="sftp_storage_preference_storage_location">Depolama yeri</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Bu konum zaten yapılandırılmış</string>
+  <string name="sftp_storage_preference_click_to_select">seçmek için tıkla</string>
+  <string name="sftp_storage_preference_display_name">Ekran adı</string>
+  <string name="sftp_storage_preference_display_name_already_used">Bu görünen ad zaten kullanılıyor</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">Görünen ad boş olamaz</string>
+  <string name="sftp_action_mode_menu_delete">Sil</string>
+  <string name="digitizer_preference_title_hide_draw_button">Çizim düğmesini gizle</string>
+  <string name="digitizer_preference_summary_hide_draw_button">Çizim düğmesini tümüyle gizleyerek parmakla çizim yapmayı tümüyle olanaksız kılar. Bunu yalnızca aygıtınız kalemle girişi destekliyorsa etkinleştirin.</string>
+  <string name="digitizer_preference_title_draw_button_side">“Parmakla çizim yap” düğmesinin yanı</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Sol üst</item>
+    <item>Sağ üst</item>
+    <item>Sol alt</item>
+    <item>Sağ alt</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Engellenen numaralar</string>
+  <string name="telephony_pref_blocked_dialog_desc">Bu numaralardan gelen aramaları göstermeyin. Lütfen satır başına bir numara belirtin.</string>
+  <string name="runcommand_category_device_controls_title">Aygıt Denetimleri</string>
+  <string name="runcommand_device_controls_summary">Aygıtınız Aygıt Denetimleri’ni destekliyorsa yapılandırdığınız komutlar orada görünür.</string>
+  <string name="runcommand_name_as_title_title">Adı başlık olarak göster</string>
+  <string name="extra_options">Ek seçenekler</string>
+  <string name="privacy_options">Gizlilik seçenekleri</string>
+  <string name="set_privacy_options">Gizlilik seçeneklerinizi ayarlayın</string>
+  <string name="block_contents">Bildirimlerin içeriğini engelle</string>
+  <string name="block_images">Bildirimlerde görüntüleri engelle</string>
+  <string name="set_group_message_as_mms_title">Grup MMS gönder</string>
+  <string name="set_long_text_as_mms_title">Uzun metni MMS olarak gönder</string>
+  <string name="convert_to_mms_after_title">MMS’e dönüştür</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>Bir iletiden sonra</item>
+    <item>İki iletiden sonra</item>
+    <item>Üç iletiden sonra</item>
+    <item>Dört iletiden sonra</item>
+    <item>Beş iletiden sonra</item>
+  </string-array>
+  <string name="double_tap_to_drag">Sürüklemek için çift dokunun</string>
+  <string name="hold_to_drag">Sürüklemek için tutun</string>
+  <string name="findmyphone_camera_explanation">Kamera izni, telefonunuzu bulmak için flaşı yakmanıza olanak tanır</string>
+  <string name="findmyphone_open_settings_for_camera">Flaşı kullanmak için uygulama ayarlarından kamera izni verin</string>
+  <string name="mpris_keepwatching_settings_title">Oynamayı Sürdür</string>
+  <string name="mpris_keepwatching_settings_summary">Ortamı kapattıktan sonra bu aygıtta oynatmayı sürdürmek için sessiz bir bildirim göster</string>
+  <string name="pref_presenter_enable_volume_keys_title">Ses düzeyi düğmeleri slaydı değiştirir</string>
+  <string name="pref_presenter_sensitivity_title">İşaretçi duyarlılığı</string>
+  <string name="pref_presenter_enable_volume_keys_summary">Android’in 13. ve 15. sürümleri arasında bekleme durumunda desteklenmez.</string>
+  <string name="pref_mpris_volume_control_title">Donanım ses düğmeleri</string>
+  <string name="pref_mpris_volume_control_summary">Bağlı aygıtın ortam ses düzeyini bu telefonun düğmelerini kullanarak denetleyin</string>
+</resources>

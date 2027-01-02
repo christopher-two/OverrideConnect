@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="settings">Configurări</string>
+  <string name="trusted_networks">Rețele de încredere</string>
+  <string name="pref_plugin_bigscreen">Telecomandă TV</string>
+  <string name="licenses">Licențe</string>
+  <string name="about">Despre</string>
+</resources>

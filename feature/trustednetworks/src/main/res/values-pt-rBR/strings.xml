@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="add_trusted_network">Adicionar à %1s</string>
+  <string name="empty_trusted_networks_list_text">Você ainda não adicionou nenhuma rede confiável</string>
+  <string name="location_permission_needed_desc">O Override Connect precisa da permissão de localização em segundo plano para conhecer a rede WiFi à qual você está conectado, mesmo quando o aplicativo está em segundo plano. Isso ocorre porque o nome da rede WiFi ao seu redor pode ser usado para encontrar sua localização, mesmo quando não é isso que o Override Connect faz.</string>
+</resources>

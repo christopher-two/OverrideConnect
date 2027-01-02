@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">காலாவதி ஆகிவிட்டது</string>
+  <string name="error_canceled_by_user">பயனரால் ரத்து செய்யப்பட்டது</string>
+  <string name="error_canceled_by_other_peer">மறு சாதனத்தால் ரத்து செய்யப்பட்டது</string>
+  <string name="permission_explanation">இச்செருகுநிரல் இயங்க அனுமதிகள் தேவை</string>
+  <string name="optional_permission_explanation">எல்லா செயல்பாடுகளையும் இயக்க நீங்கள் கூடுதல் அனுமதிகளை வழங்க வேண்டும்</string>
+  <string name="runcommand_notreachable">சாதனத்தைக் கிட்ட முடியவில்லை</string>
+</resources>

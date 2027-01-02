@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">Telefonia jakinarazlea</string>
+  <string name="pref_plugin_telephony_desc">Bidali jakinarazpenak sarrerako deietarako</string>
+  <string name="pref_plugin_battery">Bateriaren txostena</string>
+  <string name="pref_plugin_battery_desc">Bidali bateriaren egoera aldiro</string>
+  <string name="pref_plugin_connectivity_report">Konektagarritasun txostena</string>
+  <string name="pref_plugin_connectivity_report_desc">Eman sareko seinale-sendotasunaren eta egoeraren berri</string>
+  <string name="pref_plugin_digitizer_desc">Erabili gailu hau presioarekiko sentikorra den marrazketa-tableta gisa</string>
+  <string name="pref_plugin_sftp">Fitxategi-sistemara sarbidea</string>
+  <string name="pref_plugin_sftp_desc">Gailu honen fitxategi-sistema urrunetik arakatzea ahalbidetzen du</string>
+  <string name="pref_plugin_clipboard">Arbelaren sinkronizazioa</string>
+  <string name="pref_plugin_clipboard_desc">Partekatu arbelaren edukia</string>
+  <string name="pref_plugin_clipboard_sent">Arbelekoa bidali da</string>
+  <string name="pref_plugin_mousepad_desc_nontv">Erabili zure telefonoa edo tableta ukimen-sagu eta teklatu gisa</string>
+  <string name="pref_plugin_presenter">Aurkezpenetarako urruneko agintea</string>
+  <string name="pref_plugin_presenter_desc">Erabili zure gailua aurkezpen bateko diapositibak aldatzeko</string>
+  <string name="pref_plugin_remotekeyboard_ime">Teklatu-hartzailea (Android teklatuaren bidez)</string>
+  <string name="pref_plugin_remotekeyboard_accessibility">Teklatu-hartzailea (irisgarritasunaren bidez)</string>
+  <string name="pref_plugin_remotekeyboard_desc">Jaso tekla-sakatze gertaerak urruneko gailuetatik</string>
+  <string name="pref_plugin_mpris_desc">Zure euskarri-jotzailearen urruneko kontrola ematen dizu</string>
+  <string name="pref_plugin_runcommand_desc">Abiarazi urruneko aginduak zure telefono edo tabletatik</string>
+  <string name="pref_plugin_contacts">Kontaktuen sinkronizatzailea</string>
+  <string name="pref_plugin_contacts_desc">Utzi gailuaren kontaktuen liburuak sinkronizatzen</string>
+  <string name="pref_plugin_ping">Ping</string>
+  <string name="pref_plugin_ping_desc">Bidali eta jaso pingak</string>
+  <string name="pref_plugin_notifications">Jakinarazpenen sinkronizazioa</string>
+  <string name="pref_plugin_notifications_desc">Atzitu zure jakinarazpenak beste gailuetatik</string>
+  <string name="pref_plugin_receive_notifications">Jaso jakinarazpenak</string>
+  <string name="pref_plugin_receive_notifications_desc">Jaso jakinarazpenak beste gailutik eta bistaratu Androiden</string>
+  <string name="pref_plugin_sharereceiver">Partekatu eta jaso</string>
+  <string name="pref_plugin_sharereceiver_desc">Partekatu fitxategiak eta URLak gailuen artean</string>
+  <string name="pref_plugin_inputdevicesreceiver">Partekatu sarrerako gailuak</string>
+  <string name="pref_plugin_inputdevicesreceiver_desc">Partekatu sagua eta teklatua urrutiko gailuekin</string>
+  <string name="open_accessibility_settings">Irisgarritasun-ezarpenak ireki</string>
+  <string name="open_input_settings">Teklatu-ezarpenak ireki</string>
+  <string name="no_permissions">Jakinarazpenak atzitzeko baimena eman behar duzu</string>
+  <string name="no_permission_mprisreceiver">Zure euskarri-jotzaileak kontrolatu ahal izateko jakinarazpenetara atzipena eman behar diozu</string>
+  <string name="no_permissions_remotekeyboard_ime">Tekla-sakatzeak jasotzeko, Override Connecten urruneko teklatua Android sarrera-metodo gisa aktibatu behar duzu</string>
+  <string name="no_permissions_remotekeyboard_accessibility">Tekla-sakatzeak jasotzeko, irisgarritasun-baimenak eman behar dituzu</string>
+  <string name="send_ping">Ping bidali</string>
+  <string name="remotekeyboard_not_connected">Ez dago urruneko teklatuarekin konexio aktiborik, ezarri bat Override Connect erabiliz</string>
+  <string name="remotekeyboard_connected">Urruneko teklatuarekin konexioa aktibo dago</string>
+  <string name="remotekeyboard_multiple_connections">Urruneko teklatuekin konexio bat baino gehiago dago, hautatu konfiguratu beharreko gailua</string>
+  <string name="open_mousepad">Urruneko sarrera</string>
+  <string name="open_mousepad_tv">TBko urrutiko agintea</string>
+  <string name="mouse_receiver_plugin_description">Jaso urrutiko saguaren mugimenduak</string>
+  <string name="mouse_receiver_plugin_name">Sagu jasotzailea</string>
+  <string name="mouse_receiver_no_permissions">Urrutiko ukimen-sarrerak jasotzeko, irisgarritasun-baimenak eman behar dituzu</string>
+  <string name="unknown_sender">Igorle ezezaguna</string>
+  <plurals name="incoming_file_title">
+    <item quantity="one">%2$s(e)tik fitxategi %1$d jasotzen</item>
+    <item quantity="other">%2$s(e)tik %1$d fitxategi jasotzen</item>
+  </plurals>
+  <plurals name="incoming_files_text">
+    <item quantity="one">Fitxategia: %1s</item>
+    <item quantity="other">(%3$d(e)tik %2$d fitxategia) : %1$s</item>
+  </plurals>
+  <plurals name="outgoing_file_title">
+    <item quantity="one">"%2$s(r)i  %1$d fitxategi bidaltzea"</item>
+    <item quantity="other">"%2$s(r)i  %1$d fitxategi bidaltzea"</item>
+  </plurals>
+  <plurals name="outgoing_files_text">
+    <item quantity="one">Fitxategia: %1$s</item>
+    <item quantity="other">(%3$d(e)tik %2$d. fitxategia) : %1$s</item>
+  </plurals>
+  <plurals name="received_files_title">
+    <item quantity="one">Fitxategi bat jaso da %1$s-tik</item>
+    <item quantity="other">%2$d fitxategi jaso dira %1$s-tik</item>
+  </plurals>
+  <plurals name="received_files_fail_title">
+    <item quantity="one">Huts egin du fitxategi bat %1$s-tik jasotzeak</item>
+    <item quantity="other">Huts egin du %2$d/%3$d fitxategi %1$s-tik jasotzeak</item>
+  </plurals>
+  <plurals name="sent_files_title">
+    <item quantity="one">Fitxategia %1$s(e)ra bidali da</item>
+    <item quantity="other">%2$d fitxategi %1$s(e)ra bidali dira</item>
+  </plurals>
+  <plurals name="send_files_fail_title">
+    <item quantity="one">Huts egin du fitxategia %1$s(e)ra bidaltzea</item>
+    <item quantity="other">"Huts egin du %3$d(e)tik  %2$d fitxategi %1$s(e)ra bidaltzea"</item>
+  </plurals>
+  <string name="tap_to_open">Tak egin irekitzeko</string>
+  <string name="received_file_text">Tak egin \'%1s\' irekitzeko</string>
+  <string name="cannot_create_file">Ezin da sortu %s fitxategia</string>
+  <string name="mpris_notifications_explanation">Urruneko euskarria jakinarazpen tiraderan erakusteko jakinarazpen-baimena behar da</string>
+  <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
+  <string name="shareplugin_text_saved">Testua jaso da, arbelean kopiatu da</string>
+  <string name="share_received_file">Partekatu \"%s\"</string>
+  <string name="sftp_no_storage_locations_configured">Ez da biltegiratze kokalekurik konfiguratu</string>
+  <string name="sftp_saf_permission_explanation">Fitxategiak urrunetik atzitzeko biltegiratze kokalekuak konfiguratu behar dituzu</string>
+  <string name="sftp_manage_storage_permission_explanation">gailu honetako fitxategietara urrutiko sarbidea baimentzeko, «Override Connect»eri biltegiratzea kudeatzeko baimena eman behar diozu.</string>
+  <string name="sftp_missing_permission_error">Baimenak falta dira: fitxategi-sistemara sarbidea</string>
+  <string name="use_digitizer">Erabili marrazketa-tableta gisa</string>
+  <string name="pref_plugin_telepathy">Bidali SMS</string>
+  <string name="pref_plugin_telepathy_desc">Bidali testu-mezuak zure mahaigainetik</string>
+  <string name="findmyphone_title">Bilatu nire telefonoa</string>
+  <string name="findmyphone_title_tablet">Bilatu nire tableta</string>
+  <string name="findmyphone_title_tv">Aurkitu nire TB</string>
+  <string name="findmyphone_description">Gailuaren dei-doinua jotzen du aurki dezazun</string>
+  <string name="share_optional_permission_explanation">Fitxategiak jasotzeko biltegiratze sarbidea baimendu behar duzu</string>
+  <string name="share_notifications_explanation">Fitxategiak bidaltzean eta jasotzean aurrerapena ikusteko, jakinarazpenak baimendu behar dituzu</string>
+  <string name="telepathy_permission_explanation">SMSak zure mahaigainetik bidali ahal izateko, SMSak erabiltzeko baimena eman behar duzu</string>
+  <string name="telephony_permission_explanation">Telefono deiak zure mahaigainetik ikusteko, telefono deien egunkarira eta telefonoaren egoerara baimena eman behar duzu</string>
+  <string name="telephony_optional_permission_explanation">Telefono zenbakiaren ordez kontaktuaren izena ikusteko telefonoko kontaktuak atzitzeko baimena eman behar duzu</string>
+  <string name="contacts_permission_explanation">Zure kontaktuen liburuak mahaigainarekin partekatzeko, kontaktuetara baimena eman behar duzu</string>
+  <string name="contacts_per_device_confirmation">Zure telefonoko kontaktuak gailu honetara kopiatuko dira, «Override Connect SMS» aplikazioak eta beste aplikazio batzuek erabili ahal ditzaten.</string>
+  <string name="pref_plugin_mprisreceiver">Euskarri-jotzailearen kontrola</string>
+  <string name="pref_plugin_mprisreceiver_desc">Kontrolatu zure telefonoaren euskarri-jotzaileak beste gailu batetik</string>
+  <string name="pref_plugin_findremotedevice">Aurkitu urruneko gailua</string>
+  <string name="pref_plugin_findremotedevice_desc">Jo zure urruneko gailuaren tonua</string>
+  <string name="ring">Tonua jo</string>
+  <string name="pref_plugin_systemvolume">Sistemaren bolumena</string>
+  <string name="pref_plugin_systemvolume_desc">Kontrolatu urruneko gailuaren sistemako bolumena</string>
+  <string name="no_app_for_opening">Ez da fitxategi hau irekitzeko aplikazio egokirik aurkitu</string>
+  <string name="send_clipboard">Bidali arbelekoa</string>
+  <string name="tap_to_execute">Tak egin exekutatzeko</string>
+  <string name="receive_notifications_permission_explanation">Jakinarazpenak baimendu behar dira beste gailuetatik haiek jasotzeko</string>
+  <string name="findmyphone_notifications_explanation">Aplikazioa atzeko planoan dagoenean telefonoak jo dezan jakinarazpen-baimena behar da</string>
+  <string name="mpris_keepwatching">Jarraitu jotzen</string>
+</resources>

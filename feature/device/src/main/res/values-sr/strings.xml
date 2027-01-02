@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Распари</string>
+  <string name="cancel_pairing">Откажи упаривање</string>
+  <string name="encryption_info_title">Подаци о шифровању</string>
+  <string name="pair_requested">Упаривање је тражено</string>
+  <string name="pair_succeeded">Упаривање је успело</string>
+  <string name="request_pairing">Тражи упаривање</string>
+  <string name="pairing_accept">Прихвати</string>
+  <string name="pairing_reject">Одбаци</string>
+  <string name="protocol_version">Верзија протокола:</string>
+  <string name="unreachable_unpaired_description">Уређај није доступан ни упарен</string>
+  <string name="plugins_need_permission">Неки прикључци траже дозволе да би радили (тапните за више информација):</string>
+  <string name="plugins_need_optional_permission">Неки прикључци имају деактивиране могућности због недостатка дозвола (тапните за више информација):</string>
+</resources>

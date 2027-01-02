@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">Telefon bildiricisi</string>
+  <string name="pref_plugin_telephony_desc">Gelen aramalar için bildirim gönder</string>
+  <string name="pref_plugin_battery">Pil raporu</string>
+  <string name="pref_plugin_battery_desc">Pil durumunu belirli aralıklarla raporla</string>
+  <string name="pref_plugin_connectivity_report">Bağlantı raporu</string>
+  <string name="pref_plugin_connectivity_report_desc">Ağ sinyal gücünü ve durumunu bildirin</string>
+  <string name="pref_plugin_digitizer_desc">Aygıtınızı basınca duyarlı bir çizim tableti olarak kullanın</string>
+  <string name="pref_plugin_sftp">Dosya sistemi erişimi</string>
+  <string name="pref_plugin_sftp_desc">Bu aygıtın dosya sistemine uzaktan göz atılmasına izin verir</string>
+  <string name="pref_plugin_clipboard">Pano eşzamanlama</string>
+  <string name="pref_plugin_clipboard_desc">Pano içeriğini paylaş</string>
+  <string name="pref_plugin_clipboard_sent">Pano Gönderildi</string>
+  <string name="pref_plugin_mousepad_desc_nontv">Telefonunuzu veya tabletinizi, dokunmatik yüzey veya klavye olarak kullanın</string>
+  <string name="pref_plugin_presenter">Sunum uzaktan kumandası</string>
+  <string name="pref_plugin_presenter_desc">Sunumdaki slaytları değiştirmek için aygıtınızı kullanın</string>
+  <string name="pref_plugin_remotekeyboard_ime">Klavye alıcısı (Android klavyesi ile)</string>
+  <string name="pref_plugin_remotekeyboard_accessibility">Klavye alıcısı (Erişilebilirlik sistemi ile)</string>
+  <string name="pref_plugin_remotekeyboard_desc">Düğme basım eylemlerini, uzak aygıtlardan getir</string>
+  <string name="pref_plugin_mpris_desc">Ortam oynatıcınız için uzaktan denetim sağlar</string>
+  <string name="pref_plugin_runcommand_desc">Telefon veya tabletten uzak komutları tetikle</string>
+  <string name="pref_plugin_contacts">Kişiler Eşzamanlayıcısı</string>
+  <string name="pref_plugin_contacts_desc">Aygıtın rehberini eşzamanlamaya izin ver</string>
+  <string name="pref_plugin_ping">Ping</string>
+  <string name="pref_plugin_ping_desc">Ping gönder ve al</string>
+  <string name="pref_plugin_notifications">Bildirim eşzamanlama</string>
+  <string name="pref_plugin_notifications_desc">Bildirimlerinize, diğer aygıtlardan erişin</string>
+  <string name="pref_plugin_receive_notifications">Bildirimleri al</string>
+  <string name="pref_plugin_receive_notifications_desc">Bildirimleri diğer aygıtlardan al ve Android üzerinde göster</string>
+  <string name="pref_plugin_sharereceiver">Paylaş ve al</string>
+  <string name="pref_plugin_sharereceiver_desc">Dosyaları ve URL’leri aygıtlar arasında paylaş</string>
+  <string name="pref_plugin_inputdevicesreceiver">Giriş aygıtlarını paylaş</string>
+  <string name="pref_plugin_inputdevicesreceiver_desc">Fareyi ve klavyeyi uzak aygıtlarla paylaş</string>
+  <string name="open_accessibility_settings">Erişilebilirlik ayarlarını aç</string>
+  <string name="open_input_settings">Klavye ayarlarını aç</string>
+  <string name="no_permissions">Bildirimler erişebilmek için izine gereksiniminiz var</string>
+  <string name="no_permission_mprisreceiver">Ortam oynatıcılarınızı denelemek için bildirimlere erişim izni vermeniz gerekir</string>
+  <string name="no_permissions_remotekeyboard_ime">Düğme basımlarını almak için Override Connect Uzak Klavye’yi, bir Android giriş yöntemi olarak etkinleştirmeniz gerekir.</string>
+  <string name="no_permissions_remotekeyboard_accessibility">Düğme basımlarını almak için erişilebilirlik izinlerini sağlamanız gerekir.</string>
+  <string name="send_ping">Ping gönder</string>
+  <string name="remotekeyboard_not_connected">Etkin bir uzak klavye bağlantısı yok, Override Connect ile bir bağlantı kurun</string>
+  <string name="remotekeyboard_connected">Uzak klavye bağlantısı etkin</string>
+  <string name="remotekeyboard_multiple_connections">Birden çok uzak klavye bağlantısı mevcut, yapılandırmak istediğiniz aygıtı seçin</string>
+  <string name="open_mousepad">Uzaktan giriş</string>
+  <string name="open_mousepad_tv">TV kumandası</string>
+  <string name="mouse_receiver_plugin_description">Uzaktan fare hareketi al</string>
+  <string name="mouse_receiver_plugin_name">Fare alıcısı</string>
+  <string name="mouse_receiver_no_permissions">Dokunma girdilerini uzaktan almak için erişilebilirlik izinlerini sağlamanız gerekir.</string>
+  <string name="unknown_sender">Bİlinmeyen gönderici</string>
+  <plurals name="incoming_file_title">
+    <item quantity="one">%2$s içinden %1$d dosya alınıyor</item>
+    <item quantity="other">%2$s içinden %1$d dosyalar alınıyor</item>
+  </plurals>
+  <plurals name="incoming_files_text">
+    <item quantity="one">Dosya: %1s</item>
+    <item quantity="other">(Dosya %2$d/%3$d) : %1$s</item>
+  </plurals>
+  <plurals name="outgoing_file_title">
+    <item quantity="one">%1$d dosya %2$s gönderiliyor</item>
+    <item quantity="other">%1$d dosyalar %2$s gönderiliyor</item>
+  </plurals>
+  <plurals name="outgoing_files_text">
+    <item quantity="one">Dosya: %1$s</item>
+    <item quantity="other">(Dosya %2$d %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="received_files_title">
+    <item quantity="one">%1$s ögesinden alınan dosya</item>
+    <item quantity="other">%1$s içinden %2$d dosya alındı</item>
+  </plurals>
+  <plurals name="received_files_fail_title">
+    <item quantity="one">%1$s dosya alınamadı</item>
+    <item quantity="other">%1$s içindeki %2$d / %3$d dosya alınamadı</item>
+  </plurals>
+  <plurals name="sent_files_title">
+    <item quantity="one">Dosyayı şuraya gönder %1$s</item>
+    <item quantity="other">Gönder %2$d şuraya %1$s</item>
+  </plurals>
+  <plurals name="send_files_fail_title">
+    <item quantity="one">Dosya gönderilemedi %1$s</item>
+    <item quantity="other">Dosya gönderilemedi %2$d %3$d şuraya %1$s</item>
+  </plurals>
+  <string name="tap_to_open">Açmak için dokunun</string>
+  <string name="received_file_text">“%1s” açmak için dokunun</string>
+  <string name="cannot_create_file">Dosya oluşturulamıyor %s</string>
+  <string name="mpris_notifications_explanation">Bildirim izni, bildirim çekmecesinde uzak konum ortamını göstermek için gereklidir</string>
+  <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
+  <string name="shareplugin_text_saved">Gelen ileti, panoya kaydet</string>
+  <string name="share_received_file">Paylaş: “%s”</string>
+  <string name="sftp_no_storage_locations_configured">Yapılandırılmış depolama yeri yok</string>
+  <string name="sftp_saf_permission_explanation">Dosyalara uzaktan erişmek için depolama konumlarını yapılandırmanız gerekir</string>
+  <string name="sftp_manage_storage_permission_explanation">Bu aygıttaki dosyalara uzak erişime izin vermek için Override Connect’e depolamayı yönetmesi için izin vermeniz gerekiyor.</string>
+  <string name="sftp_missing_permission_error">Eksik izinler: Dosya sistemi erişimi</string>
+  <string name="sftp_could_not_determine_ip">Yerel IP adresi algılanamadı</string>
+  <string name="use_digitizer">Çizim tableti olarak kullan</string>
+  <string name="pref_plugin_telepathy">SMS Gönder</string>
+  <string name="pref_plugin_telepathy_desc">Masaüstünden metin iletisi gönder</string>
+  <string name="findmyphone_title">Telefonumu bul</string>
+  <string name="findmyphone_title_tablet">Tabletimi bul</string>
+  <string name="findmyphone_title_tv">TV’mi bul</string>
+  <string name="findmyphone_description">Aygıtı bulmak için onu çaldır</string>
+  <string name="share_optional_permission_explanation">Dosyalar almak için depolama erişimini etkinleştirmelisiniz</string>
+  <string name="share_notifications_explanation">Dosyalar alırken ve gönderirken ilerlemeyi görmek için bildirimlere izin vermeniz gerekir</string>
+  <string name="telepathy_permission_explanation">Masaüstünde SMS yazma ve okuma yapmak için SMS izni gereklidir</string>
+  <string name="telephony_permission_explanation">Masaüstünde telefon görüşmelerini görmek için telefon görüşmesi kayıtlarına ve telefon durumuna izin vermeniz gerekir</string>
+  <string name="telephony_optional_permission_explanation">Telefon numarası yerine kişi adı görebilmek için telefonun kişilerine erişim gereklidir</string>
+  <string name="contacts_permission_explanation">Kişilerinizi masaüstüyle paylaşmak için kişiler izni vermeniz gerekir</string>
+  <string name="contacts_per_device_confirmation">Telefondaki kişileriniz bu aygıta kopyalanacak; böylece Override Connect ve başka uygulamalar tarafından kullanılabilecekler.</string>
+  <string name="pref_plugin_mprisreceiver">Ortam Oynatıcısı Denetimi</string>
+  <string name="pref_plugin_mprisreceiver_desc">Telefonunuzun ortam oynatıcılarını başka bir aygıttan denetleyin</string>
+  <string name="runcommand_widget_no_device">Bir aygıt seçmek için başlığa tıklayın.</string>
+  <string name="pref_plugin_findremotedevice">Uzak aygıtı bul</string>
+  <string name="pref_plugin_findremotedevice_desc">Uzak aygıtı çaldır</string>
+  <string name="ring">Zil sesi</string>
+  <string name="pref_plugin_systemvolume">Sistem sesi</string>
+  <string name="pref_plugin_systemvolume_desc">Uzak aygıtın sistem sesini denetle</string>
+  <string name="no_app_for_opening">Bu dosyayı açmak için uygun bir uygulama bulunamadı</string>
+  <string name="send_clipboard">Pano Gönder</string>
+  <string name="tap_to_execute">Yürütmek için Dokun</string>
+  <string name="receive_notifications_permission_explanation">Başka aygıtlardan gelen bildirimleri alabilmek için bildirimlere izin verilmesi gereklidir</string>
+  <string name="findmyphone_notifications_explanation">Uygulama arka plandayken telefonun çalabilmesi için bildirim izni gereklidir</string>
+  <string name="mpris_keepwatching">Oynamayı Sürdür</string>
+</resources>

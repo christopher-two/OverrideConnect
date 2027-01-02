@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">Ugyldigt enhedsnavn</string>
+  <string name="custom_device_list">Tilføj enheder via IP</string>
+  <string name="device_rename_title">Omdøb enhed</string>
+  <string name="device_rename_confirm">Omdøb</string>
+  <string name="no_file_browser">Der er ingen filhåndtering installeret.</string>
+</resources>

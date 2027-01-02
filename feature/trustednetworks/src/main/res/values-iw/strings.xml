@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="add_trusted_network">הוספת %1s</string>
+  <string name="empty_trusted_networks_list_text">עדיין לא הוספת רשתות מהימנות</string>
+  <string name="location_permission_needed_desc">Override Connect צריך הרשאת איתור מקום ברקע כדי לדעת לאיזו רשת אלחוטית התחברת, אפילו אם היישום ברקע. מצב זה נחוץ כיוון ששם הרשתות האלחוטיות מסביבך יכולים לשמש לאיתור המקום שלך, אפילו אם זה לא מה ש־Override Connect תוכנן לעשות.</string>
+</resources>

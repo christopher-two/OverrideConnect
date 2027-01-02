@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Entrada de teclado não suportada pelo dispositivo emparelhado</string>
+  <string name="sendkeystrokes_send_to">"Enviar pressionamento de teclas para "</string>
+  <string name="sendkeystrokes_textbox_hint">Enviar pressionamento de teclas para o host</string>
+  <string name="sendkeystrokes_disabled_toast">O envio de pressionamento de tecla está desabilitado - habilite-o nas configurações</string>
+  <string name="sendkeystrokes_sent_text">Enviar %1$s para o dispositivo %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Enviar como pressionamento de teclas</string>
+  <string name="left_click">Enviar um clique de botão esquerdo</string>
+  <string name="right_click">Enviar um Botão Direito</string>
+  <string name="middle_click">Enviar um Botão do Meio</string>
+  <string name="show_keyboard">Mostrar teclado</string>
+  <string name="show_mouse_and_keyboard">Mostrar mouse e teclado</string>
+  <string name="digitizer_draw_button">Desenhar usando o dedo</string>
+  <string name="bigscreen_home">Início</string>
+  <string name="bigscreen_close">Fechar</string>
+  <string name="bigscreen_up">Para cima</string>
+  <string name="bigscreen_left">Esquerda</string>
+  <string name="bigscreen_select">Selecionar</string>
+  <string name="bigscreen_right">Direita</string>
+  <string name="bigscreen_down">Para baixo</string>
+  <string name="bigscreen_back">Voltar</string>
+  <string name="bigscreen_mic">Mic</string>
+  <string name="bigscreen_optional_permission_explanation">Para compartilhar a entrada do microfone de seu telefone você precisa conceder acesso à entrada de áudio do celular</string>
+  <string name="bigscreen_speech_extra_prompt">Falar</string>
+  <string name="clear_compose">Limpar</string>
+  <string name="send_compose">Enviar</string>
+  <string name="open_compose_send">Compor texto</string>
+  <string name="enable_fullscreen">Ativar tela cheia</string>
+</resources>

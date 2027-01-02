@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2023 Albert Vaca Cintora <albertvaka@gmail.com>
+
+SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+-->
+
+<resources>
+    <string name="plugins_subtitle">%1$s · tap a row to configure</string>
+    <string name="plugins_section_control">Control the computer</string>
+    <string name="plugins_section_sync">Sync</string>
+    <string name="plugins_section_reach">Reach this phone</string>
+    <string name="plugins_section_other">Other</string>
+    <string name="plugin_sub_mousepad">Touchpad and keyboard</string>
+    <string name="plugin_sub_mpris">Players and volume</string>
+    <string name="plugin_sub_notifications">Send this phone\'s alerts</string>
+    <string name="plugin_sub_share">Files and links</string>
+    <string name="plugin_sub_findmyphone">Ring it from the computer</string>
+    <string name="plugin_sub_sftp">Browse files remotely</string>
+</resources>

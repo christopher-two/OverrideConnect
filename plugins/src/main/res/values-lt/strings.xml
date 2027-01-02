@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">Telefonijos pranešiklis</string>
+  <string name="pref_plugin_telephony_desc">Siųsti gaunamųjų skambučių pranešimus</string>
+  <string name="pref_plugin_battery">Akumuliatoriaus ataskaita</string>
+  <string name="pref_plugin_battery_desc">Periodiškai pranešti apie akumuliatoriaus būseną</string>
+  <string name="pref_plugin_connectivity_report">Jungiamumo ataskaita</string>
+  <string name="pref_plugin_connectivity_report_desc">Pranešti apie tinklo signalo stiprumą ir būseną</string>
+  <string name="pref_plugin_sftp_desc">Leidžia nuotoliniu būdu naršyti šio įrenginio failų sistemą</string>
+  <string name="pref_plugin_clipboard">Iškarpinės sinchronizavimas</string>
+  <string name="pref_plugin_clipboard_desc">Bendrinti iškarpinės turinį</string>
+  <string name="pref_plugin_clipboard_sent">Iškarpinė išsiųsta</string>
+  <string name="pref_plugin_presenter_desc">Naudoti savo įrenginį pateikties skaidrių keitimui</string>
+  <string name="pref_plugin_remotekeyboard_desc">Gauti klavišų paspaudimo įvykius iš nuotolinių įrenginių</string>
+  <string name="pref_plugin_mpris_desc">Pateikia jūsų medijos leistuvės nuotolinį valdymą</string>
+  <string name="pref_plugin_runcommand_desc">Paleisti nuotolines komandas iš savo telefono ar planšetės</string>
+  <string name="pref_plugin_contacts">Adresatų sinchronizavimas</string>
+  <string name="pref_plugin_contacts_desc">Leisti sinchronizuoti įrenginio adresatų knygą</string>
+  <string name="pref_plugin_ping">Ryšio patikrinimas</string>
+  <string name="pref_plugin_ping_desc">Siųsti ir gauti ryšio patikrinimus</string>
+  <string name="pref_plugin_notifications">Pranešimų sinchronizavimas</string>
+  <string name="pref_plugin_notifications_desc">Gauti prieigą prie savo pranešimų iš kitų įrenginių</string>
+  <string name="pref_plugin_receive_notifications">Gauti pranešimus</string>
+  <string name="pref_plugin_receive_notifications_desc">Gauti pranešimus iš kito įrenginio ir rodyti juos Android įrenginyje</string>
+  <string name="pref_plugin_sharereceiver">Bendrinti ir gauti</string>
+  <string name="pref_plugin_sharereceiver_desc">Bendrinti failus ir URL adresus tarp įrenginių</string>
+  <string name="no_permissions">Norėdami gauti prieigą prie pranešimų, turite suteikti leidimą</string>
+  <string name="no_permission_mprisreceiver">Norėdami valdyti savo medijos leistuves, turite suteikti prieigą prie pranešimų</string>
+  <string name="send_ping">Tikrinti ryšį</string>
+  <string name="remotekeyboard_not_connected">Nėra jokio aktyvaus nuotolinės klaviatūros ryšio, užmegzkite jį naudodami Override Connect</string>
+  <string name="remotekeyboard_connected">Nuotolinės klaviatūros ryšys yra aktyvus</string>
+  <string name="remotekeyboard_multiple_connections">Yra daugiau nei vienas nuotolinės klaviatūros ryšys, pasirinkite kurį įrenginį konfigūruoti</string>
+  <string name="open_mousepad">Nuotolinis įvedimas</string>
+  <string name="mouse_receiver_plugin_description">Gauti nuotolinius pelės judesius</string>
+  <string name="mouse_receiver_plugin_name">Pelės gavėjas</string>
+  <plurals name="incoming_file_title">
+    <item quantity="one">Gaunamas %1$d failas iš %2$s</item>
+    <item quantity="few">Gaunami %1$d failai iš %2$s</item>
+    <item quantity="many">Gaunama %1$d failų iš %2$s</item>
+    <item quantity="other">Gaunamas %1$d failas iš %2$s</item>
+  </plurals>
+  <plurals name="incoming_files_text">
+    <item quantity="one">Failas: %1s</item>
+    <item quantity="few">(Failas %2$d iš %3$d) : %1$s</item>
+    <item quantity="many">(Failas %2$d iš %3$d) : %1$s</item>
+    <item quantity="other">(Failas %2$d iš %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="outgoing_file_title">
+    <item quantity="one">Siunčiamas %1$d failas į %2$s</item>
+    <item quantity="few">Siunčiami %1$d failai į %2$s</item>
+    <item quantity="many">Siunčiama %1$d failų į %2$s</item>
+    <item quantity="other">Siunčiamas %1$d failas į %2$s</item>
+  </plurals>
+  <plurals name="outgoing_files_text">
+    <item quantity="one">Failas: %1$s</item>
+    <item quantity="few">(Failas %2$d iš %3$d) : %1$s</item>
+    <item quantity="many">(Failas %2$d iš %3$d) : %1$s</item>
+    <item quantity="other">(Failas %2$d iš %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="received_files_title">
+    <item quantity="one">Gautas failas iš %1$s</item>
+    <item quantity="few">Gauti %2$d failai iš %1$s</item>
+    <item quantity="many">Gauta %2$d failų iš %1$s</item>
+    <item quantity="other">Gautas %2$d failas iš %1$s</item>
+  </plurals>
+  <plurals name="received_files_fail_title">
+    <item quantity="one">Nepavyko gauti failo iš %1$s</item>
+    <item quantity="few">Nepavyko gauti %2$d iš %3$d failų iš %1$s</item>
+    <item quantity="many">Nepavyko gauti %2$d iš %3$d failų iš %1$s</item>
+    <item quantity="other">Nepavyko gauti %2$d iš %3$d failo iš %1$s</item>
+  </plurals>
+  <plurals name="sent_files_title">
+    <item quantity="one">Failas išsiųstas į %1$s</item>
+    <item quantity="few">Išsiųsti %2$d failai į %1$s</item>
+    <item quantity="many">Išsiųsta %2$d failų į %1$s</item>
+    <item quantity="other">Išsiųstas %2$d failas į %1$s</item>
+  </plurals>
+  <plurals name="send_files_fail_title">
+    <item quantity="one">Nepavyko išsiųsti failo į %1$s</item>
+    <item quantity="few">Nepavyko išsiųsti %2$d iš %3$d failų į %1$s</item>
+    <item quantity="many">Nepavyko išsiųsti %2$d iš %3$d failų į %1$s</item>
+    <item quantity="other">Nepavyko išsiųsti %2$d iš %3$d failo į %1$s</item>
+  </plurals>
+  <string name="tap_to_open">Bakstelėkite, norėdami atverti</string>
+  <string name="received_file_text">Bakstelėkite,norėdami atverti \"%1s\"</string>
+  <string name="cannot_create_file">Nepavyksta sukurti failo %s</string>
+  <string name="shareplugin_text_saved">Gautas tekstas, įrašytas į iškarpinę</string>
+  <string name="share_received_file">Bendrinti \"%s\"</string>
+  <string name="sftp_no_storage_locations_configured">Nėra sukonfigūruota jokių saugyklos vietų</string>
+  <string name="sftp_saf_permission_explanation">Norėdami gauti nuotolinę prieigą prie failų, turite sukonfigūruoti saugyklos vietas</string>
+  <string name="pref_plugin_telepathy">Siųsti SMS žinutę</string>
+  <string name="pref_plugin_telepathy_desc">Siųsti tekstines žinutes iš savo darbalaukio</string>
+  <string name="findmyphone_title">Rasti telefoną</string>
+  <string name="findmyphone_title_tablet">Rasti planšetę</string>
+  <string name="findmyphone_title_tv">Rasti televizorių</string>
+  <string name="findmyphone_description">Skambina į šį įrenginį, kad galėtumėte jį rasti</string>
+  <string name="telepathy_permission_explanation">Norėdami skaityti ir rašyti SMS žinutes iš savo darbalaukio, turite suteikti prieigą prie SMS žinučių</string>
+  <string name="telephony_permission_explanation">Norėdami matyti telefono skambučius darbalaukyje, turite suteikti prieigą prie telefono skambučių žurnalo ir telefono būsenos</string>
+  <string name="telephony_optional_permission_explanation">Norėdami vietoj adresato numerio matyti adresato vardą, turite suteikti priegą prie telefono adresatų</string>
+  <string name="contacts_permission_explanation">Norėdami bendrinti savo adresatų knygą su darbalaukiu, turite suteikti adresatų leidimą</string>
+  <string name="pref_plugin_mprisreceiver">Medijos leistuvės valdymas</string>
+  <string name="pref_plugin_mprisreceiver_desc">Valdyti savo telefono medijos leistuves iš kito įrenginio</string>
+  <string name="pref_plugin_findremotedevice">Rasti nuotolinį įrenginį</string>
+  <string name="pref_plugin_findremotedevice_desc">Skambinti į nuotolinį įrenginį</string>
+  <string name="ring">Skambinti</string>
+  <string name="pref_plugin_systemvolume">Sistemos garsumas</string>
+  <string name="pref_plugin_systemvolume_desc">Valdyti nuotolinio įrenginio sistemos garsumą</string>
+  <string name="no_app_for_opening">Šio failo atvėrimui nerasta jokios tinkamos programėlės</string>
+  <string name="send_clipboard">Siųsti iškarpinę</string>
+  <string name="tap_to_execute">Bakstelėkite, norėdami vykdyti</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Override Connect Cihazları</string>
+  <string name="add_command">Əmr əlavə etmək</string>
+  <string name="addcommand_explanation2">Sİz Override Connect sistem ayarlarında yeni əmrlər əlavə edə bilərsiniz</string>
+  <string name="add_command_description">İş masasında yeni əmr əlavə edə bilərsiniz</string>
+  <string name="copy_url_to_clipboard">URL\'u mübadilə buferinə kopyalamaq</string>
+  <string name="runcommand_notpaired">Cihaz qoşulmayıb</string>
+  <string name="runcommand_nosuchdevice">Belə cihaz yoxdur</string>
+</resources>

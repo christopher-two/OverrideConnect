@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">巻き戻し</string>
+  <string name="mpris_ff">早送り</string>
+  <string name="mpris_loop">繰り返し</string>
+  <string name="mpris_shuffle">シャッフル</string>
+  <string name="mpris_volume">音量</string>
+  <string name="no_players_connected">プレーヤーが見つかりませんでした</string>
+  <string name="mpris_stop">現在のプレーヤーを停止</string>
+  <string name="mute">ミュート</string>
+  <string name="mpris_open_url">このデバイスで再生を続ける</string>
+  <string name="cant_open_url">再生を続けるための URL を開けません</string>
+</resources>

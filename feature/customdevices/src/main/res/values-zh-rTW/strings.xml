@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">自訂裝置已刪除</string>
+  <string name="custom_device_list_help">如果未自動偵測到您的裝置，您可以點擊下方按鈕來新增其 IP 位址或主機名稱</string>
+  <string name="undo">復原</string>
+  <string name="add_device_dialog_title">新增裝置</string>
+  <string name="add_device_hint">主機名稱或 IP 位址</string>
+  <string name="ping_result">成功傳送測試封包，花費 %1$d 毫秒</string>
+  <string name="ping_failed">無法向裝置傳送測試封包</string>
+  <string name="ping_in_progress">正在傳送測試封包…</string>
+  <string name="device_host_invalid">主機是無效的。請使用有效的主機名稱、IPv4 位址或 IPv6 位址</string>
+  <string name="device_host_duplicate">主機已在清單中</string>
+</resources>

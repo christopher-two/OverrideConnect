@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">OK</string>
+  <string name="cancel">İmtina</string>
+  <string name="error_not_reachable">Cihaz əlçatmazdır</string>
+  <string name="notification_channel_default">Digər bildirişlər</string>
+  <string name="notification_channel_persistent">"Daimi  göstərici"</string>
+  <string name="notification_channel_media_control">Media İdarəsi</string>
+  <string name="notification_channel_filetransfer">Daxil olan fayl köçürməsi</string>
+  <string name="notification_channel_filetransfer_upload">Göndərilən fayl köçürməsi</string>
+  <string name="notification_channel_filetransfer_error">Fayl köçürülməsi xətası</string>
+  <string name="notification_channel_high_priority">Yüksək üstünlük</string>
+  <string name="notification_channel_receivenotification">Digar cihazlardan bilsirişlər</string>
+</resources>

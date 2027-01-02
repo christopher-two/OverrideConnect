@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Lyklaborðsinnsláttur er ekki studdur af paraða tækinu</string>
+  <string name="sendkeystrokes_send_to">Senda lyklaáslátt til</string>
+  <string name="sendkeystrokes_textbox_hint">Senda lyklaáslátt til hýsilvélar</string>
+  <string name="sendkeystrokes_disabled_toast">Sending lyklaásláttar er ekki virkt, virkjaðu það í stillingunum</string>
+  <string name="sendkeystrokes_sent_text">Sendi %1$s til tækisins %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Senda sem lyklaáslátt</string>
+  <string name="left_click">Senda vinstri músarsmell</string>
+  <string name="right_click">Senda hægri músarsmell</string>
+  <string name="middle_click">Senda miðjumúsarsmell</string>
+  <string name="show_keyboard">Birta lyklaborð</string>
+  <string name="show_mouse_and_keyboard">Birta mús og lyklaborð</string>
+  <string name="bigscreen_home">Heim</string>
+  <string name="bigscreen_up">Upp</string>
+  <string name="bigscreen_left">Vinstri</string>
+  <string name="bigscreen_select">Velja</string>
+  <string name="bigscreen_right">Hægri</string>
+  <string name="bigscreen_down">Niður</string>
+  <string name="bigscreen_back">Til baka</string>
+  <string name="bigscreen_mic">Hljóðnemi</string>
+  <string name="bigscreen_speech_extra_prompt">Tal</string>
+  <string name="clear_compose">Hreinsa</string>
+  <string name="send_compose">Senda</string>
+  <string name="open_compose_send">Semja texta</string>
+</resources>

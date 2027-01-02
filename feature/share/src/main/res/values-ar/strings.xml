@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="unknown_device">جهاز مجهول</string>
+  <string name="share_to">شارك مع…</string>
+  <string name="unreachable_share_toast">"سيقوم الجهاز بمشاركة العنوان  عند اتصاله بالإنترنت في المرة القادمة."</string>
+</resources>

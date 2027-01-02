@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">Waktu habis</string>
+  <string name="error_canceled_by_user">Dibatalkan oleh pengguna</string>
+  <string name="error_canceled_by_other_peer">Dibatalkan oleh kawan lain</string>
+  <string name="permission_explanation">Plugin ini perlu perizinan untuk kerja</string>
+  <string name="optional_permission_explanation">Anda perlu memberikan perizinan tambahan untuk memfungsikan semua fungsi</string>
+  <string name="runcommand_notreachable">Peranti tidak tercapai</string>
+</resources>

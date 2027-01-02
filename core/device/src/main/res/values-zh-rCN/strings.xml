@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">超时</string>
+  <string name="error_clocks_not_match">设备时钟不同步</string>
+  <string name="error_canceled_by_user">已被用户取消</string>
+  <string name="error_canceled_by_other_peer">已被其他对等点取消</string>
+  <string name="permission_explanation">这个插件需要权限才能工作</string>
+  <string name="optional_permission_explanation">您需要授予额外权限以启用全部功能</string>
+  <string name="runcommand_notreachable">设备不可达</string>
+</resources>

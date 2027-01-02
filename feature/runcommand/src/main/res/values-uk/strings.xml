@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Пристрої Override Connect</string>
+  <string name="add_command">Додати команду</string>
+  <string name="addcommand_explanation2">Ви можете додавати нові команди за допомогою Системних параметрів Override Connect</string>
+  <string name="add_command_description">Ви можете додавати команди на комп\'ютері</string>
+  <string name="copy_url_to_clipboard">Скопіювати адресу до буфера</string>
+  <string name="add_to_home_screen">Додати на домашню сторінку</string>
+  <string name="runcommand_notpaired">Пристрій не пов’язано</string>
+  <string name="runcommand_nosuchdevice">Такого пристрою не існує</string>
+  <string name="runcommand_stop">Зупинити виконання поточної команди</string>
+  <string name="runcommand_clear_output">Витерти виведене</string>
+</resources>

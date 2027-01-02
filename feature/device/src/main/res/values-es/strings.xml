@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Desvincular</string>
+  <string name="cancel_pairing">Cancelar vinculación</string>
+  <string name="encryption_info_title">Información de cifrado</string>
+  <string name="pair_requested">Vinculación solicitada</string>
+  <string name="pair_succeeded">Se vinculó correctamente</string>
+  <string name="request_pairing">Vincular</string>
+  <string name="pairing_accept">Aceptar</string>
+  <string name="pairing_reject">Rechazar</string>
+  <string name="protocol_version">Versión del protocolo:</string>
+  <string name="unreachable_unpaired_description">El dispositivo no está conectado ni vinculado</string>
+  <string name="plugins_need_permission">Algunos complementos necesitan permisos para funcionar (pulse para más información):</string>
+  <string name="plugins_need_optional_permission">Algunos complementos tienen funcionalidades desactivadas por falta de permisos (pulse para más información):</string>
+  <string name="device_battery">%1$d%%</string>
+  <string name="device_battery_charging">%1$d%% cargando</string>
+  <string name="device_allow_more_features">Permitir más funciones</string>
+  <string name="device_all_devices">Todos los dispositivos</string>
+  <string name="device_done">Listo</string>
+  <string name="device_pair_with_name">¿Emparejar con %1$s?</string>
+  <string name="device_pairing_check_code">Comprueba que este código coincida</string>
+  <string name="device_encryption_this_device">Este dispositivo · SHA-256</string>
+  <string name="device_encryption_remote_device">%1$s · SHA-256</string>
+  <string name="device_out_of_reach">Fuera de alcance</string>
+  <string name="device_make_sure_awake">Asegúrate de que %1$s esté despierto y en la misma red.</string>
+  <string name="device_pair_explanation">Ambos dispositivos podrán acceder el uno al otro. Empareja solo dispositivos que sean tuyos.</string>
+  <string name="device_ring_summary">Haz que el ordenador emita un pitido</string>
+  <string name="device_encryption">Cifrado</string>
+</resources>

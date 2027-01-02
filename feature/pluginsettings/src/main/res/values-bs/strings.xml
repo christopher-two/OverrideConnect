@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string-array name="mousepad_tap_entries">
+    <item>Left click</item>
+    <item>Right click</item>
+    <item>Middle click</item>
+    <item>Nothing</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Slowest</item>
+    <item>Above Slowest</item>
+    <item>Default</item>
+    <item>Above Default</item>
+    <item>Fastest</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>No Acceleration</item>
+    <item>Weakest</item>
+    <item>Weaker</item>
+    <item>Medium</item>
+    <item>Stronger</item>
+    <item>Strongest</item>
+  </string-array>
+  <string name="mpris_time_settings_title">Dugmad za naprijed/premotavanje</string>
+  <string-array name="mpris_time_entries">
+    <item>10 sekundi</item>
+    <item>20 sekundi</item>
+    <item>30 sekundi</item>
+    <item>1 minuta</item>
+    <item>2 minute</item>
+  </string-array>
+  <string name="plugin_settings_with_name">%s Postavke</string>
+  <string name="share_notification_preference">Glasne notifikacije</string>
+  <string name="share_notification_preference_summary">Vibriraj i reprodukuj zvuk kad se prima datoteka</string>
+  <string name="filter_apps_info">Notifikacije će biti sinhronizovane s izabranim aplikacijama.</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Top left</item>
+    <item>Top right</item>
+    <item>Bottom left</item>
+    <item>Bottom right</item>
+  </string-array>
+  <string-array name="convert_to_mms_after_entries">
+    <item>After one message</item>
+    <item>After two messages</item>
+    <item>After three messages</item>
+    <item>After four messages</item>
+    <item>After five messages</item>
+  </string-array>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">На весь экран</string>
+  <string name="presenter_exit">Закончить слайд-шоу</string>
+  <string name="presenter_change_zoom">Изменить масштаб</string>
+  <string name="presenter_show_timer">Показать таймер</string>
+  <string name="presenter_reset_timer">Сбросить таймер</string>
+  <string name="presenter_zoom">Масштаб</string>
+  <string name="presenter_zoom_in">Увеличить</string>
+  <string name="presenter_zoom_out">Уменьшить</string>
+</resources>

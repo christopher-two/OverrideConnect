@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Нетиповий пристрій вилучено</string>
+  <string name="custom_device_list_help">Якщо ваш пристрій не було виявлено автоматично, ви можете додати його IP-адресу або назву вузла, натиснувши кнопку нижче</string>
+  <string name="undo">Скасувати</string>
+  <string name="add_device_dialog_title">Додавання пристрою</string>
+  <string name="add_device_hint">Назва або IP-адреса вузла</string>
+  <string name="ping_result">Виконано зондування за %1$d мілісекунд</string>
+  <string name="ping_failed">Не вдалося зондувати пристрій</string>
+  <string name="ping_in_progress">Зондування…</string>
+  <string name="device_host_invalid">Вузол є некоректним. Скористайтеся коректною назвою вузла, IPv4 або IPv6</string>
+  <string name="device_host_duplicate">Запис вузла вже є у списку</string>
+</resources>

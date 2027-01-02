@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">페어링 해제</string>
+  <string name="cancel_pairing">페어링 취소</string>
+  <string name="encryption_info_title">암호화 정보</string>
+  <string name="pair_requested">페어링 요청됨</string>
+  <string name="pair_succeeded">페어링 성공</string>
+  <string name="request_pairing">페어링 요청</string>
+  <string name="pairing_accept">수락</string>
+  <string name="pairing_reject">거부</string>
+  <string name="protocol_version">프로토콜 버전:</string>
+  <string name="unreachable_unpaired_description">장치에 접근할 수 없고 페어링되지 않았음</string>
+  <string name="plugins_need_permission">권한이 필요한 플러그인(정보를 보려면 누르기):</string>
+  <string name="plugins_need_optional_permission">일부 플러그인은 권한이 없어서 비활성화되었습니다(정보를 보려면 누르기):</string>
+</resources>

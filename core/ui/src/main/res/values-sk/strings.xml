@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">Nájsť môj tablet</string>
+  <string name="pref_plugin_mousepad">Vzdialený vstup</string>
+  <string name="pref_plugin_mpris">Multimediálne ovládače</string>
+  <string name="pref_plugin_runcommand">Spustenie príkazu</string>
+  <string name="device_list_empty">Žiadne zariadenia</string>
+  <string name="open_settings">Otvoriť nastavenia</string>
+  <string name="open_mpris_controls">Multimediálny ovládač</string>
+  <string name="device_menu_plugins">Nastavenia zás. modulu</string>
+  <string name="mpris_play">Prehrať</string>
+  <string name="mpris_pause">Pozastaviť</string>
+  <string name="mpris_previous">Predošlé</string>
+  <string name="mpris_next">Nasledovné</string>
+  <string name="share">Zdieľať</string>
+  <string name="send_files">Odoslať súbory</string>
+  <string name="refresh">Obnoviť</string>
+  <string name="unreachable_description">Toto spárované zariadenie nie je dosiahnuteľné. Prosím, uistite sa, že je pripojené k rovnakej sieti ako vy.</string>
+  <string name="findmyphone_found">Nájdené</string>
+  <string name="close">Zavrieť</string>
+  <string name="addcommand_explanation">Nie sú registrované žiadne príkazy</string>
+  <string name="clipboard_toast">Uložené do schránky</string>
+  <string name="runcommand_noruncommandplugin">Toto zariadenie nemá povolený zásuvný modul spustenia príkazu</string>
+  <string name="devices">Zariadenia</string>
+  <string name="location_permission_needed_title">Potrebné oprávnenia</string>
+  <string name="plugin_stats">Nastavenia zás. modulu</string>
+</resources>

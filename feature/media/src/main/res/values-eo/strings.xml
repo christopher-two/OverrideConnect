@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Rebobeni</string>
+  <string name="mpris_ff">Rapide antaŭen</string>
+  <string name="mpris_loop">Bukli</string>
+  <string name="mpris_shuffle">Miksi</string>
+  <string name="mpris_volume">Laŭteco</string>
+  <string name="no_players_connected">Neniuj ludantoj trovitaj</string>
+  <string name="mpris_stop">Halti la nunan ludanton</string>
+  <string name="mute">Silentigi</string>
+  <string name="mpris_open_url">Daŭre ludi ĉi tie</string>
+  <string name="cant_open_url">Ne povas malfermi URL por daŭrigi ludadon</string>
+</resources>

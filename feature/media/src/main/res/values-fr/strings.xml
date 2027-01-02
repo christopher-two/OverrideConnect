@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Retour rapide</string>
+  <string name="mpris_ff">Avance rapide</string>
+  <string name="mpris_loop">En boucle</string>
+  <string name="mpris_shuffle">Mélanger</string>
+  <string name="mpris_volume">Volume</string>
+  <string name="no_players_connected">Aucun lecteur trouvé</string>
+  <string name="mpris_stop">Arrêter le lecteur actuel</string>
+  <string name="mute">Muet</string>
+  <string name="mpris_open_url">Continuer la lecture ici</string>
+  <string name="cant_open_url">Impossible d\'ouvrir l\'URL pour continuer la lecture</string>
+</resources>

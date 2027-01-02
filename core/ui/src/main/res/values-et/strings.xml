@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_mousepad">Kaugsisestus</string>
+  <string name="pref_plugin_mpris">Multimeedia juhtimine</string>
+  <string name="pref_plugin_runcommand">Käsu käivitamine</string>
+  <string name="device_list_empty">Seadmed puuduvad</string>
+  <string name="open_settings">Ava seadistused</string>
+  <string name="open_mpris_controls">Multimeedia juhtimine</string>
+  <string name="device_menu_plugins">Plugina seadistused</string>
+  <string name="mpris_play">Esita</string>
+  <string name="mpris_pause">Paus</string>
+  <string name="mpris_previous">Eelmine</string>
+  <string name="mpris_next">Järgmine</string>
+  <string name="share">Jaga</string>
+  <string name="send_files">Saada faile</string>
+  <string name="refresh">Värskenda</string>
+  <string name="unreachable_description">See paardunud seade pole saadaval. Kontrolli, kas see on ikka ühendatud sinuga samasse võrku.</string>
+  <string name="findmyphone_found">Leitud</string>
+  <string name="close">Sulge</string>
+  <string name="addcommand_explanation">Ühtegi käsku pole registreeritud</string>
+  <string name="clipboard_toast">Kopeeriti lõikepuhvrisse</string>
+  <string name="runcommand_noruncommandplugin">Sel seadmel ei ole käsu käivitamise plugin sisse lülitatud</string>
+  <string name="devices">Seadmed</string>
+  <string name="location_permission_needed_title">Õigusenõue</string>
+</resources>

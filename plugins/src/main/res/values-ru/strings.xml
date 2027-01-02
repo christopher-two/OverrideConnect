@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">События телефонии</string>
+  <string name="pref_plugin_telephony_desc">Посылать уведомления о входящих звонках</string>
+  <string name="pref_plugin_battery">Сведения о состоянии батареи</string>
+  <string name="pref_plugin_battery_desc">Периодически сообщать о состоянии батареи</string>
+  <string name="pref_plugin_connectivity_report">Сведения о возможности подключения</string>
+  <string name="pref_plugin_connectivity_report_desc">Сведения о силе и статусе сигнала</string>
+  <string name="pref_plugin_digitizer_desc">Использование мобильного устройства в качестве сенсорного графического планшета</string>
+  <string name="pref_plugin_sftp">Доступ к файловой системе</string>
+  <string name="pref_plugin_sftp_desc">Позволяет удалённо просматривать файловую систему данного устройства</string>
+  <string name="pref_plugin_clipboard">Синхронизация буфера обмена</string>
+  <string name="pref_plugin_clipboard_desc">Общий буфер обмена</string>
+  <string name="pref_plugin_clipboard_sent">Буфер обмена передан</string>
+  <string name="pref_plugin_mousepad_desc_nontv">Использование телефона или планшета в качестве сенсорной панели и клавиатуры</string>
+  <string name="pref_plugin_presenter">Пульт для управления презентациями</string>
+  <string name="pref_plugin_presenter_desc">Использование телефона для смены слайдов презентации</string>
+  <string name="pref_plugin_remotekeyboard_ime">Приём нажатий клавиш (через клавиатуру Android)</string>
+  <string name="pref_plugin_remotekeyboard_accessibility">Приём нажатий клавиш (через специальные возможности)</string>
+  <string name="pref_plugin_remotekeyboard_desc">Получение нажатий клавиш с удалённых устройств</string>
+  <string name="pref_plugin_mpris_desc">Предоставляет дистанционное управление медиапроигрывателем</string>
+  <string name="pref_plugin_runcommand_desc">Удалённый запуск команд с телефона или планшета</string>
+  <string name="pref_plugin_contacts">Синхронизация контактов</string>
+  <string name="pref_plugin_contacts_desc">Разрешить синхронизацию адресной книги устройства</string>
+  <string name="pref_plugin_ping">Проверка связи</string>
+  <string name="pref_plugin_ping_desc">Отправка и получение тестовых запросов</string>
+  <string name="pref_plugin_notifications">Синхронизация уведомлений</string>
+  <string name="pref_plugin_notifications_desc">Доступ к уведомлениям с других устройств</string>
+  <string name="pref_plugin_receive_notifications">Получение уведомлений</string>
+  <string name="pref_plugin_receive_notifications_desc">Получение уведомлений с другого устройства и показ их на Android</string>
+  <string name="pref_plugin_sharereceiver">Общие данные и приём данных</string>
+  <string name="pref_plugin_sharereceiver_desc">Общие файлы и адреса URL для устройств</string>
+  <string name="pref_plugin_inputdevicesreceiver">Общий ввод с устройств</string>
+  <string name="pref_plugin_inputdevicesreceiver_desc">Общий доступ к мыши и клавиатуре с удалённым устройством</string>
+  <string name="open_accessibility_settings">Открыть параметры специальных возможностей</string>
+  <string name="open_input_settings">Открыть параметры клавиатуры</string>
+  <string name="no_permissions">Разрешите доступ к уведомлениям</string>
+  <string name="no_permission_mprisreceiver">Чтобы управлять мультимедийными проигрывателями, необходимо разрешить доступ к уведомлениям</string>
+  <string name="no_permissions_remotekeyboard_ime">Чтобы получать нажатия клавиш, включите удалённую клавиатуру Override Connect как метод ввода Android</string>
+  <string name="no_permissions_remotekeyboard_accessibility">Чтобы получать нажатия клавиш, предоставьте разрешения специальных возможностей</string>
+  <string name="send_ping">Отправить тестовый сигнал</string>
+  <string name="remotekeyboard_not_connected">Нет активного соединения с удалённой клавиатурой, создайте такое соединение в Override Connect</string>
+  <string name="remotekeyboard_connected">Соединение с удалённой клавиатурой активно</string>
+  <string name="remotekeyboard_multiple_connections">Подключено более одной удалённой клавиатуры, выберите устройство для настройки</string>
+  <string name="open_mousepad">Удалённый ввод</string>
+  <string name="open_mousepad_tv">Пульт телевизора</string>
+  <string name="mouse_receiver_plugin_description">Получать движения удалённой мыши</string>
+  <string name="mouse_receiver_plugin_name">Инструмент получения движений мыши</string>
+  <string name="mouse_receiver_no_permissions">Чтобы получать сенсорный ввод с удалённого устройства, предоставьте разрешения специальных возможностей</string>
+  <string name="unknown_sender">Неизвестный отправитель</string>
+  <plurals name="incoming_file_title"><item quantity="one">Получение %1$d файла с %2$s</item><item quantity="few">Получение %1$d файлов с %2$s</item><item quantity="many">Получение %1$d файлов с %2$s</item><item quantity="other">Получение %1$d файла с %2$s</item></plurals>
+  <plurals name="incoming_files_text"><item quantity="one">(Файл %2$d из %3$d): %1$s</item><item quantity="few">(Файл %2$d из %3$d): %1$s</item><item quantity="many">(Файл %2$d из %3$d): %1$s</item><item quantity="other">Файл: %1$s</item></plurals>
+  <plurals name="outgoing_file_title"><item quantity="one">Передача %1$d файла на %2$s</item><item quantity="few">Передача %1$d файлов на %2$s</item><item quantity="many">Передача %1$d файлов на %2$s</item><item quantity="other">Передача %1$d файла на %2$s</item></plurals>
+  <plurals name="outgoing_files_text"><item quantity="one">(Файл %2$d из %3$d): %1$s</item><item quantity="few">(Файл %2$d из %3$d): %1$s</item><item quantity="many">(Файл %2$d из %3$d): %1$s</item><item quantity="other">Файл: %1$s</item></plurals>
+  <plurals name="received_files_title"><item quantity="one">С %1$s получен %2$d файл</item><item quantity="few">С %1$s получены %2$d файла</item><item quantity="many">С %1$s получено %2$d файлов</item><item quantity="other">С %1$s получен файл</item></plurals>
+  <plurals name="received_files_fail_title"><item quantity="one">Не удалось получить %2$d из %3$d файла с %1$s</item><item quantity="few">Не удалось получить %2$d из %3$d файлов с %1$s</item><item quantity="many">Не удалось получить %2$d из %3$d файлов с %1$s</item><item quantity="other">Не удалось получить файл с %1$s</item></plurals>
+  <plurals name="sent_files_title"><item quantity="one">На %1$s передан %2$d файл</item><item quantity="few">На %1$s переданы %2$d файла</item><item quantity="many">На %1$s переданы %2$d файлов</item><item quantity="other">На %1$s передан %2$d файл</item></plurals>
+  <plurals name="send_files_fail_title"><item quantity="one">Не удалось передать %2$d из %3$d файлов на %1$s</item><item quantity="few">Не удалось передать %2$d из %3$d файлов на %1$s</item><item quantity="many">Не удалось передать %2$d из %3$d файлов на %1$s</item><item quantity="other">Не удалось передать файл на %1$s</item></plurals>
+  <string name="tap_to_open">Коснитесь, чтобы открыть</string>
+  <string name="received_file_text">Коснитесь, чтобы открыть «%1s»</string>
+  <string name="cannot_create_file">Не удалось создать файл «%s»</string>
+  <string name="mpris_notifications_explanation">Чтобы показывать удалённые медиафайлы в панели уведомлений, требуется разрешение на уведомления</string>
+  <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
+  <string name="shareplugin_text_saved">Получен текст, он сохранён в буфер обмена</string>
+  <string name="share_received_file">Совместное использование «%s»</string>
+  <string name="sftp_no_storage_locations_configured">Нет настроенных хранилищ</string>
+  <string name="sftp_saf_permission_explanation">Для удалённого доступа к файлам необходимо настроить местоположения хранилищ</string>
+  <string name="sftp_manage_storage_permission_explanation">Чтобы разрешить удалённый доступ к файлам на этом устройстве, необходимо предоставить Override Connect управление хранилищем.</string>
+  <string name="sftp_missing_permission_error">Отсутствуют разрешения: доступ к файловой системе</string>
+  <string name="sftp_could_not_determine_ip">Не удалось определить локальный IP-адрес</string>
+  <string name="use_digitizer">Использовать как планшет для рисования</string>
+  <string name="pref_plugin_telepathy">Отправить SMS</string>
+  <string name="pref_plugin_telepathy_desc">Отправка SMS-сообщений с рабочего стола</string>
+  <string name="findmyphone_title">Поиск телефона</string>
+  <string name="findmyphone_title_tablet">Поиск планшета</string>
+  <string name="findmyphone_title_tv">Поиск телевизора</string>
+  <string name="findmyphone_description">Подача звукового сигнала на устройство, чтобы его можно было найти</string>
+  <string name="share_optional_permission_explanation">Для получения общих файлов нужно разрешить доступ к хранилищу</string>
+  <string name="share_notifications_explanation">Чтобы видеть ход передачи и получения файлов, необходимо разрешить показ уведомлений.</string>
+  <string name="telepathy_permission_explanation">Чтобы просматривать и отправлять SMS с рабочего стола, необходимо дать разрешение на доступ к SMS</string>
+  <string name="telephony_permission_explanation">Чтобы видеть телефонные звонки на рабочем столе, необходимо дать разрешение на доступ к журналу звонков и состоянию телефона</string>
+  <string name="telephony_optional_permission_explanation">Чтобы видеть имя контакта вместо номера телефона, необходимо предоставить доступ к контактам</string>
+  <string name="contacts_permission_explanation">Чтобы поделиться адресной книгой с рабочим столом, необходимо дать разрешение на доступ к контактам</string>
+  <string name="contacts_per_device_confirmation">Контакты из телефона будут скопированы на это устройство, чтобы их можно было использовать в приложении Override Connect SMS и других приложениях.</string>
+  <string name="pref_plugin_mprisreceiver">Управление медиапроигрывателем</string>
+  <string name="pref_plugin_mprisreceiver_desc">Управление воспроизведением на телефоне с другого устройства</string>
+  <string name="runcommand_widget_no_device">Нажмите на заголовок, чтобы выбрать устройство.</string>
+  <string name="pref_plugin_findremotedevice">Найти удалённое устройство</string>
+  <string name="pref_plugin_findremotedevice_desc">Позвонить на удалённое устройство</string>
+  <string name="ring">Звонок</string>
+  <string name="pref_plugin_systemvolume">Системная громкость</string>
+  <string name="pref_plugin_systemvolume_desc">Управление системной громкостью удалённого устройства</string>
+  <string name="no_app_for_opening">Для открытия этого файла нет подходящих приложений</string>
+  <string name="send_clipboard">Передать буфер обмена</string>
+  <string name="tap_to_execute">Коснитесь, чтобы выполнить действие</string>
+  <string name="receive_notifications_permission_explanation">Для получения уведомлений с других устройств необходимо разрешить уведомления</string>
+  <string name="findmyphone_notifications_explanation">Разрешение на уведомления необходимо, чтобы телефон мог звонить при работе приложения в фоновом режиме</string>
+  <string name="mpris_keepwatching">Продолжить воспроизведение</string>
+</resources>

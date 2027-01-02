@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Override Connect -laitteet</string>
+  <string name="add_command">Lisää komento</string>
+  <string name="addcommand_explanation2">Voit lisätä uusia komentoja Override Connectin järjestelmäasetuksissa</string>
+  <string name="add_command_description">Voit lisätä komentoja työpöydälle</string>
+  <string name="copy_url_to_clipboard">Kopioi verkko-osoite leikepöydälle</string>
+  <string name="runcommand_notpaired">Laitetta ei ole kytketty pariksi</string>
+  <string name="runcommand_nosuchdevice">Tätä laitetta ei ole</string>
+  <string name="runcommand_stop">Pysäytä nykyinen komento</string>
+  <string name="runcommand_clear_output">Tyhjennä tuloste</string>
+</resources>

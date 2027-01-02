@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Ihågkomna apparater</string>
+  <string name="pairing_missing_local_network_permission">Saknar rättigheter att komma åt närliggande apparater, programmet kommer inte att fungera.</string>
+  <string name="pairing_duplicate_names">Varning: Det finns flera enheter med samma namn.</string>
+  <string name="protocol_version_newer">Apparaten använder en nyare protokollversion</string>
+  <string name="no_wifi">Du är inte ansluten till ett WIFI-nätverk, så du kanske inte kan se alla apparater. Klicka här för att aktivera WIFI.</string>
+  <string name="on_non_trusted_message">Använder inte ett pålitligt nätverk: automatisk upptäckt är inaktiverad.</string>
+  <string name="no_notifications">Underrättelser är inaktiverade, så underrättelser om inkommande parkopplingsbegäran tas inte emot.</string>
+</resources>

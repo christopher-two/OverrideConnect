@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">Çizim tableti</string>
+  <string name="pref_plugin_mousepad">Uzaktan giriş</string>
+  <string name="pref_plugin_mpris">Çoklu ortam denetimleri</string>
+  <string name="pref_plugin_runcommand">Komut Çalıştır</string>
+  <string name="device_list_empty">Aygıt yok</string>
+  <string name="open_settings">Ayarları aç</string>
+  <string name="open_mpris_controls">Çoklu ortam denetimi</string>
+  <string name="device_menu_plugins">Eklenti ayarları</string>
+  <string name="mpris_play">Oynat</string>
+  <string name="mpris_pause">Duraklat</string>
+  <string name="mpris_previous">Önceki</string>
+  <string name="mpris_next">Sonraki</string>
+  <string name="share">Paylaş</string>
+  <string name="send_files">Dosyaları gönder</string>
+  <string name="refresh">Yenile</string>
+  <string name="unreachable_description">Eşleştirilmiş aygıt ulaşılabilir değil. Aynı ağa bağlı olduğundan emin olun.</string>
+  <string name="findmyphone_found">Bulundu</string>
+  <string name="close">Kapat</string>
+  <string name="addcommand_explanation">Kayıtlı komut yok</string>
+  <string name="clipboard_toast">Panoya kopyalandı</string>
+  <string name="runcommand_noruncommandplugin">Bu aygıtta Komut Çalıştır Eklentisi etkin değil</string>
+  <string name="devices">Aygıtlar</string>
+  <string name="location_permission_needed_title">İzin gerekli</string>
+  <string name="plugin_stats">Eklenti İstatistikleri</string>
+</resources>

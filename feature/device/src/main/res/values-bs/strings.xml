@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Razdvoji</string>
+  <string name="pair_requested">Uparivanje zatraženo</string>
+  <string name="request_pairing">Zatraži uparivanje</string>
+  <string name="pairing_accept">Prihvati</string>
+  <string name="pairing_reject">Odbij</string>
+</resources>

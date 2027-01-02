@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Override Connect -ის მოწყობილობები</string>
+  <string name="add_command">ბრძანების დამატება</string>
+  <string name="add_command_description">შეგიძლიათ სამუშაო მაგიდაზე ბრძანებები დაამატოთ</string>
+  <string name="copy_url_to_clipboard">URL-ის ბუფერში კოპირება</string>
+  <string name="runcommand_notpaired">მოწყობილობა დაწყვილებული არაა</string>
+  <string name="runcommand_nosuchdevice">მოწყობილობა არ არსებობს</string>
+  <string name="runcommand_stop">მიმდინარე ბრძანების გაჩერება</string>
+  <string name="runcommand_clear_output">გამოტანის გასუფთავება</string>
+</resources>

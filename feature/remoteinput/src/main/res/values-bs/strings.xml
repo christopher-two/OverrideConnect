@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="right_click">Pošalji Desni Klik</string>
+  <string name="middle_click">Pošalji Srednji Klik</string>
+  <string name="show_keyboard">Pokaži Tastaturu</string>
+</resources>

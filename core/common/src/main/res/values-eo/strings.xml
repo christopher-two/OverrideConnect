@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">Bone</string>
+  <string name="cancel">Nuligi</string>
+  <string name="error_not_reachable">Aparato ne atingebla</string>
+  <string name="notification_channel_default">Aliaj sciigoj</string>
+  <string name="notification_channel_persistent">Konstanta indikilo</string>
+  <string name="notification_channel_media_control">Media-mastrumo</string>
+  <string name="notification_channel_filetransfer">Envenanta dosiertransigo</string>
+  <string name="notification_channel_filetransfer_upload">Eliranta dosiertransigo</string>
+  <string name="notification_channel_filetransfer_error">Eraro pri dosiertransigo</string>
+  <string name="notification_channel_high_priority">Alta prioritato</string>
+  <string name="notification_channel_receivenotification">Sciigoj de aliaj aparatoj</string>
+  <string name="notification_channel_keepwatching">Daŭrigi ludadon</string>
+</resources>

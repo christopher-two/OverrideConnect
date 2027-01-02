@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Упамћени уређаји</string>
+  <string name="pairing_missing_local_network_permission">Недостаје дозвола за приступ оближњим уређајима, програм неће радити.</string>
+  <string name="pairing_duplicate_names">Пажња: постоји више уређаја са истим именом.</string>
+  <string name="protocol_version_newer">Овај уређај користи новију верзију протокола</string>
+  <string name="no_wifi">Нисте повезани на вај‑фај мрежу, па можда нећете видети ниједан уређај. Кликните овде да укључите вај‑фај.</string>
+  <string name="on_non_trusted_message">Нисте на поузданој мрежи: аутоматско откривање је искључено.</string>
+  <string name="no_notifications">Обавештења су искључена, нећете добијати обавештења о долазним захтевима за упаривање.</string>
+</resources>

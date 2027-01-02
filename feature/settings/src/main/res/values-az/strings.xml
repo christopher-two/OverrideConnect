@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">Səhv cihaz adı</string>
+  <string name="custom_device_list">Cihazı İP ilə əlavə etmək</string>
+  <string name="device_rename_title">Cihazın adını dəyişmək</string>
+  <string name="device_rename_confirm">Adını Dəyişmək</string>
+  <string name="no_file_browser">Fayllara baxma vasitəsi quraşdırılmayıb.</string>
+  <string name="settings_rename">Cihazın adı</string>
+  <string name="setting_persistent_notification">Daimi bildirişi göstərmək</string>
+  <string name="setting_persistent_notification_oreo">Daimi bildiriş</string>
+  <string name="setting_persistent_notification_description">Bildiriş ayarlarında aktiv/deaktiv etmək üçün toxunun</string>
+  <string name="theme_dialog_title">Mövzunu seçin</string>
+</resources>

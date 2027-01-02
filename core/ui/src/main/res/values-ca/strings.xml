@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">Tauleta de dibuix</string>
+  <string name="pref_plugin_mousepad">Entrada remota</string>
+  <string name="pref_plugin_mpris">Controls multimèdia</string>
+  <string name="pref_plugin_runcommand">Executa una ordre</string>
+  <string name="device_list_empty">No hi ha cap dispositiu</string>
+  <string name="open_settings">Obre l\'arranjament</string>
+  <string name="open_mpris_controls">Control multimèdia</string>
+  <string name="device_menu_plugins">Arranjament dels connectors</string>
+  <string name="mpris_play">Reprodueix</string>
+  <string name="mpris_pause">Pausa</string>
+  <string name="mpris_previous">Anterior</string>
+  <string name="mpris_next">Següent</string>
+  <string name="share">Comparteix</string>
+  <string name="send_files">Envia fitxers</string>
+  <string name="refresh">Actualitza</string>
+  <string name="unreachable_description">Aquest dispositiu aparellat no és accessible. Assegureu-vos que està connectat a la mateixa xarxa.</string>
+  <string name="findmyphone_found">S\'ha trobat</string>
+  <string name="close">Tanca</string>
+  <string name="addcommand_explanation">No hi ha cap ordre registrada</string>
+  <string name="clipboard_toast">Copiat al porta-retalls</string>
+  <string name="runcommand_noruncommandplugin">Aquest dispositiu no té activat el connector d\'executar ordres</string>
+  <string name="devices">Dispositius</string>
+  <string name="location_permission_needed_title">Es requereix permís</string>
+  <string name="plugin_stats">Estadístiques del connector</string>
+</resources>

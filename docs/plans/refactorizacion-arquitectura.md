@@ -1,6 +1,6 @@
 # Plan de refactorización de la arquitectura
 
-Objetivo: que el código cumpla las guías de `RulesDevelop`. Primero en **un solo módulo Gradle**, con las fronteras marcadas por paquetes. La división en módulos llegará después, cuando la arquitectura esté aprobada.
+Objetivo: que el código cumpla las guías de `RulesDevelop`. Primero en **un solo módulo Gradle**, con las fronteras marcadas por paquetes, y después en varios, con la arquitectura ya aprobada ([decisión 0002](../decisions/0002-modulos-de-gradle.md)).
 
 ## 1. Punto de partida
 
@@ -21,16 +21,20 @@ El problema de fondo es la dirección de las dependencias: la red (`backends`) i
 
 ## 2. Estructura objetivo
 
-Todo bajo `org.kde.kdeconnect`:
+Todo bajo `org.kde.kdeconnect`. `app` es el módulo raíz; `plugins` y cada carpeta de `core` y `feature` son módulos:
 
 ```text
-app/                 composición: Application, módulos de Koin, registro de pantallas
+app/                 composición: Application, toda la inyección, actividades y registro de pantallas
 core/
   common/            dispatchers y utilidades transversales
   designsystem/      tema, tokens, formas, iconos y componentes base
   ui/                piezas compartidas que conocen la app
   connection/        contratos de conexión y enlaces LAN y Bluetooth
-  device/            dispositivo, emparejamiento, protocolo y contrato de plugin
+  device/            dispositivo, emparejamiento y contrato de plugin
+  protocol/          paquetes, tipos de dispositivo y claves de los plugins
+  network/           peticiones a internet
+  picture/           imágenes
+  testing/           dobles de prueba compartidos
   security/          claves y certificados
 feature/
   navigation/        rutas, navegadores, controlador y wrappers
@@ -38,7 +42,7 @@ feature/
     domain/          modelos, contratos y casos de uso, sin Android
     data/            implementaciones de los contratos
     presentation/    Root + Screen + Preview, ViewModel, State, Action, Event, components/
-    di/              módulo de Koin de la feature
+plugins/             protocolo de cada plugin, sin pantallas
 ```
 
 Cada plugin con pantalla o lógica propia (multimedia, comandos, compartir, etc.) pasa a ser una feature.
@@ -68,9 +72,9 @@ Cada etapa deja la app compilando, con los tests en verde y probada en un dispos
 | 6 | Emparejamiento, dispositivo, lista de plugins, ajustes y acerca de | Hecha y aprobada |
 | 7 | Plugins uno a uno, de menor a mayor: comandos, presentador, compartir, entrada remota, multimedia, y los ajustes de todos los plugins | Hecha y aprobada |
 | 8 | Enlaces LAN y Bluetooth, SMS, SFTP: dispatchers inyectados y archivos por responsabilidad | Hecha y aprobada |
-| 9 | Comprobaciones automáticas de las reglas y revisión final | Hecha |
-| 9b | Objetos globales del núcleo a Koin y peticiones a internet con Ktor | Hecha, pendiente de revisar |
-| 10 | División en módulos Gradle y `build-logic`, solo tras aprobar la arquitectura | Bloqueada |
+| 9 | Comprobaciones automáticas de las reglas y revisión final | Hecha y aprobada |
+| 9b | Objetos globales del núcleo a Koin y peticiones a internet con Ktor | Hecha y aprobada |
+| 10 | División en módulos Gradle y `build-logic`, con toda la inyección en la app | Hecha, pendiente de revisar |
 
 La etapa 4 va antes de las pantallas grandes porque todas leen `Device` directamente.
 
@@ -78,13 +82,13 @@ La etapa 4 va antes de las pantallas grandes porque todas leen `Device` directam
 
 - `plugins/<x>` queda como capa de protocolo: recibe y envía paquetes y no importa ninguna feature.
 - `ClipboardFloatingActivity` sigue en su plugin porque no tiene interfaz: solo lee el portapapeles y se cierra.
-- `app/plugins` ejecuta las acciones sin pantalla de los plugins y muestra los diálogos de permisos. Necesita los plugins y los ajustes a la vez, así que se queda en `app`.
+- `core/device` ejecuta las acciones sin pantalla de los plugins (`PluginToolRunner`), y `feature/pluginsettings` muestra los diálogos de permisos. La app los conecta con la pantalla del dispositivo.
 - `DeviceRepository` entrega `Device`, que es mutable y depende de Android. Las features lo convierten en modelos inmutables en su capa `data`.
 
 Quedan para decidir:
 
 - `NotificationsPlugin` (unas 600 líneas) y `RemoteKeyboardPlugin` (unas 500) siguen siendo los archivos más largos.
-- `KdeConnectAccessibilityService` sigue fuera de las cuatro partes de la app, porque moverlo lo desactivaría en los teléfonos que ya lo usan.
+- `KdeConnectAccessibilityService` está en el módulo `plugins`, pero fuera de su paquete, porque cambiarle el nombre lo desactivaría en los teléfonos que ya lo usan.
 
 Fallos que ya estaban antes de la refactorización, vistos al probar en el emulador y ya corregidos:
 

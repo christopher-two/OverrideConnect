@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Cancelar emparelhamento</string>
+  <string name="cancel_pairing">Cancelar emparelhamento</string>
+  <string name="encryption_info_title">Informação de criptografia</string>
+  <string name="pair_requested">Solicitação de emparelhamento</string>
+  <string name="pair_succeeded">Emparelhado com sucesso</string>
+  <string name="request_pairing">Solicitar emparelhamento</string>
+  <string name="pairing_accept">Aceitar</string>
+  <string name="pairing_reject">Rejeitar</string>
+  <string name="protocol_version">Versão do protocolo:</string>
+  <string name="unreachable_unpaired_description">Dispositivo não acessível e não emparelhado</string>
+  <string name="plugins_need_permission">Alguns plugins precisam de permissões para funcionar (toque para mais informações):</string>
+  <string name="plugins_need_optional_permission">Alguns plugins possuem recursos desativados devido à falta de permissões (toque para obter mais informações):</string>
+</resources>

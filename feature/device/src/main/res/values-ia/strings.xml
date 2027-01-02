@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">De-Associa</string>
+  <string name="pair_requested">Coppiar requirite</string>
+  <string name="pair_succeeded">"Coppiar  succedite"</string>
+  <string name="pairing_accept">Accepta</string>
+  <string name="pairing_reject">Rejecta</string>
+  <string name="protocol_version">Version de protocollo :</string>
+</resources>

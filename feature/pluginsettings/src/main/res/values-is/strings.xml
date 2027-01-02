@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="remotekeyboard_editing_only_title">Aðeins meðhöndla fjartengda lykla við breytingar/ritun</string>
+  <string name="mousepad_sensitivity_settings_title">Stilla næmni snertiplatta</string>
+  <string name="mousepad_mouse_buttons_title">Birta músarhnappa</string>
+  <string name="mousepad_acceleration_profile_settings_title">Stilla hröðun bendils</string>
+  <string name="mousepad_scroll_direction_title">Öfug skrunstefna</string>
+  <string name="mousepad_scroll_sensitivity_title">Næmni skruns</string>
+  <string name="gyro_mouse_enabled_title">Virkja mús með snúningsnema</string>
+  <string name="gyro_mouse_sensitivity_title">Næmni snúningsnema</string>
+  <string name="bigscreen_show_home_title">Birta Heim-hnapp</string>
+  <string name="bigscreen_show_back_title">Birta Til baka-hnapp</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Vinstri músarsmellur</item>
+    <item>Hægri músarsmellur</item>
+    <item>Miðjumúsarsmellur</item>
+    <item>Ekkert</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Hægast</item>
+    <item>Hraðar en hægast</item>
+    <item>Sjálfgefið</item>
+    <item>Hraðar en sjálfgefið</item>
+    <item>Hraðasta</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Engin hröðun</item>
+    <item>Veikast</item>
+    <item>Veikara</item>
+    <item>Miðlungs</item>
+    <item>Sterkara</item>
+    <item>Sterkast</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_title">Senda lyklaáslátt</string>
+  <string name="sendkeystrokes_pref_enabled">Virkja sendingu lyklaásláttar</string>
+  <string name="sendkeystrokes_pref_enabled_summary">Hlusta eftir gögnum með MIME-tegund \'text/x-keystrokes\'</string>
+  <string name="sendkeystrokes_safe_text_enabled">Senda öruggan texta strax</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Senda stutta strengi einungis með tölum án staðfestingar</string>
+  <string name="mpris_time_settings_title">Áfram- og afturábak-hnappar</string>
+  <string name="mpris_time_settings_summary">Aðlagaðu tímann þegar ýtt er á hraðspólun/spóla til baka</string>
+  <string-array name="mpris_time_entries">
+    <item>10 sekúndur</item>
+    <item>20 sekúndur</item>
+    <item>30 sekúndur</item>
+    <item>1 mínúta</item>
+    <item>2 mínútur</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Birta tilkynningar fyrir margmiðlunarstýringar</string>
+  <string name="mpris_notification_settings_summary">Gerir kleift að stýra margmiðlunarspilurunum þínum án þess að opna Override Connect</string>
+  <string name="plugin_settings_with_name">Stillingar %s</string>
+  <string name="share_notification_preference">Háværar tilkynningar</string>
+  <string name="share_notification_preference_summary">Titra og spila hljóð þegar tekið er á móti skrá</string>
+  <string name="share_destination_customize_summary_disabled">Mótteknar skrár munu birtast í niðurhalsmöppu</string>
+  <string name="share_destination_customize_summary_enabled">Skrár verða geymdar í möppunni hér fyrir neðan</string>
+  <string name="filter_apps_info">Tilkynningar verða samstilltar fyrir völdu forritin.</string>
+  <string name="sftp_preference_configured_storage_locations">Stilltar geymslustaðsetningar</string>
+  <string name="sftp_preference_add_storage_location_title">Bæta við staðsetningu gagnageymslu</string>
+  <string name="sftp_preference_edit_storage_location">Breyta staðsetningu gagnageymslu</string>
+  <string name="sftp_storage_preference_storage_location">Staðsetning gagnageymslu</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Þessi staðsetning er þegar stillt.</string>
+  <string name="sftp_storage_preference_click_to_select">smelltu til að velja</string>
+  <string name="sftp_storage_preference_display_name">Birtingarnafn</string>
+  <string name="sftp_storage_preference_display_name_already_used">Birtingarnafnið er þegar í notkun</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">Birtingarnafn má ekki vera tómt</string>
+  <string name="sftp_action_mode_menu_delete">Eyða</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Top left</item>
+    <item>Top right</item>
+    <item>Bottom left</item>
+    <item>Bottom right</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Útilokuð símanúmer</string>
+  <string name="runcommand_category_device_controls_title">Stýringar tækis</string>
+  <string name="runcommand_name_as_title_title">Sýna nafn sem titil</string>
+  <string name="extra_options">Fleiri valkostir</string>
+  <string name="privacy_options">Valkostir friðhelgi</string>
+  <string name="set_privacy_options">Valkostir friðhelgi þinnar</string>
+  <string name="block_contents">Loka á efni tilkynninga</string>
+  <string name="block_images">Loka á myndir í tilkynningum</string>
+  <string name="set_group_message_as_mms_title">Senda hóp-MMS</string>
+  <string name="set_long_text_as_mms_title">Senda langan texta sem MMS</string>
+  <string name="convert_to_mms_after_title">Umbreyta í MMS</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>Eftir ein skilaboð</item>
+    <item>Eftir tvenn skilaboð</item>
+    <item>Eftir þrenn skilaboð</item>
+    <item>Eftir fjögur skilaboð</item>
+    <item>Eftir fimm skilaboð</item>
+  </string-array>
+  <string name="double_tap_to_drag">Ýta tvisvar til að draga</string>
+  <string name="hold_to_drag">Halda til að draga</string>
+  <string name="mpris_keepwatching_settings_title">Halda áfram spilun</string>
+</resources>

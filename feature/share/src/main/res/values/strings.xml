@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2023 Albert Vaca Cintora <albertvaka@gmail.com>
+
+SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+-->
+
+<resources>
+    <string name="unknown_device">Unknown device</string>
+    <string name="share_to">Share to…</string>
+    <string name="unreachable_share_toast">The URL will be shared the next time the device is connected.</string>
+  <string name="share_device_ready">Ready</string>
+  <string name="share_offline_note">Links sent to an offline device are delivered when it\'s back.</string>
+  <plurals name="share_files_count">
+    <item quantity="one">%1$d file</item>
+    <item quantity="other">%1$d files</item>
+  </plurals>
+</resources>

@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">Telefon értesítő</string>
+  <string name="pref_plugin_telephony_desc">Értesítések küldése bejövő hívásokról</string>
+  <string name="pref_plugin_battery">Akkumulátor jelentés</string>
+  <string name="pref_plugin_battery_desc">Akkumulátorállapot időszakos jelentése</string>
+  <string name="pref_plugin_connectivity_report">Kapcsolódási jelentés</string>
+  <string name="pref_plugin_connectivity_report_desc">Hálózati jelerősség és állapot jelentése</string>
+  <string name="pref_plugin_sftp_desc">Lehetővé teszi az eszköz fájlrendszerének távolról történő tallózását</string>
+  <string name="pref_plugin_clipboard">Vágólap szinkronizáció</string>
+  <string name="pref_plugin_clipboard_desc">A vágólap tartalmának megosztása</string>
+  <string name="pref_plugin_clipboard_sent">Vágólap elküldve</string>
+  <string name="pref_plugin_presenter_desc">Az eszköz használata diák léptetésére prezentációkban</string>
+  <string name="pref_plugin_remotekeyboard_desc">Billentyűlenyomás események fogadása távoli eszközökről</string>
+  <string name="pref_plugin_mpris_desc">Médialejátszók távirányítása</string>
+  <string name="pref_plugin_runcommand_desc">Távoli parancsok kiváltása telefonjáról vagy tabletjéről</string>
+  <string name="pref_plugin_contacts">Névjegyszinkronizáló</string>
+  <string name="pref_plugin_contacts_desc">Az eszköz névjegyeinek szinkronizálása</string>
+  <string name="pref_plugin_ping">Ping</string>
+  <string name="pref_plugin_ping_desc">Pingek küldése és fogadása</string>
+  <string name="pref_plugin_notifications">Értesítés szinkronizáció</string>
+  <string name="pref_plugin_notifications_desc">Hozzáférés az értesítésekhez más eszközökről</string>
+  <string name="pref_plugin_receive_notifications">Értesítések fogadása</string>
+  <string name="pref_plugin_receive_notifications_desc">Értesítések fogadása más eszközökről, és megjelenítésük Androidon</string>
+  <string name="pref_plugin_sharereceiver">Megosztás és fogadás</string>
+  <string name="pref_plugin_sharereceiver_desc">Fájlok és URL-ek megosztása eszközök között</string>
+  <string name="no_permissions">Engedélyt kell adnia az értesítésekhez való hozzáféréshez</string>
+  <string name="no_permission_mprisreceiver">A médialejátszók távirányításához engedélyt kell adnia az értesítésekhez hozzáféréshez</string>
+  <string name="send_ping">Ping küldése</string>
+  <string name="remotekeyboard_not_connected">Nincs aktív távoli billentyűzetkapcsolat, létesítsen egyet a Override Connectben</string>
+  <string name="remotekeyboard_connected">Távoli billentyűzetkapcsolat aktív</string>
+  <string name="remotekeyboard_multiple_connections">Több, mint egy távoli billentyűzetkapcsolat van, válassza ki a beállítandó eszközt</string>
+  <string name="open_mousepad">Távirányítás</string>
+  <string name="mouse_receiver_plugin_description">Távoli egérmozgások fogadása</string>
+  <string name="mouse_receiver_plugin_name">Egérvevő</string>
+  <plurals name="incoming_file_title">
+    <item quantity="one">%1$d fájl fogadása innen: %2$s</item>
+    <item quantity="other">%1$d fájl fogadása innen: %2$s</item>
+  </plurals>
+  <plurals name="incoming_files_text">
+    <item quantity="one">Fájl: %1s</item>
+    <item quantity="other">(%2$d / %3$d fájl): %1$s</item>
+  </plurals>
+  <plurals name="outgoing_file_title">
+    <item quantity="one">%1$d fájl küldése ide: %2$s</item>
+    <item quantity="other">%1$d fájl küldése ide: %2$s</item>
+  </plurals>
+  <plurals name="outgoing_files_text">
+    <item quantity="one">Fájl: %1$s</item>
+    <item quantity="other">(%2$d / %3$d fájl): %1$s</item>
+  </plurals>
+  <plurals name="received_files_title">
+    <item quantity="one">Fájl érkezett innen: %1$s</item>
+    <item quantity="other">%2$d fájl érkezett innen: %1$s</item>
+  </plurals>
+  <plurals name="received_files_fail_title">
+    <item quantity="one">Sikertelen fájlfogadás innen: %1$s</item>
+    <item quantity="other">%2$d / %3$d fájl fogadása sikertelen innen: %1$s</item>
+  </plurals>
+  <plurals name="sent_files_title">
+    <item quantity="one">Fájl küldve ide: %1$s</item>
+    <item quantity="other">%2$d fájl küldve ide: %1$s</item>
+  </plurals>
+  <plurals name="send_files_fail_title">
+    <item quantity="one">Sikertelen fájlküldés ide: %1$s</item>
+    <item quantity="other">%2$d / %3$d fájl küldése sikertelen ide: %1$s</item>
+  </plurals>
+  <string name="tap_to_open">Koppintson a megnyitáshoz</string>
+  <string name="received_file_text">Koppintson a(z) „%1s” megnyitásához</string>
+  <string name="cannot_create_file">Nem hozható létre a(z) %s fájl</string>
+  <string name="shareplugin_text_saved">Szöveg érkezett, elmentve a vágólapra</string>
+  <string name="share_received_file">„%s” megosztása</string>
+  <string name="sftp_no_storage_locations_configured">Nincs beállítva tárolóhely</string>
+  <string name="sftp_saf_permission_explanation">A fájlok távoli eléréséhez be kell állítania a tárolóhelyeket</string>
+  <string name="pref_plugin_telepathy">SMS küldése</string>
+  <string name="pref_plugin_telepathy_desc">Szöveges üzenetek küldese a számítógépéről</string>
+  <string name="findmyphone_title">Telefon keresése</string>
+  <string name="findmyphone_title_tablet">Tablet keresése</string>
+  <string name="findmyphone_title_tv">TV keresése</string>
+  <string name="findmyphone_description">Megcsörgeti ezt az eszközt, hogy megtalálhassa</string>
+  <string name="telepathy_permission_explanation">Az SMS-ek írásához és olvasásához a számítógépéről engedélyt kell adnia az SMS-nek</string>
+  <string name="telephony_permission_explanation">Ahhoz, hogy a telefonhívásokat a számítógépén láthassa, engedélyt kell adnia a hívásnaplókhoz és a telefon állapotához</string>
+  <string name="telephony_optional_permission_explanation">Ahhoz, hogy a telefonszám helyett a nevet lássa, hozzáférést kell adnia a telefon névjegyeihez</string>
+  <string name="contacts_permission_explanation">Ahhoz, hogy megoszthassa a névjegyzékét az asztali számítógépével, meg kell adnia a névjegyek engedélyt</string>
+  <string name="pref_plugin_mprisreceiver">Médialejátszó vezérlés</string>
+  <string name="pref_plugin_mprisreceiver_desc">A telefon médialejátszóinak vezérlése egy másik eszközről</string>
+  <string name="pref_plugin_findremotedevice">Távoli eszköz keresése</string>
+  <string name="pref_plugin_findremotedevice_desc">Távoli eszköz csörgetése</string>
+  <string name="ring">Csörgetés</string>
+  <string name="pref_plugin_systemvolume">Rendszerhangerő</string>
+  <string name="pref_plugin_systemvolume_desc">A távoli eszköz rendszerhangerejének szabályozása</string>
+  <string name="no_app_for_opening">Nem található alkalmazás a fájl megnyitásához</string>
+  <string name="send_clipboard">Vágólap küldése</string>
+  <string name="tap_to_execute">Koppintson a végrehajtáshoz</string>
+</resources>

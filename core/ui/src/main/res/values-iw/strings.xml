@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">לוח ציור</string>
+  <string name="pref_plugin_mousepad">שליטה מרחוק</string>
+  <string name="pref_plugin_mpris">פקדי מדיה</string>
+  <string name="pref_plugin_runcommand">הרצת פקודה</string>
+  <string name="device_list_empty">אין התקנים</string>
+  <string name="open_settings">פתיחת הגדרות</string>
+  <string name="open_mpris_controls">בקרת מדיה</string>
+  <string name="device_menu_plugins">הגדרות תוספים</string>
+  <string name="mpris_play">נגינה</string>
+  <string name="mpris_pause">השהיה</string>
+  <string name="mpris_previous">הקודם</string>
+  <string name="mpris_next">הבא</string>
+  <string name="share">שיתוף</string>
+  <string name="send_files">שליחת קובץ</string>
+  <string name="refresh">ריענון</string>
+  <string name="unreachable_description">ההתקן המצומד לא זמין, כדאי לוודא שהוא מחובר לאותה רשת כמוך.</string>
+  <string name="findmyphone_found">מצאתי</string>
+  <string name="close">סגירה</string>
+  <string name="addcommand_explanation">לא נרשמו פקודות</string>
+  <string name="clipboard_toast">הועתק ללוח הגזירים</string>
+  <string name="runcommand_noruncommandplugin">תוסף הרצת הפקודות לא פעיל במכשיר הזה</string>
+  <string name="devices">מכשירים</string>
+  <string name="location_permission_needed_title">נדרשת הרשאה</string>
+  <string name="plugin_stats">סטטיסטיקת תוספים</string>
+</resources>

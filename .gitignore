@@ -6,6 +6,13 @@ local.properties
 /gen/
 /bin/
 /build/
+/core/*/build/
+/feature/*/build/
+/plugins/build/
+/build-logic/build/
+/build-logic/conventions/build/
+/build-logic/.gradle/
+/build-logic/.kotlin/
 /target/
 /classes/
 *.iml

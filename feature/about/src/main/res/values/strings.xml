@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2023 Albert Vaca Cintora <albertvaka@gmail.com>
+
+SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+-->
+
+<resources>
+    <string name="report_bug">Report Bug</string>
+    <string name="source_code">Source Code</string>
+    <string name="authors">Authors</string>
+    <!-- Authors tasks -->
+    <string name="maintainer_and_developer">Maintainer and developer</string>
+    <string name="developer">Developer</string>
+    <string name="main_developer">Main developer</string>
+    <string name="development_company">Development company</string>
+    <string name="apple_support">macOS support. Working on iOS support</string>
+    <string name="bug_fixes_and_general_improvements">Bug fixes and general improvements</string>
+    <string name="samoilenko_yuri_task">SFTP implementation, bug fixes and general improvements</string>
+    <string name="aniket_kumar_task">SMS plugin improvements</string>
+    <string name="alex_fiestas_task">Contacts plugin improvements</string>
+    <string name="maxim_leshchenko_task">UI improvements and this about page</string>
+    <string name="holger_kaelberer_task">Remote keyboard plugin and bug fixes</string>
+    <string name="saikrishna_arcot_task">Support for using the keyboard in the remote input plugin, bug fixes and general improvements</string>
+    <string name="shellwen_chen_task">Improve the security of SFTP, improve the maintainability of this project, bug fixes and general improvements</string>
+    <string name="everyone_else">Everyone else who has contributed over the years</string>
+    <string name="about_version_line">Version %1$s · based on KDE Connect</string>
+    <string name="scroll_to_top">Scroll to top</string>
+    <string name="scroll_to_bottom">Scroll to bottom</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">أجهزة «جسر كِيدِي»</string>
+  <string name="add_command">أضف أمرًا</string>
+  <string name="addcommand_explanation2">يمكنك إضافة أوامر جديدة في إعدادات نظام جسر كِيدِي في إعدادات نظام جسر كِيدِي</string>
+  <string name="add_command_description">يمكنك إضافة أوامر على سطح المكتب</string>
+  <string name="copy_url_to_clipboard">انسخ المسار إلى الحافظة</string>
+  <string name="add_to_home_screen">أضف إلى الشاشة الرئيسة</string>
+  <string name="runcommand_notpaired">الجهاز غير مقترن</string>
+  <string name="runcommand_nosuchdevice">لا يوجد جهاز من هذا القبيل</string>
+  <string name="runcommand_stop">أوقف الأمر الحالي</string>
+  <string name="runcommand_clear_output">امحُ الخرج</string>
+</resources>

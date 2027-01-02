@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">Tabletta de Designar</string>
+  <string name="pref_plugin_mousepad">Entrata remote</string>
+  <string name="pref_plugin_mpris">Controlos de Multimedia</string>
+  <string name="pref_plugin_runcommand">Executa commando</string>
+  <string name="open_settings">Aperi Preferentias</string>
+  <string name="open_mpris_controls">Controlo mutimedia</string>
+  <string name="device_menu_plugins">"Preferentias de plugin "</string>
+  <string name="mpris_play">Reproduce</string>
+  <string name="mpris_pause">Pausa</string>
+  <string name="mpris_previous">Precedente</string>
+  <string name="mpris_next">Proxime</string>
+  <string name="share">Comparti</string>
+  <string name="send_files">Invia files</string>
+  <string name="refresh">Refresca</string>
+  <string name="close">Claude</string>
+  <string name="devices">Dispositivos</string>
+  <string name="location_permission_needed_title">Permission requirite</string>
+  <string name="plugin_stats">"Statisticas de plugin "</string>
+</resources>

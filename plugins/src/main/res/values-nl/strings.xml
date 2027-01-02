@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">Telefoniemelder</string>
+  <string name="pref_plugin_telephony_desc">Stuur meldingen voor inkomende oproepen</string>
+  <string name="pref_plugin_battery">Batterijrapportage</string>
+  <string name="pref_plugin_battery_desc">Rapporteer periodiek de status van de batterij</string>
+  <string name="pref_plugin_connectivity_report">Rapport over connectiviteit</string>
+  <string name="pref_plugin_connectivity_report_desc">Signaalsterkte en status van netwerk rapporteren</string>
+  <string name="pref_plugin_digitizer_desc">Gebruik uw apparaat als een drukgevoelige tekentablet</string>
+  <string name="pref_plugin_sftp">Toegang tot bestandssysteem</string>
+  <string name="pref_plugin_sftp_desc">Het bladeren in het bestandssysteem van het apparaat op afstand toestaan</string>
+  <string name="pref_plugin_clipboard">Klembordsynchronisatie</string>
+  <string name="pref_plugin_clipboard_desc">De inhoud van het klembord delen</string>
+  <string name="pref_plugin_clipboard_sent">Klembord verzonden</string>
+  <string name="pref_plugin_mousepad_desc_nontv">Uw telefoon of tablet gebruiken als een touchpad en toetsenbord</string>
+  <string name="pref_plugin_presenter">Presentatie op afstand</string>
+  <string name="pref_plugin_presenter_desc">Uw apparaat gebruiken om dia\'s te wisselen in een presentatie</string>
+  <string name="pref_plugin_remotekeyboard_ime">Toetsenbordontvanger (via Android-toetsenbord)</string>
+  <string name="pref_plugin_remotekeyboard_accessibility">Toetsenbordontvanger (via toegankelijkheid)</string>
+  <string name="pref_plugin_remotekeyboard_desc">Toetsaanslaggebeurtenissen ontvangen van externe apparaten</string>
+  <string name="pref_plugin_mpris_desc">Biedt een afstandsbediening voor uw mediaspeler</string>
+  <string name="pref_plugin_runcommand_desc">Commando\'s afvuren op afstand vanaf uw telefoon of tablet</string>
+  <string name="pref_plugin_contacts">Synchronisator van contactpersonen</string>
+  <string name="pref_plugin_contacts_desc">Staat synchronisatie van het contactpersonenboek van het apparaat toe</string>
+  <string name="pref_plugin_ping">Ping</string>
+  <string name="pref_plugin_ping_desc">Pings verzenden en ontvangen</string>
+  <string name="pref_plugin_notifications">Synchronisatie van meldingen</string>
+  <string name="pref_plugin_notifications_desc">Bekijk uw meldingen van andere apparaten</string>
+  <string name="pref_plugin_receive_notifications">Meldingen ontvangen</string>
+  <string name="pref_plugin_receive_notifications_desc">Meldingen van het andere apparaat ontvangen en tonen op Android</string>
+  <string name="pref_plugin_sharereceiver">Delen en Ontvangen</string>
+  <string name="pref_plugin_sharereceiver_desc">Bestanden en URL\'s delen tussen apparaten</string>
+  <string name="pref_plugin_inputdevicesreceiver">Invoerapparaten delen</string>
+  <string name="pref_plugin_inputdevicesreceiver_desc">Muis en toetsenbord delen met het apparaat op afstand</string>
+  <string name="open_accessibility_settings">Toegankelijkheidsinstellingen openen</string>
+  <string name="open_input_settings">Toetsenbordinstellingen openen</string>
+  <string name="no_permissions">U moet toestemming geven voor toegang tot meldingen</string>
+  <string name="no_permission_mprisreceiver">Om in staat te zijn uw mediaspelers te besturen moet u toegan geven tot de meldingen</string>
+  <string name="no_permissions_remotekeyboard_ime">Om indrukken van toetsen te ontvangen moet u het Override Connect Remote Keyboard activeren als een Android-invoermethode</string>
+  <string name="no_permissions_remotekeyboard_accessibility">Om indrukken van toetsen te ontvangen moet u toegangsrechten toekennen</string>
+  <string name="send_ping">Ping verzenden</string>
+  <string name="remotekeyboard_not_connected">Er is geen actieve verbinding met een toetsenbord op afstand, maak er een in Override Connect</string>
+  <string name="remotekeyboard_connected">Verbinding met toetsenbord op afstand is actief</string>
+  <string name="remotekeyboard_multiple_connections">Er is meer dan een verbinding met een toetsenbord op afstand, selecteer het te configureren apparaat</string>
+  <string name="open_mousepad">Invoer op afstand</string>
+  <string name="open_mousepad_tv">TV op afstand</string>
+  <string name="mouse_receiver_plugin_description">Muisbewegingen van afstand ontvangen</string>
+  <string name="mouse_receiver_plugin_name">Muisontvanger</string>
+  <string name="mouse_receiver_no_permissions">Om aanraakinvoer op afstand te ontvangen moet u toegangsrechten toekennen</string>
+  <string name="unknown_sender">Onbekende verzender</string>
+  <plurals name="incoming_file_title">
+    <item quantity="one">%1$d bestand wordt ontvangen vanaf %2$s</item>
+    <item quantity="other">%1$d bestanden worden ontvangen vanaf %2$s</item>
+  </plurals>
+  <plurals name="incoming_files_text">
+    <item quantity="one">Bestand: %1s</item>
+    <item quantity="other">(Bestand %2$d van %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="outgoing_file_title">
+    <item quantity="one">%1$d bestand wordt naar %2$s verzonden</item>
+    <item quantity="other">%1$d bestanden worden naar %2$s verzonden</item>
+  </plurals>
+  <plurals name="outgoing_files_text">
+    <item quantity="one">Bestand: %1$s</item>
+    <item quantity="other">(Bestand %2$d van %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="received_files_title">
+    <item quantity="one">Ontvangen van bestand vanaf %1$s</item>
+    <item quantity="other">Ontvangen %2$d bestanden vanaf %1$s</item>
+  </plurals>
+  <plurals name="received_files_fail_title">
+    <item quantity="one">Ontvangen van bestand vanaf %1$s is mislukt</item>
+    <item quantity="other">Ontvangen van %2$d van %3$d bestanden vanaf %1$s is mislukt</item>
+  </plurals>
+  <plurals name="sent_files_title">
+    <item quantity="one">Bestand verzonden naar %1$s</item>
+    <item quantity="other">%2$d bestanden verzonden naar %1$s</item>
+  </plurals>
+  <plurals name="send_files_fail_title">
+    <item quantity="one">Verzenden van bestand naar %1$s is mislukt</item>
+    <item quantity="other">Verzenden van %2$d van %3$d bestanden naar %1$s is mislukt</item>
+  </plurals>
+  <string name="tap_to_open">Tik om te openen</string>
+  <string name="received_file_text">Tap om \'%1s\' te openen</string>
+  <string name="cannot_create_file">Kan bestand %s niet aanmaken</string>
+  <string name="mpris_notifications_explanation">Het recht op meldingen is nodig om media op afstand te tonen in de meldingenschuiflade</string>
+  <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
+  <string name="shareplugin_text_saved">Oontvangen tekst, opgeslagen op klembord</string>
+  <string name="share_received_file">\"%s\" delen</string>
+  <string name="sftp_no_storage_locations_configured">Geen opslaglocaties geconfigureerd</string>
+  <string name="sftp_saf_permission_explanation">Om toegang te hebben tot bestanden op afstand moet u opslaglocaties configureren</string>
+  <string name="sftp_manage_storage_permission_explanation">Om toegang tot bestanden op dit apparaat toe te staan moet u toestaan dat Override Connect de opslag mag beheren.</string>
+  <string name="sftp_missing_permission_error">Toegangsrechten ontbreken: toegang tot bestandssysteem</string>
+  <string name="sftp_could_not_determine_ip">Kon lokaal IP-adres niet bepalen</string>
+  <string name="use_digitizer">Gebruiken als tekentablet</string>
+  <string name="pref_plugin_telepathy">SMS verzenden</string>
+  <string name="pref_plugin_telepathy_desc">Stuur tekstberichten van uw bureaublad</string>
+  <string name="findmyphone_title">Zoek mijn telefoon</string>
+  <string name="findmyphone_title_tablet">Zoek mijn tablet</string>
+  <string name="findmyphone_title_tv">Zoek mijn tv</string>
+  <string name="findmyphone_description">Laat dit apparaat bellen zodat u het kunt vinden</string>
+  <string name="share_optional_permission_explanation">Om bestanden te ontvangen die u nodig hebt voor toegang tot opslag</string>
+  <string name="share_notifications_explanation">Om de voortgang te zien bij verzenden en ontvangen van bestanden moet u meldingen toestaan</string>
+  <string name="telepathy_permission_explanation">Om een SMS te lezen of te schrijven vanaf uw bureaublad moet u toestemming geven tot SMS</string>
+  <string name="telephony_permission_explanation">Om telefoonoproepen te zien op het bureaublad moet u toestemming geven tot telefoonoproeplogs en telefoonstatus</string>
+  <string name="telephony_optional_permission_explanation">Om een naam van een contactpersoon te zien in plaats van een telefoonnummer moet u toegang geven tot de contacten in uw telefoon</string>
+  <string name="contacts_permission_explanation">Om uw contactpersoennboek te delen met het bureaublad moet u contacten rechten geven</string>
+  <string name="contacts_per_device_confirmation">Uw telefooncontacten zullen gekopieerd worden naar dit apparaat, ze kunnen dus gebruikt worden door de toepassing Override Connect SMS en andere toepassingen.</string>
+  <string name="pref_plugin_mprisreceiver">Besturing van mediaspeler</string>
+  <string name="pref_plugin_mprisreceiver_desc">Uw mediaspelers op uw telefoon besturen vanaf een andere apparaat</string>
+  <string name="runcommand_widget_no_device">Klik op de titel om een apparaat te selecteren.</string>
+  <string name="pref_plugin_findremotedevice">Apparaat op afstand zoeken</string>
+  <string name="pref_plugin_findremotedevice_desc">Maak een oproep naar uw apparaat op afstand</string>
+  <string name="ring">Oproep doen</string>
+  <string name="pref_plugin_systemvolume">Systeemvolume</string>
+  <string name="pref_plugin_systemvolume_desc">Bestuur het systeemvolume vanaf uw apparaat op afstand</string>
+  <string name="no_app_for_opening">Geen geschikte toepassing gevonden om dit bestand te openen</string>
+  <string name="send_clipboard">Klembord verzenden</string>
+  <string name="tap_to_execute">Tik om uit te voeren</string>
+  <string name="receive_notifications_permission_explanation">Meldingen moeten toegestaan worden om ze te ontvangen van andere apparaten</string>
+  <string name="findmyphone_notifications_explanation">Het recht op meldingen is nodig zodat de telefoon af kan gaan wanneer de toepassing in de achtergrond is</string>
+  <string name="mpris_keepwatching">Doorgaan met afspelen</string>
+</resources>

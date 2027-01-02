@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Geri Sar</string>
+  <string name="mpris_ff">Hızlı İleri Sar</string>
+  <string name="mpris_loop">Döngü</string>
+  <string name="mpris_shuffle">Karıştır</string>
+  <string name="mpris_volume">Ses</string>
+  <string name="no_players_connected">Bulunan oynatıcı yok</string>
+  <string name="mpris_stop">Geçerli oynatıcıyı durdur</string>
+  <string name="mute">Sessiz</string>
+  <string name="mpris_open_url">Oynamayı burada sürdürün</string>
+  <string name="cant_open_url">Oynamayı sürdürmek için URL açılamıyor</string>
+</resources>

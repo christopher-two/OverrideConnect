@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">Gerai</string>
+  <string name="cancel">Atsisakyti</string>
+  <string name="error_not_reachable">Įrenginys nepasiekiamas</string>
+  <string name="notification_channel_default">Kiti pranešimai</string>
+  <string name="notification_channel_persistent">Pastovus indikatorius</string>
+  <string name="notification_channel_media_control">Įvairialypės terpės valdymas</string>
+  <string name="notification_channel_high_priority">Didelė pirmenybė</string>
+  <string name="notification_channel_receivenotification">Pranešimai iš kitų įrenginių</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="settings">Beállítások</string>
+  <string name="trusted_networks">Megbízható hálózatok</string>
+  <string name="licenses">Licencek</string>
+  <string name="about">Névjegy</string>
+</resources>

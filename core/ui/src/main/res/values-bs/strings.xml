@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_mousepad">Daljinska kontrola ulaza</string>
+  <string name="device_list_empty">Nema uređaja</string>
+  <string name="open_settings">Otvori postavke</string>
+  <string name="device_menu_plugins">Postavke dodatka</string>
+  <string name="mpris_play">Reprodukuj</string>
+  <string name="mpris_previous">Prethodni</string>
+  <string name="mpris_next">Sljedeći</string>
+</resources>

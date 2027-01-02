@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="settings">Preferentias</string>
+  <string name="trusted_networks">Retes digne de fide</string>
+  <string name="licenses">Licentias</string>
+  <string name="about">A proposito</string>
+</resources>

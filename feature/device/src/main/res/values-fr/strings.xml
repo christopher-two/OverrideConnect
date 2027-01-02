@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Dissocier</string>
+  <string name="cancel_pairing">Annuler la demande d\'association</string>
+  <string name="encryption_info_title">Informations de chiffrement</string>
+  <string name="pair_requested">Paire demandée</string>
+  <string name="pair_succeeded">Appairage effectué avec succès</string>
+  <string name="request_pairing">Demande d\'association</string>
+  <string name="pairing_accept">Accepter</string>
+  <string name="pairing_reject">Rejeter</string>
+  <string name="protocol_version">Version de protocole :</string>
+  <string name="unreachable_unpaired_description">Le périphérique est inaccessible et non associé.</string>
+  <string name="plugins_need_permission">Certains modules externes nécessitent des permissions pour fonctionner (tapez pour plus d\'informations) :</string>
+  <string name="plugins_need_optional_permission">Certaines fonctionnalités de modules externes sont désactivées faute de permissions suffisantes (tapez pour plus d\'informations) :</string>
+</resources>

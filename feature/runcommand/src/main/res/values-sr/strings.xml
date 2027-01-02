@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Уређаји КДЕ‑конекције</string>
+  <string name="add_command">Додај наредбу</string>
+  <string name="addcommand_explanation2">Нове наредбе можете да додате у системским поставкама КДЕ‑конекције</string>
+  <string name="add_command_description">Наредбе можете додати на површи</string>
+  <string name="copy_url_to_clipboard">Копирај УРЛ у клипборд</string>
+  <string name="add_to_home_screen">Додај на домаћи екран</string>
+  <string name="runcommand_notpaired">Уређај није упарен</string>
+  <string name="runcommand_nosuchdevice">Нема таквог уређаја</string>
+  <string name="runcommand_stop">Заустави текућу наредбу</string>
+  <string name="runcommand_clear_output">Очисти излаз</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Onthouden apparaten</string>
+  <string name="pairing_missing_local_network_permission">Ontbrekende rechten voor toegang tot dicht nabij zijnde apparaten, de toepassing zal niet werken.</string>
+  <string name="pairing_duplicate_names">Voorzichtig: er zijn meerdere apparaten met dezelfde naam.</string>
+  <string name="protocol_version_newer">Dit apparaat gebruikt een nieuwere protocolversie</string>
+  <string name="no_wifi">U bent niet verbonden met een Wi-Fi-netwerk, u zou dus niet in staat kunnen zijn om apparaten te zien. Klik hier om Wi-Fi in te schakelen.</string>
+  <string name="on_non_trusted_message">Niet op een vertrouwd netwerk: automatisch ontdekken is uitgeschakeld.</string>
+  <string name="no_notifications">Meldingen zijn uitgeschakeld, u zult geen inkomende meldingen van paringsverzoeken ontvangen.</string>
+</resources>

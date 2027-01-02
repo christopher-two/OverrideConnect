@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="right_click">Saada paremklõps</string>
+  <string name="middle_click">Saada keskklõps</string>
+  <string name="show_keyboard">Näita klaviatuuri</string>
+  <string name="bigscreen_home">Kodu</string>
+  <string name="bigscreen_up">Ülal</string>
+  <string name="bigscreen_left">Vasakul</string>
+  <string name="bigscreen_select">Vali</string>
+  <string name="bigscreen_right">Paremal</string>
+  <string name="bigscreen_down">All</string>
+  <string name="bigscreen_mic">Mikrofon</string>
+  <string name="bigscreen_optional_permission_explanation">Oma telefoni mikrofonisisendi jagamiseks tuleb anda juurdepääs telefoni helisisendile</string>
+  <string name="bigscreen_speech_extra_prompt">Kõne</string>
+</resources>

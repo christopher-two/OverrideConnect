@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Desparekatu</string>
+  <string name="cancel_pairing">Ezeztatu parekatzea</string>
+  <string name="encryption_info_title">Zifratze informazioa</string>
+  <string name="pair_requested">Parekatzea eskatu da</string>
+  <string name="pair_succeeded">Parekatze arrakastatsua</string>
+  <string name="request_pairing">Eskatu parekatzea</string>
+  <string name="pairing_accept">Onartu</string>
+  <string name="pairing_reject">Errefusatu</string>
+  <string name="protocol_version">Protokoloaren bertsioa:</string>
+  <string name="plugins_need_permission">Plugin batzuek jarduteko baimenak behar dituzte (tak egin informazio gehiagorako):</string>
+  <string name="plugins_need_optional_permission">Plugin batzuek desgaitutako eginbideak dituzte baimenak faltan dituztelako (tak egin informazio gehiagorako):</string>
+</resources>

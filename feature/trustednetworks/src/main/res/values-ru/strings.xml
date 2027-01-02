@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="add_trusted_network">Добавить %1s</string>
+  <string name="empty_trusted_networks_list_text">Ещё не было добавлено ни одной доверенной сети</string>
+  <string name="location_permission_needed_desc">Для получения информации о подключении к сети Wi-Fi приложению Override Connect требуется разрешение на доступ в сведениям о местоположении, даже когда оно работает в фоновом режиме. Необходимость предоставления такого разрешения связана с тем, что сведения о доступных сетях Wi-Fi могут использоваться для определения местоположения.</string>
+</resources>

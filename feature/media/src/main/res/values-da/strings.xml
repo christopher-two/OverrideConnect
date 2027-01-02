@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Spol tilbage</string>
+  <string name="mpris_ff">Spol frem</string>
+  <string name="mpris_volume">Lydstyrke</string>
+  <string name="no_players_connected">Ingen afspillere fundet</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">Se ha agotado el tiempo</string>
+  <string name="error_clocks_not_match">Los relojes de los dispositivos no están sincronizados</string>
+  <string name="error_canceled_by_user">Cancelado por el usuario</string>
+  <string name="error_canceled_by_other_peer">Cancelado por la otra parte</string>
+  <string name="permission_explanation">Este complemento necesita permisos para funcionar</string>
+  <string name="optional_permission_explanation">Debe otorgar permisos extra para activar todas las funciones</string>
+  <string name="runcommand_notreachable">El dispositivo no está conectado</string>
+</resources>

@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="clipboard_preference_title_skip_sensitive">跳过敏感内容剪贴板同步</string>
+  <string name="clipboard_preference_summary_skip_sensitive">不要自动同步密码或其他标记为敏感的内容</string>
+  <string name="remotekeyboard_editing_only_title">只有在编辑时才接受远程按键</string>
+  <string name="mousepad_sensitivity_settings_title">设置触摸板灵敏度</string>
+  <string name="mousepad_mouse_buttons_title">显示鼠标按钮</string>
+  <string name="mousepad_acceleration_profile_settings_title">设置指针加速度</string>
+  <string name="mousepad_scroll_direction_title">反转滚动方向</string>
+  <string name="mousepad_scroll_sensitivity_title">滚动灵敏度</string>
+  <string name="gyro_mouse_enabled_title">启用陀螺仪鼠标</string>
+  <string name="gyro_mouse_sensitivity_title">陀螺仪灵敏度</string>
+  <string name="bigscreen_hide_mouse_input">隐藏鼠标和遥控输入按钮</string>
+  <string name="bigscreen_show_home_title">显示主页按钮</string>
+  <string name="bigscreen_show_back_title">显示返回按钮</string>
+  <string name="bigscreen_show_close_title">显示关闭按钮</string>
+  <string-array name="mousepad_tap_entries">
+    <item>左键点击</item>
+    <item>右键点击</item>
+    <item>中键点击</item>
+    <item>无操作</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>最慢</item>
+    <item>高于最慢</item>
+    <item>默认</item>
+    <item>高于默认</item>
+    <item>最快</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>无加速</item>
+    <item>最弱</item>
+    <item>更弱</item>
+    <item>中等</item>
+    <item>更强</item>
+    <item>最强</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">此模块允许其他应用共享文本段作为按键发送到连接的主机</string>
+  <string name="sendkeystrokes_pref_category_title">发送按键</string>
+  <string name="sendkeystrokes_pref_enabled">启用按键发送</string>
+  <string name="sendkeystrokes_pref_enabled_summary">监听 MIME 类型为 “text/x-keystrokes” 的数据</string>
+  <string name="sendkeystrokes_safe_text_enabled">立刻发送安全文本</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">发送短纯数字串时无需确认</string>
+  <string name="mpris_time_settings_title">快进/倒退按钮</string>
+  <string name="mpris_time_settings_summary">当按下时调整快进或倒退的时间</string>
+  <string-array name="mpris_time_entries">
+    <item>10 秒</item>
+    <item>20 秒</item>
+    <item>30 秒</item>
+    <item>1 分钟</item>
+    <item>2 分钟</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">显示媒体控制通知</string>
+  <string name="mpris_notification_settings_summary">不打开 Override Connect 也能在常驻通知中控制媒体播放器</string>
+  <string name="plugin_settings_with_name">%s设置</string>
+  <string name="share_notification_preference">出声通知</string>
+  <string name="share_notification_preference_summary">当收到文件时震动并播放声音</string>
+  <string name="share_destination_customize_summary_disabled">接收的文件会出现在“Downloads”中</string>
+  <string name="share_destination_customize_summary_enabled">文件将会被存储在以下目录中</string>
+  <string name="filter_apps_info">所选软件的通知将会被同步。</string>
+  <string name="sftp_preference_configured_storage_locations">已配置存储位置</string>
+  <string name="sftp_preference_add_storage_location_title">添加存储位置</string>
+  <string name="sftp_preference_edit_storage_location">编辑存储位置</string>
+  <string name="sftp_storage_preference_storage_location">存储位置</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">位置已被配置</string>
+  <string name="sftp_storage_preference_click_to_select">点击选择</string>
+  <string name="sftp_storage_preference_display_name">显示名</string>
+  <string name="sftp_storage_preference_display_name_already_used">此显示名已被使用</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">显示名不能为空</string>
+  <string name="sftp_action_mode_menu_delete">删除</string>
+  <string name="digitizer_preference_title_hide_draw_button">隐藏绘画按钮</string>
+  <string name="digitizer_preference_summary_hide_draw_button">完全隐藏绘画按钮，不允许用手指绘画。请仅在您的设备支持压感笔输入时才启用此选项。</string>
+  <string name="digitizer_preference_title_draw_button_side">“用手指绘画”按钮的旁边</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>左上</item>
+    <item>右上</item>
+    <item>左下</item>
+    <item>右下</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">已屏蔽的号码</string>
+  <string name="telephony_pref_blocked_dialog_desc">不要显示来自这些号码的电话。一行一个号码</string>
+  <string name="runcommand_category_device_controls_title">设备控制</string>
+  <string name="runcommand_device_controls_summary">如果您的设备支持设备控制功能，您配置的命令将显示在该设备上。</string>
+  <string name="runcommand_name_as_title_title">名称显示为标题</string>
+  <string name="extra_options">附加选项</string>
+  <string name="privacy_options">隐私选项</string>
+  <string name="set_privacy_options">设置您的隐私选项</string>
+  <string name="block_contents">阻止通知内容</string>
+  <string name="block_images">阻止通知图像</string>
+  <string name="set_group_message_as_mms_title">群发彩信</string>
+  <string name="set_long_text_as_mms_title">将长文本以彩信形式发送</string>
+  <string name="convert_to_mms_after_title">转换为彩信</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>在1条消息后</item>
+    <item>在2条消息后</item>
+    <item>在3条消息后</item>
+    <item>在4条消息后</item>
+    <item>在5条消息后</item>
+  </string-array>
+  <string name="double_tap_to_drag">双击进行拖动</string>
+  <string name="hold_to_drag">按住进行拖动</string>
+  <string name="findmyphone_camera_explanation">相机权限允许在查找手机时闪烁手电筒</string>
+  <string name="findmyphone_open_settings_for_camera">在应用程序设置中允许使用摄像头以使用手电筒</string>
+  <string name="mpris_keepwatching_settings_title">继续播放</string>
+  <string name="mpris_keepwatching_settings_summary">关闭媒体后显示一条用于继续在此设备上播放的静音通知</string>
+  <string name="pref_presenter_enable_volume_keys_title">音量键切换幻灯片</string>
+  <string name="pref_presenter_sensitivity_title">指针灵敏度</string>
+  <string name="pref_presenter_enable_volume_keys_summary">待机控制在安卓 13 到 15 版之间不支持</string>
+  <string name="pref_mpris_volume_control_title">硬件音量键</string>
+  <string name="pref_mpris_volume_control_summary">使用此手机的硬件按钮控制已连接设备的媒体音量</string>
+</resources>

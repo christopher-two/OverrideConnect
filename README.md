@@ -72,7 +72,7 @@ No se trata solo de cambiar el tema o los iconos: la experiencia completa se est
 | **UI** | Jetpack Compose + Material 3, componentes reutilizables y previews multipantalla. |
 | **Navegación** | AndroidX Navigation 3 con destinos tipados (`NavKey`), `NavBackStack` y decoradores de estado/ViewModel. |
 | **Tema** | `KdeTheme` con modos claro, oscuro, negro y colores dinámicos; estilos mínimos en XML. |
-| **Arquitectura** | Actividad principal única, ViewModels con `StateFlow`, callbacks de dispositivo/plugins y servicio en segundo plano. |
+| **Arquitectura** | Módulos de Gradle (`core`, `plugins` y uno por función) que conecta la app con Koin. Actividad principal única, ViewModels con `StateFlow`, callbacks de dispositivo/plugins y servicio en segundo plano. |
 | **Plataforma** | Kotlin, corrutinas, Gradle 9.9.4, AGP 9.5.3, `compileSdk` 37.1, `targetSdk` 37 y `minSdk` 24. |
 | **Widgets** | `RemoteViews` mínimo para el widget de comandos; el resto de la UI es Compose. |
 
@@ -92,9 +92,9 @@ La documentación técnica del proyecto está en [`docs/`](docs/README.md):
 
 ```bash
 ./gradlew testDebugUnitTest
-./gradlew assembleDebug
-./gradlew assembleRelease
-./gradlew lintDebug
+./gradlew :assembleDebug
+./gradlew :assembleRelease
+./gradlew :lintDebug
 ```
 
 El APK de debug se genera en `build/outputs/apk/debug/override-connect-debug.apk`.

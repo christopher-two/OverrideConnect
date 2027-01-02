@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">확인</string>
+  <string name="cancel">취소</string>
+  <string name="error_not_reachable">장치에 접근할 수 없음</string>
+  <string name="notification_channel_default">기타 알림</string>
+  <string name="notification_channel_persistent">항상 표시된 표시기</string>
+  <string name="notification_channel_media_control">미디어 제어</string>
+  <string name="notification_channel_filetransfer">받는 파일 전송 요청</string>
+  <string name="notification_channel_filetransfer_complete">받는 파일 전송 완료됨</string>
+  <string name="notification_channel_filetransfer_upload">보내는 파일 전송</string>
+  <string name="notification_channel_filetransfer_error">파일 전송 오류</string>
+  <string name="notification_channel_high_priority">높은 우선 순위</string>
+  <string name="notification_channel_receivenotification">다른 장치의 알림</string>
+  <string name="notification_channel_keepwatching">계속 재생</string>
+</resources>

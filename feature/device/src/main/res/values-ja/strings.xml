@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">ペアリング解除</string>
+  <string name="cancel_pairing">ペアリングをキャンセル</string>
+  <string name="encryption_info_title">暗号化情報</string>
+  <string name="pair_requested">ペアリング要求済み</string>
+  <string name="pair_succeeded">ペアリングが成功しました</string>
+  <string name="request_pairing">ペアリングを要求</string>
+  <string name="pairing_accept">許可</string>
+  <string name="pairing_reject">拒否</string>
+  <string name="protocol_version">プロトコルバージョン:</string>
+  <string name="plugins_need_permission">以下のプラグインの動作には権限が必要です。(タップして詳細情報を表示):</string>
+  <string name="plugins_need_optional_permission">以下のプラグインは権限が不足しているため、一部の機能が無効化されています。(タップして詳細情報を表示):</string>
+</resources>

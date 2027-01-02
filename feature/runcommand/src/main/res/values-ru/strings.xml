@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Устройства с Override Connect</string>
+  <string name="add_command">Добавить команду</string>
+  <string name="addcommand_explanation2">Новые команды можно добавить в системных параметрах Override Connect.</string>
+  <string name="add_command_description">Команды возможно добавлять с рабочего стола</string>
+  <string name="copy_url_to_clipboard">Копировать URL в буфер обмена</string>
+  <string name="add_to_home_screen">Добавить на главный экран</string>
+  <string name="runcommand_notpaired">Устройство не сопряжено</string>
+  <string name="runcommand_nosuchdevice">Нет такого устройства</string>
+  <string name="runcommand_stop">Остановить текущую команду</string>
+  <string name="runcommand_clear_output">Очистить вывод</string>
+</resources>

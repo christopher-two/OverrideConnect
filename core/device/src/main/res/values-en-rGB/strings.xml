@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">Timed out</string>
+  <string name="error_canceled_by_user">Cancelled by user</string>
+  <string name="error_canceled_by_other_peer">Cancelled by other peer</string>
+  <string name="permission_explanation">This plugin needs permissions to work</string>
+  <string name="optional_permission_explanation">You need to grant extra permissions to enable all functions</string>
+  <string name="runcommand_notreachable">Device is not reachable</string>
+</resources>

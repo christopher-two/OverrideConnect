@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="unknown_device">Ukjend eining</string>
+  <string name="share_to">Del til …</string>
+  <string name="unreachable_share_toast">Nettadressa vert delt neste gong eininga vert kopla til.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="settings">Agordoj</string>
+  <string name="trusted_networks">Fidindaj retoj</string>
+  <string name="licenses">Licencoj</string>
+  <string name="about">Pri</string>
+</resources>

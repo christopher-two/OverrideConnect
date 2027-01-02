@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Disassocia</string>
+  <string name="cancel_pairing">Annulla l\'associazione</string>
+  <string name="encryption_info_title">Informazioni di cifratura</string>
+  <string name="pair_requested">Richiesta di associazione</string>
+  <string name="pair_succeeded">Associazione riuscita</string>
+  <string name="request_pairing">Richiedi associazione</string>
+  <string name="pairing_accept">Accetta</string>
+  <string name="pairing_reject">Rifiuta</string>
+  <string name="protocol_version">Versione del protocollo:</string>
+  <string name="unreachable_unpaired_description">Il dispositivo non è raggiungibile e non associato</string>
+  <string name="plugins_need_permission">Alcune estensioni hanno bisogno di permessi per funzionare (tocca per maggiori informazioni):</string>
+  <string name="plugins_need_optional_permission">Alcune estensioni hanno funzioni disabilitate per una mancanza di permessi (tocca per maggiori informazioni):</string>
+</resources>

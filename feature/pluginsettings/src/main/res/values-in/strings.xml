@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="remotekeyboard_editing_only_title">Menangani tombol jarak jauh hanya ketika mengedit</string>
+  <string name="mousepad_sensitivity_settings_title">Setel kepekaan touchpad</string>
+  <string name="mousepad_mouse_buttons_title">Tampilkan tombol tetikus</string>
+  <string name="mousepad_acceleration_profile_settings_title">Setel akselerasi pointer</string>
+  <string name="mousepad_scroll_direction_title">Arah Menggulir Terbalik</string>
+  <string name="gyro_mouse_enabled_title">Aktifkan tetikus giroskop</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Klik kiri</item>
+    <item>Klik kanan</item>
+    <item>Klik tengah</item>
+    <item>Tidak ada apa-apa</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Lambat</item>
+    <item>Sedikit Lambat</item>
+    <item>Bawaan</item>
+    <item>Lebih Cepat</item>
+    <item>Cepat</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Tidak Ada Akselerasi</item>
+    <item>Sangat Lemah</item>
+    <item>Lemah</item>
+    <item>Menengah</item>
+    <item>Kuat</item>
+    <item>Sangat Kuat</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">Modul ini mengizinkan aplikasi lain untuk membagikan segmen teks sebagai penekanan tombol yang akan terkirim ke host yang terhubung</string>
+  <string name="sendkeystrokes_pref_category_title">Kirimkan Penekanan Tombol</string>
+  <string name="sendkeystrokes_pref_enabled">Aktifkan pengiriman Penekanan Tombol</string>
+  <string name="sendkeystrokes_pref_enabled_summary">Mendengarkan untuk data dengan tipe mime \'text/x-keystrokes\'</string>
+  <string name="sendkeystrokes_safe_text_enabled">Segera mengirim teks aman</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Kirimkan string pendek hanya angka tanpa konfirmasi</string>
+  <string name="mpris_time_settings_title">Tombol mundur/maju</string>
+  <string name="mpris_time_settings_summary">Sesuaikan waktu untuk mempercepat mundur/maju ketika ditekan</string>
+  <string-array name="mpris_time_entries">
+    <item>10 detik</item>
+    <item>20 detik</item>
+    <item>30 detik</item>
+    <item>1 menit</item>
+    <item>2 menit</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Tampilkan notifikasi kendali media</string>
+  <string name="mpris_notification_settings_summary">Memungkinkan pengendalian pemutar media Anda tanpa membuka Override Connect</string>
+  <string name="plugin_settings_with_name">Pengaturan %s</string>
+  <string name="share_notification_preference">Notifikasi bising</string>
+  <string name="share_notification_preference_summary">Getar dan putarkan suara ketika menerima sebuah file</string>
+  <string name="share_destination_customize_summary_disabled">Berkas yang diterima akan muncul di Unduhan</string>
+  <string name="share_destination_customize_summary_enabled">File akan disimpan di dalam direktori di bawah ini</string>
+  <string name="filter_apps_info">Notifikasi akan disinkronkan terhadap apl terpilih.</string>
+  <string name="sftp_preference_configured_storage_locations">Lokasi penyimpanan terkonfigurasi</string>
+  <string name="sftp_preference_add_storage_location_title">Tambahkan lokasi penyimpanan</string>
+  <string name="sftp_preference_edit_storage_location">Edit lokasi penyimpanan</string>
+  <string name="sftp_storage_preference_storage_location">Lokasi penyimpanan</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Lokasi ini sudah dikonfigurasi</string>
+  <string name="sftp_storage_preference_click_to_select">klik untuk pilih</string>
+  <string name="sftp_storage_preference_display_name">Tampilan nama</string>
+  <string name="sftp_storage_preference_display_name_already_used">Tampilan nama ini sudah digunakan</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">Tampilan nama tidak boleh kosong</string>
+  <string name="sftp_action_mode_menu_delete">Hapus</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Top left</item>
+    <item>Top right</item>
+    <item>Bottom left</item>
+    <item>Bottom right</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Nomor yang diblokir</string>
+  <string name="extra_options">Opsi ekstra</string>
+  <string name="privacy_options">Opsi privasi</string>
+  <string name="set_privacy_options">Atur opsi privasi Anda</string>
+  <string name="block_contents">Blokir konten-konten notifikasi</string>
+  <string name="block_images">Blokir citra-citra dalam notifikasi</string>
+  <string name="set_group_message_as_mms_title">Kirim MMS grup</string>
+  <string name="set_long_text_as_mms_title">Kirim pesan teks panjang sebagai MMS</string>
+  <string name="convert_to_mms_after_title">Konversikan ke MMS</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>Setelah satu pesan</item>
+    <item>Setelah dua pesan</item>
+    <item>Setelah tiga pesan</item>
+    <item>Setelah empat pesan</item>
+    <item>Setelah lima pesan</item>
+  </string-array>
+</resources>

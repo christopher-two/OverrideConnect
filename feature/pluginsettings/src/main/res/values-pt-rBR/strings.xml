@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="clipboard_preference_title_skip_sensitive">Ignorar sincronização de senhas na área de transferência</string>
+  <string name="clipboard_preference_summary_skip_sensitive">Não sincronizar automaticamente senhas ou outros conteúdos marcados como confidenciais</string>
+  <string name="remotekeyboard_editing_only_title">Lidar com as teclas remotas apenas na edição</string>
+  <string name="mousepad_sensitivity_settings_title">Definir sensibilidade do touchpad</string>
+  <string name="mousepad_mouse_buttons_title">Mostrar botões do mouse</string>
+  <string name="mousepad_acceleration_profile_settings_title">Definir aceleração do ponteiro</string>
+  <string name="mousepad_scroll_direction_title">Direção de rolagem inversa</string>
+  <string name="mousepad_scroll_sensitivity_title">Sensibilidade da rolagem</string>
+  <string name="gyro_mouse_enabled_title">Ativar mouse giroscópio</string>
+  <string name="gyro_mouse_sensitivity_title">Sensibilidade do giroscópio</string>
+  <string name="bigscreen_hide_mouse_input">Ocultar botão de entrada remota do mouse e do teclado</string>
+  <string name="bigscreen_show_home_title">Mostrar botão de início</string>
+  <string name="bigscreen_show_back_title">Mostrar botão de voltar</string>
+  <string name="bigscreen_show_close_title">Mostrar botão de fechar</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Clique esquerdo</item>
+    <item>Clique direito</item>
+    <item>Clique com o botão do meio</item>
+    <item>Nenhuma</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Mais lento</item>
+    <item>Acima do mais lento</item>
+    <item>Padrão</item>
+    <item>Acima do padrão</item>
+    <item>Mais rápido</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Sem aceleração</item>
+    <item>Muito fraca</item>
+    <item>Fraca</item>
+    <item>Média</item>
+    <item>Forte</item>
+    <item>Muito forte</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">Este módulo permite a outros aplicativos compartilhar segmentos de texto como pressionamento de teclas que serão enviados para o host conectado</string>
+  <string name="sendkeystrokes_pref_category_title">Enviar pressionamento de teclas</string>
+  <string name="sendkeystrokes_pref_enabled">Habilitar o envio de pressionamento de teclas</string>
+  <string name="sendkeystrokes_pref_enabled_summary">Ouvir dados com o tipo MIME \'text/x-keystrokes\'</string>
+  <string name="sendkeystrokes_safe_text_enabled">Enviar texto seguro imediatamente</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Enviar sequências numéricas curtas sem confirmação</string>
+  <string name="mpris_time_settings_title">Botões para avançar/voltar</string>
+  <string name="mpris_time_settings_summary">Ajuste o tempo para avançar ou retroceder quando pressionar</string>
+  <string-array name="mpris_time_entries">
+    <item>10 segundos</item>
+    <item>20 segundos</item>
+    <item>30 segundos</item>
+    <item>1 minuto</item>
+    <item>2 minutos</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Mostrar a notificação do controle multimídia</string>
+  <string name="mpris_notification_settings_summary">Permite controlar os seus reprodutores de mídias sem abrir o Override Connect</string>
+  <string name="plugin_settings_with_name">Configurações de %s</string>
+  <string name="share_notification_preference">Notificações sonoras</string>
+  <string name="share_notification_preference_summary">Vibra e reproduz um som ao receber um arquivo</string>
+  <string name="share_destination_customize_summary_disabled">Os arquivos recebidos irão aparecer em Downloads</string>
+  <string name="share_destination_customize_summary_enabled">Os arquivos serão armazenados na pasta abaixo</string>
+  <string name="filter_apps_info">As notificações dos aplicativos selecionados serão sincronizadas.</string>
+  <string name="sftp_preference_configured_storage_locations">Locais de armazenamento configurados</string>
+  <string name="sftp_preference_add_storage_location_title">Adicionar local de armazenamento</string>
+  <string name="sftp_preference_edit_storage_location">Editar local de armazenamento</string>
+  <string name="sftp_storage_preference_storage_location">Local de armazenamento</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Este local já foi configurado</string>
+  <string name="sftp_storage_preference_click_to_select">clique para selecionar</string>
+  <string name="sftp_storage_preference_display_name">Nome de exibição</string>
+  <string name="sftp_storage_preference_display_name_already_used">Este nome de exibição já está em uso</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">O nome de exibição não pode esta vazio</string>
+  <string name="sftp_action_mode_menu_delete">Excluir</string>
+  <string name="digitizer_preference_title_hide_draw_button">Ocultar botão de desenho</string>
+  <string name="digitizer_preference_summary_hide_draw_button">Oculta completamente o botão de desenho, impossibilitando o desenho com o dedo. Ative esta opção somente se o seu dispositivo for compatível com entrada por caneta stylus.</string>
+  <string name="digitizer_preference_title_draw_button_side">Lateral do botão “Desenhar com o dedo”</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Superior esquerdo</item>
+    <item>Superior direito</item>
+    <item>Inferior esquerdo</item>
+    <item>Inferior direito</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Números bloqueados</string>
+  <string name="telephony_pref_blocked_dialog_desc">Não mostrar as chamadas destes números. Indique um número por linha</string>
+  <string name="runcommand_category_device_controls_title">Controles do dispositivo</string>
+  <string name="runcommand_device_controls_summary">Caso o seu dispositivo suporte \"controles de dispositivo\", os comandos que você configurou aparecerão aqui.</string>
+  <string name="runcommand_name_as_title_title">Exibir o nome como título</string>
+  <string name="extra_options">Opções extras</string>
+  <string name="privacy_options">Opções de privacidade</string>
+  <string name="set_privacy_options">Defina as suas opções de privacidade</string>
+  <string name="block_contents">Bloquear o conteúdo das notificações</string>
+  <string name="block_images">Bloquear as imagens das notificações</string>
+  <string name="set_group_message_as_mms_title">Enviar MMS em grupo</string>
+  <string name="set_long_text_as_mms_title">Enviar texto longo como MMS</string>
+  <string name="convert_to_mms_after_title">Converter para MMS</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>Após uma mensagem</item>
+    <item>Após duas mensagens</item>
+    <item>Após três mensagens</item>
+    <item>Após quatro mensagens</item>
+    <item>Após cinco mensagens</item>
+  </string-array>
+  <string name="double_tap_to_drag">Toque duplo para arrastar</string>
+  <string name="hold_to_drag">Segurar para arrastar</string>
+  <string name="findmyphone_camera_explanation">A permissão para usar a câmera permite que a lanterna seja acionada ao localizar o seu telefone.</string>
+  <string name="findmyphone_open_settings_for_camera">Conceder permissão à câmera nas configurações do aplicativo para usar a lanterna</string>
+  <string name="mpris_keepwatching_settings_title">Continuar a execução</string>
+  <string name="mpris_keepwatching_settings_summary">Exibe uma notificação silenciosa para continuar a execução neste dispositivo após o fechamento da mídia.</string>
+  <string name="pref_presenter_enable_volume_keys_title">As teclas de volume alteram os slides</string>
+  <string name="pref_presenter_sensitivity_title">Sensibilidade do ponteiro</string>
+  <string name="pref_presenter_enable_volume_keys_summary">O modo de espera não é compatível com versões do Android entre 13 e 15</string>
+  <string name="pref_mpris_volume_control_title">Teclas de volume do hardware</string>
+  <string name="pref_mpris_volume_control_summary">Controlar o volume de mídia do dispositivo conectado usando os botões físicos deste telefone</string>
+</resources>

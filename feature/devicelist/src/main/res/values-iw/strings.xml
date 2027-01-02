@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">מכשירים שמורים</string>
+  <string name="pairing_missing_local_network_permission">חסרה הרשאה לגשת למכשירים קרובים, היישומון לא יעבוד.</string>
+  <string name="pairing_duplicate_names">אזהרה: יש כמה מכשירים שונים באותו השם.</string>
+  <string name="protocol_version_newer">המכשיר משתמש בגרסה חדשה יותר</string>
+  <string name="no_wifi">לא התחברת לאף רשת אלחוטית, לכן אין לך אפשרות לראות מכשירים כלשהם. לחיצה כאן תפעיל את הרשת האלחוטית.</string>
+  <string name="on_non_trusted_message">לא רשת מהימנה: גילוי אוטומטי מושבת.</string>
+  <string name="no_notifications">התראות מושבתות, לא תתקבלנה התראות על בקשות צימוד נכנסות.</string>
+</resources>

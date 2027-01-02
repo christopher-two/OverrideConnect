@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Propra aparato forigita</string>
+  <string name="undo">Malfari</string>
+  <string name="add_device_dialog_title">Aldoni aparaton</string>
+  <string name="add_device_hint">Gastnomo aŭ IP-adreso</string>
+  <string name="ping_result">Eĥosondis en %1$d milisekundoj</string>
+  <string name="ping_failed">Ne eblis eĥosondi aparaton</string>
+  <string name="ping_in_progress">Eĥosondante…</string>
+  <string name="device_host_invalid">Gastiganto estas nevalida. Uzu validan gastigantnomon, IPv4, aŭ IPv6</string>
+  <string name="device_host_duplicate">Gastiganto jam ekzistas en la listo</string>
+</resources>

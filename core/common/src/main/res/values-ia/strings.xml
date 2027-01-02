@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">OK</string>
+  <string name="cancel">Cancella</string>
+  <string name="error_not_reachable">Dispositivo non attingibile</string>
+  <string name="notification_channel_media_control">Controlo de multimedia</string>
+  <string name="notification_channel_filetransfer">Transferimento de file in arrivata</string>
+  <string name="notification_channel_filetransfer_complete">Transferimento de file in arrivata complete</string>
+  <string name="notification_channel_filetransfer_upload">Transferimento de file in partita</string>
+  <string name="notification_channel_high_priority">Prioritate alte</string>
+  <string name="notification_channel_keepwatching">Continua a executar</string>
+</resources>

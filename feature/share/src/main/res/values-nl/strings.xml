@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="unknown_device">Onbekend apparaat</string>
+  <string name="share_to">Delen met…</string>
+  <string name="unreachable_share_toast">De URL zal gedeeld worden de volgende keer dat het apparaat wordt verbonden.</string>
+</resources>

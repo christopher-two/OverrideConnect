@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Geri almaq</string>
+  <string name="mpris_ff">Sürətli irəli</string>
+  <string name="mpris_loop">Dairəvi</string>
+  <string name="mpris_shuffle">Qarışıq</string>
+  <string name="mpris_volume">Səs səviyyəsi</string>
+  <string name="no_players_connected">Pleyer tapılmadı</string>
+  <string name="mpris_stop">Cari pleyeri dayandırmaq</string>
+  <string name="mute">Susdurmaq</string>
+  <string name="mpris_open_url">Burada oxutmağa davam edin</string>
+  <string name="cant_open_url">Oxutmanı davam etdirmək üçün URL açıla bilmir</string>
+</resources>

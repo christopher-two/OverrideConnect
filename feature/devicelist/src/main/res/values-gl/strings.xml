@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Dispositivos coñecidos</string>
+  <string name="pairing_duplicate_names">Ollo: Hai varios dispositivos co mesmo nome.</string>
+  <string name="protocol_version_newer">Este dispositivo usa unha versión máis nova do protocolo.</string>
+  <string name="no_wifi">Non ten conexión a unha rede Wi-Fi así que pode que non vexa ningún dispositivo. Prema aquí para activar a Wi-Fi.</string>
+  <string name="on_non_trusted_message">Non é unha rede de confianza: desactivouse o descubrimento automático.</string>
+</resources>

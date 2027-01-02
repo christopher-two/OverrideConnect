@@ -12,8 +12,8 @@ import org.junit.Test
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
-import org.kde.kdeconnect.core.device.FakeDevice
-import org.kde.kdeconnect.core.device.FakeDeviceRepository
+import org.kde.kdeconnect.core.testing.FakeDevice
+import org.kde.kdeconnect.core.testing.FakeDeviceRepository
 import org.kde.kdeconnect.plugins.runcommand.CommandInfo
 import org.kde.kdeconnect.plugins.runcommand.RunCommandPlugin
 

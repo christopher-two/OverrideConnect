@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Премотај</string>
+  <string name="mpris_ff">Брзо унапред</string>
+  <string name="mpris_loop">Понављај</string>
+  <string name="mpris_shuffle">Промешај</string>
+  <string name="mpris_volume">Јачина</string>
+  <string name="no_players_connected">Нисам нашао плејере</string>
+  <string name="mpris_stop">Заустави текући плејер</string>
+  <string name="mute">Утишај</string>
+  <string name="mpris_open_url">Настави пуштање овде</string>
+  <string name="cant_open_url">Не могу да отворим УРЛ за наставак пуштања</string>
+</resources>

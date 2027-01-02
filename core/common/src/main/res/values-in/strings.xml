@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">Oke</string>
+  <string name="cancel">Batal</string>
+  <string name="error_not_reachable">Peranti tidak dapat dicapai</string>
+  <string name="notification_channel_default">Notifikasi lainnya</string>
+  <string name="notification_channel_media_control">Kontrol multimedia</string>
+  <string name="notification_channel_high_priority">Prioritas tinggi</string>
+  <string name="notification_channel_receivenotification">Notifikasi dari peranti lainnya</string>
+</resources>

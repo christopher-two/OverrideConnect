@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="settings">Configuration</string>
+  <string name="trusted_networks">Réseaux de confiance</string>
+  <string name="pref_plugin_bigscreen">Télécommande de téléviseur</string>
+  <string name="licenses">Licences</string>
+  <string name="about">À propos</string>
+</resources>

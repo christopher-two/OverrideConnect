@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">시간 초과됨</string>
+  <string name="error_clocks_not_match">장치 시계가 맞지 않음</string>
+  <string name="error_canceled_by_user">사용자가 취소함</string>
+  <string name="error_canceled_by_other_peer">다른 쪽에서 취소함</string>
+  <string name="permission_explanation">이 플러그인을 사용하려면 권한이 필요합니다</string>
+  <string name="optional_permission_explanation">모든 기능을 사용하려면 추가 권한이 필요합니다</string>
+  <string name="runcommand_notreachable">장치에 접근할 수 없음</string>
+</resources>

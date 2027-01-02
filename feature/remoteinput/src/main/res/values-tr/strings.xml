@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Klavye girişi, eşlenen aygıt tarafından desteklenmiyor</string>
+  <string name="sendkeystrokes_send_to">Düğme basımlarını gönder</string>
+  <string name="sendkeystrokes_textbox_hint">Ana makineye düğme basımlarını gönder</string>
+  <string name="sendkeystrokes_disabled_toast">Düğme basımlarını gönderme devre dışı — ayarlarda etkinleştirin</string>
+  <string name="sendkeystrokes_sent_text">%2$s aygıtına %1$s gönderildi</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Düğme basımları olarak gönder</string>
+  <string name="left_click">Sol Tık Gönder</string>
+  <string name="right_click">Sağ Tık Gönder</string>
+  <string name="middle_click">Orta Tık Gönder</string>
+  <string name="show_keyboard">Klavyeyi Göster</string>
+  <string name="show_mouse_and_keyboard">Fareyi ve Klavyeyi Göster</string>
+  <string name="digitizer_draw_button">Parmakla çizim yap</string>
+  <string name="bigscreen_home">Başlangıç</string>
+  <string name="bigscreen_close">Kapat</string>
+  <string name="bigscreen_up">Yukarı</string>
+  <string name="bigscreen_left">Sol</string>
+  <string name="bigscreen_select">Seç</string>
+  <string name="bigscreen_right">Sağ</string>
+  <string name="bigscreen_down">Aşağı</string>
+  <string name="bigscreen_back">Geri</string>
+  <string name="bigscreen_mic">Mikrofon</string>
+  <string name="bigscreen_optional_permission_explanation">Telefonunuzdan mikrofon girişini paylaşmak için telefonun ses girişine erişim izni vermeniz gerekir</string>
+  <string name="bigscreen_speech_extra_prompt">Konuşma</string>
+  <string name="clear_compose">Temiz</string>
+  <string name="send_compose">Gönder</string>
+  <string name="open_compose_send">Metin oluştur</string>
+  <string name="enable_fullscreen">Tam ekranı etkinleştir</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">Преко целог екрана</string>
+  <string name="presenter_exit">Изађи из презентације</string>
+  <string name="presenter_change_zoom">Промени увеличање</string>
+  <string name="presenter_show_timer">Прикажи штоперицу</string>
+  <string name="presenter_reset_timer">Ресетуј штоперицу</string>
+  <string name="presenter_zoom">Увеличање</string>
+  <string name="presenter_zoom_in">Увеличај</string>
+  <string name="presenter_zoom_out">Умањи</string>
+</resources>

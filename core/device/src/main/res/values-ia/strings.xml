@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">Expirate</string>
+  <string name="error_clocks_not_match">Horologios de dispositivo es foras de synchronisation</string>
+  <string name="error_canceled_by_other_peer">Cancellate per altere pare</string>
+</resources>

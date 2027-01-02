@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">Risalna tablica</string>
+  <string name="pref_plugin_mousepad">Oddaljeni vhod</string>
+  <string name="pref_plugin_mpris">Upravljanje večpredstavnosti</string>
+  <string name="pref_plugin_runcommand">Izvedi ukaz</string>
+  <string name="device_list_empty">Ni naprav</string>
+  <string name="open_settings">Odpri nastavitve</string>
+  <string name="open_mpris_controls">Upravljanje večpredstavnosti</string>
+  <string name="device_menu_plugins">Nastavitve vtičnikov</string>
+  <string name="mpris_play">Predvajaj</string>
+  <string name="mpris_pause">Premor</string>
+  <string name="mpris_previous">Prejšnji</string>
+  <string name="mpris_next">Naslednji</string>
+  <string name="share">Deli</string>
+  <string name="send_files">Pošlji datoteke</string>
+  <string name="refresh">Osveži</string>
+  <string name="unreachable_description">Ta uparjena naprava ni dosegljiva. Prepričajte se, da je povezana v isto omrežje.</string>
+  <string name="findmyphone_found">Sem našel</string>
+  <string name="close">Zapri</string>
+  <string name="addcommand_explanation">Nobenih ukazov ni registriranih</string>
+  <string name="clipboard_toast">Kopirano na odložišče</string>
+  <string name="runcommand_noruncommandplugin">Ta naprava nima omogočenega vtičnika za zagonski ukaz</string>
+  <string name="devices">Naprave</string>
+  <string name="location_permission_needed_title">Zahtevano dovoljenje</string>
+  <string name="plugin_stats">Stanje vtičnikov</string>
+</resources>

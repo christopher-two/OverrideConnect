@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Périphériques mémorisés</string>
+  <string name="pairing_missing_local_network_permission">Autorisation manquante pour accéder aux périphériques à proximité. L\'application ne fonctionnera pas.</string>
+  <string name="pairing_duplicate_names">Attention : il existe plusieurs périphériques portant le même nom.</string>
+  <string name="protocol_version_newer">Le périphérique utilise une version plus récente du protocole</string>
+  <string name="no_wifi">Vous n\'êtes connecté à aucun réseau Wi-Fi, il est possible que vous ne puissiez afficher aucun appareil. Cliquez ici pour activer le Wi-Fi.</string>
+  <string name="on_non_trusted_message">Le réseau n\'est pas un réseau de confiance : découverte automatique désactivée.</string>
+  <string name="no_notifications">Les notifications sont désactivées. Vous ne recevrez aucune notification pour les demandes d\'associations entrantes.</string>
+</resources>

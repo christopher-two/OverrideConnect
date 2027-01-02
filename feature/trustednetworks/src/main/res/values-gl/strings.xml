@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="add_trusted_network">Engadir %1s</string>
+  <string name="empty_trusted_networks_list_text">Aínda non engadiu ningunha rede de confianza</string>
+  <string name="location_permission_needed_desc">Override Connect necesita o permiso de localización en segundo planto para saber a que rede WiFi se conectou incluso cando a aplicación está en segundo plano. Isto é porque o nome das redes WiFi ao redor seu podería usarse para descubrir a súa localización, aínda que Override Connect non faga tal cousa.</string>
+</resources>

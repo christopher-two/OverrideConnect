@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="report_bug">Пријави грешку</string>
+  <string name="source_code">Изворни код</string>
+  <string name="authors">Аутори</string>
+  <string name="maintainer_and_developer">Одржавалац и програмер</string>
+  <string name="developer">Програмер</string>
+  <string name="apple_support">Подршка за МекОС. Ради на подршци за iOS</string>
+  <string name="bug_fixes_and_general_improvements">Исправке грешака и општа побољшања</string>
+  <string name="samoilenko_yuri_task">Изведба СФТП‑а, исправке грешака и општа побољшања</string>
+  <string name="aniket_kumar_task">Побољшања СМС прикључка</string>
+  <string name="alex_fiestas_task">Побољшања прикључка за контакте</string>
+  <string name="maxim_leshchenko_task">Побољшања корисничког сучеља и ова страница о програму</string>
+  <string name="holger_kaelberer_task">Прикључак даљинске тастатуре и исправке грешака</string>
+  <string name="saikrishna_arcot_task">Подршка за тастатуру у прикључку даљинског уноса, исправке грешака и општа побољшања</string>
+  <string name="shellwen_chen_task">Побољшана безбедност СФТП‑а, лакше одржавање пројекта, исправке грешака и општа побољшања</string>
+  <string name="everyone_else">Сви остали који су годинама доприносили КДЕ‑конекцији</string>
+</resources>

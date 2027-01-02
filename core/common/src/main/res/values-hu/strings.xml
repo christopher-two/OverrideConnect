@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">OK</string>
+  <string name="cancel">Mégsem</string>
+  <string name="error_not_reachable">Az eszköz nem érhető el</string>
+  <string name="notification_channel_default">Egyéb értesítések</string>
+  <string name="notification_channel_media_control">Médiavezérlő</string>
+  <string name="notification_channel_high_priority">Magas prioritás</string>
+  <string name="notification_channel_receivenotification">Értesítések más eszközökről</string>
+</resources>

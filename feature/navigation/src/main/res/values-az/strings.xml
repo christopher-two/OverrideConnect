@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="settings">Ayarlar</string>
+  <string name="trusted_networks">Etibarlı şəbəkələr</string>
+  <string name="licenses">Lisenziyalar</string>
+  <string name="about">Haqqında</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="unknown_device">Невідомий пристрій</string>
+  <string name="share_to">Оприлюднити на…</string>
+  <string name="unreachable_share_toast">Адресу буде надано у спільне користування наступного разу, коли буде встановлено з\'єднання з пристроєм.</string>
+</resources>

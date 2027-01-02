@@ -18,6 +18,8 @@ import org.kde.kdeconnect.core.device.Device
 import org.kde.kdeconnect.core.device.PairingNotifier
 import org.kde.kdeconnect.core.common.notifications.NotificationChannelIds
 import org.kde.kdeconnect.app.MainActivity
+import org.kde.kdeconnect.feature.device.R as DeviceR
+import org.kde.kdeconnect.plugins.R as PluginsR
 import org.kde.kdeconnect_tp.R
 
 /** A notification for each device, from which it can be accepted or rejected. */
@@ -46,11 +48,11 @@ class PairingNotifierImpl(private val context: Context) : PairingNotifier {
         return NotificationCompat.Builder(context, NotificationChannelIds.DEFAULT)
             .setContentTitle(title)
             .setContentText(text)
-            .setTicker(context.getString(R.string.pair_requested))
-            .setSmallIcon(R.drawable.ic_notification)
+            .setTicker(context.getString(DeviceR.string.pair_requested))
+            .setSmallIcon(PluginsR.drawable.ic_notification)
             .setContentIntent(open)
-            .addAction(R.drawable.ic_accept_pairing_24dp, context.getString(R.string.pairing_accept), accept)
-            .addAction(R.drawable.ic_reject_pairing_24dp, context.getString(R.string.pairing_reject), reject)
+            .addAction(R.drawable.ic_accept_pairing_24dp, context.getString(DeviceR.string.pairing_accept), accept)
+            .addAction(PluginsR.drawable.ic_reject_pairing_24dp, context.getString(DeviceR.string.pairing_reject), reject)
             .setAutoCancel(true)
             .setDefaults(Notification.DEFAULT_ALL)
             .build()

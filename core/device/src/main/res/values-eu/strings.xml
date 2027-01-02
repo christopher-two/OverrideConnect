@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">Denbora-muga agortu da</string>
+  <string name="error_clocks_not_match">Gailuetako erlojuak ez daude sinkronizatuta</string>
+  <string name="error_canceled_by_user">Erabiltzaileak utzita</string>
+  <string name="error_canceled_by_other_peer">Beste kideak utzita</string>
+  <string name="permission_explanation">Plugin honek baimena behar du funtzionatzeko</string>
+  <string name="optional_permission_explanation">Baimen gehiago eman behar dituzu funtzio guztiak gaitzeko</string>
+  <string name="runcommand_notreachable">Gailua ez dago eskuragarri</string>
+</resources>

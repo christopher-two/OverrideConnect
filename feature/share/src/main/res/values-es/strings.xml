@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="unknown_device">Dispositivo desconocido</string>
+  <string name="share_to">Enviar a…</string>
+  <string name="unreachable_share_toast">Se enviará la URL la próxima vez que el dispositivo esté conectado.</string>
+  <string name="share_device_ready">Listo</string>
+  <string name="share_offline_note">Los enlaces enviados a un dispositivo sin conexión se entregan cuando vuelva.</string>
+  <plurals name="share_files_count">
+    <item quantity="one">%1$d archivo</item>
+    <item quantity="other">%1$d archivos</item>
+  </plurals>
+</resources>

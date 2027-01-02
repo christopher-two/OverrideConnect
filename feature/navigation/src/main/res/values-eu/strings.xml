@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="settings">Ezarpenak</string>
+  <string name="trusted_networks">Konfiantza duten sareak</string>
+  <string name="pref_plugin_bigscreen">TBko urrutiko agintea</string>
+  <string name="licenses">Lizentziak</string>
+  <string name="about">Honi buruz</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_mousepad">Məsafədən giriş</string>
+  <string name="pref_plugin_mpris">Multimedia idarəsi</string>
+  <string name="pref_plugin_runcommand">Əmr başlatmaq</string>
+  <string name="device_list_empty">Cihaz yoxdur</string>
+  <string name="open_settings">Ayarları açmaq</string>
+  <string name="open_mpris_controls">Multimedia idarə edilməsi</string>
+  <string name="device_menu_plugins">Plaqin ayarları</string>
+  <string name="mpris_play">Səsləndirmək</string>
+  <string name="mpris_pause">Fasilə</string>
+  <string name="mpris_previous">Əvvəlki</string>
+  <string name="mpris_next">Sonrakı</string>
+  <string name="share">Paylaşmaq</string>
+  <string name="send_files">Faylları göndərmək</string>
+  <string name="refresh">Təzələmək</string>
+  <string name="unreachable_description">Bu qoşulan cihaz əlçatan deyil. Bu cihazın sizinki ilə eyni şəbəkəyə qoşulduğundan əmin olun.</string>
+  <string name="findmyphone_found">Onu tapmaq</string>
+  <string name="close">Bağlamaq</string>
+  <string name="addcommand_explanation">Əmrlər qeyd edilməyib</string>
+  <string name="clipboard_toast">Mübadilə buferinə kopyalandı</string>
+  <string name="runcommand_noruncommandplugin">Bu cihazda aktiv edilmiş Əmr Başlatma Əlavəsi yoxdur</string>
+  <string name="devices">Cihazlar</string>
+  <string name="location_permission_needed_title">İcazə tələb edlir</string>
+  <string name="plugin_stats">Plaqin statistikası</string>
+</resources>

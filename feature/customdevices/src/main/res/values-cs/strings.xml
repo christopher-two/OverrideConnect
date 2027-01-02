@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Vlastní zařízení bylo smazáno</string>
+  <string name="custom_device_list_help">Pokud vaše zařízení není automaticky detekováno, můžete přidat jeho adresu IP nebo název kliknutím na tlačítko níže</string>
+  <string name="undo">Zpět</string>
+  <string name="add_device_dialog_title">Přidat zařízení</string>
+  <string name="add_device_hint">Název hostitele nebo IP adresa</string>
+  <string name="ping_result">Ping proveden v čase %1$d milisekund</string>
+  <string name="ping_failed">Zařízení nelze pingnout</string>
+  <string name="ping_in_progress">Pingování...</string>
+  <string name="device_host_invalid">Hostitel je neplatný. Použijte platný název hosta, IPv4 nebo IPv6</string>
+  <string name="device_host_duplicate">Hostitel je již na seznamu</string>
+</resources>

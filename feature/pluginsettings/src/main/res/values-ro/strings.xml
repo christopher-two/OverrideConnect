@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="remotekeyboard_editing_only_title">Manipulează taste de la distanță numai la redactare</string>
+  <string name="mousepad_sensitivity_settings_title">Stabilește sensibilitatea zonei tactile</string>
+  <string name="mousepad_mouse_buttons_title">Arată butoanele mausului</string>
+  <string name="mousepad_acceleration_profile_settings_title">Stabilește accelerația indicatorului</string>
+  <string name="mousepad_scroll_direction_title">Inversează direcția derulării</string>
+  <string name="mousepad_scroll_sensitivity_title">Sensibilitatea derulării</string>
+  <string name="gyro_mouse_enabled_title">Activează mausul giroscopic</string>
+  <string name="gyro_mouse_sensitivity_title">Sensibilitate giroscop</string>
+  <string name="bigscreen_hide_mouse_input">Ascunde butonul de introducere cu telecomanda pentru tastatură și maus</string>
+  <string name="bigscreen_show_home_title">Arată butonul Acasă</string>
+  <string name="bigscreen_show_back_title">Arată butonul Înapoi</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Clic stâng</item>
+    <item>Clic drept</item>
+    <item>Clic mijlociu</item>
+    <item>Nimic</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Cea mai lentă</item>
+    <item>Mai puțin lentă</item>
+    <item>Implicită</item>
+    <item>Peste implicită</item>
+    <item>Cea mai rapidă</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Fără accelerație</item>
+    <item>Cea mai slabă</item>
+    <item>Mai slabă</item>
+    <item>Medie</item>
+    <item>Mai puternică</item>
+    <item>Cea mai puternică</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">Acest modul permite altor aplicații să partajeze fragmente de text ca apăsări de taste ce vor fi trimise către gazda conectată</string>
+  <string name="sendkeystrokes_pref_category_title">Trimite apăsări de taste</string>
+  <string name="sendkeystrokes_pref_enabled">Activează trimiterea de apăsări de taste</string>
+  <string name="sendkeystrokes_pref_enabled_summary">Ascultă pentru date cu tipul MIME „text/x-keystrokes”</string>
+  <string name="sendkeystrokes_safe_text_enabled">Trimite textul sigur imediat</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Trimite șiruri numerice scurte fără confirmare</string>
+  <string name="mpris_time_settings_title">Butoane pentru derulare/rebobinare</string>
+  <string name="mpris_time_settings_summary">Ajustează durata de derulat/rebobinat rapid la apăsare</string>
+  <string-array name="mpris_time_entries">
+    <item>10 secunde</item>
+    <item>20 de secunde</item>
+    <item>30 de secunde</item>
+    <item>1 minut</item>
+    <item>2 minute</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Arată notificare cu control multimedia</string>
+  <string name="mpris_notification_settings_summary">Permite controlul lectorilor multimedia fără a deschide Override Connect</string>
+  <string name="plugin_settings_with_name">Configurări „%s”</string>
+  <string name="share_notification_preference">Notificări zgomotoase</string>
+  <string name="share_notification_preference_summary">Vibrează și redă un sunet la primirea unui fișier</string>
+  <string name="share_destination_customize_summary_disabled">Fișierele primite vor apărea în Descărcări</string>
+  <string name="share_destination_customize_summary_enabled">Fișierele vor fi stocate în dosarul de mai jos</string>
+  <string name="filter_apps_info">Notificările vor fi sincronizate pentru aplicațiile alese.</string>
+  <string name="sftp_preference_configured_storage_locations">Locuri de stocare configurate</string>
+  <string name="sftp_preference_add_storage_location_title">Adaugă loc de stocare</string>
+  <string name="sftp_preference_edit_storage_location">Modifică locul de stocare</string>
+  <string name="sftp_storage_preference_storage_location">Loc de stocare</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Această amplasare a fost configurată deja</string>
+  <string name="sftp_storage_preference_click_to_select">apasă pentru a alege</string>
+  <string name="sftp_storage_preference_display_name">Denumire afișată</string>
+  <string name="sftp_storage_preference_display_name_already_used">Această denumire afișată e folosită deja</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">Denumirea afișată nu poate fi goală</string>
+  <string name="sftp_action_mode_menu_delete">Șterge</string>
+  <string name="digitizer_preference_title_hide_draw_button">Ascunde butonul de desen</string>
+  <string name="digitizer_preference_summary_hide_draw_button">Ascunde complet butonul de desen, făcând imposibilă desenarea cu degetul. Activați doar dacă dispozitivul susține introducerea cu stiloul.</string>
+  <string name="digitizer_preference_title_draw_button_side">Dimensiunea butonului „Desenează cu degetul”</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Stânga sus</item>
+    <item>Dreapta sus</item>
+    <item>Stânga jos</item>
+    <item>Dreapta jos</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Numere blocate</string>
+  <string name="runcommand_category_device_controls_title">Controale dispozitiv</string>
+  <string name="runcommand_device_controls_summary">Dacă dispozitivul susține Controale Dispozitiv, comenzile definite vor apărea aici.</string>
+  <string name="runcommand_name_as_title_title">Arată denumirea ca titlu</string>
+  <string name="extra_options">Opțiuni suplimentare</string>
+  <string name="privacy_options">Opțiuni de intimitate</string>
+  <string name="set_privacy_options">Stabiliți opțiunile de intimitate</string>
+  <string name="block_contents">Blochează conținutul notificărilor</string>
+  <string name="block_images">Blochează imaginile din notificări</string>
+  <string name="set_group_message_as_mms_title">Expediază MMS la grup</string>
+  <string name="set_long_text_as_mms_title">Expediază text lung ca MMS</string>
+  <string name="convert_to_mms_after_title">Convertește la MMS</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>După un mesaj</item>
+    <item>După două mesaje</item>
+    <item>După trei mesaje</item>
+    <item>După patru mesaje</item>
+    <item>După cinci mesaje</item>
+  </string-array>
+  <string name="double_tap_to_drag">Atingeți dublu pentru a trage</string>
+  <string name="hold_to_drag">Țineți pentru a trage</string>
+  <string name="findmyphone_camera_explanation">Permisiunea pentru cameră permite clipirea lanternei când căutați telefonul</string>
+  <string name="findmyphone_open_settings_for_camera">Acordați permisiunea pentru cameră în configurările aplicației pentru a putea folosi lanterna</string>
+  <string name="mpris_keepwatching_settings_title">Continuă redarea</string>
+  <string name="mpris_keepwatching_settings_summary">Arată o notificare silențioasă pentru a continua redarea pe acest dispozitiv după închiderea piesei</string>
+  <string name="pref_presenter_enable_volume_keys_title">Butoanele de volum schimbă diapozitivul</string>
+  <string name="pref_presenter_sensitivity_title">Sensibilitatea indicatorului</string>
+  <string name="pref_presenter_enable_volume_keys_summary">În așteptare nu e susținut pe versiuni de Android între 13 și 15.</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">配对的设备不支持键盘输入</string>
+  <string name="sendkeystrokes_send_to">发送按键到</string>
+  <string name="sendkeystrokes_textbox_hint">发送按键到主机</string>
+  <string name="sendkeystrokes_disabled_toast">发送按键已禁用 - 请在设置中启用它</string>
+  <string name="sendkeystrokes_sent_text">发送 %1$s 到设备 %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">作为按键发送</string>
+  <string name="left_click">发送左键点击</string>
+  <string name="right_click">发送右键点击</string>
+  <string name="middle_click">发送中键点击</string>
+  <string name="show_keyboard">显示键盘</string>
+  <string name="show_mouse_and_keyboard">显示鼠标和键盘</string>
+  <string name="digitizer_draw_button">用手指绘画</string>
+  <string name="bigscreen_home">主页</string>
+  <string name="bigscreen_close">关闭</string>
+  <string name="bigscreen_up">上</string>
+  <string name="bigscreen_left">下</string>
+  <string name="bigscreen_select">选择</string>
+  <string name="bigscreen_right">右</string>
+  <string name="bigscreen_down">下</string>
+  <string name="bigscreen_back">返回</string>
+  <string name="bigscreen_mic">麦克风</string>
+  <string name="bigscreen_optional_permission_explanation">请开启手机的麦克风以共享语音输入。</string>
+  <string name="bigscreen_speech_extra_prompt">语音</string>
+  <string name="clear_compose">清除</string>
+  <string name="send_compose">发送</string>
+  <string name="open_compose_send">编写文本</string>
+  <string name="enable_fullscreen">启用全屏</string>
+</resources>

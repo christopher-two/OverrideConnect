@@ -47,11 +47,13 @@ internal class KotlinSource(val path: String, private val text: String) {
             RegexOption.MULTILINE,
         )
 
-        private const val ROOT = "java/org/kde/kdeconnect"
+        private const val ROOT = "org/kde/kdeconnect"
 
-        /** The code of the app, with what is only in its debug version. */
-        val all: List<KotlinSource> = listOf("src/main", "src/debug").flatMap { sourceSet ->
-            val root = File("$sourceSet/$ROOT")
+        /** What the app is made of, without what only its tests use. */
+        val all: List<KotlinSource> = GradleModule.all.filter { it.name != "core/testing" }.flatMap(::of)
+
+        fun of(module: GradleModule): List<KotlinSource> = module.folders("java").flatMap { folder ->
+            val root = File(folder, ROOT)
             root.walk().filter { it.extension == "kt" }.map { file ->
                 KotlinSource(file.relativeTo(root).invariantSeparatorsPath, file.readText())
             }

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Fjern parring</string>
+  <string name="encryption_info_title">Krypteringsinfo</string>
+  <string name="pair_requested">Anmodet om parring</string>
+  <string name="request_pairing">Anmod om parring</string>
+  <string name="pairing_accept">Acceptér</string>
+  <string name="pairing_reject">Afvis</string>
+  <string name="plugins_need_permission">Nogle plugins kræver tilladelser for at virke (tap for mere info):</string>
+  <string name="plugins_need_optional_permission">Nogle plugins har deaktiverede funktioner pga. manglende tilladelser (tap for mere info):</string>
+</resources>

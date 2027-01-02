@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">Ok</string>
+  <string name="cancel">Avbryt</string>
+  <string name="error_not_reachable">Apparaten kan inte nås</string>
+  <string name="notification_channel_default">Andra underrättelser</string>
+  <string name="notification_channel_persistent">Permanent indikering</string>
+  <string name="notification_channel_media_control">Kontroll av media</string>
+  <string name="notification_channel_filetransfer">Inkommande filöverföring</string>
+  <string name="notification_channel_filetransfer_complete">Inkommande filöverföring klar</string>
+  <string name="notification_channel_filetransfer_upload">Utgående filöverföring</string>
+  <string name="notification_channel_filetransfer_error">Filöverföringsfel</string>
+  <string name="notification_channel_high_priority">Hög prioritet</string>
+  <string name="notification_channel_receivenotification">Underrättelser från andra apparater</string>
+  <string name="notification_channel_keepwatching">Fortsätt spela</string>
+</resources>

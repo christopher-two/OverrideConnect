@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">Tableta de dibujo</string>
+  <string name="pref_plugin_mousepad">Entrada remota</string>
+  <string name="pref_plugin_mpris">Controles multimedia</string>
+  <string name="pref_plugin_runcommand">Ejecutar orden</string>
+  <string name="device_list_empty">Ningún dispositivo</string>
+  <string name="open_settings">Abrir preferencias</string>
+  <string name="open_mpris_controls">Control multimedia</string>
+  <string name="device_menu_plugins">Preferencias del complemento</string>
+  <string name="mpris_play">Reproducir</string>
+  <string name="mpris_pause">Pausar</string>
+  <string name="mpris_previous">Anterior</string>
+  <string name="mpris_next">Siguiente</string>
+  <string name="share">Compartir</string>
+  <string name="send_files">Enviar archivos</string>
+  <string name="refresh">Actualizar</string>
+  <string name="unreachable_description">Este dispositivo vinculado no está disponible. Asegúrese de que esté conectado a su misma red.</string>
+  <string name="findmyphone_found">Encontrado</string>
+  <string name="close">Cerrar</string>
+  <string name="addcommand_explanation">No hay ninguna orden registrada</string>
+  <string name="clipboard_toast">Se copió al portapapeles</string>
+  <string name="runcommand_noruncommandplugin">No tiene activado el complemento para ejecutar órdenes en este dispositivo</string>
+  <string name="devices">Dispositivos</string>
+  <string name="location_permission_needed_title">Permisos requeridos</string>
+  <string name="plugin_stats">Estado del complemento</string>
+  <string name="pairing_connected">Conectado</string>
+    <string name="tmdb_notice">Esta app usa TMDB y las API de TMDB, pero no está avalada, certificada ni aprobada de ninguna otra forma por TMDB.</string>
+</resources>

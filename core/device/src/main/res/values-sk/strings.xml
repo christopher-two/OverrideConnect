@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">Čas vypršal</string>
+  <string name="error_clocks_not_match">Hodiny zariadení nie sú synchronizované</string>
+  <string name="error_canceled_by_user">Zrušené používateľom</string>
+  <string name="error_canceled_by_other_peer">Zrušené druhým účastníkom</string>
+  <string name="permission_explanation">Tento zásuvný modul vyžaduje oprávnenie, aby mohol fungovať</string>
+  <string name="optional_permission_explanation">Musíte udeliť oprávnenia navyše, aby boli povolené všetky funkcie</string>
+  <string name="runcommand_notreachable">Zariadenie nie je dosiahnuteľné</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">Zeichentablett</string>
+  <string name="pref_plugin_mousepad">Ferneingabe</string>
+  <string name="pref_plugin_mpris">Medienkontrolle</string>
+  <string name="pref_plugin_runcommand">Befehl ausführen</string>
+  <string name="device_list_empty">Keine Geräte</string>
+  <string name="open_settings">Einstellungen öffnen</string>
+  <string name="open_mpris_controls">Medienkontrolle</string>
+  <string name="device_menu_plugins">Moduleinstellungen</string>
+  <string name="mpris_play">Wiedergabe</string>
+  <string name="mpris_pause">Anhalten</string>
+  <string name="mpris_previous">Zurück</string>
+  <string name="mpris_next">Weiter</string>
+  <string name="share">Teilen</string>
+  <string name="send_files">Dateien senden</string>
+  <string name="refresh">Aktualisieren</string>
+  <string name="unreachable_description">Dieses gekoppelte Gerät ist nicht erreichbar. Stellen Sie sicher, dass es mit demselben Netzwerk verbunden ist.</string>
+  <string name="findmyphone_found">Gefunden</string>
+  <string name="close">Schließen</string>
+  <string name="addcommand_explanation">Es sind keine Befehle eingerichtet</string>
+  <string name="clipboard_toast">In die Zwischenablage kopiert</string>
+  <string name="runcommand_noruncommandplugin">Dieses Gerät hat das Modul zum Ausführen von Befehlen nicht aktiviert</string>
+  <string name="devices">Geräte</string>
+  <string name="location_permission_needed_title">Berechtigung erforderlich</string>
+  <string name="plugin_stats">Modulstatistik</string>
+</resources>

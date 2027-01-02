@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">დაწყვილების მოხსნა</string>
+  <string name="cancel_pairing">დაწყვილების გაუქმება</string>
+  <string name="encryption_info_title">დაშიფვრის ინფორმაცია</string>
+  <string name="pair_requested">დაწყვილების მოთხოვნა</string>
+  <string name="pair_succeeded">დაწყვილება წარმატებულია</string>
+  <string name="request_pairing">დაწყვილების მოთხოვნა</string>
+  <string name="pairing_accept">დასტური</string>
+  <string name="pairing_reject">უარყოფა</string>
+  <string name="protocol_version">პროტოკოლის ვერსია:</string>
+  <string name="unreachable_unpaired_description">მოწყობილობა მიუწვდომელია და დაწყვილებული არაა</string>
+  <string name="plugins_need_permission">ზოგიერთ დამატებას სამუშაოდ წვდომები ესაჭიროება (დაატყაპუნეთ მეტი ინფორმაციისთვის):</string>
+</resources>

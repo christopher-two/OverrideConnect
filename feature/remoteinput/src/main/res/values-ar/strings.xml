@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">إدخال لوحة المفاتيح غير مدعوم من قبل الجهاز المقترن</string>
+  <string name="sendkeystrokes_send_to">أرسل ضغطات المفاتيح إلى</string>
+  <string name="sendkeystrokes_textbox_hint">أرسل ضغطات المفاتيح إلى المضيف</string>
+  <string name="sendkeystrokes_disabled_toast">إرسال ضغطات المفاتيح معطل - تمكينه في الإعدادات</string>
+  <string name="sendkeystrokes_sent_text">أرسل %1$s إلى جهاز %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">أرسل كضغطات مفاتيح</string>
+  <string name="left_click">أرسل نقرة باليسار</string>
+  <string name="right_click">أرسل نقرة باليمين</string>
+  <string name="middle_click">أرسل نقرة بالوسط</string>
+  <string name="show_keyboard">أظهر لوحة المفاتيح</string>
+  <string name="show_mouse_and_keyboard">أظهر لوحة المفاتيح والفأرة</string>
+  <string name="digitizer_draw_button">ارسم بإصبعك</string>
+  <string name="bigscreen_home">المنزل</string>
+  <string name="bigscreen_close">أغلق</string>
+  <string name="bigscreen_up">أعلى</string>
+  <string name="bigscreen_left">يسار</string>
+  <string name="bigscreen_select">اختر</string>
+  <string name="bigscreen_right">يمين</string>
+  <string name="bigscreen_down">أسفل</string>
+  <string name="bigscreen_back">عُد</string>
+  <string name="bigscreen_mic">ميكروفون</string>
+  <string name="bigscreen_optional_permission_explanation">لمشاركة إدخال الميكروفون من هاتفك تحتاج إلى إتاحة الوصول إلى إدخال الصوت في الهاتف</string>
+  <string name="bigscreen_speech_extra_prompt">حديث</string>
+  <string name="clear_compose">امحُ</string>
+  <string name="send_compose">أرسل</string>
+  <string name="open_compose_send">اكتب نصًا</string>
+  <string name="enable_fullscreen">مكّن ملء الشّاشة</string>
+</resources>

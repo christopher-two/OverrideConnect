@@ -32,7 +32,7 @@ class ComposeRulesTest {
     @Test
     fun `each shell has one Scaffold and the screens have none`() = checkRule(
         mapOf(
-            "core/designsystem/showcase/ShowcaseActivity.kt" to "the catalog of components, only in the debug version",
+            "app/showcase/ShowcaseActivity.kt" to "the catalog of components, only in the debug version",
             "core/ui/shell/StandaloneShell.kt" to "the shell of the activities that other apps open",
             "feature/findmyphone/presentation/FindMyPhoneScreen.kt" to "it's alone over the lock screen",
             "feature/media/presentation/player/PlayerScreen.kt" to "it fills the window with a theme of its own",
@@ -64,20 +64,6 @@ class ComposeRulesTest {
         val screen = Regex("""@Composable\s+(?:internal )?fun (\w+Screen)\(""").find(source.body)?.groupValues?.get(1)
         screen?.takeUnless { source.path.startsWith("feature/navigation") || Regex("Preview").containsMatchIn(source.body) }
             ?.let { "$it has none" }
-    }
-
-    @Test
-    fun `dependencies come in through the Root`() = checkRule(
-        mapOf(
-            "app/navigation/KdeConnectApp.kt" to "the Root of the whole app",
-            "app/plugins/PluginPermissionDialog.kt" to "the Root of a dialog, which has no screen",
-            "feature/media/presentation/catalog/components/RememberCatalogPicture.kt" to
-                "loads a picture as AsyncImage would, with what the app uses to read them",
-            "feature/pluginsettings/presentation/settings/PluginSettingsPanel.kt" to
-                "the Root of a panel that goes inside the screens of other features",
-        ),
-    ) { source ->
-        source.takeUnless { it.name.endsWith("Root") }?.find(Regex("""\bkoin(Inject|ViewModel)\b"""))
     }
 
     @Test

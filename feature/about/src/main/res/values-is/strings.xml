@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="report_bug">Tilkynna galla</string>
+  <string name="source_code">Grunnkóði</string>
+  <string name="authors">Höfundar</string>
+  <string name="maintainer_and_developer">Umsjónarmaður og forritari</string>
+  <string name="developer">Forritari</string>
+  <string name="apple_support">Stuðningur við macOS. Unnið að stuðningi við iOS</string>
+  <string name="bug_fixes_and_general_improvements">Villuleiðréttingar og almennar endurbætur</string>
+  <string name="samoilenko_yuri_task">SFTP-innleiðing, villuleiðréttingar og almennar endurbætur</string>
+  <string name="aniket_kumar_task">Endurbætur á SMS-viðbót</string>
+  <string name="alex_fiestas_task">Endurbætur á tengiliðaviðbót</string>
+  <string name="maxim_leshchenko_task">Endurbætur á viðmóti og þessi síða</string>
+  <string name="holger_kaelberer_task">Viðbót fyrir fjartengt lyklaborð og lagfæringar á villum</string>
+  <string name="shellwen_chen_task">Bætt öryggi SFTP, betra viðhald verkefnisins, villuleiðréttingar og almennar endurbætur</string>
+  <string name="everyone_else">Allir aðrir sem hafa lagt af mörkum til Override Connect í gegnum árin</string>
+</resources>

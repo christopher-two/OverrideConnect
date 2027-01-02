@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Odparuj</string>
+  <string name="cancel_pairing">Przerwij parowanie</string>
+  <string name="encryption_info_title">Dane o szyfrowaniu</string>
+  <string name="pair_requested">Poproszono o sparowanie</string>
+  <string name="pair_succeeded">Parowanie udane</string>
+  <string name="request_pairing">Prośba o sparowanie</string>
+  <string name="pairing_accept">Przyjmij</string>
+  <string name="pairing_reject">Odrzuć</string>
+  <string name="protocol_version">Wersja protokołu:</string>
+  <string name="plugins_need_permission">Niektóre wtyczki wymagają uprawnień do swojego działania (stuknij, aby dowiedzieć się więcej)</string>
+  <string name="plugins_need_optional_permission">Niektóre wtyczki mają ograniczone możliwości ze względu na ograniczone uprawnienia (stuknij, aby dowiedzieć się więcej)</string>
+</resources>

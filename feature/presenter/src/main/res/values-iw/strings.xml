@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">מסך מלא</string>
+  <string name="presenter_exit">יציאה ממצגת</string>
+  <string name="presenter_change_zoom">שינוי מרחק</string>
+  <string name="presenter_show_timer">הצגת קוצב זמן</string>
+  <string name="presenter_reset_timer">איפוס קוצב הזמן</string>
+  <string name="presenter_zoom">תקריב</string>
+  <string name="presenter_zoom_in">התקרבות</string>
+  <string name="presenter_zoom_out">התרחקות</string>
+</resources>

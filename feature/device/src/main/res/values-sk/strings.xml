@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Zrušiť párovanie</string>
+  <string name="cancel_pairing">Požiadať o spárovanie</string>
+  <string name="encryption_info_title">Informácie o šifrovaní</string>
+  <string name="pair_requested">Spárovanie vyžiadané</string>
+  <string name="pair_succeeded">Spárovanie vyžiadané</string>
+  <string name="request_pairing">Požiadať o spárovanie</string>
+  <string name="pairing_accept">Prijať</string>
+  <string name="pairing_reject">Odmietnuť</string>
+  <string name="protocol_version">Verzia protokolu:</string>
+  <string name="unreachable_unpaired_description">Zariadenie nie je dosiahnuteľné a nie je spárované</string>
+  <string name="plugins_need_permission">Niektoré zásuvné moduly vyžadujú oprávnenia, aby mohli fungovať (ťuknutím získate viac informácií):</string>
+  <string name="plugins_need_optional_permission">Niektoré zásuvné moduly majú zakázané funkcie, pretože im chýbajú oprávnenia (ťuknutím získate viac informácií):</string>
+</resources>

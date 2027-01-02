@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">Telefon bildirişi</string>
+  <string name="pref_plugin_telephony_desc">Gələn zəng bildirişlərini göndərmək</string>
+  <string name="pref_plugin_battery">Batareya məlumatı</string>
+  <string name="pref_plugin_battery_desc">Batareya vəziyyətini vaxtaşırı bildirmək</string>
+  <string name="pref_plugin_connectivity_report">Bağlantı hesabatı</string>
+  <string name="pref_plugin_connectivity_report_desc">Şəbəkə siqnalının gücünü və vəziyyətini bildirin</string>
+  <string name="pref_plugin_sftp_desc">Bu cihazın fayl sisteminə baxmağa icazə vermək</string>
+  <string name="pref_plugin_clipboard">Mübadilə Buferini eyniləşdirmək</string>
+  <string name="pref_plugin_clipboard_desc">Mübadilə buferi tərkiblərini paylaşmaq</string>
+  <string name="pref_plugin_clipboard_sent">Mübadilə buferini göndərmək</string>
+  <string name="pref_plugin_presenter_desc">Cihazınızı təqdimatda slaydları dəyişmək üçün istifadə edin</string>
+  <string name="pref_plugin_remotekeyboard_desc">Düyməyə basmanı məsafədəki qurğudan almaq</string>
+  <string name="pref_plugin_mpris_desc">Media oynadıcınızı idarə etməyə imkan verir</string>
+  <string name="pref_plugin_runcommand_desc">Əmrləri telefon və ya planşetiniz ilə məsafədən başlatmaq</string>
+  <string name="pref_plugin_contacts">Əlaqələri eyniləşdirin</string>
+  <string name="pref_plugin_contacts_desc">Cihazın kontak kitabçasını eyniləşdirməyə icazə vermək</string>
+  <string name="pref_plugin_ping">Dümsükləmək</string>
+  <string name="pref_plugin_ping_desc">Siqnal göndərmək və almaq</string>
+  <string name="pref_plugin_notifications">Bildiriş eyniləşdirməsi</string>
+  <string name="pref_plugin_notifications_desc">Bildirişləri digər cihazlardan əldə etmək</string>
+  <string name="pref_plugin_receive_notifications">Bildirişləri almaq</string>
+  <string name="pref_plugin_receive_notifications_desc">Bildirişləri digər cihazlardan almaq və onları Android\'də göstərmək</string>
+  <string name="pref_plugin_sharereceiver">Paylaşmaq və Almaq</string>
+  <string name="pref_plugin_sharereceiver_desc">Faylları və URL\'ları cihazlarla paylaşmaq</string>
+  <string name="no_permissions">Bildirişlər almağa icazə verməniz lazımdır</string>
+  <string name="no_permission_mprisreceiver">Media oynadıcını idarə etmək üçün bildirişlərə girişə icazə verməniz lazımdır</string>
+  <string name="send_ping">Dümsükləmək</string>
+  <string name="remotekeyboard_not_connected">Aktiv bir uzaq klaviatura bağlantısı yoxdur, onu Override Connect-də yaradın</string>
+  <string name="remotekeyboard_connected">Uzaq klaviatura bağlantısını aktiv edin</string>
+  <string name="remotekeyboard_multiple_connections">Birdən çox uzaq klaviatura bağlantısı var, tənzimləmək üçün cihazı seçin</string>
+  <string name="open_mousepad">Məsafədən giriş</string>
+  <string name="mouse_receiver_plugin_description">Uzaqdakı siçanın hərəkətini qəbul etmək</string>
+  <string name="mouse_receiver_plugin_name">Siçanı qəbul edən</string>
+  <plurals name="incoming_file_title">
+    <item quantity="one">%1$d fayl %2$s\'dn alınır</item>
+    <item quantity="other">%1$d fayl %2$s\'dn alınır</item>
+  </plurals>
+  <plurals name="incoming_files_text">
+    <item quantity="one">Fayl: %1s</item>
+    <item quantity="other">(Fayl %2$d %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="outgoing_file_title">
+    <item quantity="one">%1$d fayl %2$s\'a(ə) göndərilir</item>
+    <item quantity="other">%1$d fayl %2$s\'a(ə) göndərilir</item>
+  </plurals>
+  <plurals name="outgoing_files_text">
+    <item quantity="one">Fayl: %1$s</item>
+    <item quantity="other">(Fayl %2$d %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="received_files_title">
+    <item quantity="one">Fayl %1$s\'dn alındı</item>
+    <item quantity="other">%2$d fayl %1$s\'dn alındı</item>
+  </plurals>
+  <plurals name="received_files_fail_title">
+    <item quantity="one">Faylın %1$sdn alınması baş tutmadı</item>
+    <item quantity="other">%3$d-n %2$d faylının %1$s\'dn alınması baş tutmadı</item>
+  </plurals>
+  <plurals name="sent_files_title">
+    <item quantity="one">Faylı %1$s\'a(ə) göndərmək</item>
+    <item quantity="other">%2$d faylı %1$s göndərmək</item>
+  </plurals>
+  <plurals name="send_files_fail_title">
+    <item quantity="one">faylı %1$s\'a(ə) göndərmək baş tutmadı</item>
+    <item quantity="other">%3$d-n %2$d faylını %1$s\'a(ə) göndərək baş tutmadı</item>
+  </plurals>
+  <string name="tap_to_open">Açmaq üçün toxunun</string>
+  <string name="received_file_text">\'%1s\' açmaq üçün toxunun</string>
+  <string name="cannot_create_file">%s faylı yaradıla bilmir</string>
+  <string name="mpris_notifications_explanation">Bildirişlər çəkməcəsində məsafədəki medianı göstərmək üçün bildiriş icazələri lazımdır</string>
+  <string name="shareplugin_text_saved">Mətn alındı, mübadilə buferində saxlanıldı</string>
+  <string name="share_received_file">\"%s\" paylaşmaq</string>
+  <string name="sftp_no_storage_locations_configured">Saxlama yeri tənzimlənməyib</string>
+  <string name="sftp_saf_permission_explanation">Fayllara uzaqdan daxil olmaq üçün saxlama yerlərini konfiqurasiya etməlisiniz</string>
+  <string name="sftp_manage_storage_permission_explanation">Bu cihazdakı fayllara giriş əldə etmək üçün Override Connect-ə yaddaşı idarə etməyə icazə vermək lazımdır.</string>
+  <string name="pref_plugin_telepathy">SMS göndərmək</string>
+  <string name="pref_plugin_telepathy_desc">İş Masanızdan mətn ismarıcı göndərin</string>
+  <string name="findmyphone_title">Telefonumu tapmaq</string>
+  <string name="findmyphone_title_tablet">Planşetimi tapmaq</string>
+  <string name="findmyphone_title_tv">TV-ni tapmaq</string>
+  <string name="findmyphone_description">Cihaz zəng çalır, beləliklə onu tapırsınız</string>
+  <string name="share_optional_permission_explanation">Faylları qəbul etmək üçün yaddaşa girişə icazə verilməlidirü</string>
+  <string name="share_notifications_explanation">Göndərmə və qəbul etmə gedişatını görə bilmək üçün bildirişlərə icazə verməlisiniz</string>
+  <string name="telepathy_permission_explanation">İş Masanızdan telefonunuzdakı SMS\'ləri oxumaq və SMS göndərmək üçün SMS\'ə girişə icazə verməlisiniz</string>
+  <string name="telephony_permission_explanation">İş Masanızda telefon zənglərini görmək üçün Zəng Tarixçəsinə və Zəng yığımı vəziyyətinə icazə verməlisiniz</string>
+  <string name="telephony_optional_permission_explanation">Telefon nömrəsi əvəzinə əlaqənin adını görmək üçün Əlaqə Kitabçasına girişə icazə verməlisiniz</string>
+  <string name="contacts_permission_explanation">İş masası vasitəsi ilə əlaqələr kitabçasını paylaşmaq üçün əlaqələra girişə icazə verməlisiniz</string>
+  <string name="contacts_per_device_confirmation">Telefon əlaqələriniz bu cihaza kopyalanacaq, belə ki, onlar Override Connect SMS və başqa tətbiqlər tərəfindən istifadə oluna bilər.</string>
+  <string name="pref_plugin_mprisreceiver">Media Pleyer İdarəsi</string>
+  <string name="pref_plugin_mprisreceiver_desc">Telefonunuzun media pleyerlərini digər cihazdan idarə edin</string>
+  <string name="pref_plugin_findremotedevice">Uzaq cihazı tapmaq</string>
+  <string name="pref_plugin_findremotedevice_desc">Uzaq cihazınıza zəng göndərin</string>
+  <string name="ring">Zəng</string>
+  <string name="pref_plugin_systemvolume">Sistem səs səviyyəsi</string>
+  <string name="pref_plugin_systemvolume_desc">Uzaq cihazın sistem səs səviyəsini idarə etmək</string>
+  <string name="no_app_for_opening">Bu faylı açmaq üçün uyğun tətbiq tapılmadı</string>
+  <string name="send_clipboard">Mübadilə yaddaşını göndərin</string>
+  <string name="tap_to_execute">İcra etmək üçün vurun</string>
+  <string name="receive_notifications_permission_explanation">Başqa cihazdan bildirişlər almaq üçün onlara icazə vermək lazımdır</string>
+  <string name="findmyphone_notifications_explanation">Tətbiq arxa planda işləyən zaman telefonun zəng çala bilməsi üçün bildirişlərə icazə vermək lazımdır</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Perangkat teringat</string>
+  <string name="protocol_version_newer">Perangkat ini menggunakan sebuah versi protokol baru</string>
+  <string name="no_wifi">Anda belum terhubung ke jaringan Wi-Fi, sehingga Anda tidak bisa melihat peranti apa pun. Klik di sini untuk mengaktifkan Wi-Fi.</string>
+  <string name="on_non_trusted_message">Bukan pada jaringan yang dipercaya: autodiscovery telah dinonfungsikan.</string>
+</resources>

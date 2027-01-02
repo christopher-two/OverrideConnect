@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">OK</string>
+  <string name="cancel">Cancelar</string>
+  <string name="error_not_reachable">Dispositivo inacessível</string>
+  <string name="notification_channel_default">Outras notificações</string>
+  <string name="notification_channel_persistent">Indicador persistente</string>
+  <string name="notification_channel_media_control">Controle multimídia</string>
+  <string name="notification_channel_filetransfer">Chegada de arquivo via transferência</string>
+  <string name="notification_channel_filetransfer_complete">Transferência de arquivos recebidos concluída</string>
+  <string name="notification_channel_filetransfer_upload">Saída de arquivo via transferência</string>
+  <string name="notification_channel_filetransfer_error">Erro na transferência de arquivo</string>
+  <string name="notification_channel_high_priority">Prioridade alta</string>
+  <string name="notification_channel_receivenotification">Notificações dos outros dispositivos</string>
+  <string name="notification_channel_keepwatching">Continuar a execução</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2023 Albert Vaca Cintora <albertvaka@gmail.com>
+
+SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+-->
+
+<resources>
+    <string name="add_trusted_network">Add %1s</string>
+    <string name="empty_trusted_networks_list_text">You haven\'t added any trusted network yet</string>
+    <string name="location_permission_needed_desc">Override Connect needs the background location permission to know the WiFi network you are connected to even when the app is in the background. This is because the name of the WiFi networks around you could be used to find your location, even when this is not what Override Connect does.</string>
+    <string name="trusted_hero_any_title">Any network</string>
+    <string name="trusted_hero_any_desc">Turn this off to let devices find you only on networks you trust.</string>
+    <string name="trusted_hero_only_title">Trusted networks only</string>
+    <string name="trusted_hero_only_desc">Devices can find you only on the networks listed below.</string>
+    <string name="allow_all_networks_row">Allow all networks</string>
+    <string name="trusted_network_delete_message">Delete %1$s?</string>
+    <string name="trusted_network_delete_confirm">Delete</string>
+</resources>

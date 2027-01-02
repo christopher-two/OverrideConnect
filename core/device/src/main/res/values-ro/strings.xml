@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">A expirat</string>
+  <string name="error_clocks_not_match">Ceasurile dispozitivelor nu se potrivesc</string>
+  <string name="error_canceled_by_user">Anulat de către utilizator</string>
+  <string name="error_canceled_by_other_peer">Anulat de către partener</string>
+  <string name="permission_explanation">Această extensie are nevoie de permisiuni ca să lucreze</string>
+  <string name="optional_permission_explanation">Trebuie să acordați permisiuni suplimentare pentru activarea tuturor funcțiilor</string>
+  <string name="runcommand_notreachable">Dispozitivul nu e accesibil</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="sendkeystrokes_send_to">Αποστολή πληκτρολογήσεων στο</string>
+  <string name="sendkeystrokes_textbox_hint">Αποστολή πληκτρολογήσεων στον υπολογιστή</string>
+  <string name="sendkeystrokes_disabled_toast">Η αποστολή πληκτρολογήσεων είναι ανενεργή - ενεργοποιήστε την στις ρυθμίσεις</string>
+  <string name="sendkeystrokes_sent_text">Εστάλησαν %1$s στη συσκευή %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Αποστολή ως πληκτρολογήσεις</string>
+  <string name="right_click">Αποστολή δεξιού κλικ</string>
+  <string name="middle_click">Αποστολή μεσαίου κλικ</string>
+  <string name="show_keyboard">Εμφάνιση πληκτρολογίου</string>
+  <string name="bigscreen_home">Αρχική</string>
+  <string name="bigscreen_up">Επάνω</string>
+  <string name="bigscreen_left">Αριστερά</string>
+  <string name="bigscreen_select">Επιλογή</string>
+  <string name="bigscreen_right">Δεξιά</string>
+  <string name="bigscreen_down">Κάτω</string>
+  <string name="bigscreen_mic">Μικ</string>
+  <string name="bigscreen_optional_permission_explanation">Για να μοιραστείτε την είσοδο του μικροφώνου από το τηλέφωνό σας απαιτείται να παραχωρήσετε πρόσβαση στην είσοδο ήχου του τηλεφώνου</string>
+  <string name="bigscreen_speech_extra_prompt">Ομιλία</string>
+</resources>

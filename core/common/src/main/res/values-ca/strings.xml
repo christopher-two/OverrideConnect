@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">D\'acord</string>
+  <string name="cancel">Cancel·la</string>
+  <string name="error_not_reachable">No es pot accedir al dispositiu</string>
+  <string name="notification_channel_default">Altres notificacions</string>
+  <string name="notification_channel_persistent">Indicador de persistència</string>
+  <string name="notification_channel_media_control">Control multimèdia</string>
+  <string name="notification_channel_filetransfer">Transferència de fitxer entrant</string>
+  <string name="notification_channel_filetransfer_complete">S\'ha completat la transferència de fitxer entrant</string>
+  <string name="notification_channel_filetransfer_upload">Transferència de fitxer de sortida</string>
+  <string name="notification_channel_filetransfer_error">Error de transferència de fitxer</string>
+  <string name="notification_channel_high_priority">Prioritat alta</string>
+  <string name="notification_channel_receivenotification">Notificacions des d\'altres dispositius</string>
+  <string name="notification_channel_keepwatching">Continua reproduint</string>
+</resources>

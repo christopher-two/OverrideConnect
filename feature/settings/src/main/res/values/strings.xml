@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2023 Albert Vaca Cintora <albertvaka@gmail.com>
+
+SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+-->
+
+<resources>
+    <string name="invalid_device_name">Invalid device name</string>
+    <string name="custom_devices_settings_summary">%d devices added manually</string>
+    <string name="custom_device_list">Add devices by IP</string>
+    <string name="device_rename_title">Rename device</string>
+    <string name="device_rename_confirm">Rename</string>
+    <string name="no_file_browser">There are no file browsers installed.</string>
+    <string name="settings_rename">Device name</string>
+    <string name="settings_export_logs">Export Override Connect logs</string>
+    <string name="settings_export_logs_text">Generate a file with execution information that can help troubleshoot issues.</string>
+    <string name="setting_persistent_notification">Show persistent notification</string>
+    <string name="setting_persistent_notification_oreo">Persistent notification</string>
+    <string name="setting_persistent_notification_description">Tap to enable/disable in Notification settings</string>
+    <string name="bluetooth_permission_needed_desc">Override Connect needs permission to connect to nearby devices to make devices paired using Bluetooth available in Override Connect.</string>
+    <string name="theme_dialog_title">Choose theme</string>
+    <string name="theme_appearance_title">Appearance</string>
+    <string name="theme_color_source_title">Color source</string>
+    <string name="theme_color_source_wallpaper">Wallpaper</string>
+    <string name="theme_color_source_custom">Custom color</string>
+    <string name="theme_seed_color_title">Seed color</string>
+    <string name="theme_palette_style_title">Palette style</string>
+    <string name="theme_contrast_title">Contrast</string>
+    <string name="theme_spec_title">Color spec</string>
+    <string name="theme_spec_2021">2021</string>
+    <string name="theme_spec_2025">2025</string>
+    <string name="theme_seed_kde_blue">KDE blue</string>
+    <string name="theme_seed_purple">Purple</string>
+    <string name="theme_seed_blue">Blue</string>
+    <string name="theme_seed_teal">Teal</string>
+    <string name="theme_seed_green">Green</string>
+    <string name="theme_seed_orange">Orange</string>
+    <string name="theme_seed_red">Red</string>
+    <string name="theme_seed_pink">Pink</string>
+    <string name="theme_seed_indigo">Indigo</string>
+    <string name="theme_seed_brown">Brown</string>
+    <string-array name="theme_contrast_list">
+      <item>Default</item>
+      <item>Medium</item>
+      <item>High</item>
+      <item>Reduced</item>
+    </string-array>
+    <string-array name="theme_palette_style_list">
+      <item>Tonal spot</item>
+      <item>Neutral</item>
+      <item>Vibrant</item>
+      <item>Expressive</item>
+      <item>Rainbow</item>
+      <item>Fruit salad</item>
+      <item>Monochrome</item>
+      <item>Fidelity</item>
+      <item>Content</item>
+    </string-array>
+    <string name="enable_bluetooth">Enable bluetooth (beta)</string>
+    <string name="theme_label_auto">Auto</string>
+    <string name="theme_label_light">Light</string>
+    <string name="theme_label_dark">Dark</string>
+    <string name="theme_label_black">Black</string>
+    <string name="settings_this_phone_section">This phone</string>
+    <string name="settings_connection_section">Connection</string>
+    <string name="settings_help_section">Help</string>
+    <string name="settings_per_device_footer">Per-device options live in each device\'s Plugins.</string>
+    <string name="bluetooth_beta_summary">Beta</string>
+    <string name="trusted_networks_summary_all">All networks allowed</string>
+    <string name="trusted_networks_summary_some">Only trusted networks</string>
+</resources>

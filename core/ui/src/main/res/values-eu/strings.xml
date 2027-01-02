@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">Marrazketa-tableta</string>
+  <string name="pref_plugin_mousepad">Urrutiko sarrera</string>
+  <string name="pref_plugin_mpris">Multimedia kontrolak</string>
+  <string name="pref_plugin_runcommand">Exekutatu agindua</string>
+  <string name="device_list_empty">Gailurik ez</string>
+  <string name="open_settings">Ezarpenak ireki</string>
+  <string name="open_mpris_controls">Multimedia kontrola</string>
+  <string name="device_menu_plugins">Pluginen ezarpenak</string>
+  <string name="mpris_play">Jo</string>
+  <string name="mpris_pause">Eten</string>
+  <string name="mpris_previous">Aurrekoa</string>
+  <string name="mpris_next">Hurrengoa</string>
+  <string name="share">Partekatu</string>
+  <string name="send_files">Bidali fitxategiak</string>
+  <string name="refresh">Freskatu</string>
+  <string name="unreachable_description">Parekatutako gailu hau ez dago eskuragarri. Egiaztatu sare berera konektatuta dagoela.</string>
+  <string name="findmyphone_found">Aurkitu du</string>
+  <string name="close">Itxi</string>
+  <string name="addcommand_explanation">Ez dago komandorik erregistraturik</string>
+  <string name="clipboard_toast">Arbelera kopiatua</string>
+  <string name="runcommand_noruncommandplugin">Gailu honek ez dauka gaituta «Exekutatu Komandoa» plugina</string>
+  <string name="devices">Gailuak</string>
+  <string name="location_permission_needed_title">Baimena beharrezkoa da</string>
+  <string name="plugin_stats">Pluginaren estatistikak</string>
+</resources>

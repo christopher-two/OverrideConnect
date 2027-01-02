@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="unknown_device">不明的裝置</string>
+  <string name="share_to">分享給…</string>
+  <string name="unreachable_share_toast">網址會在下次裝置連線時分享。</string>
+</resources>

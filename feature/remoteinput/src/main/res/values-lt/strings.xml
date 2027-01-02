@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Suporuotas įrenginys nepalaiko įvedimo klaviatūra</string>
+  <string name="sendkeystrokes_send_to">Siųsti klavišų paspaudimus į</string>
+  <string name="sendkeystrokes_textbox_hint">Siųsti klavišų paspaudimus į serverį</string>
+  <string name="sendkeystrokes_disabled_toast">Klavišų paspaudimų siuntimas yra išjungtas - įjunkite jį nuostatose</string>
+  <string name="sendkeystrokes_sent_text">%1$s išsiųstas į įrenginį %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Siųsti kaip klavišų paspaudimus</string>
+  <string name="right_click">Siųsti dešinįjį spustelėjimą</string>
+  <string name="middle_click">Siųsti vidurinįjį spustelėjimą</string>
+  <string name="show_keyboard">Rodyti klaviatūrą</string>
+  <string name="bigscreen_home">Pradžia</string>
+  <string name="bigscreen_up">Aukštyn</string>
+  <string name="bigscreen_left">Kairėn</string>
+  <string name="bigscreen_select">Pasirinkti</string>
+  <string name="bigscreen_right">Dešinėn</string>
+  <string name="bigscreen_down">Žemyn</string>
+  <string name="bigscreen_mic">Mikrofonas</string>
+  <string name="bigscreen_optional_permission_explanation">Norėdami bendrinti mikrofono įvesti iš savo telefono, turite suteikti priegą prie telefono garso įvesties</string>
+  <string name="bigscreen_speech_extra_prompt">Šneka</string>
+  <string name="clear_compose">Išvalyti</string>
+  <string name="send_compose">Siųsti</string>
+  <string name="open_compose_send">Rašyti tekstą</string>
+</resources>

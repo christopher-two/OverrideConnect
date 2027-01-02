@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">பின்னோக்கி செல்</string>
+  <string name="mpris_ff">வேகமாக முன்னோக்கி செல்</string>
+  <string name="mpris_loop">சுழற்று</string>
+  <string name="mpris_shuffle">கலக்கு</string>
+  <string name="mpris_volume">ஒலியளவு</string>
+  <string name="no_players_connected">எந்த ஊடக இயக்கியும் கண்டுபிடிக்கப்படவில்லை</string>
+  <string name="mpris_stop">தற்போதைய இயக்கியை நிறுத்து</string>
+  <string name="mute">ஒலியை அடக்கு</string>
+  <string name="mpris_open_url">இங்கிருந்து தொடர்ந்து இயக்கு</string>
+  <string name="cant_open_url">தொடர்ந்து இயக்க முகவரியை திறக்க முடியவில்லை</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Muistetut laitteet</string>
+  <string name="pairing_missing_local_network_permission">Läheisten laitteiden käyttöoikeuksia puuttuu: sovellus ei toimi.</string>
+  <string name="pairing_duplicate_names">Varoitus: Useammalla laitteella on sama nimi.</string>
+  <string name="protocol_version_newer">Laite käyttää uudempaa yhteyskäytäntöversiota</string>
+  <string name="no_wifi">Langattomaan verkkoon ei ole yhteyttä, joten laitteita ei ehkä näy. Ota langaton verkko käyttöön napsauttamalla tästä.</string>
+  <string name="on_non_trusted_message">Ei luotetussa verkossa: automaattihaku on poistettu käytöstä.</string>
+  <string name="no_notifications">Ilmoitukset eivät ole käytössä, joten paritusilmoituksia ei vastaanoteta.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">Vaxt bitdi</string>
+  <string name="error_canceled_by_user">İstifadəçi ləğv etdi</string>
+  <string name="error_canceled_by_other_peer">Digər istifadəçi ləğv etdi</string>
+  <string name="permission_explanation">Bu qoşmanın işləməsi üçün icazələr lazımdır</string>
+  <string name="optional_permission_explanation">Bütün funksiyaların işləməsi üçün əlavə icazələr verməlisiniz</string>
+  <string name="runcommand_notreachable">Cihaz əlçatan deyil</string>
+</resources>

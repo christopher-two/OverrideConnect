@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">전체 화면</string>
+  <string name="presenter_exit">프레젠테이션 끝내기</string>
+  <string name="presenter_change_zoom">확대/축소 수준 변경</string>
+  <string name="presenter_zoom">확대/축소</string>
+  <string name="presenter_zoom_in">확대</string>
+  <string name="presenter_zoom_out">축소</string>
+</resources>

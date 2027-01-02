@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Override Connect Aygıtları</string>
+  <string name="add_command">Komut ekle</string>
+  <string name="addcommand_explanation2">Override Connect Sistem Ayarlarında yeni komutlar ekleyebilirsiniz</string>
+  <string name="add_command_description">Masaüstüne komut ekleyebilirsiniz</string>
+  <string name="copy_url_to_clipboard">URL’yi panoya kopyala</string>
+  <string name="add_to_home_screen">Ana ekrana ekle</string>
+  <string name="runcommand_notpaired">Aygıt eşleştirilmedi</string>
+  <string name="runcommand_nosuchdevice">Böyle bir aygıt yok</string>
+  <string name="runcommand_stop">Geçerli komutu durdur</string>
+  <string name="runcommand_clear_output">Çıktıyı Temizle</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">Volledig scherm</string>
+  <string name="presenter_exit">Presentatie beëindigen</string>
+  <string name="presenter_change_zoom">Zoom wijzigen</string>
+  <string name="presenter_show_timer">Timer tonen</string>
+  <string name="presenter_reset_timer">Timer resetten</string>
+  <string name="presenter_zoom">Zoomen</string>
+  <string name="presenter_zoom_in">Inzoomen</string>
+  <string name="presenter_zoom_out">Uitzoomen</string>
+</resources>

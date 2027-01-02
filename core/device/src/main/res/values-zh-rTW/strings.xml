@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">逾時</string>
+  <string name="error_clocks_not_match">裝置時鐘不同步</string>
+  <string name="error_canceled_by_user">使用者中斷</string>
+  <string name="error_canceled_by_other_peer">被其他同等功能應用中斷</string>
+  <string name="permission_explanation">這外掛程式需要權限以運作</string>
+  <string name="optional_permission_explanation">您必須給予額外權限才能啟用所有功能</string>
+  <string name="runcommand_notreachable">裝置無法存取</string>
+</resources>

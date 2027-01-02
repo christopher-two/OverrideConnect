@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="unknown_device">Неизвестное устройство</string>
+  <string name="share_to">Поделиться c…</string>
+  <string name="unreachable_share_toast">URL-адрес будет передан при следующем подключении устройства.</string>
+</resources>

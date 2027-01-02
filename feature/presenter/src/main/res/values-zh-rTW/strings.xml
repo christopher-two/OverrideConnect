@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">全螢幕</string>
+  <string name="presenter_exit">離開簡報模式</string>
+  <string name="presenter_change_zoom">變更縮放</string>
+  <string name="presenter_show_timer">顯示計時器</string>
+  <string name="presenter_reset_timer">重設計時器</string>
+  <string name="presenter_zoom">縮放</string>
+  <string name="presenter_zoom_in">放大</string>
+  <string name="presenter_zoom_out">縮小</string>
+</resources>

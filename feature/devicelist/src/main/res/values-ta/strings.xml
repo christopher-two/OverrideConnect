@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">நினைவிலுள்ள சாதனங்கள்</string>
+  <string name="protocol_version_newer">இச்சாதனம் புதிய நெறிமுறை பதிப்பைப் பயன்படுத்துகிறது</string>
+  <string name="no_wifi">நீங்கள் எந்த Wi-Fi பிணையத்துடனும் இணைந்தில்லாததால் எந்த சாதனமும் தெரியாமல் இருக்கலாம். Wi-Fi-ஐ இயக்க இங்கே தட்டுங்கள்.</string>
+  <string name="on_non_trusted_message">நம்பகமான பிணையத்தில் இல்லை: தானியங்கி கண்டுபிடிப்பு இயங்காது.</string>
+</resources>

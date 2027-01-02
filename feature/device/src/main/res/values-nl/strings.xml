@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Paar uit elkaar halen</string>
+  <string name="cancel_pairing">Paren annuleren</string>
+  <string name="encryption_info_title">Versleutelde informatie</string>
+  <string name="pair_requested">Paarvorming gevraagd</string>
+  <string name="pair_succeeded">Paarvorming is gelukt</string>
+  <string name="request_pairing">Verzoek voor maken van paar</string>
+  <string name="pairing_accept">Accepteren</string>
+  <string name="pairing_reject">Afwijzen</string>
+  <string name="protocol_version">Protocolversie:</string>
+  <string name="unreachable_unpaired_description">Apparaat is niet bereikbaar en niet gepaard</string>
+  <string name="plugins_need_permission">Sommige plug-ins hebben toestemming nodig om te werken (tik voor meer informatie):</string>
+  <string name="plugins_need_optional_permission">Sommige plug-ins hebben functies uitgeschakeld vanwege ontbrekende toestemming (tik voor meer informatie):</string>
+</resources>

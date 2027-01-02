@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Unpair</string>
+  <string name="cancel_pairing">Cancel pairing</string>
+  <string name="encryption_info_title">Encryption Info</string>
+  <string name="pair_requested">Pair requested</string>
+  <string name="pair_succeeded">Pair succeeded</string>
+  <string name="request_pairing">Request pairing</string>
+  <string name="pairing_accept">Accept</string>
+  <string name="pairing_reject">Reject</string>
+  <string name="plugins_need_permission">Some Plugins need permissions to work (tap for more info):</string>
+  <string name="plugins_need_optional_permission">Some plugins have features disabled because of lack of permission (tap for more info):</string>
+</resources>

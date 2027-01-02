@@ -1,12 +1,12 @@
 # 0001. Arquitectura por paquetes y Koin
 
-Fecha: 2026-12-31. Estado: aceptada.
+Fecha: 2026-12-31. Estado: aceptada, salvo el módulo único y dónde se declara Koin, que cambia la [decisión 0002](0002-modulos-de-gradle.md).
 
 ## Decisiones
 
-**Un solo módulo Gradle por ahora.** Las fronteras `app`, `core` y `feature` son paquetes. Permite corregir las dependencias sin cambiar el build a la vez.
+**Un solo módulo Gradle por ahora** (sustituida)**.** Las fronteras `app`, `core` y `feature` son paquetes. Permite corregir las dependencias sin cambiar el build a la vez.
 
-**Koin 4.2.2 para la inyección.** El código resolvía sus dependencias con singletons globales, lo que impedía sustituirlas en los tests. Koin se inicia en `KdeConnect.onCreate()`, antes que cualquier servicio. Cada feature declara su módulo y `app/di/AppModules.kt` solo los reúne.
+**Koin 4.2.2 para la inyección.** El código resolvía sus dependencias con singletons globales, lo que impedía sustituirlas en los tests. Koin se inicia en `KdeConnect.onCreate()`, antes que cualquier servicio. Dónde se declaran sus módulos está en la decisión 0002.
 
 **Términos.** `State` para el estado, `Action` para las entradas del usuario y `Event` para los efectos de un solo uso. No se usan `UiState`, `Intent` ni `Effect` en código nuevo.
 
@@ -36,7 +36,7 @@ Fecha: 2026-12-31. Estado: aceptada.
 
 **Las preferencias se observan en `data`.** `SharedPreferences.observeKeys` las convierte en `Flow`. Ni los ViewModels ni las pantallas registran listeners.
 
-**Un contrato para abrir pantallas.** Los plugins y los servicios piden sus intents a `AppScreens`, de `core/navigation`. Lo implementa `app`, así que ninguno importa una actividad.
+**Un contrato para abrir pantallas.** Los plugins y los servicios piden sus intents a `AppScreens`, de `plugins`. Lo implementa `app`, así que ninguno importa una actividad.
 
 **Las reglas se comprueban con tests.** Los de `architecture` leen el código fuente con JUnit, sin añadir Detekt ni otra dependencia, y se ejecutan en la CI con los demás. Cada excepción se escribe en el test con su motivo, y uno que ya no hace falta también falla.
 
@@ -58,11 +58,10 @@ Las que se pueden comprobar están también en los tests de `architecture`.
 | Toda I/O en `AppDispatchers.io` | `NetworkTrustPolicy` | Contrato síncrono: la red lo consulta dentro de bloques `synchronized`. Solo lee preferencias ya cargadas en memoria y el estado del Wi-Fi |
 | Todo caso de uso suspende | `GetLastDeviceUseCase`, `GetLaunchTargetUseCase`, `GetPermissionDialogUseCase` | Deciden qué se ve primero con datos que ya están en memoria. Con una espera se vería otra cosa antes |
 | ViewModel por pantalla | `EasterEggScreen` | No tiene datos ni acciones, solo un adorno |
-| Dependencias por constructor | `BroadcastReceiver`, servicios y plugins | Los crea Android o `PluginFactory`: usan `KoinComponent` o `by inject()` |
+| Dependencias por constructor | `BroadcastReceiver`, servicios y actividades | Los crea Android: los de la app usan `by inject()` y los de `plugins`, `PluginDependencies` |
 | Formas desde tokens | `PlayerButtonRow`, `TransportButton`, `LyricsCard` y `VideoStage` | Su radio se anima entre dos valores, así que no puede salir de un token |
 | Dispatchers inyectados | `Handler` del hilo principal en algunos plugins | Android exige ese hilo para sus vistas, sesiones multimedia y avisos. No hacen E/S |
 | Dependencias inyectadas | `KdeConnectAccessibilityService` y `RemoteKeyboardService` | Los crea Android y publican su instancia mientras están activos: sus plugins necesitan justo esa |
-| Dependencias solo en el `Root` | `KdeConnectApp` y `PluginPermissionDialog` | El primero es el `Root` de toda la app. El segundo, el de un diálogo que no tiene pantalla |
 | Un ViewModel solo recibe casos de uso | `PresenterViewModel` e `IdentifyViewModel` | El primero recibe el reloj de Kotlin para poder probarlo. El segundo, los datos con los que se abrió |
 | Todo archivo en `app`, `core`, `feature` o `plugins` | `KdeConnectAccessibilityService` | Android guarda con ese nombre que está activado. Al moverlo se desactivaría |
 | Un tipo por archivo | `LyricsPeek` | `PeekLine` es privado del componente |

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">Netinkamas įrenginio pavadinimas</string>
+  <string name="custom_device_list">Pridėti įrenginius pagal IP</string>
+  <string name="device_rename_title">Pervadinti įrenginį</string>
+  <string name="device_rename_confirm">Pervadinti</string>
+  <string name="no_file_browser">Nėra įdiegta jokių failų tvarkytuvių.</string>
+  <string name="settings_rename">Įrenginio pavadinimas</string>
+  <string name="setting_persistent_notification">Rodyti pastovų pranešimą</string>
+  <string name="setting_persistent_notification_oreo">Pastovus pranešimas</string>
+  <string name="setting_persistent_notification_description">Bakstelėkite, norėdami įjungti/išjungti Pranešimų nuostatose</string>
+  <string name="theme_dialog_title">Pasirinkite apipavidalinimą</string>
+</resources>

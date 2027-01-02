@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">حسنًا</string>
+  <string name="cancel">ألغِ</string>
+  <string name="error_not_reachable">الجهاز غير قابل الوصول</string>
+  <string name="notification_channel_default">الإشعارات الأخرى</string>
+  <string name="notification_channel_persistent">مؤشر مستمر</string>
+  <string name="notification_channel_media_control">متحكم الوسائط</string>
+  <string name="notification_channel_filetransfer">نقل الملفات الواردة</string>
+  <string name="notification_channel_filetransfer_complete">نقل الملفات الواردة اكتمل</string>
+  <string name="notification_channel_filetransfer_upload">نقل الملفات الصادرة</string>
+  <string name="notification_channel_filetransfer_error">خطأ في النقل الملف</string>
+  <string name="notification_channel_high_priority">مرتفعة الأولوية</string>
+  <string name="notification_channel_receivenotification">إشعارات من أجهزة أخرى</string>
+  <string name="notification_channel_keepwatching">استمر في التشغيل</string>
+</resources>

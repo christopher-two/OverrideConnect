@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Spol tilbake</string>
+  <string name="mpris_ff">Spol fram</string>
+  <string name="mpris_loop">Repeter</string>
+  <string name="mpris_shuffle">Stokk om</string>
+  <string name="mpris_volume">Lydstyrke</string>
+  <string name="no_players_connected">Fann ingen spelarar</string>
+  <string name="mpris_stop">Stopp gjeldande avspelar</string>
+  <string name="mute">Demp lyd</string>
+  <string name="mpris_open_url">Hald fram avspeling her</string>
+  <string name="cant_open_url">Kan ikkje opna adressa for framhald av avspeling</string>
+</resources>

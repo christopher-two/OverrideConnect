@@ -18,7 +18,7 @@ class CoroutineRulesTest {
     @Test
     fun `no threads are made by hand`() = checkRule(
         mapOf(
-            "feature/share/presentation/ShareChooserTargetService.kt" to
+            "app/entry/ShareChooserTargetService.kt" to
                 "Android calls it out of the main thread and waits for the answer",
         ),
     ) { source ->

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">Planșetă grafică</string>
+  <string name="pref_plugin_mousepad">Introducere de la distanță</string>
+  <string name="pref_plugin_mpris">Controale multimedia</string>
+  <string name="pref_plugin_runcommand">Rulează comandă</string>
+  <string name="device_list_empty">Niciun dispozitiv</string>
+  <string name="open_settings">Deschide configurările</string>
+  <string name="open_mpris_controls">Control multimedia</string>
+  <string name="device_menu_plugins">Configurare extensii</string>
+  <string name="mpris_play">Redă</string>
+  <string name="mpris_pause">Întrerupe</string>
+  <string name="mpris_previous">Precedent</string>
+  <string name="mpris_next">Următor</string>
+  <string name="share">Partajează</string>
+  <string name="send_files">Trimite fișiere</string>
+  <string name="refresh">Reîmprospătează</string>
+  <string name="unreachable_description">Acest dispozitiv asociat nu e disponibil. Asigurați-vă că e conectat la aceeași rețea.</string>
+  <string name="findmyphone_found">L-am găsit</string>
+  <string name="close">Închide</string>
+  <string name="addcommand_explanation">Nu sunt comenzi înregistrate</string>
+  <string name="clipboard_toast">Copiat în clipboard</string>
+  <string name="runcommand_noruncommandplugin">Acest dispozitiv nu are extensia „Rulează comandă” activată</string>
+  <string name="devices">Dispozitive</string>
+  <string name="location_permission_needed_title">Permisiune cerută</string>
+  <string name="plugin_stats">Statistici pentru extensii</string>
+</resources>

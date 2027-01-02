@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_mousepad">Fjartengd ritun</string>
+  <string name="pref_plugin_mpris">Margmiðlunarstýringar</string>
+  <string name="pref_plugin_runcommand">Keyra skipun</string>
+  <string name="device_list_empty">Engin tæki</string>
+  <string name="open_settings">Opna stillingar</string>
+  <string name="open_mpris_controls">Margmiðlunarstýring</string>
+  <string name="device_menu_plugins">Stillingar á forritsviðbót</string>
+  <string name="mpris_play">Spila</string>
+  <string name="mpris_pause">Í bið</string>
+  <string name="mpris_previous">Fyrra</string>
+  <string name="mpris_next">Næsta</string>
+  <string name="share">Deila</string>
+  <string name="send_files">Senda skrár</string>
+  <string name="refresh">Endurlesa</string>
+  <string name="unreachable_description">Ekki næst í paraða tækið. Gakktu úr skugga um að það sé tengt inn á sama netkerfi.</string>
+  <string name="findmyphone_found">Fann það</string>
+  <string name="close">Loka</string>
+  <string name="addcommand_explanation">Það eru engar skipanir skráðar</string>
+  <string name="clipboard_toast">Afritað á klippispjald</string>
+  <string name="devices">Tæki</string>
+  <string name="location_permission_needed_title">Krafist er heimildar</string>
+  <string name="plugin_stats">Tölfræði forritsviðbótar</string>
+</resources>

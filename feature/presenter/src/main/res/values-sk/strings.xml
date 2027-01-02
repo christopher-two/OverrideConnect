@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">Na celú obrazovku</string>
+  <string name="presenter_exit">Ukončiť prezentáciu</string>
+  <string name="presenter_change_zoom">Zmeniť priblíženie</string>
+  <string name="presenter_show_timer">Zobraziť časovač</string>
+  <string name="presenter_reset_timer">Vynulovať časovač</string>
+  <string name="presenter_zoom">Priblíženie</string>
+  <string name="presenter_zoom_in">Priblížiť</string>
+  <string name="presenter_zoom_out">Oddialiť</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">Pasibaigė skirtas laikas</string>
+  <string name="error_canceled_by_user">Naudotojas atsisakė</string>
+  <string name="error_canceled_by_other_peer">Lygiarangis atsisakė</string>
+  <string name="permission_explanation">Šis papildinys tam, kad veiktų, reikalauja leidimų</string>
+  <string name="optional_permission_explanation">Norėdami įjungti visas funkcijas, turite suteikti papildomus leidimus</string>
+  <string name="runcommand_notreachable">Device is not reachable</string>
+</resources>

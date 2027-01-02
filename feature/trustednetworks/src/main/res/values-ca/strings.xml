@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="add_trusted_network">Afegeix %1s</string>
+  <string name="empty_trusted_networks_list_text">Encara no heu afegit cap xarxa de confiança</string>
+  <string name="location_permission_needed_desc">El Override Connect necessita el permís d\'ubicació en segon pla per a conèixer la xarxa Wi-Fi a la qual esteu connectat fins i tot quan l\'aplicació està en segon pla. Això és perquè el nom de les xarxes Wi-Fi que hi ha al voltant es podria utilitzar per a trobar la vostra ubicació, fins i tot quan això no és el que fa el Override Connect.</string>
+</resources>

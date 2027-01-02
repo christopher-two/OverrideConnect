@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">Vigane seadme nimi</string>
+  <string name="custom_device_list">Lisa seadmeid IP järgi</string>
+  <string name="device_rename_title">Seadme nime muutmine</string>
+  <string name="device_rename_confirm">Nime muutmine</string>
+  <string name="no_file_browser">Ühtegi failisirvijat pole paigaldatud</string>
+  <string name="settings_rename">Seadme nimi</string>
+  <string name="setting_persistent_notification">Püsimärguannete näitamine</string>
+  <string name="setting_persistent_notification_oreo">Püsimärguanded</string>
+  <string name="setting_persistent_notification_description">Koputa märguannete seadistuste lubamiseks/keelamiseks</string>
+  <string name="theme_dialog_title">Teema valimine</string>
+</resources>

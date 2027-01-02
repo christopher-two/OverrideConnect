@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Leraikan</string>
+  <string name="encryption_info_title">Info Enkripsi</string>
+  <string name="pair_requested">Meminta sanding</string>
+  <string name="request_pairing">Minta penyandingan</string>
+  <string name="pairing_accept">Setujui</string>
+  <string name="pairing_reject">Tolak</string>
+  <string name="plugins_need_permission">Beberapa plugin perlu perizinan untuk kerja (ketuk untuk info selebihnya):</string>
+  <string name="plugins_need_optional_permission">Beberapa plugin yang memiliki fitur dinonfungsikan karena kurangnya perizinan (ketuk untuk info selebihnya):</string>
+</resources>

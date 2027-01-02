@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">ტელეფონიის გაფრთხილებები</string>
+  <string name="pref_plugin_telephony_desc">შემომავალი ზარების შეტყობინებები</string>
+  <string name="pref_plugin_battery">ელემენტის ანგარიში</string>
+  <string name="pref_plugin_battery_desc">პერიოდულად ელემენტის მდგომარეობის შემოწმება</string>
+  <string name="pref_plugin_connectivity_report">მიერთების ანგარიში</string>
+  <string name="pref_plugin_connectivity_report_desc">ქსელის სიგნალის სიძლიერისა და სტატუსის ანგარიში</string>
+  <string name="pref_plugin_sftp">წვდომა ფაილურ სისტემასტან</string>
+  <string name="pref_plugin_sftp_desc">ამ მოწყობილობის ფაილური სისტემის დაშორებულად დათვალიერების ნების დართვა</string>
+  <string name="pref_plugin_clipboard">ბაფერის სინქრონიზაცია</string>
+  <string name="pref_plugin_clipboard_desc">ბუფერის შემცველობის გაზიარება</string>
+  <string name="pref_plugin_clipboard_sent">ბუფერი გაგზავნილია</string>
+  <string name="pref_plugin_mousepad_desc_nontv">გამოიყენეთ თქვენი ტელეფონი ან ტაბლეტი როგორც სენსორული პანელი და კლავიატურა</string>
+  <string name="pref_plugin_presenter">დაშორებული პრეზენტაცია</string>
+  <string name="pref_plugin_presenter_desc">გამოიყენეთ თქვენი მოწყობილობა სლაიდშოუს სამართავად</string>
+  <string name="pref_plugin_mpris_desc">თქვენი მედიის დამკვრელის კონტროლი</string>
+  <string name="pref_plugin_contacts">კონტაქტების სინქრონიზატორი</string>
+  <string name="pref_plugin_contacts_desc">მოწყობილობის კონტაქტების წიგნაკის სინქრონიზაციის დაშვება</string>
+  <string name="pref_plugin_ping">პინგი</string>
+  <string name="pref_plugin_ping_desc">პინგების მიღების და გაგზავნა</string>
+  <string name="pref_plugin_notifications">შეტყობინების სინქრონიზაცია</string>
+  <string name="pref_plugin_receive_notifications">გაფრთხილებებს მიღება</string>
+  <string name="pref_plugin_sharereceiver">გაზიარება და მიღება</string>
+  <string name="pref_plugin_sharereceiver_desc">გააზიარეთ ფაილები და ბმულები მოწყობილობებს შორის</string>
+  <string name="pref_plugin_inputdevicesreceiver">შეყვანის მოწყობილობების გაზიარება</string>
+  <string name="pref_plugin_inputdevicesreceiver_desc">გაუზიარეთ თაგუნა და კლავიატურა დაშორებულ მოწყობილობას</string>
+  <string name="open_accessibility_settings">წვდომადობის პარამეტრების გახსნა</string>
+  <string name="open_input_settings">კლავიატურის პარამეტრების გახსნა</string>
+  <string name="send_ping">პინგის გაგზავნა</string>
+  <string name="open_mousepad">დაშორებული შეყვანა</string>
+  <string name="open_mousepad_tv">ტელევიზორის პულტი</string>
+  <string name="mouse_receiver_plugin_name">თაგუნას მიმღები</string>
+  <string name="unknown_sender">უცნობი გამომგზავნი</string>
+  <plurals name="incoming_files_text">
+    <item quantity="one">ფაილი: %1s</item>
+    <item quantity="other">(ფაილი %2$d %3$d-დან) : %1$s</item>
+  </plurals>
+  <plurals name="outgoing_files_text">
+    <item quantity="one">ფაილი: %1$s</item>
+    <item quantity="other">(ფაილი %2$d of %3$d) : %1$s</item>
+  </plurals>
+  <string name="tap_to_open">გასახსნელად დაატყაპუნეთ</string>
+  <string name="received_file_text">\'%1s\'-ის გასახსნელად დაატყაპუნეთ</string>
+  <string name="cannot_create_file">ფაილის (%s) შექმნის შეცდომა</string>
+  <string name="shareplugin_text_saved">მიღებული ტექსტი ბუფერში იქნაშენახული</string>
+  <string name="share_received_file">\"%s\"-ის გაზიარება</string>
+  <string name="sftp_no_storage_locations_configured">საცავის მდებარეობები მითითებული არაა</string>
+  <string name="pref_plugin_telepathy">SMS-ის გაგზავნა</string>
+  <string name="pref_plugin_telepathy_desc">გააგზავნეთ ტექსტური შეტყობინებები თქვენი კომპიუტერიდან</string>
+  <string name="findmyphone_title">იპოვე ჩემი ტელეფონი</string>
+  <string name="findmyphone_title_tablet">იპოვე ჩემი ტაბლეტი</string>
+  <string name="findmyphone_title_tv">იპოვე ჩემი ტელევიზორი</string>
+  <string name="findmyphone_description">რეკავს მოწყობილობაზე, რომ იპოვოთ ის</string>
+  <string name="pref_plugin_mprisreceiver">მედია დამკვრელის კონტროლი</string>
+  <string name="pref_plugin_findremotedevice">დაშორებული მოწყობილობის პოვნა</string>
+  <string name="pref_plugin_findremotedevice_desc">თქვენს დაშორებულ მოწყობილობაზე დარეკვა</string>
+  <string name="ring">ზარი</string>
+  <string name="pref_plugin_systemvolume">სისტემის ხმა</string>
+  <string name="send_clipboard">ბუფერის გაგზავნა</string>
+  <string name="tap_to_execute">ქმედების შესასრულებლად დაატყაპუნეთ</string>
+</resources>

@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">Notifications de téléphonie</string>
+  <string name="pref_plugin_telephony_desc">Envoie des notifications pour les appels entrants</string>
+  <string name="pref_plugin_battery">Rapport sur la batterie</string>
+  <string name="pref_plugin_battery_desc">Rapport périodique sur l\'état de la batterie</string>
+  <string name="pref_plugin_connectivity_report">Rapport sur la connectivité</string>
+  <string name="pref_plugin_connectivity_report_desc">Signaler la force du signal du réseau et son état</string>
+  <string name="pref_plugin_digitizer_desc">Utiliser votre périphérique pour une tablette graphique sensible aux appuis tactiles</string>
+  <string name="pref_plugin_sftp">Accès au système de fichiers</string>
+  <string name="pref_plugin_sftp_desc">Permettre de parcourir le système de fichiers du périphérique à distance</string>
+  <string name="pref_plugin_clipboard">Synchronisation avec le presse-papiers</string>
+  <string name="pref_plugin_clipboard_desc">Partage le contenu du presse-papiers</string>
+  <string name="pref_plugin_clipboard_sent">Presse-papiers envoyé</string>
+  <string name="pref_plugin_mousepad_desc_nontv">Utilisez votre téléphone ou votre tablette comme un pavé tactile et clavier</string>
+  <string name="pref_plugin_presenter">Télécommande de présentation</string>
+  <string name="pref_plugin_presenter_desc">Utilisez votre appareil pour changer les diapositives d\'une présentation</string>
+  <string name="pref_plugin_remotekeyboard_ime">Récepteur clavier (Grâce à clavier Android)</string>
+  <string name="pref_plugin_remotekeyboard_accessibility">Récepteur clavier (Grâce à Accessibilité)</string>
+  <string name="pref_plugin_remotekeyboard_desc">Recevoir les appuis de touches des périphériques distants</string>
+  <string name="pref_plugin_mpris_desc">Fournit une télécommande pour votre lecteur multimédia</string>
+  <string name="pref_plugin_runcommand_desc">Exécuter des commandes à distance sur votre téléphone ou tablette</string>
+  <string name="pref_plugin_contacts">Synchronisation de contacts</string>
+  <string name="pref_plugin_contacts_desc">Permet de synchroniser le carnet de contacts du périphérique</string>
+  <string name="pref_plugin_ping">Commande « Ping »</string>
+  <string name="pref_plugin_ping_desc">Envoie et reçoit des commandes « Ping »</string>
+  <string name="pref_plugin_notifications">Synchronisation des notifications</string>
+  <string name="pref_plugin_notifications_desc">Accédez à vos notifications depuis d\'autres périphériques</string>
+  <string name="pref_plugin_receive_notifications">Recevoir les notifications</string>
+  <string name="pref_plugin_receive_notifications_desc">Recevoir les notifications du périphérique et les afficher dans Android</string>
+  <string name="pref_plugin_sharereceiver">Partager et recevoir</string>
+  <string name="pref_plugin_sharereceiver_desc">Partagez des URLs et des fichiers entre périphériques</string>
+  <string name="pref_plugin_inputdevicesreceiver">Partager les périphériques de saisie</string>
+  <string name="pref_plugin_inputdevicesreceiver_desc">Partager la souris et le clavier avec le périphérique distant</string>
+  <string name="open_accessibility_settings">Ouvrir la configuration pour l\'accessibilité</string>
+  <string name="open_input_settings">Ouvrir la configuration du clavier</string>
+  <string name="no_permissions">Vous devez accorder la permission d\'accéder aux notifications</string>
+  <string name="no_permission_mprisreceiver">Pour pouvoir contrôler vos lecteurs multimédia, veuillez permettre l\'accès aux notifications</string>
+  <string name="no_permissions_remotekeyboard_ime">Pour recevoir des appuis de touches, vous devez activer le clavier à distance de Override Connect , comme méthode d\'entrée sous Android</string>
+  <string name="no_permissions_remotekeyboard_accessibility">Pour recevoir des appuis de touches, vous devez accorder des autorisations d\'accessibilité</string>
+  <string name="send_ping">Envoyer un « Ping »</string>
+  <string name="remotekeyboard_not_connected">Aucune connexion active d\'un clavier à distance disponible, établissez-en une dans « Override Connect ».</string>
+  <string name="remotekeyboard_connected">La connexion au clavier sans fil est active</string>
+  <string name="remotekeyboard_multiple_connections">Plusieurs connexions à des claviers sans fil sont disponibles, sélectionnez le périphérique à configurer</string>
+  <string name="open_mousepad">Contrôle distant</string>
+  <string name="open_mousepad_tv">Télécommande de téléviseur</string>
+  <string name="mouse_receiver_plugin_description">Recevoir les mouvements de la souri distante</string>
+  <string name="mouse_receiver_plugin_name">Récepteur de souris</string>
+  <string name="mouse_receiver_no_permissions">Pour recevoir des entrées tactiles à distance, vous devez accorder des autorisations d\'accessibilité</string>
+  <string name="unknown_sender">Émetteur inconnu</string>
+  <plurals name="incoming_file_title">
+    <item quantity="one">%1$d fichier reçu de %2$s</item>
+    <item quantity="other">%1$d fichiers reçus de %2$s</item>
+  </plurals>
+  <plurals name="incoming_files_text">
+    <item quantity="one">Fichier : %1s</item>
+    <item quantity="other">(Fichier %2$d sur %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="outgoing_file_title">
+    <item quantity="one">Envoi de %1$d fichier à %2$s</item>
+    <item quantity="other">Envoi de %1$d fichiers à %2$s</item>
+  </plurals>
+  <plurals name="outgoing_files_text">
+    <item quantity="one">Fichier : %1$s</item>
+    <item quantity="other">(Fichier %2$d sur %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="received_files_title">
+    <item quantity="one">Fichier reçu de %1$s</item>
+    <item quantity="other">%2$d fichiers reçus de %1$s</item>
+  </plurals>
+  <plurals name="received_files_fail_title">
+    <item quantity="one">Impossible de recevoir le fichier depuis %1$s</item>
+    <item quantity="other">Impossible de recevoir %2$d fichiers sur %3$d depuis %1$s</item>
+  </plurals>
+  <plurals name="sent_files_title">
+    <item quantity="one">Fichier envoyé à %1$s</item>
+    <item quantity="other">%2$d fichiers envoyés à %1$s</item>
+  </plurals>
+  <plurals name="send_files_fail_title">
+    <item quantity="one">Impossible d\'envoyer le fichier à %1$s</item>
+    <item quantity="other">Impossible d\'envoyer %2$d fichiers sur %3$d à %1$s</item>
+  </plurals>
+  <string name="tap_to_open">Tapotez pour ouvrir</string>
+  <string name="received_file_text">Appuyez pour ouvrir %1s</string>
+  <string name="cannot_create_file">Impossible de créer le fichier %s</string>
+  <string name="mpris_notifications_explanation">Les permissions pour les notifications sont nécessaires pour afficher des média distants dans le panneau des notifications.</string>
+  <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
+  <string name="shareplugin_text_saved">Texte reçu et enregistré dans le presse-papiers</string>
+  <string name="share_received_file">Partager « %s »</string>
+  <string name="sftp_no_storage_locations_configured">Aucun emplacement stockage n\'est configuré</string>
+  <string name="sftp_saf_permission_explanation">Vous devez configurer des emplacements de stockage pour accéder aux fichiers à distance</string>
+  <string name="sftp_manage_storage_permission_explanation">Pour permettre l\'accès à distance aux fichiers sur ce périphérique, vous devez autoriser Override Connect à gérer l\'enregistrement.</string>
+  <string name="sftp_missing_permission_error">Autorisations manquantes : accès au système de fichiers</string>
+  <string name="sftp_could_not_determine_ip">Impossible de déterminer l\'adresse IP locale</string>
+  <string name="use_digitizer">Utiliser comme une tablette graphique</string>
+  <string name="pref_plugin_telepathy">Envoyer un SMS</string>
+  <string name="pref_plugin_telepathy_desc">Envoyer des SMS depuis votre bureau</string>
+  <string name="findmyphone_title">Trouver mon téléphone</string>
+  <string name="findmyphone_title_tablet">Trouver ma tablette</string>
+  <string name="findmyphone_title_tv">Trouver ma télévision</string>
+  <string name="findmyphone_description">Fait sonner le périphérique pour vous aider à le retrouver</string>
+  <string name="share_optional_permission_explanation">Pour la réception de fichiers, vous devez autoriser un accès en écriture.</string>
+  <string name="share_notifications_explanation">Pour afficher l\'avancement lors de l\'envoi et de la réception de fichiers, vous devez autoriser les notifications</string>
+  <string name="telepathy_permission_explanation">Pour lire et écrire des SMS depuis votre ordinateur, veuillez permettre l\'accès aux SMS</string>
+  <string name="telephony_permission_explanation">Pour voir les appels depuis votre ordinateur, veuillez permettre l\'accès au journal des appels et à l\'état du téléphone</string>
+  <string name="telephony_optional_permission_explanation">Pour voir le nom du contact au lieu du numéro de téléphone, veuillez permettre l\'accès aux contacts du téléphone</string>
+  <string name="contacts_permission_explanation">Pour partager votre carnet de contacts avec votre ordinateur, veuillez permettre l\'accès aux contacts du téléphone</string>
+  <string name="contacts_per_device_confirmation">Vos contacts téléphoniques seront copiés sur ce périphérique. Ainsi, ils pourront être utilisés par l\'application « SMS » de Override Connect et d\'autres applications.</string>
+  <string name="pref_plugin_mprisreceiver">Contrôle du lecteur multimédia</string>
+  <string name="pref_plugin_mprisreceiver_desc">Contrôlez les lecteurs multimédia de votre téléphone depuis un autre appareil</string>
+  <string name="runcommand_widget_no_device">Cliquez sur le titre pour sélectionner un périphérique.</string>
+  <string name="pref_plugin_findremotedevice">Trouver un périphérique distant</string>
+  <string name="pref_plugin_findremotedevice_desc">Faire sonner votre périphérique distant</string>
+  <string name="ring">Faire sonner</string>
+  <string name="pref_plugin_systemvolume">Volume du système</string>
+  <string name="pref_plugin_systemvolume_desc">Contrôler le volume du système du périphérique distant</string>
+  <string name="no_app_for_opening">Aucune application adaptée trouvée pour ouvrir ce fichier.</string>
+  <string name="send_clipboard">Envoyer le presse-papier</string>
+  <string name="tap_to_execute">Tapotez pour lancer</string>
+  <string name="receive_notifications_permission_explanation">Les notifications doivent être autorisées pour en recevoir d\'autres périphériques</string>
+  <string name="findmyphone_notifications_explanation">Les permissions pour les notifications sont nécessaires pour que le téléphone puisse sonner lorsque l\'application s\'exécute en tâche de fond</string>
+  <string name="mpris_keepwatching">Continuer la lecture</string>
+</resources>

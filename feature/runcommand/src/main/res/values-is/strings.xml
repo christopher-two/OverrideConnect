@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Override Connect tæki</string>
+  <string name="add_command">Bæta við skipun</string>
+  <string name="addcommand_explanation2">Þú getur bætt við nýjum skipunum í stillingum Override Connect</string>
+  <string name="add_command_description">Þú getur bætt við skipunum á skjáborðinu</string>
+  <string name="copy_url_to_clipboard">Afrita slóð á klippispjaldið</string>
+  <string name="runcommand_notpaired">Tækið er ekki parað</string>
+  <string name="runcommand_nosuchdevice">Það er ekkert slíkt tæki</string>
+</resources>

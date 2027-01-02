@@ -11,6 +11,7 @@ import android.os.StrictMode
 import android.os.StrictMode.ThreadPolicy
 import android.os.StrictMode.VmPolicy
 import android.util.Log
+import org.kde.kdeconnect.app.di.plugins.PluginDependenciesImpl
 import org.kde.kdeconnect.app.di.appModules
 import org.kde.kdeconnect.core.common.notifications.NotificationChannels
 import org.kde.kdeconnect.core.common.preferences.DefaultPreferences
@@ -18,6 +19,8 @@ import org.kde.kdeconnect.core.device.DeviceNameFetcher
 import org.kde.kdeconnect.core.device.DeviceRepositoryImpl
 import org.kde.kdeconnect.core.common.lifecycle.AppForeground
 import org.kde.kdeconnect.core.security.DeviceCertificate
+import org.kde.kdeconnect.plugins.PluginDependencies
+import org.kde.kdeconnect.plugins.PluginDependenciesOwner
 import org.kde.kdeconnect.plugins.runcommand.CommandTitlePreference
 import org.kde.kdeconnect_tp.BuildConfig
 import org.koin.android.ext.android.get
@@ -26,7 +29,10 @@ import org.koin.core.context.startKoin
 import org.slf4j.impl.HandroidLoggerAdapter
 
 /** Initializes everything that has to be ready when the app boots, before any other component runs. */
-class KdeConnect : Application() {
+class KdeConnect : Application(), PluginDependenciesOwner {
+
+    override val pluginDependencies: PluginDependencies = PluginDependenciesImpl()
+
     override fun onCreate() {
         super.onCreate()
         startKoin {

@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="remotekeyboard_editing_only_title">Handle remote keys only when editing</string>
+  <string name="mousepad_sensitivity_settings_title">Set touchpad sensitivity</string>
+  <string name="mousepad_mouse_buttons_title">Show mouse buttons</string>
+  <string name="mousepad_acceleration_profile_settings_title">Set pointer acceleration</string>
+  <string name="mousepad_scroll_direction_title">Reverse Scrolling Direction</string>
+  <string name="mousepad_scroll_sensitivity_title">Scroll sensitivity</string>
+  <string name="gyro_mouse_enabled_title">Enable gyroscope mouse</string>
+  <string name="gyro_mouse_sensitivity_title">Gyroscope sensitivity</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Left click</item>
+    <item>Right click</item>
+    <item>Middle click</item>
+    <item>Nothing</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Slowest</item>
+    <item>Above Slowest</item>
+    <item>Default</item>
+    <item>Above Default</item>
+    <item>Fastest</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>No Acceleration</item>
+    <item>Weakest</item>
+    <item>Weaker</item>
+    <item>Medium</item>
+    <item>Stronger</item>
+    <item>Strongest</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">This module allows other apps to share text segments as keystrokes which will get send to the connected host</string>
+  <string name="sendkeystrokes_pref_category_title">Send Keystrokes</string>
+  <string name="sendkeystrokes_pref_enabled">Enable Keystrokes sending</string>
+  <string name="sendkeystrokes_pref_enabled_summary">Listen for data with mime type \'text/x-keystrokes\'</string>
+  <string name="sendkeystrokes_safe_text_enabled">Send safe text immediately</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Send short only-numeric strings without confirmation</string>
+  <string name="mpris_time_settings_title">Forward/rewind buttons</string>
+  <string name="mpris_time_settings_summary">Adjust the time to fast forward/rewind when pressed</string>
+  <string-array name="mpris_time_entries">
+    <item>10 seconds</item>
+    <item>20 seconds</item>
+    <item>30 seconds</item>
+    <item>1 minute</item>
+    <item>2 minutes</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Show media control notification</string>
+  <string name="mpris_notification_settings_summary">Allow controlling your media players without opening Override Connect</string>
+  <string name="plugin_settings_with_name">%s settings</string>
+  <string name="share_notification_preference">Noisy notifications</string>
+  <string name="share_notification_preference_summary">Vibrate and play a sound when receiving a file</string>
+  <string name="share_destination_customize_summary_disabled">Received files will appear in Downloads</string>
+  <string name="share_destination_customize_summary_enabled">Files will be stored in the directory below</string>
+  <string name="filter_apps_info">Notifications will be synchronised for the selected apps.</string>
+  <string name="sftp_preference_configured_storage_locations">Configured storage locations</string>
+  <string name="sftp_preference_add_storage_location_title">Add storage location</string>
+  <string name="sftp_preference_edit_storage_location">Edit storage location</string>
+  <string name="sftp_storage_preference_storage_location">Storage location</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">This location has already been configured</string>
+  <string name="sftp_storage_preference_click_to_select">click to select</string>
+  <string name="sftp_storage_preference_display_name">Display name</string>
+  <string name="sftp_storage_preference_display_name_already_used">This display name is already used</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">Display name cannot be empty</string>
+  <string name="sftp_action_mode_menu_delete">Delete</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Top left</item>
+    <item>Top right</item>
+    <item>Bottom left</item>
+    <item>Bottom right</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Blocked numbers</string>
+  <string name="runcommand_category_device_controls_title">Device Controls</string>
+  <string name="runcommand_device_controls_summary">If your device supports Device Controls, commands you have configured will appear there.</string>
+  <string name="runcommand_name_as_title_title">Show name as title</string>
+  <string name="extra_options">Extra options</string>
+  <string name="privacy_options">Privacy options</string>
+  <string name="set_privacy_options">Set your privacy options</string>
+  <string name="block_contents">Block contents of notifications</string>
+  <string name="block_images">Block images in notifications</string>
+  <string name="set_group_message_as_mms_title">Send group MMS</string>
+  <string name="set_long_text_as_mms_title">Send long text as MMS</string>
+  <string name="convert_to_mms_after_title">Convert to MMS</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>After one message</item>
+    <item>After two messages</item>
+    <item>After three messages</item>
+    <item>After four messages</item>
+    <item>After five messages</item>
+  </string-array>
+  <string name="double_tap_to_drag">Double tap to drag</string>
+  <string name="hold_to_drag">Hold to drag</string>
+  <string name="mpris_keepwatching_settings_title">Continue playing</string>
+  <string name="mpris_keepwatching_settings_summary">Show a silent notification to continue playing on this device after closing media</string>
+</resources>

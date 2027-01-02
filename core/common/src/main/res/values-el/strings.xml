@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">Εντάξει</string>
+  <string name="cancel">Ακύρωση</string>
+  <string name="error_not_reachable">Η συσκευή δεν είναι προσβάσιμη</string>
+  <string name="notification_channel_default">Άλλες ειδοποιήσεις</string>
+  <string name="notification_channel_media_control">Κονσόλα πολυμέσων</string>
+  <string name="notification_channel_high_priority">Υψηλής προτεραιότητας</string>
+  <string name="notification_channel_receivenotification">Ειδοποιήσεις από άλλες συσκευές</string>
+</resources>

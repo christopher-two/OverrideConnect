@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">Upłynął czas na odpowiedź</string>
+  <string name="error_clocks_not_match">Zegary urządzenia nie są zsynchronizowane</string>
+  <string name="error_canceled_by_user">Użytkownik zaniechał</string>
+  <string name="error_canceled_by_other_peer">Inny uczestnik zaniechał</string>
+  <string name="permission_explanation">Ta wtyczka wymaga uprawnień do działania</string>
+  <string name="optional_permission_explanation">Musisz przydzielić dodatkowe uprawnienia, aby włączyć wszystkie funkcje</string>
+  <string name="runcommand_notreachable">Urządzenie jest nieosiągalne</string>
+</resources>

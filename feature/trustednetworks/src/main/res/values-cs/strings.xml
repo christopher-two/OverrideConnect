@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="add_trusted_network">Přidat %1s</string>
+  <string name="empty_trusted_networks_list_text">Nepřidali jste žádné důvěryhodné sítě</string>
+  <string name="location_permission_needed_desc">Override Connect vyžaduje oprávnění o poloze na pozadí aby poznal WiFi, ke které jste připojeni i když je aplikace samotná na pozadí. To je kvůli tomu, že názvy sítí WiFi okolo vás by mohly být použity pro nalezení vaší polohy i když to není to, co Override Connect dělá.</string>
+</resources>

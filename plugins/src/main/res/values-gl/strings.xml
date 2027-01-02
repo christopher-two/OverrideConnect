@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">Notificador de telefonía</string>
+  <string name="pref_plugin_telephony_desc">Envíe notificacións de chamadas entrantes.</string>
+  <string name="pref_plugin_battery">Informe da batería</string>
+  <string name="pref_plugin_battery_desc">Informar periodicamente do estado da batería.</string>
+  <string name="pref_plugin_connectivity_report">Informe de conectividade</string>
+  <string name="pref_plugin_connectivity_report_desc">Informar da forza do sinal e do estado da rede</string>
+  <string name="pref_plugin_sftp_desc">Permite examinar o sistema de ficheiros do dispositivo remotamente.</string>
+  <string name="pref_plugin_clipboard">Sincronización do portapapeis</string>
+  <string name="pref_plugin_clipboard_desc">Comparta o contido do portapapeis.</string>
+  <string name="pref_plugin_clipboard_sent">Enviouse o portapapeis</string>
+  <string name="pref_plugin_mousepad_desc_nontv">Use o teléfono ou tableta como área táctil e teclado.</string>
+  <string name="pref_plugin_presenter">Mando de presentación</string>
+  <string name="pref_plugin_presenter_desc">Use o dispositivo para cambiar de dispositiva nunha presentación</string>
+  <string name="pref_plugin_remotekeyboard_desc">Recibir eventos de teclas premidas de dispositivos remotos.</string>
+  <string name="pref_plugin_mpris_desc">Fornece un mando a distancia para o reprodutor.</string>
+  <string name="pref_plugin_runcommand_desc">Activar ordes remotas desde o teléfono ou tableta.</string>
+  <string name="pref_plugin_contacts">Sincronizador de contactos</string>
+  <string name="pref_plugin_contacts_desc">Permitir sincronizar a axenda de contactos do dispositivo</string>
+  <string name="pref_plugin_ping">Ping</string>
+  <string name="pref_plugin_ping_desc">Envíe e reciba pings</string>
+  <string name="pref_plugin_notifications">Sincronización de notificacións</string>
+  <string name="pref_plugin_notifications_desc">Acceda ás súas notificacións desde outros dispositivos</string>
+  <string name="pref_plugin_receive_notifications">Recibir notificacións</string>
+  <string name="pref_plugin_receive_notifications_desc">Recibir notificacións do outro dispositivo e amosalas en Android</string>
+  <string name="pref_plugin_sharereceiver">Compartir e recibir</string>
+  <string name="pref_plugin_sharereceiver_desc">Comparta ficheiros e enderezos URL entre dispositivos</string>
+  <string name="no_permissions">Debe conceder permisos para acceder ás notificacións</string>
+  <string name="no_permission_mprisreceiver">Para poder controlar os seus reprodutores multimedia ten que garantir acceso ás notificacións</string>
+  <string name="send_ping">Enviar un ping</string>
+  <string name="remotekeyboard_not_connected">Non hai ningunha conexión de teclado remoto activa, estabeleza unha en Override Connect.</string>
+  <string name="remotekeyboard_connected">A conexión de teclado remoto está activa.</string>
+  <string name="remotekeyboard_multiple_connections">Hai máis dunha conexión de teclado remoto, seleccione o dispositivo para configurar.</string>
+  <string name="open_mousepad">Entrada remota</string>
+  <string name="mouse_receiver_plugin_description">Recibir movementos de rato remotos</string>
+  <string name="mouse_receiver_plugin_name">Receptor de rato</string>
+  <plurals name="incoming_file_title">
+    <item quantity="one">Recibindo %1$d ficheiro de %2$s</item>
+    <item quantity="other">Recibindo %1$d ficheiros de %2$s</item>
+  </plurals>
+  <plurals name="incoming_files_text">
+    <item quantity="one">Ficheiro: %1s</item>
+    <item quantity="other">(Ficheiro %2$d de %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="outgoing_file_title">
+    <item quantity="one">Enviando %1$d ficheiro a %2$s</item>
+    <item quantity="other">Enviando %1$d ficheiros a %2$s</item>
+  </plurals>
+  <plurals name="outgoing_files_text">
+    <item quantity="one">Ficheiro: %1$s</item>
+    <item quantity="other">(Ficheiro %2$d de %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="received_files_title">
+    <item quantity="one">Recibiuse un ficheiro de %1$s</item>
+    <item quantity="other">Recibíronse %2$d ficheiros de %1$s</item>
+  </plurals>
+  <plurals name="received_files_fail_title">
+    <item quantity="one">A recepción do ficheiro de %1$s fallou</item>
+    <item quantity="other">A recepción de %2$d de %3$d ficheiros de %1$s fallou</item>
+  </plurals>
+  <plurals name="sent_files_title">
+    <item quantity="one">Enviouse o ficheiro a %1$s</item>
+    <item quantity="other">Enviáronse os %2$d ficheiros a %1$s</item>
+  </plurals>
+  <plurals name="send_files_fail_title">
+    <item quantity="one">Produciuse un erro ao enviar o ficheiro a %1$s</item>
+    <item quantity="other">Produciuse un erro ao enviar %2$d dos %3$d ficheiros a %1$s</item>
+  </plurals>
+  <string name="tap_to_open">Toque para abrir</string>
+  <string name="received_file_text">Toque para abrir «%1s».</string>
+  <string name="cannot_create_file">Non é posíbel crear o ficheiro %s</string>
+  <string name="mpris_notifications_explanation">Necesítase o permiso de notificacións para amosar medios remotos no caixón de notificacións.</string>
+  <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
+  <string name="shareplugin_text_saved">Recibiuse un texto e gardouse no portapapeis</string>
+  <string name="share_received_file">Compartir «%s»</string>
+  <string name="sftp_no_storage_locations_configured">Non se configuraron localizacións de almacenamento</string>
+  <string name="sftp_saf_permission_explanation">Para acceder a ficheiro remotamente ten que configurar lugares de almacenamento</string>
+  <string name="sftp_manage_storage_permission_explanation">Para permitir o acceso remoto a ficheiros neste dispositivo ten que permitir a Override Connect xestionar o seu almacenamento.</string>
+  <string name="pref_plugin_telepathy">Enviar unha mensaxe de texto</string>
+  <string name="pref_plugin_telepathy_desc">Enviar mensaxes de texto desde o seu escritorio</string>
+  <string name="findmyphone_title">Atopar o móbil</string>
+  <string name="findmyphone_title_tablet">Atopar a tableta</string>
+  <string name="findmyphone_title_tv">Atopar o meu televisor</string>
+  <string name="findmyphone_description">Reproduce un ton de chamada no dispositivo para que poida atopalo.</string>
+  <string name="share_optional_permission_explanation">Para recibir ficheiros ten que permitir acceder ao almacenamento</string>
+  <string name="share_notifications_explanation">Para ver o progreso ao enviar ou recibir ficheiros ten que permitir notificacións.</string>
+  <string name="telepathy_permission_explanation">Para ler e escribir SMS desde o escritorio ten que dar permiso de SMS.</string>
+  <string name="telephony_permission_explanation">Para ver as chamadas de teléfono no escritorio ten que dar permiso aos rexistros de chamadas telefónicas e ao estado do teléfono</string>
+  <string name="telephony_optional_permission_explanation">Para ver o nome dun contacto en vez dun número de teléfono ten que dar acceso aos contactos do teléfono.</string>
+  <string name="contacts_permission_explanation">Para compartir a axenda de contactos co escritorio ten que dar permiso de contactos</string>
+  <string name="contacts_per_device_confirmation">Os contactos do teléfono copiaranse neste dispositivo para que os poidan usar a aplicación de SMS de Override Connect e outras aplicacións.</string>
+  <string name="pref_plugin_mprisreceiver">Control do reprodutor de multimedia</string>
+  <string name="pref_plugin_mprisreceiver_desc">Controlar os reprodutores do seu móbil desde outro dispositivo</string>
+  <string name="pref_plugin_findremotedevice">Atopar un dispositivo remoto</string>
+  <string name="pref_plugin_findremotedevice_desc">Facer soar o dispositivo remoto</string>
+  <string name="ring">Facer soar</string>
+  <string name="pref_plugin_systemvolume">Volume do sistema</string>
+  <string name="pref_plugin_systemvolume_desc">Controlar o volume do sistema do dispositivo remoto</string>
+  <string name="no_app_for_opening">Non se atopou ningunha aplicación axeitada para abrir o ficheiro.</string>
+  <string name="send_clipboard">Enviar o portapapeis</string>
+  <string name="tap_to_execute">Toque para executar</string>
+  <string name="receive_notifications_permission_explanation">Debe permitir notificacións para recibilas doutros dispositivos.</string>
+  <string name="findmyphone_notifications_explanation">Necesita o permiso de notificacións para que o teléfono poda soar cando a aplicación está en segundo plano.</string>
+  <string name="mpris_keepwatching">Continuar reproducindo</string>
+</resources>

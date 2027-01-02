@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Ταχεία ώθηση όπισθεν</string>
+  <string name="mpris_ff">Ταχεία προώθηση</string>
+  <string name="mpris_loop">Βρόχος</string>
+  <string name="mpris_shuffle">Ανάμιξη</string>
+  <string name="mpris_volume">Τόμος</string>
+  <string name="no_players_connected">Δεν βρέθηκαν συσκευές αναπαραγωγής</string>
+  <string name="mpris_stop">Διακοπή του τρέχοντος αναπαραγωγέα</string>
+  <string name="mute">Σίγαση</string>
+  <string name="mpris_open_url">Συνεχίστε να παίζετε εδώ</string>
+  <string name="cant_open_url">Αδυναμία ανοίγματος URL για να συνεχίσετε να παίζετε</string>
+</resources>

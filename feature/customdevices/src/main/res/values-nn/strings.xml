@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Tilpassa eining er sletta</string>
+  <string name="custom_device_list_help">Viss eininga ikkje vert funnen automatisk, kan du leggja til IP-adressa eller vertsnamnet til eininga ved å trykka på knappen nedanfor</string>
+  <string name="undo">Angra</string>
+  <string name="add_device_dialog_title">Legg til eining</string>
+  <string name="add_device_hint">Vertsnamn/IP-adresse</string>
+  <string name="ping_result">Pinga på %1$d millisekund</string>
+  <string name="ping_failed">Klarte ikkje pinga eininga</string>
+  <string name="ping_in_progress">Pingar …</string>
+  <string name="device_host_invalid">Ugyldig vert. Bruk eit gyldig vertsnamn, IPv4 eller IPv6.</string>
+  <string name="device_host_duplicate">Verten finst i lista frå før</string>
+</resources>

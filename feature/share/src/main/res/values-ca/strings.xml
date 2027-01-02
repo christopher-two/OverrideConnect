@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="unknown_device">Dispositiu desconegut</string>
+  <string name="share_to">Comparteix amb…</string>
+  <string name="unreachable_share_toast">L\'URL es compartirà la pròxima vegada que es connecti el dispositiu.</string>
+</resources>

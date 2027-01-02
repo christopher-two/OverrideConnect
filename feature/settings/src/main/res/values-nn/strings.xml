@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">Ugyldig einingsnamn</string>
+  <string name="custom_devices_settings_summary">%d lagde til manuelt</string>
+  <string name="custom_device_list">Legg til eining basert på IP</string>
+  <string name="device_rename_title">Endra namn på eining</string>
+  <string name="device_rename_confirm">Endra namn</string>
+  <string name="no_file_browser">Ingen filhandsamarar er installerte.</string>
+  <string name="settings_rename">Einingsnamn</string>
+  <string name="settings_export_logs">Eksporter Override Connect-loggar</string>
+  <string name="settings_export_logs_text">Generer ei fil med køyre­informasjon som kan brukast til å feilsøkja problem.</string>
+  <string name="setting_persistent_notification">Vis evigvarande varsling</string>
+  <string name="setting_persistent_notification_oreo">Evigvarande varsling</string>
+  <string name="setting_persistent_notification_description">Trykk for å slå på/av i varslingsinnstillingane</string>
+  <string name="bluetooth_permission_needed_desc">Override Connect treng løyve til å kopla til nærliggjande einingar for å kunna para med einingar via Bluetooth.</string>
+  <string name="theme_dialog_title">Vel tema</string>
+  <string name="enable_bluetooth">Bruk Bluetooth (beta)</string>
+</resources>

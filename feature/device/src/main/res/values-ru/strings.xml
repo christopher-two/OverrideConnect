@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Снять сопряжение</string>
+  <string name="cancel_pairing">Отменить сопряжение</string>
+  <string name="encryption_info_title">Информация о шифровании</string>
+  <string name="pair_requested">Запрошено сопряжение</string>
+  <string name="pair_succeeded">Сопряжение выполнено успешно</string>
+  <string name="request_pairing">Запросить сопряжение</string>
+  <string name="pairing_accept">Принять</string>
+  <string name="pairing_reject">Отклонить</string>
+  <string name="protocol_version">Версия протокола:</string>
+  <string name="unreachable_unpaired_description">Устройство недоступно и не сопряжено</string>
+  <string name="plugins_need_permission">Некоторым модулям нужны разрешения для работы (коснитесь для просмотра подробностей):</string>
+  <string name="plugins_need_optional_permission">Некоторые функции модулей отключены из-за отсутствия необходимых разрешений (коснитесь для просмотра подробностей):</string>
+</resources>

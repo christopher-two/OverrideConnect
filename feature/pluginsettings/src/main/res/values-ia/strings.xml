@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="bigscreen_show_home_title">"Monstra  button de domo"</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Click sinistre</item>
+    <item>Click dextere</item>
+    <item>Click in medio</item>
+    <item>Nihil</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Slowest</item>
+    <item>Above Slowest</item>
+    <item>Predefinite</item>
+    <item>Above Default</item>
+    <item>le Plus veloce</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>No Acceleration</item>
+    <item>Weakest</item>
+    <item>Weaker</item>
+    <item>Medie</item>
+    <item>Stronger</item>
+    <item>Strongest</item>
+  </string-array>
+  <string-array name="mpris_time_entries">
+    <item>10 secundas</item>
+    <item>20 secundas</item>
+    <item>30 secundas</item>
+    <item>1 minuta</item>
+    <item>2 minutas</item>
+  </string-array>
+  <string name="sftp_storage_preference_click_to_select">pulsa pro seliger</string>
+  <string name="sftp_storage_preference_display_name">Nomine de monstrar</string>
+  <string name="sftp_action_mode_menu_delete">Dele</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>In alto a sinistra</item>
+    <item>In alto a dextera</item>
+    <item>In basso a sinistra</item>
+    <item>In basso a dextera</item>
+  </string-array>
+  <string name="runcommand_category_device_controls_title">Controlos de dispositivo</string>
+  <string name="extra_options">Optiones extra</string>
+  <string name="privacy_options">Optiones de confidentialitate</string>
+  <string name="set_group_message_as_mms_title">Invia MMS de gruppo</string>
+  <string name="convert_to_mms_after_title">"Converte  a MMS"</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>Post un message</item>
+    <item>Post duo messages</item>
+    <item>Post tres messages</item>
+    <item>Post quatro messages</item>
+    <item>POst cinque messages</item>
+  </string-array>
+  <string name="mpris_keepwatching_settings_title">Continua a executar</string>
+</resources>

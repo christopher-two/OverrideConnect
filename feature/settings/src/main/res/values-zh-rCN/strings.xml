@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">无效的设备名</string>
+  <string name="custom_devices_settings_summary">手动添加了 %d 个设备</string>
+  <string name="custom_device_list">通过 IP 添加设备</string>
+  <string name="device_rename_title">重命名设备</string>
+  <string name="device_rename_confirm">重命名</string>
+  <string name="no_file_browser">未安装文件浏览器</string>
+  <string name="settings_rename">设备名</string>
+  <string name="settings_export_logs">导出 Override Connect 日志</string>
+  <string name="settings_export_logs_text">生成一个包含程序执行信息的文件，有助于排查故障。</string>
+  <string name="setting_persistent_notification">启用常驻通知栏</string>
+  <string name="setting_persistent_notification_oreo">持久通知</string>
+  <string name="setting_persistent_notification_description">点击在通知设置中启用/禁用</string>
+  <string name="bluetooth_permission_needed_desc">Override Connect 需要权限才能使用蓝牙连接并配对附近的设备。</string>
+  <string name="theme_dialog_title">选择主题</string>
+  <string name="enable_bluetooth">启用蓝牙 (测试)</string>
+</resources>

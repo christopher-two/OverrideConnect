@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Previj</string>
+  <string name="mpris_ff">Hitro previj naprej</string>
+  <string name="mpris_loop">Zanka</string>
+  <string name="mpris_shuffle">Razmešaj</string>
+  <string name="mpris_volume">Glasnost</string>
+  <string name="no_players_connected">Ni najdenih predvajalnikov</string>
+  <string name="mpris_stop">Ustavi trenutni predvajalnik</string>
+  <string name="mute">Izklop zvoka</string>
+  <string name="mpris_open_url">Nadaljuj s predvajanjem tukaj</string>
+  <string name="cant_open_url">Ne morem odpreti spletnega naslova za nadaljevanje predvajanja</string>
+</resources>

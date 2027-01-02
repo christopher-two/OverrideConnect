@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">O dispositivo emparellado non permite entrada de teclado</string>
+  <string name="sendkeystrokes_send_to">Enviar as pulsacións de tecla a</string>
+  <string name="sendkeystrokes_textbox_hint">Enviar as pulsacións de tecla á máquina</string>
+  <string name="sendkeystrokes_disabled_toast">O envío de pulsación de teclas está desactivado; actíveo na configuración.</string>
+  <string name="sendkeystrokes_sent_text">Enviouse %1$s ao dispositivo %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Enviar como pulsacións de tecla</string>
+  <string name="left_click">Enviar un clic esquerdo</string>
+  <string name="right_click">Enviar un clic secundario</string>
+  <string name="middle_click">Enviar un clic central</string>
+  <string name="show_keyboard">Amosar o teclado</string>
+  <string name="bigscreen_home">Inicio</string>
+  <string name="bigscreen_up">Subir</string>
+  <string name="bigscreen_left">Esquerda</string>
+  <string name="bigscreen_select">Seleccionar</string>
+  <string name="bigscreen_right">Dereita</string>
+  <string name="bigscreen_down">Baixar</string>
+  <string name="bigscreen_mic">Micrófono</string>
+  <string name="bigscreen_optional_permission_explanation">Para compartir entrada de micrófono do seu teléfono ten que dar acceso á entrada de son do teléfono.</string>
+  <string name="bigscreen_speech_extra_prompt">Fala</string>
+  <string name="clear_compose">Baleirar</string>
+  <string name="send_compose">Enviar</string>
+  <string name="open_compose_send">Escribir texto</string>
+</resources>

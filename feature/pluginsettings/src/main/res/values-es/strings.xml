@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="clipboard_preference_title_skip_sensitive">Evitar la sincronización sensitiva del portapapeles</string>
+  <string name="clipboard_preference_summary_skip_sensitive">No sincronizar automáticamente contraseñas u otro contenido marcado como sensitivo</string>
+  <string name="remotekeyboard_editing_only_title">Procesar teclas remotas solo al editar</string>
+  <string name="mousepad_sensitivity_settings_title">Establecer sensibilidad del panel táctil</string>
+  <string name="mousepad_mouse_buttons_title">Mostrar botones del ratón</string>
+  <string name="mousepad_acceleration_profile_settings_title">Establecer la aceleración del puntero</string>
+  <string name="mousepad_scroll_direction_title">Invertir dirección de desplazamiento</string>
+  <string name="mousepad_scroll_sensitivity_title">Sensibilidad del desplazamiento</string>
+  <string name="gyro_mouse_enabled_title">Activar ratón giroscópico</string>
+  <string name="gyro_mouse_sensitivity_title">Sensibilidad del giroscopio</string>
+  <string name="bigscreen_hide_mouse_input">Ocultar el botón de entrada remota de ratón y teclado</string>
+  <string name="bigscreen_show_home_title">Mostrar botón de inicio</string>
+  <string name="bigscreen_show_back_title">Mostrar botón Atrás</string>
+  <string name="bigscreen_show_close_title">Mostrar botón de cerrar</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Clic izquierdo</item>
+    <item>Clic derecho</item>
+    <item>Clic del botón central</item>
+    <item>Nada</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Muy poco sensible</item>
+    <item>Poco sensible</item>
+    <item>Predeterminada</item>
+    <item>Sensible</item>
+    <item>Muy sensible</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Sin aceleración</item>
+    <item>Más débil</item>
+    <item>Débil</item>
+    <item>Media</item>
+    <item>Fuerte</item>
+    <item>Más fuerte</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">Este módulo permite que otras aplicaciones envien fragmentos de texto como teclas al dispositivo conectado</string>
+  <string name="sendkeystrokes_pref_category_title">Enviar teclas</string>
+  <string name="sendkeystrokes_pref_enabled">Activar el envío de pulsaciones de teclas</string>
+  <string name="sendkeystrokes_pref_enabled_summary">Escuchar datos con tipo mime «text/x-keystrokes»</string>
+  <string name="sendkeystrokes_safe_text_enabled">Envío inmediato de texto seguro</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Enviar cadenas numéricas cortas sin confirmar</string>
+  <string name="mpris_time_settings_title">Botones de avance/retroceso</string>
+  <string name="mpris_time_settings_summary">Ajustar el tiempo a avanzar o retroceder rápidamente al pulsar</string>
+  <string-array name="mpris_time_entries">
+    <item>10 segundos</item>
+    <item>20 segundos</item>
+    <item>30 segundos</item>
+    <item>1 minuto</item>
+    <item>2 minutos</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Mostrar controles multimedia en notificaciones</string>
+  <string name="mpris_notification_settings_summary">Permite controlar sus reproductores de medios sin abrir Override Connect</string>
+  <string name="plugin_settings_with_name">Preferencias de %s</string>
+  <string name="share_notification_preference">Notificaciones ruidosas</string>
+  <string name="share_notification_preference_summary">Vibrar y reproducir un sonido cuando se reciba un archivo</string>
+  <string name="share_destination_customize_summary_disabled">Los archivos recibidos se guardarán en Descargas</string>
+  <string name="share_destination_customize_summary_enabled">Los archivos se guardarán en la carpeta indicada a continuación</string>
+  <string name="filter_apps_info">Las notificaciones se sincronizarán en las aplicaciones seleccionadas.</string>
+  <string name="sftp_preference_configured_storage_locations">Rutas de almacenamiento configuradas</string>
+  <string name="sftp_preference_add_storage_location_title">Añadir ruta de almacenamiento</string>
+  <string name="sftp_preference_edit_storage_location">Editar ruta de almacenamiento</string>
+  <string name="sftp_storage_preference_storage_location">Ruta de almacenamiento</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Esta ruta ya ha sido configurada</string>
+  <string name="sftp_storage_preference_click_to_select">pulsar para seleccionar</string>
+  <string name="sftp_storage_preference_display_name">Nombre para mostrar</string>
+  <string name="sftp_storage_preference_display_name_already_used">Este nombre de dispositivo ya está en uso</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">El nombre de dispositivo no puede estar vacío</string>
+  <string name="sftp_action_mode_menu_delete">Borrar</string>
+  <string name="digitizer_preference_title_hide_draw_button">Ocultar botón de dibujo</string>
+  <string name="digitizer_preference_summary_hide_draw_button">Esconde completamente el botón de dibujo, haciendo que no se pueda dibujar con el dedo. Solo active esta opción si su dispositivo reconoce lápiz óptico.</string>
+  <string name="digitizer_preference_title_draw_button_side">Lugar del botón «Dibujar con el dedo»</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Arriba a la izquierda</item>
+    <item>Arriba a la derecha</item>
+    <item>Abajo a la izquierda</item>
+    <item>Abajo a la derecha</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Números bloqueados</string>
+  <string name="telephony_pref_blocked_dialog_desc">No mostrar llamadas de estos números. Por favor, especifique solo un número por línea</string>
+  <string name="runcommand_category_device_controls_title">Controles del dispositivo</string>
+  <string name="runcommand_device_controls_summary">Si su dispositivo reconoce los controles de dispositivo, las órdenes que haya configurado aparecerán aquí.</string>
+  <string name="runcommand_name_as_title_title">Mostrar nombre como título</string>
+  <string name="extra_options">Opciones adicionales</string>
+  <string name="privacy_options">Opciones de privacidad</string>
+  <string name="set_privacy_options">Establezca sus opciones de privacidad</string>
+  <string name="block_contents">No mostrar el contenido de las notificaciones</string>
+  <string name="block_images">No mostrar las imágenes en las notificaciones</string>
+  <string name="set_group_message_as_mms_title">Enviar MMS a un grupo</string>
+  <string name="set_long_text_as_mms_title">Enviar textos largos como MMS</string>
+  <string name="convert_to_mms_after_title">Convertir a MMS</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>Tras un mensaje</item>
+    <item>Tras dos mensajes</item>
+    <item>Tras tres mensajes</item>
+    <item>Tras cuatro mensajes</item>
+    <item>Tras cinco mensajes</item>
+  </string-array>
+  <string name="double_tap_to_drag">Doble clic para arrastrar</string>
+  <string name="hold_to_drag">Mantener para arrastrar</string>
+  <string name="findmyphone_camera_explanation">Los permisos de cámara permiten encender la linterna para encontrar su teléfono</string>
+  <string name="findmyphone_open_settings_for_camera">Conceder permisos de cámara en las preferencias de la aplicación para usar la linterna</string>
+  <string name="mpris_keepwatching_settings_title">Seguir reproduciendo</string>
+  <string name="mpris_keepwatching_settings_summary">Mostrar una notificación silenciosa para seguir reproduciendo en este dispositivo tras cerrar el reproductor.</string>
+  <string name="pref_presenter_enable_volume_keys_title">Las teclas de volumen cambian las diapositivas</string>
+  <string name="pref_presenter_sensitivity_title">Sensibilidad del puntero</string>
+  <string name="pref_presenter_enable_volume_keys_summary">«En espera» no está implementado en Android entre las versiones 13 y 15</string>
+  <string name="pref_mpris_volume_control_title">Teclas de volumen hardware</string>
+  <string name="pref_mpris_volume_control_summary">Controle el volumen de los dispositivos conectados con los botones hardware de este teléfono</string>
+    <string name="plugin_touchpad_title">Panel táctil</string>
+    <string name="mousepad_plugin_subtitle">Ajustes de entrada remota</string>
+    <string name="notifications_plugin_subtitle">Elige qué llega a tu ordenador</string>
+    <string name="notifications_only_screen_off">Solo con la pantalla apagada</string>
+    <string name="notifications_search_apps">Buscar apps</string>
+    <string name="notifications_all_apps">Todas las apps</string>
+    <string name="share_destination_custom_title">Destino personalizado</string>
+    <string name="share_destination_folder_title">Carpeta de destino</string>
+    <string name="findmyphone_ringtone_title">Tono</string>
+    <string name="findmyphone_flash_title">Hacer parpadear la linterna</string>
+    <string name="mousepad_taps_section">Toques</string>
+    <string name="mousepad_tap_fingers_1">1 dedo</string>
+    <string name="mousepad_tap_fingers_2">2 dedos</string>
+    <string name="mousepad_tap_fingers_3">3 dedos</string>
+    <string name="mousepad_more_section">Más</string>
+    <string name="gyro_mouse_enabled_summary">Mueve el teléfono para mover el puntero</string>
+  <string name="mpris_lyrics_settings_title">Letras de las canciones</string>
+  <string name="mpris_lyrics_settings_summary">Buscar letras en LRCLIB. Se envían a ese servicio el título, el artista, el álbum y la duración de la canción.</string>
+    <string name="mpris_catalog_settings_title">Carátulas y datos de series y películas</string>
+    <string name="mpris_catalog_settings_summary">Se envían a TMDB los títulos de los videos que ves.</string>
+  <string name="device_not_now">Ahora no</string>
+</resources>

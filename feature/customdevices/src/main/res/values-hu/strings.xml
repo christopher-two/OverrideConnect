@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Saját eszköz észlelve</string>
+  <string name="undo">Visszavonás</string>
+  <string name="add_device_dialog_title">Eszköz hozzáadása</string>
+  <string name="add_device_hint">Gépnév vagy IP-cím</string>
+</resources>

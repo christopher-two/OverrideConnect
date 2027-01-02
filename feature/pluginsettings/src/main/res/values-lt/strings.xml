@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="remotekeyboard_editing_only_title">Apdoroti nuotolinius klavišus tik redaguojant</string>
+  <string name="mousepad_sensitivity_settings_title">Nustatyti jutiklinio kilimėlio jautrumą</string>
+  <string name="mousepad_acceleration_profile_settings_title">Nustatyti rodyklės pagreitį</string>
+  <string name="mousepad_scroll_direction_title">Apversti slinkimo kryptį</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Kairiojo mygtuko spustelėjimas</item>
+    <item>Dešiniojo mygtuko spustelėjimas</item>
+    <item>Viduriniojo mygtuko spustelėjimas</item>
+    <item>Nieko</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Lėčiausias</item>
+    <item>Virš lėčiausio</item>
+    <item>Numatytasis</item>
+    <item>Virš numatytojo</item>
+    <item>Greičiausias</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Jokio pagreičio</item>
+    <item>Silpniausias</item>
+    <item>Silpnesnis</item>
+    <item>Vidutinis</item>
+    <item>Stipresnis</item>
+    <item>Stipriausias</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">Šis modulis leidžia kitoms programėlėms bendrinti teksto segmentus kaip klavišų paspaudimus, kurie bus išsiųsti į prijungtą serverį</string>
+  <string name="sendkeystrokes_pref_category_title">Siųsti klavišų paspaudimus</string>
+  <string name="sendkeystrokes_pref_enabled">Įjungti klavišų paspaudimų siuntimą</string>
+  <string name="sendkeystrokes_pref_enabled_summary">Klausytis duomenų, kurių mime tipas yra \'text/x-keystrokes\'</string>
+  <string name="sendkeystrokes_safe_text_enabled">Saugų tekstą siųsti nedelsiant</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Siųsti be patvirtinimo tik trumpas skaičių eilutes</string>
+  <string name="mpris_time_settings_title">Persukimo pirmyn/atgal mygtukai</string>
+  <string name="mpris_time_settings_summary">Reguliuoti persukimo pirmyn/atgal laiką, spustelėjus</string>
+  <string-array name="mpris_time_entries">
+    <item>10 sekundžių</item>
+    <item>20 sekundžių</item>
+    <item>30 sekundžių</item>
+    <item>1 minutė</item>
+    <item>2 minutės</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Rodyti įvairialypės terpės valdymo pranešimus</string>
+  <string name="mpris_notification_settings_summary">Leisti valdyti medijos leistuves neatveriant Override Connect</string>
+  <string name="plugin_settings_with_name">%s nuostatos</string>
+  <string name="share_notification_preference">Triukšmingi pranešimai</string>
+  <string name="share_notification_preference_summary">Gaunant failą, vibruoti ir atkurti garsą</string>
+  <string name="share_destination_customize_summary_disabled">Gauti failai atsiras Atsiuntimų aplanke</string>
+  <string name="share_destination_customize_summary_enabled">Failai bus saugomi žemiau esančiame kataloge</string>
+  <string name="filter_apps_info">Pranešimai bus sinchronizuojami pasirinktoms programėlėms.</string>
+  <string name="sftp_preference_configured_storage_locations">Sukonfigūruotos saugyklų vietos</string>
+  <string name="sftp_preference_add_storage_location_title">Pridėti saugyklos vietą</string>
+  <string name="sftp_preference_edit_storage_location">Taisyti saugyklos vietą</string>
+  <string name="sftp_storage_preference_storage_location">Saugyklos vieta</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Ši vieta jau yra sukonfigūruota</string>
+  <string name="sftp_storage_preference_click_to_select">spustelėkite norėdami pasirinkti</string>
+  <string name="sftp_storage_preference_display_name">Rodomas pavadinimas</string>
+  <string name="sftp_storage_preference_display_name_already_used">Šis rodomas pavadinimas jau yra naudojamas</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">Rodomas pavadinimas negali būti tuščias</string>
+  <string name="sftp_action_mode_menu_delete">Ištrinti</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Top left</item>
+    <item>Top right</item>
+    <item>Bottom left</item>
+    <item>Bottom right</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Užblokuoti numeriai</string>
+  <string name="extra_options">Papildomos parinktys</string>
+  <string name="privacy_options">Privatumo parinktys</string>
+  <string name="set_privacy_options">Nustatyti savo privatumo parinktis</string>
+  <string name="block_contents">Blokuoti pranešimų turinį</string>
+  <string name="block_images">Blokuoti pranešimuose paveiksliukus</string>
+  <string name="set_group_message_as_mms_title">Siųsti grupinę MMS žinutę</string>
+  <string name="set_long_text_as_mms_title">Siųsti ilgą tekstą kaip MMS žinutę</string>
+  <string name="convert_to_mms_after_title">Kovertuoti į MMS žinutę</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>Po vienos žinutės</item>
+    <item>Po dviejų žinučių</item>
+    <item>Po trijų žinučių</item>
+    <item>Po keturių žinučių</item>
+    <item>Po penkių žinučių</item>
+  </string-array>
+</resources>

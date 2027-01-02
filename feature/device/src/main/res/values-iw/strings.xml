@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">הפרדה</string>
+  <string name="cancel_pairing">ביטול צימוד</string>
+  <string name="encryption_info_title">פרטי הצפנה</string>
+  <string name="pair_requested">התקבלה בקשת צימוד</string>
+  <string name="pair_succeeded">הצימוד הצליח</string>
+  <string name="request_pairing">בקשת צימוד</string>
+  <string name="pairing_accept">אישור</string>
+  <string name="pairing_reject">דחייה</string>
+  <string name="protocol_version">גרסת פרוטוקול:</string>
+  <string name="unreachable_unpaired_description">המכשיר לא נגיש ולא מצומד</string>
+  <string name="plugins_need_permission">חלק מהתוספים צריכים הרשאות כדי לעבור (לגעת למידע נוסף):</string>
+  <string name="plugins_need_optional_permission">חלק מיכולות התוספים מושבתות עקב העדר הרשאה (לגעת למידע נוסף):</string>
+</resources>

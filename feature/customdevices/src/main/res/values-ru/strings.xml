@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Заданное вручную устройство удалено</string>
+  <string name="custom_device_list_help">Если устройство не обнаружено автоматически, можно добавить его IP-адрес или имя хоста, нажав кнопку ниже</string>
+  <string name="undo">Отменить действие</string>
+  <string name="add_device_dialog_title">Добавление устройства</string>
+  <string name="add_device_hint">Имя хоста или адрес IP</string>
+  <string name="ping_result">Пинг выполнен за %1$d миллисекунд</string>
+  <string name="ping_failed">Не удалось проверить связь с устройством</string>
+  <string name="ping_in_progress">Проверка связи…</string>
+  <string name="device_host_invalid">Недопустимый узел. Используйте действительное имя узла, IPv4 или IPv6</string>
+  <string name="device_host_duplicate">Узел уже существует в списке</string>
+</resources>

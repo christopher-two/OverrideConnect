@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Entrada de teclado no soportada por el dispositivo vinculado.</string>
+  <string name="sendkeystrokes_send_to">Enviar teclas a</string>
+  <string name="sendkeystrokes_textbox_hint">Enviar teclas al servidor</string>
+  <string name="sendkeystrokes_disabled_toast">Enviar teclas está desactivado - activelo en las preferencias</string>
+  <string name="sendkeystrokes_sent_text">%1$s enviado al dispositivo %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Enviar como teclas</string>
+  <string name="left_click">Enviar clic izquierdo</string>
+  <string name="right_click">Enviar clic derecho</string>
+  <string name="middle_click">Enviar clic central</string>
+  <string name="show_keyboard">Mostrar teclado</string>
+  <string name="show_mouse_and_keyboard">Mostrar ratón y teclado</string>
+  <string name="digitizer_draw_button">Dibujar usando el dedo</string>
+  <string name="bigscreen_home">Inicio</string>
+  <string name="bigscreen_close">Cerrar</string>
+  <string name="bigscreen_up">Arriba</string>
+  <string name="bigscreen_left">Izquierda</string>
+  <string name="bigscreen_select">Seleccionar</string>
+  <string name="bigscreen_right">Derecha</string>
+  <string name="bigscreen_down">Abajo</string>
+  <string name="bigscreen_back">Atrás</string>
+  <string name="bigscreen_mic">Micrófono</string>
+  <string name="bigscreen_optional_permission_explanation">Para compartir la entrada del micrófono desde su teléfono, necesita dar acceso a la entrada de audio de su teléfono</string>
+  <string name="bigscreen_speech_extra_prompt">Habla</string>
+  <string name="clear_compose">Borrar</string>
+  <string name="send_compose">Enviar</string>
+  <string name="open_compose_send">Introducir texto</string>
+  <string name="enable_fullscreen">Activar pantalla completa</string>
+  <string name="mousepad_hint_pointer">Deslice para mover el puntero</string>
+  <string name="mousepad_hint_tap">Pulse para clic · 2 dedos clic derecho</string>
+  <string name="mousepad_hint_tap_drag">3 dedos clic central · doble pulsación para arrastrar</string>
+  <string name="mousepad_hint_tap_no_drag">3 dedos clic central</string>
+  <string name="mousepad_button_left">Izquierdo</string>
+  <string name="mousepad_button_right">Derecho</string>
+  <string name="compose_placeholder">Empiece a escribir...</string>
+</resources>

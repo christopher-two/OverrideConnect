@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Dispositivos do Override Connect</string>
+  <string name="add_command">Adicionar um comando</string>
+  <string name="addcommand_explanation2">Poderá adicionar comandos novos na Configuração do Sistema Override Connect</string>
+  <string name="add_command_description">Poderá adicionar comandos no ambiente de trabalho</string>
+  <string name="copy_url_to_clipboard">Copiar o URL para a área de transferência</string>
+  <string name="runcommand_notpaired">O dispositivo não está emparelhado</string>
+  <string name="runcommand_nosuchdevice">Não existe esse dispositivo</string>
+</resources>

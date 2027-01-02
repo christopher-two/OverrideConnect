@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Dispositivo personalizado excluído</string>
+  <string name="custom_device_list_help">Se o seu dispositivo não for detectado automaticamente você pode adicionar o endereço IP ou nome de máquina dele clicando no botão abaixo</string>
+  <string name="undo">Desfazer</string>
+  <string name="add_device_dialog_title">Adicionar dispositivo</string>
+  <string name="add_device_hint">Nome de máquina ou endereço IP</string>
+  <string name="ping_result">Pingado em %1$d milissegundos</string>
+  <string name="ping_failed">Não foi possível pingar o dispositivo</string>
+  <string name="ping_in_progress">Pingando...</string>
+  <string name="device_host_invalid">O host é inválido. Use um nome de host válido, IPv4 ou IPv6.</string>
+  <string name="device_host_duplicate">O host já existe na lista</string>
+</resources>

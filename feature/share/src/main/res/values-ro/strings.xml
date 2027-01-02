@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="unknown_device">Dispozitiv necunoscut</string>
+  <string name="share_to">Partajează cu…</string>
+  <string name="unreachable_share_toast">URL-ul va fi partajat la următoarea conectare a dispozitivului.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Override Connect gailuak</string>
+  <string name="add_command">Gehitu komando bat</string>
+  <string name="addcommand_explanation2">Komando berriak gehitu ditzakezu Override Connect sistemaren ezarpenetan</string>
+  <string name="add_command_description">Komandoak gehitu ditzakezu mahaigainean</string>
+  <string name="copy_url_to_clipboard">Kopiatu URLa arbelera</string>
+  <string name="runcommand_notpaired">Gailua ez dago parekatua</string>
+  <string name="runcommand_nosuchdevice">Ez dago halako gailurik</string>
+  <string name="runcommand_stop">Uneko komandoa gelditu</string>
+  <string name="runcommand_clear_output">Irteera garbitu</string>
+</resources>

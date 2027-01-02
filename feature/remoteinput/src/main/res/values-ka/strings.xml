@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="sendkeystrokes_sent_text">%1$s გაგზავნილია მოწყობილობაზე %2$s</string>
+  <string name="left_click">მარჯვენა წკაპის გაგზავნა</string>
+  <string name="right_click">მარჯვენა წკაპის გაგზავნა</string>
+  <string name="middle_click">შუა წკაპის გაგზავნა</string>
+  <string name="show_keyboard">კლავიატურის ჩვენება</string>
+  <string name="show_mouse_and_keyboard">თაგუნას და კლავიატურის ჩვენება</string>
+  <string name="bigscreen_home">საწყისი</string>
+  <string name="bigscreen_close">დახურვა</string>
+  <string name="bigscreen_up">მაღლა</string>
+  <string name="bigscreen_left">მარცხენა</string>
+  <string name="bigscreen_select">მონიშნეთ</string>
+  <string name="bigscreen_right">Right</string>
+  <string name="bigscreen_down">ქვემოთ</string>
+  <string name="bigscreen_back">უკან</string>
+  <string name="bigscreen_mic">მიკროფონის</string>
+  <string name="bigscreen_speech_extra_prompt">საუბარი</string>
+  <string name="clear_compose">გაწმენდა</string>
+  <string name="send_compose">გაგზავნა</string>
+  <string name="open_compose_send">ტექსტის შედგენა</string>
+  <string name="enable_fullscreen">სრული ეკრანის ჩართვა</string>
+</resources>

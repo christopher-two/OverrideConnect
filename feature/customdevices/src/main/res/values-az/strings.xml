@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Fərdi cihaz silindi</string>
+  <string name="undo">Geriyə qaytarmaq</string>
+  <string name="add_device_dialog_title">Cihaz əlavə etmək</string>
+  <string name="add_device_hint">Host_adı və ya İP ünvanı</string>
+</resources>

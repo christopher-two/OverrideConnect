@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="remotekeyboard_editing_only_title">Pritrakti forajn klavojn nur dum redaktado</string>
+  <string name="mousepad_sensitivity_settings_title">Agordi la sentemon de la tuŝplato</string>
+  <string name="mousepad_mouse_buttons_title">Montri musbutonojn</string>
+  <string name="mousepad_acceleration_profile_settings_title">Agordi montrilo-akcelon</string>
+  <string name="mousepad_scroll_direction_title">Inversa Scrolling Direkto</string>
+  <string name="mousepad_scroll_sensitivity_title">Scroll-sentemo</string>
+  <string name="gyro_mouse_enabled_title">Ebligi giroskopan muson</string>
+  <string name="gyro_mouse_sensitivity_title">Giroskopa sentemo</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Maldekstre klako</item>
+    <item>Dekstre klaku</item>
+    <item>Meza klako</item>
+    <item>Nenio</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Plej malrapida</item>
+    <item>Supre Plej Malrapida</item>
+    <item>Defaŭlta</item>
+    <item>Supre Defaŭlte</item>
+    <item>Plej rapida</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Neniu Akcelo</item>
+    <item>Plej malforta</item>
+    <item>Pli malforta</item>
+    <item>Ujo</item>
+    <item>Pli forta</item>
+    <item>Plej forte</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">Ĉi tiu modulo permesas al aliaj programoj dividi tekstajn segmentojn kiel klavopremojn, kiuj estos senditaj al la konektita gastiganto</string>
+  <string name="sendkeystrokes_pref_category_title">Sendi klavopremojn</string>
+  <string name="sendkeystrokes_pref_enabled">Ebligi la sendon de klavopremoj</string>
+  <string name="sendkeystrokes_pref_enabled_summary">Aŭskulti datumojn kun mimo-tipo \'teksto/x-klavopremoj\'</string>
+  <string name="sendkeystrokes_safe_text_enabled">Sendi sekuran tekston tuj</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Sendi mallongajn nur-nombrajn ĉenojn sen konfirmo</string>
+  <string name="mpris_time_settings_title">Antaŭen/revenigi butonojn</string>
+  <string name="mpris_time_settings_summary">Alĝustigi la tempon por rapide antaŭen/revenigi kiam premate</string>
+  <string-array name="mpris_time_entries">
+    <item>10 sekundoj</item>
+    <item>20 sekundoj</item>
+    <item>30 sekundoj</item>
+    <item>1 minuton</item>
+    <item>2 minutoj</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Montri sciigon pri rego de amaskomunikiloj</string>
+  <string name="mpris_notification_settings_summary">Permesu mastrumi viajn plurmediajn ludilojn sen malfermi Override Connect</string>
+  <string name="plugin_settings_with_name">%s agordoj</string>
+  <string name="share_notification_preference">Bruaj sciigoj</string>
+  <string name="share_notification_preference_summary">Vibri kaj ludi sonon kiam vi ricevas dosieron</string>
+  <string name="share_destination_customize_summary_disabled">Ricevitaj dosieroj aperos en Elŝutoj</string>
+  <string name="share_destination_customize_summary_enabled">Dosieroj estos konservitaj en la suba dosierujo</string>
+  <string name="filter_apps_info">Sciigoj estos sinkronigitaj por la elektitaj programoj.</string>
+  <string name="sftp_preference_configured_storage_locations">Agorditaj konservejoj</string>
+  <string name="sftp_preference_add_storage_location_title">Aldoni konservejon</string>
+  <string name="sftp_preference_edit_storage_location">Redakti konservan lokon</string>
+  <string name="sftp_storage_preference_storage_location">Loko de konservado</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Ĉi tiu loko jam estis agordita</string>
+  <string name="sftp_storage_preference_click_to_select">klaku por elekti</string>
+  <string name="sftp_storage_preference_display_name">Montra nomo</string>
+  <string name="sftp_storage_preference_display_name_already_used">Ĉi tiu montra nomo jam estas uzata</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">Montrnomo ne povas esti malplena</string>
+  <string name="sftp_action_mode_menu_delete">Forigi</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Top left</item>
+    <item>Top right</item>
+    <item>Bottom left</item>
+    <item>Bottom right</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Blokitaj nombroj</string>
+  <string name="runcommand_category_device_controls_title">Aparataj Regiloj</string>
+  <string name="runcommand_device_controls_summary">Se via aparato subtenas Aparatajn Regilojn, komandoj, kiujn vi agordis, aperos tie.</string>
+  <string name="runcommand_name_as_title_title">Montri nomon kiel titolon</string>
+  <string name="extra_options">Kromaj elektebloj</string>
+  <string name="privacy_options">Privatecaj elektoj</string>
+  <string name="set_privacy_options">Agordu viajn privatecajn elektojn</string>
+  <string name="block_contents">Bloki enhavon de sciigoj</string>
+  <string name="block_images">Bloki bildojn en sciigoj</string>
+  <string name="set_group_message_as_mms_title">Sendi grupajn MMS</string>
+  <string name="set_long_text_as_mms_title">Sendi longan tekston kiel MMS</string>
+  <string name="convert_to_mms_after_title">Konverti al MMS</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>Post unu mesaĝo</item>
+    <item>Post du mesaĝoj</item>
+    <item>Post tri mesaĝoj</item>
+    <item>Post kvar mesaĝoj</item>
+    <item>Post kvin mesaĝoj</item>
+  </string-array>
+  <string name="double_tap_to_drag">Duoble frapetu por treni</string>
+  <string name="hold_to_drag">Teni por treni</string>
+  <string name="mpris_keepwatching_settings_title">Daŭrigi ludadon</string>
+  <string name="mpris_keepwatching_settings_summary">Montri silentan sciigon por daŭrigi ludadon en ĉi tiu aparato post fermo de datumportilo</string>
+</resources>

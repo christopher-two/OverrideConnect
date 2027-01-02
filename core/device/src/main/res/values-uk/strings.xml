@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="error_timed_out">Час очікування вичерпано</string>
+  <string name="error_clocks_not_match">Годинник пристрою не синхронізовано</string>
+  <string name="error_canceled_by_user">Скасовано користувачем</string>
+  <string name="error_canceled_by_other_peer">Скасовано з іншого вузла пов’язування</string>
+  <string name="permission_explanation">Для роботи цього додатка потрібні додаткові права доступу</string>
+  <string name="optional_permission_explanation">Щоб уможливити використання усіх функцій, вам слід надати програмі додаткові права доступу</string>
+  <string name="runcommand_notreachable">Немає доступу до пристрою</string>
+</resources>

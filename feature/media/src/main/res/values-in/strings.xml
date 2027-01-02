@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Mundur</string>
+  <string name="mpris_ff">Maju-capat</string>
+  <string name="mpris_loop">Ulangi</string>
+  <string name="mpris_shuffle">Acak</string>
+  <string name="mpris_volume">Volume</string>
+  <string name="no_players_connected">Tidak ada pemutar yang ditemukan</string>
+  <string name="mpris_stop">Hentikan player saat ini</string>
+  <string name="mute">Bungkam</string>
+  <string name="mpris_open_url">Lanjut putar di sini</string>
+  <string name="cant_open_url">Tidak bisa membuka URL untuk melanjutkan pemutaran</string>
+</resources>

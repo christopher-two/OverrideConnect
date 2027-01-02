@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="settings">設定</string>
+  <string name="trusted_networks">信頼済みネットワーク</string>
+  <string name="licenses">ライセンス</string>
+  <string name="about">情報</string>
+</resources>

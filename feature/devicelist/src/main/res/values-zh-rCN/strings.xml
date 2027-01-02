@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">记住的设备</string>
+  <string name="pairing_missing_local_network_permission">缺少访问附近设备的权限，应用程序将无法工作。</string>
+  <string name="pairing_duplicate_names">注意：存在多个同名设备。</string>
+  <string name="protocol_version_newer">此设备使用较新版本的协议</string>
+  <string name="no_wifi">您未连接到 Wi-Fi 网络，所以您可能无法看到任何设备。点击此处启用 Wi-Fi。</string>
+  <string name="on_non_trusted_message">不在信任的网络上：自动发现已被禁用。</string>
+  <string name="no_notifications">通知已禁用，您将不会收到传入的配对通知。</string>
+</resources>

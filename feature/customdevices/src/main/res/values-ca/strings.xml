@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">S\'ha suprimit un dispositiu personalitzat</string>
+  <string name="custom_device_list_help">Si el dispositiu no es detecta automàticament, podeu afegir la seva adreça IP o el nom de la màquina fent clic al botó de sota</string>
+  <string name="undo">Desfés</string>
+  <string name="add_device_dialog_title">Afegeix un dispositiu</string>
+  <string name="add_device_hint">Nom de la màquina o adreça IP</string>
+  <string name="ping_result">S\'ha fet «ping» en %1$d mil·lisegons</string>
+  <string name="ping_failed">No s\'ha pogut fer «ping» al dispositiu</string>
+  <string name="ping_in_progress">S\'està fent «ping»…</string>
+  <string name="device_host_invalid">L\'ordinador no és vàlid. Useu un nom d\'ordinador, IPv4 o IPv6 vàlid</string>
+  <string name="device_host_duplicate">L\'ordinador ja existeix a la llista</string>
+</resources>

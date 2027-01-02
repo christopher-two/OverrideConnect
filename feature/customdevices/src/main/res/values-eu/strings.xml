@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="custom_device_deleted">Norberak finkatutako gailua ezabatu da</string>
+  <string name="custom_device_list_help">Zure gailua automatikoki detektatzen ez bada, beko botoian klik eginez IP helbidea edo ostalari-izena gehitu dezakezu</string>
+  <string name="undo">Desegin</string>
+  <string name="add_device_dialog_title">Gehitu gailua</string>
+  <string name="add_device_hint">Ostalari-izena edo IP helbidea</string>
+  <string name="ping_result">«Ping» %1$d milisegundotan egin da</string>
+  <string name="ping_failed">Ezin izan dio gailuari «ping» egin</string>
+  <string name="ping_in_progress">«Ping» egiten…</string>
+  <string name="device_host_invalid">Ostalaria baliogabea da. Erabili balio duen ostalari-izen bat, IPv4, edo IPv6</string>
+  <string name="device_host_duplicate">Ostalaria jada zerrendan dago</string>
+</resources>

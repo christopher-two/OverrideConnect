@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">მოწყობილობის არასწორი სახელი</string>
+  <string name="custom_device_list">მოწყობილობების IP-ით დამატება</string>
+  <string name="device_rename_title">მოწყობილობის სახელის გადარქმევა</string>
+  <string name="device_rename_confirm">გადარქმევა</string>
+  <string name="no_file_browser">ფაილის მმართველები დაყენებული არაა.</string>
+  <string name="settings_rename">მოწყობილობის სახელი</string>
+  <string name="settings_export_logs">Override Connect-ის ჟურნალის გატანა</string>
+  <string name="theme_dialog_title">თემის არჩევა</string>
+</resources>

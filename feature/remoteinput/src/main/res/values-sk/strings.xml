@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Tento plugin nie je podporovaný zariadením</string>
+  <string name="sendkeystrokes_send_to">Odoslať stlačenia klávesov do</string>
+  <string name="sendkeystrokes_textbox_hint">Odoslať stlačenia klávesov hostiteľovi</string>
+  <string name="sendkeystrokes_disabled_toast">Odosielanie klávesových úderov je zakázané - povoľte ho v nastaveniach</string>
+  <string name="sendkeystrokes_sent_text">Odoslané %1$s do zariadenia %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Odoslať ako klávesové údery</string>
+  <string name="left_click">Odoslať kliknutie pravým tlačidlom</string>
+  <string name="right_click">Odoslať kliknutie pravým tlačidlom</string>
+  <string name="middle_click">Odoslať kliknutie stredným tlačidlom</string>
+  <string name="show_keyboard">Zobraziť klávesnicu</string>
+  <string name="show_mouse_and_keyboard">Zobraziť klávesnicu</string>
+  <string name="digitizer_draw_button">Kresliť prstom</string>
+  <string name="bigscreen_home">Domov</string>
+  <string name="bigscreen_close">Zavrieť</string>
+  <string name="bigscreen_up">Hore</string>
+  <string name="bigscreen_left">Doľava</string>
+  <string name="bigscreen_select">Vybrať</string>
+  <string name="bigscreen_right">Doprava</string>
+  <string name="bigscreen_down">Dole</string>
+  <string name="bigscreen_back">Späť</string>
+  <string name="bigscreen_mic">Mikrofón</string>
+  <string name="bigscreen_optional_permission_explanation">Na zdieľanie mikrofónového vstupu z vášho telefónu musíte dať prístup k zvukovému vstupu telefónu</string>
+  <string name="bigscreen_speech_extra_prompt">Reč</string>
+  <string name="clear_compose">Vyčistiť</string>
+  <string name="send_compose">Poslať</string>
+  <string name="open_compose_send">Vybrať tému</string>
+  <string name="enable_fullscreen">Na celú obrazovku</string>
+</resources>

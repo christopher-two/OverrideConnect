@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Pretočiť dozadu</string>
+  <string name="mpris_ff">Pretočiť dopredu</string>
+  <string name="mpris_loop">Opakovať</string>
+  <string name="mpris_shuffle">Zamiešať</string>
+  <string name="mpris_volume">Hlasitosť</string>
+  <string name="no_players_connected">Nenašli sa žiadne prehrávače</string>
+  <string name="mpris_stop">Zastaviť aktuálny prehrávač</string>
+  <string name="mute">Stlmiť</string>
+  <string name="mpris_open_url">Pokračovať v prehrávaní tu</string>
+  <string name="cant_open_url">Nedá sa otvoriť URL pre pokračovanie v prehrávaní</string>
+</resources>

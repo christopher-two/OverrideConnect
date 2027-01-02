@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Rebobina</string>
+  <string name="mpris_ff">Avanç ràpid</string>
+  <string name="mpris_loop">Repetició</string>
+  <string name="mpris_shuffle">Mescla</string>
+  <string name="mpris_volume">Volum</string>
+  <string name="no_players_connected">No s\'ha trobat cap reproductor</string>
+  <string name="mpris_stop">Atura el reproductor actual</string>
+  <string name="mute">Silencia</string>
+  <string name="mpris_open_url">Continua reproduint aquí</string>
+  <string name="cant_open_url">No s\'ha pogut obrir l\'URL per a continuar reproduint</string>
+</resources>

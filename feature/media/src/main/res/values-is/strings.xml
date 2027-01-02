@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Spóla til baka</string>
+  <string name="mpris_ff">Spóla áfram</string>
+  <string name="mpris_loop">Endurtaka</string>
+  <string name="mpris_shuffle">Stokka</string>
+  <string name="mpris_volume">Hljóðstyrkur</string>
+  <string name="no_players_connected">Engir spilarar fundust</string>
+  <string name="mpris_stop">Stöðva virkan spilara</string>
+  <string name="mute">Hljóð af</string>
+  <string name="mpris_open_url">Halda áfram spilun hér</string>
+  <string name="cant_open_url">Næ ekki að opna slóð til að halda áfram spilun</string>
+</resources>

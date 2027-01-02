@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="clipboard_preference_title_skip_sensitive">Přeskočit citlivé položky při synchronizaci schránky</string>
+  <string name="clipboard_preference_summary_skip_sensitive">Nesynchronizovat automaticky hesla ani jiný obsah označený jako citlivý</string>
+  <string name="remotekeyboard_editing_only_title">Ovládat vzdálené klávesy při editaci</string>
+  <string name="mousepad_sensitivity_settings_title">Nastavit citlivost touchpadu</string>
+  <string name="mousepad_mouse_buttons_title">Zobrazit tlačítka myši</string>
+  <string name="mousepad_acceleration_profile_settings_title">Nastavit akceleraci ukazatele</string>
+  <string name="mousepad_scroll_direction_title">Obrácený směr posunu</string>
+  <string name="mousepad_scroll_sensitivity_title">Citlivost posunu</string>
+  <string name="gyro_mouse_enabled_title">Povolit gyroskopickou myš</string>
+  <string name="gyro_mouse_sensitivity_title">Citlivost gyroskopu</string>
+  <string name="bigscreen_hide_mouse_input">Skrýt tlačítko vzdáleného vstupu myši a klávesnice</string>
+  <string name="bigscreen_show_home_title">Zobrazit tlačítko Domů</string>
+  <string name="bigscreen_show_back_title">Zobrazit tlačítko Zpět</string>
+  <string name="bigscreen_show_close_title">Zobrazit uzavírací tlačítko</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Kliknutí levým tlačítkem myši</item>
+    <item>Kliknutí pravým tlačítkem myši</item>
+    <item>Kliknutí prostředním tlačítkem myši</item>
+    <item>Nic</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Nejpomalejší</item>
+    <item>Méně pomalý</item>
+    <item>Výchozí</item>
+    <item>Rychlejší</item>
+    <item>Nejrychlejší</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Bez akcelerace</item>
+    <item>Nejslabší</item>
+    <item>Slabší</item>
+    <item>Střední</item>
+    <item>Silná</item>
+    <item>Nejsilnější</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">Tento modul umožňuje ostatním aplikacím sdílet kusy textu jako úhozy kláves, které budou odeslány na jiný připojený stroj</string>
+  <string name="sendkeystrokes_pref_category_title">Posílat úhozy kláves</string>
+  <string name="sendkeystrokes_pref_enabled">Povolit odesílání úhozů kláves</string>
+  <string name="sendkeystrokes_pref_enabled_summary">Naslouchat datům s typem MIME \'text/x-keystrokes\'</string>
+  <string name="sendkeystrokes_safe_text_enabled">Poslat bezpečný text ihned</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Poslat krátké číselné řetězce bez potvrzení</string>
+  <string name="mpris_time_settings_title">Tlačítka vpřed/přetočit</string>
+  <string name="mpris_time_settings_summary">Upravit čas pro rychlý posun/přetočení při stisku</string>
+  <string-array name="mpris_time_entries">
+    <item>10 sekund</item>
+    <item>20 sekund</item>
+    <item>30 sekund</item>
+    <item>1 minuta</item>
+    <item>2 minuty</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Obrazit oznámení pro ovládání médií</string>
+  <string name="mpris_notification_settings_summary">Umožnit ovládání přehrávače médií bez otevření Override Connect</string>
+  <string name="plugin_settings_with_name">Nastavení %s</string>
+  <string name="share_notification_preference">Hlasitá oznámení</string>
+  <string name="share_notification_preference_summary">Vibrovat a přehrát melodii při přijímání souboru</string>
+  <string name="share_destination_customize_summary_disabled">Přijaté soubory se objeví v Downloads</string>
+  <string name="share_destination_customize_summary_enabled">Soubory budou ukládány v adresáři níže</string>
+  <string name="filter_apps_info">Oznámení vybraných aplikací bude synchronizováno.</string>
+  <string name="sftp_preference_configured_storage_locations">Nastavená umístění úložiště</string>
+  <string name="sftp_preference_add_storage_location_title">Přidejte umístění úložiště</string>
+  <string name="sftp_preference_edit_storage_location">Upravit umístění úložiště</string>
+  <string name="sftp_storage_preference_storage_location">Umístění úložiště</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">´Operace již byla zrušena</string>
+  <string name="sftp_storage_preference_click_to_select">klikněte pro výběr</string>
+  <string name="sftp_storage_preference_display_name">Název obrazovky</string>
+  <string name="sftp_storage_preference_display_name_already_used">Tento název obrazovky je již použit</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">Název obrazovky nesmí být prázdný</string>
+  <string name="sftp_action_mode_menu_delete">Smazat</string>
+  <string name="digitizer_preference_title_hide_draw_button">Skrýt tlačítko kreslení</string>
+  <string name="digitizer_preference_summary_hide_draw_button">Úplně skryje tlačítko kreslení, takže znemožní kreslení prstem. Toto zapněte pouze v případě, že vaše zařízení podporuje vstup pomocí stylusu.</string>
+  <string name="digitizer_preference_title_draw_button_side">Postranní tlačítko \"Kreslení pomocí prstu\"</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Vlevo nahoře</item>
+    <item>Vpravo nahoře</item>
+    <item>Vlevo dole</item>
+    <item>Vpravo dole</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Blokovaná čísla</string>
+  <string name="telephony_pref_blocked_dialog_desc">Nezobrazovat hovory z těchto čísel. Uveďte prosím jedno číslo na řádek</string>
+  <string name="runcommand_category_device_controls_title">Ovládání zařízení</string>
+  <string name="runcommand_device_controls_summary">Pokud vaše zařízení podporuje Ovládání zařízení, zobrazí se zde příkazy, které jste nastavili.</string>
+  <string name="runcommand_name_as_title_title">Zobrazit název jako popisek</string>
+  <string name="extra_options">Další možnosti</string>
+  <string name="privacy_options">Možnosti soukromí</string>
+  <string name="set_privacy_options">Nastavte své možnosti soukromí</string>
+  <string name="block_contents">Blokovat obsah oznámení</string>
+  <string name="block_images">Blokovat obrázky v oznámení</string>
+  <string name="set_group_message_as_mms_title">Poslat skupinovou MMS</string>
+  <string name="set_long_text_as_mms_title">Poslat dlouhý text jako MMS</string>
+  <string name="convert_to_mms_after_title">Převést na MMS</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>Po jedné zprávě</item>
+    <item>Po dvou zprávách</item>
+    <item>Po třech zprávách</item>
+    <item>Po čtyřech zprávách</item>
+    <item>Po pěti zprávách</item>
+  </string-array>
+  <string name="double_tap_to_drag">Přetáhnout dvojitým ťuknutím</string>
+  <string name="hold_to_drag">Přetáhnout podržením</string>
+  <string name="findmyphone_camera_explanation">Oprávnění k fotoaparátu vám umožní probliknout svítilnu při hledání vašeho telefonu</string>
+  <string name="findmyphone_open_settings_for_camera">Udělte oprávnění v nastavení aplikace pro použití svítilny</string>
+  <string name="mpris_keepwatching_settings_title">Pokračovat v přehrávání</string>
+  <string name="mpris_keepwatching_settings_summary">Zobrazit tiché upozornění pro pokračování přehrávání na tomto zařízení po zavření médií</string>
+  <string name="pref_presenter_enable_volume_keys_title">Tlačítka změny hlasitosti mění snímky</string>
+  <string name="pref_presenter_sensitivity_title">Citlivost ukazatele</string>
+  <string name="pref_presenter_enable_volume_keys_summary">Ve standby není podporováno mezi verzemi Androidu 13 a 15</string>
+  <string name="pref_mpris_volume_control_title">Hardwarová tlačítka hlasitosti</string>
+  <string name="pref_mpris_volume_control_summary">Pomocí hardwarových tlačítek tohoto telefonu můžete ovládat hlasitost přehrávání médií na připojeném zařízení</string>
+</resources>

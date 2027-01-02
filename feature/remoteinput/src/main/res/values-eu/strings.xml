@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Parekatutako gailuak ez du teklatuko sarreraren euskarririk</string>
+  <string name="sendkeystrokes_send_to">Bidali tekla-joaldiak hona</string>
+  <string name="sendkeystrokes_textbox_hint">Bidali tekla-joaldiak ostalarira</string>
+  <string name="sendkeystrokes_disabled_toast">Tekla-joaldiak bidaltzea ezgaituta dago - gaitu ezazu ezarpenetan</string>
+  <string name="sendkeystrokes_sent_text">%1$s %2$s gailura bidali da</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Bidali tekla-joaldi gisa</string>
+  <string name="left_click">Bidali ezkerreko klik</string>
+  <string name="right_click">Bidali eskumako klik</string>
+  <string name="middle_click">Bidali erdiko klik</string>
+  <string name="show_keyboard">Erakutsi teklatua</string>
+  <string name="show_mouse_and_keyboard">Erakutsi sagua eta teklatua</string>
+  <string name="digitizer_draw_button">Marraztu hatza erabiliz</string>
+  <string name="bigscreen_home">Etxea</string>
+  <string name="bigscreen_close">Itxi</string>
+  <string name="bigscreen_up">Gora</string>
+  <string name="bigscreen_left">Ezkerrean</string>
+  <string name="bigscreen_select">Hautatu</string>
+  <string name="bigscreen_right">Eskuinean</string>
+  <string name="bigscreen_down">Behera</string>
+  <string name="bigscreen_back">Atzera</string>
+  <string name="bigscreen_mic">Mikrofonoa</string>
+  <string name="bigscreen_optional_permission_explanation">Zure telefonoko mikrofonoko sarrerakoa partekatzeko, telefonoko audio sarrerakora sarbidea eman behar diozu</string>
+  <string name="bigscreen_speech_extra_prompt">Hizketa</string>
+  <string name="clear_compose">Garbitu</string>
+  <string name="send_compose">Bidali</string>
+  <string name="open_compose_send">Konposatu testua</string>
+  <string name="enable_fullscreen">Gaitu pantaila osoa</string>
+</resources>

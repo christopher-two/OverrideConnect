@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">不正なデバイス名</string>
+  <string name="custom_devices_settings_summary">%d 個のデバイスを手動で追加済み</string>
+  <string name="custom_device_list">IP アドレスでデバイスを追加</string>
+  <string name="device_rename_title">デバイス名を変更</string>
+  <string name="device_rename_confirm">名前変更</string>
+  <string name="no_file_browser">ファイルブラウザがインストールされていません。</string>
+  <string name="settings_rename">デバイス名</string>
+  <string name="settings_export_logs">Override Connect のログをエクスポート</string>
+  <string name="settings_export_logs_text">問題のトラブルシューティングに役立つアプリの実行情報ファイルを生成します。</string>
+  <string name="setting_persistent_notification_oreo">常駐の通知</string>
+  <string name="setting_persistent_notification_description">タップして通知設定内で有効化/無効化</string>
+  <string name="bluetooth_permission_needed_desc">Bluetooth でデバイスをペアリングするには、付近のデバイスの接続の権限が必要です。</string>
+  <string name="theme_dialog_title">テーマを選択</string>
+  <string name="enable_bluetooth">Bluetooth を有効化 (ベータ)</string>
+</resources>

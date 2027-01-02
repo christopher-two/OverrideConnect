@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Naprave Override Connect</string>
+  <string name="add_command">Dodaj ukaz</string>
+  <string name="addcommand_explanation2">Nove ukaze lahko dodate v sistemskih nastavitvah Override Connect</string>
+  <string name="add_command_description">Ukaze lahko dodate na namizju</string>
+  <string name="copy_url_to_clipboard">Kopiraj spletni naslov na odložišče</string>
+  <string name="add_to_home_screen">Dodaj na domači zaslon</string>
+  <string name="runcommand_notpaired">Naprava ni uparjena</string>
+  <string name="runcommand_nosuchdevice">Ni take naprave</string>
+  <string name="runcommand_stop">Ustavi trenutni ukaz</string>
+  <string name="runcommand_clear_output">Počisti izhod</string>
+</resources>

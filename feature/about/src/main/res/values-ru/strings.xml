@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="report_bug">Сообщить об ошибке</string>
+  <string name="source_code">Исходный код</string>
+  <string name="authors">Авторы</string>
+  <string name="maintainer_and_developer">Сопровождающий и разработчик</string>
+  <string name="developer">Разработчик</string>
+  <string name="apple_support">Поддержка macOS, работа над поддержкой iOS.</string>
+  <string name="bug_fixes_and_general_improvements">Исправления и улучшения</string>
+  <string name="samoilenko_yuri_task">Реализация поддержки протокола SFTP, исправления и улучшения</string>
+  <string name="aniket_kumar_task">Улучшения модуля SMS</string>
+  <string name="alex_fiestas_task">Улучшения модуля «контакты»</string>
+  <string name="maxim_leshchenko_task">Улучшения интерфейса и страница «О программе»</string>
+  <string name="holger_kaelberer_task">Модуль «удалённая клавиатура» и исправления ошибок</string>
+  <string name="saikrishna_arcot_task">Поддержка использования клавиатуры для удалённого ввода, исправления и улучшения</string>
+  <string name="shellwen_chen_task">Реализация поддержки протокола SFTP, улучшение поддерживаемости проекта, исправления ошибок и общие улучшения</string>
+  <string name="everyone_else">Все остальные участники проекта Override Connect за несколько лет</string>
+</resources>

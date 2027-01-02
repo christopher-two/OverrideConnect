@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="device_menu_unpair">Leválasztás</string>
+  <string name="encryption_info_title">Titkosítási információk</string>
+  <string name="pair_requested">Párosítás kérve</string>
+  <string name="request_pairing">Párosítás kérése</string>
+  <string name="pairing_accept">Elfogadás</string>
+  <string name="pairing_reject">Elutasítás</string>
+  <string name="plugins_need_permission">Néhány bővítménynek engedélyekre van szüksége a működéshez (koppintson további információkért):</string>
+  <string name="plugins_need_optional_permission">Néhány bővítmény jogosultság hiányában kikapcsolta egyes funkcióit (koppintson további információkért):</string>
+</resources>

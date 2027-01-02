@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">ペアリング済みのデバイス</string>
+  <string name="pairing_duplicate_names">警告: 同じ名前の複数のデバイスがあります。</string>
+  <string name="protocol_version_newer">このデバイスはより新しいプロトコルバージョンを使用しています</string>
+  <string name="no_wifi">Wi-Fi ネットワークに接続されていないため、デバイスは表示されません。ここをタップすると Wi-Fi を有効化できます。</string>
+  <string name="on_non_trusted_message">信頼済みネットワークに接続されていないため、自動検出は無効化されています。</string>
+</resources>

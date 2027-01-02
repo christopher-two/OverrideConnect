@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Wpisywanie z klawiatury jest nieobsługiwane przez sparowane urządzenie</string>
+  <string name="sendkeystrokes_send_to">Wyślij naciśnięcia klawiszy do</string>
+  <string name="sendkeystrokes_textbox_hint">Wyślij naciśnięcia klawiszy do gospodarza</string>
+  <string name="sendkeystrokes_disabled_toast">Wysyłanie naciśnięć klawiszy jest wyłączone - włącz je w ustawieniach</string>
+  <string name="sendkeystrokes_sent_text">Wysłano %1$s na urządzenie %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Wysyłaj jako naciśnięcia klawiszy</string>
+  <string name="left_click">Wyślij kliknięcie lewym</string>
+  <string name="right_click">Wyślij kliknięcie prawym</string>
+  <string name="middle_click">Wyślij kliknięcie środkowym</string>
+  <string name="show_keyboard">Pokaż klawiaturę</string>
+  <string name="show_mouse_and_keyboard">Pokaż mysz i klawiaturę</string>
+  <string name="digitizer_draw_button">Rysuj przy użyciu palca</string>
+  <string name="bigscreen_home">Dom</string>
+  <string name="bigscreen_close">Zamknij</string>
+  <string name="bigscreen_up">Góra</string>
+  <string name="bigscreen_left">Lewo</string>
+  <string name="bigscreen_select">Wybierz</string>
+  <string name="bigscreen_right">Prawo</string>
+  <string name="bigscreen_down">Dół</string>
+  <string name="bigscreen_back">Wstecz</string>
+  <string name="bigscreen_mic">Mikrofon</string>
+  <string name="bigscreen_optional_permission_explanation">Aby zezwolić na używanie mikrofonu twojego telefonu, musisz udzielić do niego dostępu na telefonie</string>
+  <string name="bigscreen_speech_extra_prompt">Mowa</string>
+  <string name="clear_compose">Wyczyść</string>
+  <string name="send_compose">Wyślij</string>
+  <string name="open_compose_send">Napisz tekst</string>
+  <string name="enable_fullscreen">Pokaż na całym ekranie</string>
+</resources>

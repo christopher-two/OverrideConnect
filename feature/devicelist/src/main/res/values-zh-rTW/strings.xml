@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">已記住的裝置</string>
+  <string name="pairing_missing_local_network_permission">缺乏存取附近裝置的權限。這個狀態下此應用程式無法正常運作。</string>
+  <string name="pairing_duplicate_names">請小心：有多台裝置有相同的名稱。</string>
+  <string name="protocol_version_newer">此裝置使用較新的通訊協定版本</string>
+  <string name="no_wifi">您尚未連線到 Wi-Fi 網路，因此您可能無法看到任何裝置。點擊這裡以啟用 Wi-Fi。</string>
+  <string name="on_non_trusted_message">不在信任網路：自動探索已停用。</string>
+  <string name="no_notifications">通知已停用，您不會收到傳入的配對請求通知。</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">Nome do dispositivo inválido</string>
+  <string name="custom_device_list">Adicionar dispositivos pelo IP</string>
+  <string name="device_rename_title">Mudar o nome do dispositivo</string>
+  <string name="device_rename_confirm">Mudar o Nome</string>
+  <string name="no_file_browser">Não existem gestores de ficheiros instalados.</string>
+  <string name="settings_rename">Nome do dispositivo</string>
+  <string name="setting_persistent_notification">Mostrar uma notificação persistente</string>
+  <string name="setting_persistent_notification_oreo">Notificação persistente</string>
+  <string name="setting_persistent_notification_description">Toque para activar/desactivar na configuração das Notificações</string>
+  <string name="theme_dialog_title">Escolha o tema</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">無效的裝置名稱</string>
+  <string name="custom_devices_settings_summary">已成功加入 %d 台裝置</string>
+  <string name="custom_device_list">透過 IP 新增裝置</string>
+  <string name="device_rename_title">重新命名裝置</string>
+  <string name="device_rename_confirm">重新命名</string>
+  <string name="no_file_browser">沒有安裝檔案瀏覽器。</string>
+  <string name="settings_rename">裝置名稱</string>
+  <string name="settings_export_logs">匯出 Override Connect 紀錄</string>
+  <string name="settings_export_logs_text">產生包含執行資訊的檔案來幫助發現問題。</string>
+  <string name="setting_persistent_notification">顯示一致設定</string>
+  <string name="setting_persistent_notification_oreo">一致化通知</string>
+  <string name="setting_persistent_notification_description">輕點來在「通知設定」啟用或停用</string>
+  <string name="bluetooth_permission_needed_desc">Override Connect 需要連線到附近裝置的權限，以便在 Override Connect 中使用藍牙進行配對。</string>
+  <string name="theme_dialog_title">選擇主題</string>
+  <string name="enable_bluetooth">啟用藍牙 (beta)</string>
+</resources>

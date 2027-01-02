@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Override Connect eszközök</string>
+  <string name="add_command">Parancs hozzáadása</string>
+  <string name="addcommand_explanation2">A Override Connect rendszerbeállításokban adhat hozzá új parancsokat</string>
+  <string name="add_command_description">A számítógépén adhat hozzá új parancsokat</string>
+  <string name="copy_url_to_clipboard">URL másolása a vágólapra</string>
+  <string name="runcommand_notpaired">Az eszköz nincs párosítva</string>
+  <string name="runcommand_nosuchdevice">Nincs ilyen eszköz</string>
+</resources>

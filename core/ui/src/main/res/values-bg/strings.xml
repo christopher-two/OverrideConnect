@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_mousepad">Отдалечено входно устройство</string>
+  <string name="pref_plugin_mpris">Мултимедиен контрол</string>
+  <string name="pref_plugin_runcommand">Изпълняване на команда</string>
+  <string name="device_list_empty">Няма устройства</string>
+  <string name="open_settings">Отваряне на настройките</string>
+  <string name="open_mpris_controls">Мултимедиен контрол</string>
+  <string name="device_menu_plugins">Настройки на приставки</string>
+  <string name="mpris_play">Възпроизвеждане</string>
+  <string name="mpris_pause">Пауза</string>
+  <string name="mpris_previous">Предишен</string>
+  <string name="mpris_next">Следващ</string>
+  <string name="share">Споделяне</string>
+  <string name="send_files">Изпращане на файлове</string>
+  <string name="refresh">Презареждане</string>
+  <string name="unreachable_description">Това сдвоено устройство не е достижимо. Уверете се, че то е свързано към същата мрежа.</string>
+  <string name="findmyphone_found">Намерих го</string>
+  <string name="close">Затваряне</string>
+  <string name="addcommand_explanation">Няма регистрирани команди</string>
+  <string name="clipboard_toast">Копиран в клипборда</string>
+  <string name="runcommand_noruncommandplugin">Това устройство няма активиран плъгин за изпълнение на команди</string>
+  <string name="devices">Устройства</string>
+  <string name="location_permission_needed_title">Изисква се разрешение</string>
+  <string name="plugin_stats">Данни на приставки</string>
+</resources>

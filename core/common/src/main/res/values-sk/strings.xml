@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">OK</string>
+  <string name="cancel">Zrušiť</string>
+  <string name="error_not_reachable">Zariadenie nie je dosiahnuteľné</string>
+  <string name="notification_channel_default">Ostatné upozornenia</string>
+  <string name="notification_channel_persistent">Trvalé oznámenie</string>
+  <string name="notification_channel_media_control">Multimediálny ovládač</string>
+  <string name="notification_channel_filetransfer">Prichádzajúci prenos súboru</string>
+  <string name="notification_channel_filetransfer_complete">Prichádzajúci prenos súboru</string>
+  <string name="notification_channel_filetransfer_upload">Prenos súborov</string>
+  <string name="notification_channel_filetransfer_error">Chyba prenosu súboru</string>
+  <string name="notification_channel_high_priority">Vysoká priorita</string>
+  <string name="notification_channel_receivenotification">Upozornenia z iných zariadení</string>
+  <string name="notification_channel_keepwatching">Pokračovať v prehrávaní tu</string>
+</resources>

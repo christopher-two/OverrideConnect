@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="invalid_device_name">Invalid device name</string>
+  <string name="custom_device_list">Add devices by IP</string>
+  <string name="device_rename_title">Rename device</string>
+  <string name="device_rename_confirm">Rename</string>
+  <string name="no_file_browser">There are no file browsers installed.</string>
+  <string name="settings_rename">Device name</string>
+  <string name="setting_persistent_notification">Show persistent notification</string>
+  <string name="setting_persistent_notification_oreo">Persistent notification</string>
+  <string name="setting_persistent_notification_description">Tap to enable/disable in Notification settings</string>
+  <string name="bluetooth_permission_needed_desc">Override Connect needs permission to connect to nearby devices to make devices paired using Bluetooth available in Override Connect.</string>
+  <string name="theme_dialog_title">Choose theme</string>
+  <string name="enable_bluetooth">Enable bluetooth (beta)</string>
+</resources>

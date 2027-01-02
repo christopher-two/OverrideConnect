@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="unknown_device">Périphérique inconnu</string>
+  <string name="share_to">Partager vers…</string>
+  <string name="unreachable_share_toast">L\'URL sera partagée à la prochaine connexion du périphérique.</string>
+</resources>

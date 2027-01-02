@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Zapamätané zariadenia</string>
+  <string name="pairing_missing_local_network_permission">Chýba oprávnenie na prístup k zariadeniam v okolí, aplikácia nebude fungovať.</string>
+  <string name="pairing_duplicate_names">Pozor: Existuje viacero zariadení s rovnakým názvom.</string>
+  <string name="protocol_version_newer">Toto zariadenie používa novšiu verziu protokolu</string>
+  <string name="no_wifi">Nie ste pripojení k sieti Wi-Fi, takže pravdepodobne nebudete môcť vidieť žiadne zariadenia. Kliknutím sem povolíte pripojenie Wi-Fi.</string>
+  <string name="on_non_trusted_message">Pripojené k nedôveryhodnej sieti: automatické objavovanie je zakázané.</string>
+  <string name="no_notifications">Oznámenia sú zakázané, nebudete dostávať oznámenia o prichádzajúcich žiadostiach o párovanie.</string>
+</resources>

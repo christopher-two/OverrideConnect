@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">Tekentablet</string>
+  <string name="pref_plugin_mousepad">Invoer op afstand</string>
+  <string name="pref_plugin_mpris">Bediening van multimedia</string>
+  <string name="pref_plugin_runcommand">Commando uitvoeren</string>
+  <string name="device_list_empty">Geen apparaten</string>
+  <string name="open_settings">Instellingen openen</string>
+  <string name="open_mpris_controls">Bediening van multimedia</string>
+  <string name="device_menu_plugins">Plugin-instellingen</string>
+  <string name="mpris_play">Afspelen</string>
+  <string name="mpris_pause">Pauzeren</string>
+  <string name="mpris_previous">Vorige</string>
+  <string name="mpris_next">Volgende</string>
+  <string name="share">Delen</string>
+  <string name="send_files">Bestanden verzenden</string>
+  <string name="refresh">Vernieuwen</string>
+  <string name="unreachable_description">Dit gepaarde apparaat is niet bereikbaar. Ga na dat het is verbonden met uw zelfde netwerk.</string>
+  <string name="findmyphone_found">Gevonden</string>
+  <string name="close">Sluiten</string>
+  <string name="addcommand_explanation">Er zijn geen commando\'s geregistreerd</string>
+  <string name="clipboard_toast">Gekopieerd naar klembord</string>
+  <string name="runcommand_noruncommandplugin">Dit apparaat heeft de \"Run Command Plugin\" niet ingeschakeld</string>
+  <string name="devices">Apparaten</string>
+  <string name="location_permission_needed_title">Toestemming vereist</string>
+  <string name="plugin_stats">Plug-in-statistieken</string>
+</resources>

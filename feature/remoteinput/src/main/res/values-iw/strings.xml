@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">אין תמיכה בקלט מקלדת במכשיר המצומד</string>
+  <string name="sendkeystrokes_send_to">שליחת לחיצות מקשים אל</string>
+  <string name="sendkeystrokes_textbox_hint">שליחת לחיצות מקשים למארח</string>
+  <string name="sendkeystrokes_disabled_toast">שליחת לחיצות מקשים מושבתת - יש להפעיל אותה בהגדרות</string>
+  <string name="sendkeystrokes_sent_text">%1$s נשלחו למכשיר %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">שליחה כלחיצות מקשים</string>
+  <string name="left_click">שליחת לחיצה ימנית</string>
+  <string name="right_click">שליחת לחיצה ימנית</string>
+  <string name="middle_click">שליחת לחיצה אמצעית (גלגלת)</string>
+  <string name="show_keyboard">הצגת מקלדת</string>
+  <string name="show_mouse_and_keyboard">הצגת עכבר ומקלדת</string>
+  <string name="digitizer_draw_button">לצייר בעזרת האצבע</string>
+  <string name="bigscreen_home">בית</string>
+  <string name="bigscreen_close">סגירה</string>
+  <string name="bigscreen_up">למעלה</string>
+  <string name="bigscreen_left">שמאלה</string>
+  <string name="bigscreen_select">בחירה</string>
+  <string name="bigscreen_right">ימין</string>
+  <string name="bigscreen_down">למטה</string>
+  <string name="bigscreen_back">חזרה</string>
+  <string name="bigscreen_mic">מיקרופון</string>
+  <string name="bigscreen_optional_permission_explanation">כדי לשתף קלט מיקרופון מהטלפון שלך צריך לתת הרשאת גישה לקלט השמע של הטלפון</string>
+  <string name="bigscreen_speech_extra_prompt">דיבור</string>
+  <string name="clear_compose">פינוי</string>
+  <string name="send_compose">שליחה</string>
+  <string name="open_compose_send">טקסט חיבור</string>
+  <string name="enable_fullscreen">הפעלת מסך מלא</string>
+</resources>

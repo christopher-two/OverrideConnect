@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="add_trusted_network">添加 %1s</string>
+  <string name="empty_trusted_networks_list_text">您还没有添加任何可信的网络</string>
+  <string name="location_permission_needed_desc">Override Connect 需要后台位置权限才能在后台检测您连接到的 WiFi 网络。后台位置权限是一个敏感权限，这是因为该权限可以让应用程序通过您周围的 WiFi 网络名称来查找您的位置。尽管 Override Connect 申请了该权限，但它不会对您进行定位。</string>
+</resources>

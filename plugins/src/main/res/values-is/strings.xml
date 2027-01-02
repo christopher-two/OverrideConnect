@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">Símatilkynningar</string>
+  <string name="pref_plugin_telephony_desc">Birta tilkynningar fyrir innhringingar</string>
+  <string name="pref_plugin_battery">Staða rafhlöðu</string>
+  <string name="pref_plugin_battery_desc">Tilkynnir reglulega um stöðu rafhlöðu</string>
+  <string name="pref_plugin_connectivity_report">Staða tenginga</string>
+  <string name="pref_plugin_connectivity_report_desc">Tilkynnir reglulega um styrk merkis og ástand</string>
+  <string name="pref_plugin_sftp">Aðgangur að skráakerfi</string>
+  <string name="pref_plugin_sftp_desc">Gerir kleift að fletta upp í skráakerfi þessa tækis</string>
+  <string name="pref_plugin_clipboard">Samstilling klippispjalda</string>
+  <string name="pref_plugin_clipboard_desc">Deildu innihaldi klippispjaldsins</string>
+  <string name="pref_plugin_clipboard_sent">Klippispjald sent</string>
+  <string name="pref_plugin_mousepad_desc_nontv">Notaðu símann þinn eða spjaldtölvu sem snertiplatta og lyklaborð</string>
+  <string name="pref_plugin_presenter">Kynningar-fjarstýring</string>
+  <string name="pref_plugin_presenter_desc">Notaðu tækið þitt til að skipta á milli skyggna í kynningum</string>
+  <string name="pref_plugin_remotekeyboard_desc">Taktu á móti lyklainnslætti frá fjartengdum tækjum</string>
+  <string name="pref_plugin_mpris_desc">Er með fjarstýringu fyrir margmiðlunarspilara</string>
+  <string name="pref_plugin_runcommand_desc">Settu fjartengt í gang skipanir frá símanum þínum eða spjaldtölvu</string>
+  <string name="pref_plugin_contacts">Samstilling tengiliða</string>
+  <string name="pref_plugin_contacts_desc">Gerir kleift að samstilla við tengiliðaskrá tækisins</string>
+  <string name="pref_plugin_ping">Ping-beiðni</string>
+  <string name="pref_plugin_ping_desc">Senda og taka við ping-beiðnum</string>
+  <string name="pref_plugin_notifications">Samstilling tilkynninga</string>
+  <string name="pref_plugin_notifications_desc">Fáðu aðgang að tilkynningum frá öðrum tækjum</string>
+  <string name="pref_plugin_receive_notifications">Taka á móti tilkynningum</string>
+  <string name="pref_plugin_receive_notifications_desc">Taktu á móti tilkynningum frá hinu tækinu og birtu þær á Android</string>
+  <string name="pref_plugin_sharereceiver">Senda og taka við</string>
+  <string name="pref_plugin_sharereceiver_desc">Deildu skrám og slóðum á milli tækja</string>
+  <string name="no_permissions">Þú verður að gefa heimild til að fá aðgang að tilkynningum</string>
+  <string name="no_permission_mprisreceiver">Til að geta stýrt margmiðlunarspilurunum þínum þarftu að gefa heimild fyrir aðgang að tilkynningum</string>
+  <string name="send_ping">"Senda ping-beiðni "</string>
+  <string name="remotekeyboard_not_connected">Engin fjartenging lyklaborðs er virk, virkjaðu eina slíka í Override Connect</string>
+  <string name="remotekeyboard_connected">Fjartenging lyklaborðs er virk</string>
+  <string name="remotekeyboard_multiple_connections">Það eru fleiri en ein tenging fjartengds lyklaborðs, veldu það tæki sem á að stilla</string>
+  <string name="open_mousepad">Fjartengd ritun</string>
+  <string name="mouse_receiver_plugin_description">"Taka á móti  fjartengdum músarhreyfingum"</string>
+  <string name="mouse_receiver_plugin_name">Móttakari músarmerkja</string>
+  <plurals name="incoming_file_title">
+    <item quantity="one">Tek á móti %1$d skrá frá %2$s</item>
+    <item quantity="other">Tek á móti %1$d skrám frá %2$s</item>
+  </plurals>
+  <plurals name="incoming_files_text">
+    <item quantity="one">Skrá: %1s</item>
+    <item quantity="other">(Skrá %2$d af %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="outgoing_file_title">
+    <item quantity="one">Sendi %1$d skrá til %2$s</item>
+    <item quantity="other">Sendi %1$d skrár til %2$s</item>
+  </plurals>
+  <plurals name="outgoing_files_text">
+    <item quantity="one">Skrá: %1$s</item>
+    <item quantity="other">(Skrá %2$d af %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="received_files_title">
+    <item quantity="one">Tók við skrá frá %1$s</item>
+    <item quantity="other">Tók við %2$d skrám frá %1$s</item>
+  </plurals>
+  <plurals name="received_files_fail_title">
+    <item quantity="one">Mistókst að taka við skrá frá %1$s</item>
+    <item quantity="other">Mistókst að taka við %2$d af %3$d skrám frá %1$s</item>
+  </plurals>
+  <plurals name="sent_files_title">
+    <item quantity="one">Sendi skrá til %1$s</item>
+    <item quantity="other">Sendi %2$d skrár til %1$s</item>
+  </plurals>
+  <plurals name="send_files_fail_title">
+    <item quantity="one">Mistókst að senda skrá til %1$s</item>
+    <item quantity="other">Mistókst að senda %2$d af %3$d skrám til %1$s</item>
+  </plurals>
+  <string name="tap_to_open">Pikkaðu til að opna</string>
+  <string name="received_file_text">Pikkaðu til að opna \'%1s\'</string>
+  <string name="cannot_create_file">Get ekki búið til skrána %s</string>
+  <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
+  <string name="shareplugin_text_saved">Tók við texta, vistaði á klippispjald</string>
+  <string name="share_received_file">Deila \"%s\"</string>
+  <string name="sftp_no_storage_locations_configured">Engar geymslustaðsetningar stilltar</string>
+  <string name="sftp_missing_permission_error">Heimildir vantar: aðgangur að skráakerfi</string>
+  <string name="pref_plugin_telepathy">Senda SMS</string>
+  <string name="pref_plugin_telepathy_desc">Sendu textaskilaboð úr tölvunni þinni</string>
+  <string name="findmyphone_title">Finna símann minn</string>
+  <string name="findmyphone_title_tablet">Finna spjaldtölvuna mína</string>
+  <string name="findmyphone_title_tv">Finna sjónvarpið mitt</string>
+  <string name="findmyphone_description">Hringir í þetta tæki svo þú getir fundið það</string>
+  <string name="share_optional_permission_explanation">Til að taka við skrám þarftu að veita aðgang að geymslurými</string>
+  <string name="telepathy_permission_explanation">Til að geta lesið og skrifað SMS á vinnutölvunni, þarft þú að gefa heimild til að nota SMS</string>
+  <string name="telephony_permission_explanation">Til að geta skoðað símtöl á vinnutölvunni, þarft þú að gefa heimild til að nota atvikaskrá símtala og stöðu síma</string>
+  <string name="telephony_optional_permission_explanation">Til að sjá nafn tengiliðar í stað símanúmers þarftu að leyfa aðgang að tengiliðaskrá símans</string>
+  <string name="pref_plugin_mprisreceiver">Margmiðlunarstýring</string>
+  <string name="pref_plugin_mprisreceiver_desc">Stýrðu margmiðlunarspilurum símans þíns frá öðru tæki</string>
+  <string name="pref_plugin_findremotedevice">Finna fjartengt tæki</string>
+  <string name="pref_plugin_findremotedevice_desc">Hringdu fjartengda tækinu</string>
+  <string name="ring">Hringur</string>
+  <string name="pref_plugin_systemvolume">Hljóðstyrkur kerfis</string>
+  <string name="pref_plugin_systemvolume_desc">Stýrðu hljóðstyrk fjartengda tækisins</string>
+  <string name="no_app_for_opening">Ekkert hentugt forrit fannst til að opna þessa skrá</string>
+  <string name="send_clipboard">Senda klippispjald</string>
+  <string name="tap_to_execute">Pikkaðu til að keyra</string>
+  <string name="receive_notifications_permission_explanation">Leyfa þarf tilkynningar til að geta tekið við þeim frá öðrum tækjum</string>
+  <string name="mpris_keepwatching">Halda áfram spilun</string>
+</resources>

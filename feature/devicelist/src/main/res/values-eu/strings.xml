@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="category_remembered_devices">Gogoratutako gailuak</string>
+  <string name="pairing_missing_local_network_permission">Inguruko gailuak atzitzeko baimena falta da; aplikazioak ez du funtzionatuko.</string>
+  <string name="pairing_duplicate_names">Kontuz: Izen bereko hainbat gailu daude.</string>
+  <string name="protocol_version_newer">Gailu honek protokoloaren bertsio berriago bat erabiltzen du</string>
+  <string name="no_wifi">Ez zaude Wi-Fi sare batera konektatuta, baliteke gailurik ez ikustea. Egin klik hemen Wi-Fia gaitzeko.</string>
+  <string name="on_non_trusted_message">Ez dago konfiantza duen sare batean: aurkitze automatikoa desgaituta dago.</string>
+  <string name="no_notifications">Jakinarazpenak ezgaituta daude, ez duzu parekatzeko sarrerako eskaera-jakinarazpenik jasoko.</string>
+</resources>

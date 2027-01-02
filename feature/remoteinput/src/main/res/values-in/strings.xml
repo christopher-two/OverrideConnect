@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mousepad_keyboard_input_not_supported">Masukan papan tik tidak didukung oleh perangkat tersanding.</string>
+  <string name="sendkeystrokes_send_to">Kirimkan penekanan tombol ke</string>
+  <string name="sendkeystrokes_textbox_hint">Kirimkan penekanan tombol ke hos</string>
+  <string name="sendkeystrokes_disabled_toast">Mengirim penekanan tombol dinonaktifkan - aktifkan di pengaturan</string>
+  <string name="sendkeystrokes_sent_text">Terkirim %1$s ke peranti %2$s</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Kirim sebagai penekanan tombol</string>
+  <string name="right_click">Kirim Klik Kanan</string>
+  <string name="middle_click">Kirim Klik Tengah</string>
+  <string name="show_keyboard">Tampilkan Papan Tik</string>
+  <string name="bigscreen_home">Rumah</string>
+  <string name="bigscreen_up">Naik</string>
+  <string name="bigscreen_left">Kiri</string>
+  <string name="bigscreen_select">Pilih</string>
+  <string name="bigscreen_right">Kanan</string>
+  <string name="bigscreen_down">Turun</string>
+  <string name="bigscreen_mic">Mic</string>
+  <string name="bigscreen_optional_permission_explanation">Untuk membagikan masukan mikrofon dari ponsel Anda perlu memberikan akses terhadap masukan audio ponsel</string>
+  <string name="bigscreen_speech_extra_prompt">Lisankan</string>
+  <string name="clear_compose">Hapus</string>
+  <string name="send_compose">Kirim</string>
+  <string name="open_compose_send">Komposisikan teks</string>
+</resources>

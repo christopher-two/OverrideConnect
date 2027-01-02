@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_telephony">Telefona sciiganto</string>
+  <string name="pref_plugin_telephony_desc">Sendi sciigojn pri envenantaj vokoj</string>
+  <string name="pref_plugin_battery">Bateria raporto</string>
+  <string name="pref_plugin_battery_desc">Periode raporti staton de la baterio</string>
+  <string name="pref_plugin_connectivity_report">Raporto pri konektebleco</string>
+  <string name="pref_plugin_connectivity_report_desc">Raporti retan signalforton kaj staton</string>
+  <string name="pref_plugin_sftp_desc">Permesas foliumi la dosiersistemon de ĉi tiu aparato malproksime</string>
+  <string name="pref_plugin_clipboard">Sinkronigo de tondujo</string>
+  <string name="pref_plugin_clipboard_desc">Kunhavigi la enhavon de la tondujo</string>
+  <string name="pref_plugin_clipboard_sent">Clipboard Sendita</string>
+  <string name="pref_plugin_presenter">Prezento fora</string>
+  <string name="pref_plugin_presenter_desc">Uzu vian aparaton por ŝanĝi lumbildojn en prezento</string>
+  <string name="pref_plugin_remotekeyboard_desc">Ricevi klavopremajn eventojn de foraj aparatoj</string>
+  <string name="pref_plugin_mpris_desc">Provizas teleregilon por via plurmedia ludilo</string>
+  <string name="pref_plugin_runcommand_desc">Ekigi forajn komandojn de via telefono aŭ tabuleto</string>
+  <string name="pref_plugin_contacts">Sinkronigilo de Kontaktoj</string>
+  <string name="pref_plugin_contacts_desc">Permesi sinkronigi la kontaktlibron de la aparato</string>
+  <string name="pref_plugin_ping">Ping</string>
+  <string name="pref_plugin_ping_desc">Sendi kaj ricevi ping-ojn</string>
+  <string name="pref_plugin_notifications">Sinkronigo de sciigo</string>
+  <string name="pref_plugin_notifications_desc">Aliru viajn sciigojn de aliaj aparatoj</string>
+  <string name="pref_plugin_receive_notifications">Ricevi sciigojn</string>
+  <string name="pref_plugin_receive_notifications_desc">Ricevi sciigojn de la alia aparato kaj montri ilin en Android</string>
+  <string name="pref_plugin_sharereceiver">Kunhavigi kaj ricevi</string>
+  <string name="pref_plugin_sharereceiver_desc">Kunhavigi dosierojn kaj URL-ojn inter aparatoj</string>
+  <string name="no_permissions">Vi devas doni permeson aliri sciigojn</string>
+  <string name="no_permission_mprisreceiver">Por povi regi viajn plurmediajn ludilojn, vi devas doni aliron al la sciigoj</string>
+  <string name="send_ping">Sendi ping</string>
+  <string name="remotekeyboard_not_connected">Ne estas aktiva fora klavara konekto, starigu unu en Override Connect</string>
+  <string name="remotekeyboard_connected">Fora klavara konekto estas aktiva</string>
+  <string name="remotekeyboard_multiple_connections">Estas pli ol unu fora klavara konekto, elektu la aparaton por agordi</string>
+  <string name="open_mousepad">Fora enigo</string>
+  <string name="mouse_receiver_plugin_description">Ricevi foran musan movon</string>
+  <string name="mouse_receiver_plugin_name">Musa ricevilo</string>
+  <plurals name="incoming_file_title">
+    <item quantity="one">Ricevante %1$d dosieron de %2$s</item>
+    <item quantity="other">Ricevante %1$d dosierojn de %2$s</item>
+  </plurals>
+  <plurals name="incoming_files_text">
+    <item quantity="one">Dosiero: %1s</item>
+    <item quantity="other">(Dosiero %2$d el %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="outgoing_file_title">
+    <item quantity="one">Sendante %1$d dosieron al %2$s</item>
+    <item quantity="other">Sendante %1$d dosierojn al %2$s</item>
+  </plurals>
+  <plurals name="outgoing_files_text">
+    <item quantity="one">Dosiero: %1$s</item>
+    <item quantity="other">(Dosiero %2$d el %3$d) : %1$s</item>
+  </plurals>
+  <plurals name="received_files_title">
+    <item quantity="one">Ricevis dosieron de %1$s</item>
+    <item quantity="other">Ricevis %2$d dosierojn de %1$s</item>
+  </plurals>
+  <plurals name="received_files_fail_title">
+    <item quantity="one">Malsukcesis ricevi dosieron de %1$s</item>
+    <item quantity="other">Malsukcesis ricevi %2$d el %3$d dosierojn de %1$s</item>
+  </plurals>
+  <plurals name="sent_files_title">
+    <item quantity="one">Sendis dosieron al %1$s</item>
+    <item quantity="other">Sendis %2$d dosierojn al %1$s</item>
+  </plurals>
+  <plurals name="send_files_fail_title">
+    <item quantity="one">Malsukcesis sendi dosieron al %1$s</item>
+    <item quantity="other">Malsukcesis sendi %2$d el %3$d dosieroj al %1$s</item>
+  </plurals>
+  <string name="tap_to_open">Frapetu por malfermi</string>
+  <string name="received_file_text">Frapeti por malfermi \'%1s\'</string>
+  <string name="cannot_create_file">Ne eblas krei dosieron %s</string>
+  <string name="mpris_notifications_explanation">La sciiga permeso estas necesa por montri malproksimajn datumportilojn en la sciigokesto</string>
+  <string name="shareplugin_text_saved">Ricevita teksto, konservita en tondujo</string>
+  <string name="share_received_file">Kunhavigi \"%s\"</string>
+  <string name="sftp_no_storage_locations_configured">Neniuj konservejoj agordis</string>
+  <string name="sftp_saf_permission_explanation">Por aliri dosierojn malproksime vi devas agordi konservadlokojn</string>
+  <string name="sftp_manage_storage_permission_explanation">Por permesi foran aliron al dosieroj sur ĉi tiu aparato, vi devas permesi al Override Connect administri la konservejon.</string>
+  <string name="pref_plugin_telepathy">Sendi SMS</string>
+  <string name="pref_plugin_telepathy_desc">Sendi tekstmesaĝojn de via labortablo</string>
+  <string name="findmyphone_title">Trovi mian telefonon</string>
+  <string name="findmyphone_title_tablet">Trovi mian tableton</string>
+  <string name="findmyphone_title_tv">Trovi mian televidilon</string>
+  <string name="findmyphone_description">Sonorigas ĉi tiun aparaton por ke vi povu trovi ĝin</string>
+  <string name="share_optional_permission_explanation">Por ricevi dosierojn vi devas permesi konservan aliron</string>
+  <string name="share_notifications_explanation">Por vidi la progreson dum sendado kaj ricevado de dosieroj, vi devas permesi sciigojn</string>
+  <string name="telepathy_permission_explanation">Por legi kaj skribi SMS de via labortablo vi devas doni permeson al SMS</string>
+  <string name="telephony_permission_explanation">Por vidi telefonvokojn sur la labortablo, vi devas doni permeson al telefonvokaj protokoloj kaj telefona stato</string>
+  <string name="telephony_optional_permission_explanation">Por vidi kontaktonomon anstataŭ telefonnumero vi devas doni aliron al la kontaktoj de la telefono</string>
+  <string name="contacts_permission_explanation">Por dividi vian kontaktlibron kun la labortablo, vi devas doni permeson al kontaktoj</string>
+  <string name="contacts_per_device_confirmation">Viaj telefonaj kontaktoj estos kopiitaj al ĉi tiu aparato, do ili povas esti uzataj de la Override Connect SMS-aplikaĵo kaj aliaj aplikaĵoj.</string>
+  <string name="pref_plugin_mprisreceiver">Media Player Regado</string>
+  <string name="pref_plugin_mprisreceiver_desc">Mastrumi la plurmediajn ludilojn de via telefono de alia aparato</string>
+  <string name="pref_plugin_findremotedevice">Trovi malproksiman aparaton</string>
+  <string name="pref_plugin_findremotedevice_desc">Sonigi vian fora aparato</string>
+  <string name="ring">Ringo</string>
+  <string name="pref_plugin_systemvolume">Sistema volumo</string>
+  <string name="pref_plugin_systemvolume_desc">Mastrumi la sisteman laŭtecon de la fora aparato</string>
+  <string name="no_app_for_opening">Neniu taŭga aplikaĵo trovita por malfermi ĉi tiun dosieron</string>
+  <string name="send_clipboard">Sendi tondujon</string>
+  <string name="tap_to_execute">Frapi por plenumi</string>
+  <string name="receive_notifications_permission_explanation">Sciigoj devas esti permesitaj ricevi ilin de aliaj aparatoj</string>
+  <string name="findmyphone_notifications_explanation">La sciiga permeso estas necesa por ke la telefono povu sonori kiam la app estas en la fono</string>
+  <string name="mpris_keepwatching">Daŭrigi ludadon</string>
+</resources>

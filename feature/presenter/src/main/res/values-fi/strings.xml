@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">Koko näyttö</string>
+  <string name="presenter_exit">Poistu esitystilasta</string>
+  <string name="presenter_change_zoom">Muuta lähennystä</string>
+  <string name="presenter_zoom">Lähennä</string>
+  <string name="presenter_zoom_in">Lähennä</string>
+  <string name="presenter_zoom_out">Loitonna</string>
+</resources>

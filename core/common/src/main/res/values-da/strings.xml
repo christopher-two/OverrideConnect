@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ok">OK</string>
+  <string name="cancel">Annullér</string>
+  <string name="error_not_reachable">Enheden kan ikke nås</string>
+</resources>

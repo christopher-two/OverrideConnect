@@ -1,17 +1,7 @@
-import com.android.build.api.instrumentation.AsmClassVisitorFactory
-import com.android.build.api.instrumentation.ClassContext
-import com.android.build.api.instrumentation.ClassData
-import com.android.build.api.instrumentation.InstrumentationParameters
-import com.android.build.api.instrumentation.InstrumentationScope
 import com.github.jk1.license.render.ReportRenderer
 import com.github.jk1.license.render.TextReportRenderer
-import org.gradle.api.tasks.testing.logging.TestExceptionFormat
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.objectweb.asm.ClassVisitor
-import org.objectweb.asm.MethodVisitor
-import org.objectweb.asm.Opcodes.CHECKCAST
-import org.objectweb.asm.Opcodes.INVOKESTATIC
 import java.util.Properties
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 
 buildscript {
     dependencies {
@@ -22,10 +12,16 @@ buildscript {
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.ksp)
-    alias(libs.plugins.dependencyLicenseReport)
+    alias(libs.plugins.android.library) apply false
     alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.dependencyLicenseReport)
+    alias(libs.plugins.kotlin.serialization) apply false
+    alias(libs.plugins.ksp) apply false
+    alias(libs.plugins.kdeconnect.androidApplication)
+    alias(libs.plugins.kdeconnect.compose)
+    alias(libs.plugins.kdeconnect.signingExtras)
+    alias(libs.plugins.kdeconnect.sshdFixes)
+    alias(libs.plugins.kdeconnect.testing)
 }
 
 val licenseResDir = "$projectDir/build/dependency-license-res"
@@ -48,21 +44,10 @@ fun catalogSetting(name: String, variable: String, default: String): String {
 val catalogApiUrl = "https://api.themoviedb.org/3"
 val catalogImageUrl = "https://image.tmdb.org/t/p"
 
-kotlin {
-    compilerOptions {
-        jvmTarget = JvmTarget.JVM_11
-    }
-}
-
 android {
     namespace = "org.kde.kdeconnect_tp"
-    compileSdk {
-        version = release(37) { minorApiLevel = 1 }
-    }
     defaultConfig {
         applicationId = "org.kde.kdeconnect_tp"
-        minSdk = 24 // https://apilevels.com/
-        targetSdk = 37
         versionCode = 13708
         versionName = "1.37.8"
         buildConfigField("String", "TMDB_API_KEY", catalogSetting("tmdb.apiKey", "TMDB_API_KEY", ""))
@@ -71,20 +56,11 @@ android {
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
     buildFeatures {
-        compose = true
         buildConfig = true
     }
 
     sourceSets.getByName("main") {
         res.directories += licenseResDir
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-
-        // Flag to enable support for the new language APIs
-        isCoreLibraryDesugaringEnabled = true
     }
 
     androidResources {
@@ -121,250 +97,81 @@ android {
         }
     }
     lint {
-        abortOnError = false
-        checkReleaseBuilds = false
-    }
-}
-
-/**
- * Fix PosixFilePermission class type check issue.
- *
- * It fixed the class cast exception when lib desugar enabled and minSdk < 26.
- */
-abstract class FixPosixFilePermissionClassVisitorFactory :
-    AsmClassVisitorFactory<FixPosixFilePermissionClassVisitorFactory.Params> {
-
-    override fun createClassVisitor(
-        classContext: ClassContext,
-        nextClassVisitor: ClassVisitor
-    ): ClassVisitor {
-        return object : ClassVisitor(instrumentationContext.apiVersion.get(), nextClassVisitor) {
-            override fun visitMethod(
-                access: Int,
-                name: String?,
-                descriptor: String?,
-                signature: String?,
-                exceptions: Array<out String>?
-            ): MethodVisitor {
-                if (name == "attributesToPermissions") { // org.apache.sshd.sftp.common.SftpHelper.attributesToPermissions
-                    return object : MethodVisitor(
-                        instrumentationContext.apiVersion.get(),
-                        super.visitMethod(access, name, descriptor, signature, exceptions)
-                    ) {
-                        override fun visitTypeInsn(opcode: Int, type: String?) {
-                            // We need to prevent Android Desugar modifying the `PosixFilePermission` classname.
-                            //
-                            // Android Desugar will replace `CHECKCAST java/nio/file/attribute/PosixFilePermission`
-                            // to `CHECKCAST j$/nio/file/attribute/PosixFilePermission`.
-                            // We need to replace it with `CHECKCAST java/lang/Enum` to prevent Android Desugar from modifying it.
-                            if (opcode == CHECKCAST && type == "java/nio/file/attribute/PosixFilePermission") {
-                                println("Bypass PosixFilePermission type check success.")
-                                // `Enum` is the superclass of `PosixFilePermission`.
-                                // Due to `Object` is not the superclass of `Enum`, we need to use `Enum` instead of `Object`.
-                                super.visitTypeInsn(opcode, "java/lang/Enum")
-                            } else {
-                                super.visitTypeInsn(opcode, type)
-                            }
-                        }
-                    }
-                }
-                return super.visitMethod(access, name, descriptor, signature, exceptions)
-            }
-        }
-    }
-
-    override fun isInstrumentable(classData: ClassData): Boolean {
-        return (classData.className == "org.apache.sshd.sftp.common.SftpHelper").also {
-            if (it) println("SftpHelper Found! Instrumenting...")
-        }
-    }
-
-    interface Params : InstrumentationParameters
-}
-
-/**
- * Collections.unmodifiableXXX is not exist when Android API level is lower than 26.
- * So we replace the call to Collections.unmodifiableXXX with the original collection by removing the call.
- */
-abstract class FixCollectionsClassVisitorFactory :
-    AsmClassVisitorFactory<FixCollectionsClassVisitorFactory.Params> {
-    override fun createClassVisitor(
-        classContext: ClassContext,
-        nextClassVisitor: ClassVisitor
-    ): ClassVisitor {
-        return object : ClassVisitor(instrumentationContext.apiVersion.get(), nextClassVisitor) {
-            override fun visitMethod(
-                access: Int,
-                name: String?,
-                descriptor: String?,
-                signature: String?,
-                exceptions: Array<out String>?
-            ): MethodVisitor {
-                return object : MethodVisitor(
-                    instrumentationContext.apiVersion.get(),
-                    super.visitMethod(access, name, descriptor, signature, exceptions)
-                ) {
-                    override fun visitMethodInsn(
-                        opcode: Int,
-                        type: String?,
-                        name: String?,
-                        descriptor: String?,
-                        isInterface: Boolean
-                    ) {
-                        val backportClass = "org/kde/kdeconnect/core/common/collections/CollectionsBackport"
-
-                        if (opcode == INVOKESTATIC && type == "java/util/Collections") {
-                            val replaceRules = mapOf(
-                                "unmodifiableNavigableSet" to "(Ljava/util/NavigableSet;)Ljava/util/NavigableSet;",
-                                "unmodifiableSet" to "(Ljava/util/Set;)Ljava/util/Set;",
-                                "unmodifiableNavigableMap" to "(Ljava/util/NavigableMap;)Ljava/util/NavigableMap;",
-                                "emptyNavigableMap" to "()Ljava/util/NavigableMap;")
-                            if (name in replaceRules && descriptor == replaceRules[name]) {
-                                super.visitMethodInsn(opcode, backportClass, name, descriptor, isInterface)
-                                val calleeClass = classContext.currentClassData.className
-                                println("Replace Collections.$name call with CollectionsBackport.$name from $calleeClass success.")
-                                return
-                            }
-                        }
-                        super.visitMethodInsn(opcode, type, name, descriptor, isInterface)
-                    }
-                }
-            }
-        }
-    }
-
-    override fun isInstrumentable(classData: ClassData): Boolean {
-        return classData.className.startsWith("org.apache.sshd") // We only need to fix the Apache SSHD library
-    }
-
-    interface Params : InstrumentationParameters
-}
-
-ksp {
-    arg("com.albertvaka.classindexksp.annotations", "org.kde.kdeconnect.core.device.plugin.LoadablePlugin")
-}
-
-androidComponents {
-    onVariants { variant ->
-        variant.instrumentation.transformClassesWith(
-            FixPosixFilePermissionClassVisitorFactory::class.java,
-            InstrumentationScope.ALL
-        ) { }
-        variant.instrumentation.transformClassesWith(
-            FixCollectionsClassVisitorFactory::class.java,
-            InstrumentationScope.ALL
-        ) { }
-
-        // When the "Generate Signed APK/Bundle" wizard is used, copy the source map to the output directory
-        val variantName = variant.name
-        val capitalized = variantName.replaceFirstChar { it.uppercase() }
-        // The 'android.injected.apk.location' property is only set when using the wizard
-        val apkLocation = providers.gradleProperty("android.injected.apk.location")
-        // Plain task with doLast (no declared outputs) so we don't clash with AGP tasks that also write into the
-        // destination folder (e.g. createReleaseApkListingFileRedirect writing output-metadata.json).
-        val mappingFile = layout.buildDirectory.file("outputs/mapping/$variantName/mapping.txt")
-        val nativeSymbolsFile = layout.buildDirectory.file("outputs/native-debug-symbols/$variantName/native-debug-symbols.zip")
-        val destDir = apkLocation.map { File(it, variantName) }
-        val copyExtras = tasks.register("copySigningExtraOutputs$capitalized") {
-            description = "Copies R8 mapping.txt and native-debug-symbols.zip next to the signed $variantName APK/bundle."
-            onlyIf { apkLocation.isPresent }
-            doLast {
-                val dest = destDir.get().apply { mkdirs() }
-                val mapping = mappingFile.get().asFile
-                if (mapping.exists()) mapping.copyTo(File(dest, "mapping.txt"), overwrite = true)
-                val symbols = nativeSymbolsFile.get().asFile
-                if (symbols.exists()) symbols.copyTo(File(dest, "native-debug-symbols.zip"), overwrite = true)
-            }
-        }
-        tasks.matching { it.name == "assemble$capitalized" || it.name == "bundle$capitalized" }
-            .configureEach { finalizedBy(copyExtras) }
+        // The permissions and the texts of the modules only make sense with those of the app
+        checkDependencies = true
     }
 }
 
 dependencies {
-    // It has a bug that causes a crash when using PosixFilePermission and minSdk < 26.
-    // It has been used in SSHD Core.
-    // We have taken a workaround to fix it.
-    // See `FixPosixFilePermissionClassVisitorFactory` for more details.
-    coreLibraryDesugaring(libs.android.desugarJdkLibsNio)
+    // This is the only module that knows all the others, and connects them
+    implementation(projects.core.common)
+    implementation(projects.core.connection)
+    implementation(projects.core.designsystem)
+    implementation(projects.core.device)
+    implementation(projects.core.network)
+    implementation(projects.core.picture)
+    implementation(projects.core.protocol)
+    implementation(projects.core.security)
+    implementation(projects.core.ui)
+    implementation(projects.plugins)
+    implementation(projects.feature.about)
+    implementation(projects.feature.customdevices)
+    implementation(projects.feature.device)
+    implementation(projects.feature.devicelist)
+    implementation(projects.feature.findmyphone)
+    implementation(projects.feature.media)
+    implementation(projects.feature.navigation)
+    implementation(projects.feature.pluginlist)
+    implementation(projects.feature.pluginsettings)
+    implementation(projects.feature.presenter)
+    implementation(projects.feature.remoteinput)
+    implementation(projects.feature.runcommand)
+    implementation(projects.feature.settings)
+    implementation(projects.feature.share)
+    implementation(projects.feature.trustednetworks)
 
-    // Compose
-    implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.foundation) // Material 3 would bring an older one than that of the UI
-    implementation(libs.material.kolor)
-    implementation(libs.material.icons.cmp)
-    implementation(libs.material.icons.filled)
-    implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.lifecycle.runtime.compose)
-    implementation(libs.androidx.lifecycle.viewmodel.compose)
-    implementation(libs.androidx.navigation3.runtime)
-    implementation(libs.androidx.navigation3.ui)
-    implementation(libs.androidx.lifecycle.viewmodel.navigation3)
-    implementation(libs.androidx.compose.ui.tooling.preview)
-    debugImplementation(libs.androidx.compose.ui.tooling)
-
-    implementation(libs.androidx.media)
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.documentfile)
-    implementation(libs.androidx.lifecycle.viewmodel.ktx) // For ViewModel
-    implementation(libs.androidx.lifecycle.process) // For ProcessLifecycleOwner
-    implementation(libs.coil.core) //For loading and caching album art
-    implementation(libs.coil.network.okhttp)
-    implementation(libs.ktor.client.core)
-    implementation(libs.ktor.client.okhttp) // The same engine that Coil uses
-    implementation(libs.slf4j.api)
-    implementation(libs.slf4j.handroid)
-
-    implementation(libs.apache.sshd.core)
-    implementation(libs.apache.sshd.sftp)
-    implementation(libs.apache.sshd.scp)
-    implementation(libs.apache.sshd.mina)
-    implementation(libs.apache.mina.core)
-
-    implementation(libs.bcpkix.jdk18on) //For SSL certificate generation
-
-    ksp(libs.classindexksp)
-
-    // The android-smsmms library is the only way I know to handle MMS in Android
-    // (Shouldn't a phone OS make phone things easy?)
-    // This library was originally authored as com.klinkerapps at https://github.com/klinker41/android-smsmms.
-    // However, that version is under-loved. I have therefore made "some fixes" and published it.
-    // Please see https://invent.kde.org/sredman/android-smsmms/-/tree/master
-    implementation(libs.android.smsmms)
-    implementation(libs.logger)
-
-    implementation(libs.univocity.parsers)
-
-    // Kotlin
-    implementation(libs.kotlinx.coroutines.core)
-    implementation(libs.kotlinx.coroutines.android)
-    implementation(libs.kotlinx.serialization.json)
-
-    // Dependency injection
+    // Dependency injection, which only the app has
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.core)
     implementation(libs.koin.android)
     implementation(libs.koin.compose)
     implementation(libs.koin.compose.viewmodel)
 
-    // Testing
-    testImplementation(libs.junit)
-    testImplementation(libs.kotlinx.coroutines.test)
-    testImplementation(libs.ktor.client.mock)
-    testImplementation(libs.mockk)
-    testImplementation(libs.slf4j.simple) // do not try to use the Android logger backend in tests
-    testImplementation(libs.robolectric) {
-        exclude(group = "org.robolectric", module = "nativeruntime-dist-compat")
-    }
-    testImplementation(libs.androidx.junit)
+    implementation(libs.android.smsmms) // The manifest has its receiver and its service
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.ktor.client.okhttp) // The same engine that Coil uses
+    implementation(libs.slf4j.handroid)
+}
 
-    // For device controls
-    implementation(libs.reactive.streams)
-    implementation(libs.rxjava)
+// The libraries that the app and its modules bring, without the modules: the report can't read them
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        val runtime = variant.runtimeConfiguration
+        configurations.register("licensedLibraries") {
+            isCanBeConsumed = false
+            isTransitive = false
+            runtime.attributes.keySet().forEach { key ->
+                @Suppress("UNCHECKED_CAST")
+                attributes.attributeProvider(key as Attribute<Any>, provider { runtime.attributes.getAttribute(key) })
+            }
+            withDependencies {
+                runtime.incoming.resolutionResult.allComponents
+                    .mapNotNull { it.id as? ModuleComponentIdentifier }
+                    .forEach { add(project.dependencies.create("${it.group}:${it.module}:${it.version}")) }
+            }
+        }
+    }
 }
 
 licenseReport {
-    configurations = arrayOf("releaseRuntimeClasspath", "coreLibraryDesugaring")
+    projects = arrayOf(project) // It has what all the modules use
+    configurations = arrayOf("licensedLibraries", "coreLibraryDesugaring")
     renderers = arrayOf<ReportRenderer>(TextReportRenderer())
 }
 
@@ -389,10 +196,11 @@ tasks.named("preBuild") {
 
 tasks.withType<Test>().configureEach {
     // The tests in `architecture` read the sources themselves, so a change in any of them runs the tests again
-    inputs.dir("src/main").withPropertyName("mainSources").withPathSensitivity(PathSensitivity.RELATIVE)
-    inputs.file("build.gradle.kts").withPropertyName("buildScript").withPathSensitivity(PathSensitivity.RELATIVE)
-    inputs.dir("src/debug").withPropertyName("debugSources").withPathSensitivity(PathSensitivity.RELATIVE)
-    testLogging {
-        exceptionFormat = TestExceptionFormat.FULL
+    val sources = fileTree(projectDir) {
+        include("src/**", "core/**", "feature/**", "plugins/**", "build-logic/**", "*.gradle.kts")
+        // One by one, because the code of build-logic is in a package called build
+        exclude("core/*/build/**", "feature/*/build/**", "plugins/build/**")
+        exclude("build-logic/build/**", "build-logic/conventions/build/**", "build-logic/.*/**", "src/test/**")
     }
+    inputs.files(sources).withPropertyName("sources").withPathSensitivity(PathSensitivity.RELATIVE)
 }

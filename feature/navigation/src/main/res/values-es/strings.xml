@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="settings">Preferencias</string>
+  <string name="trusted_networks">Redes confiables</string>
+  <string name="pref_plugin_bigscreen">Control remoto para TV</string>
+  <string name="licenses">Licencias</string>
+  <string name="about">Acerca de</string>
+  <string name="compose_title">Redactar</string>
+  <string name="compose_subtitle">Escriba aquí y envíelo todo de una vez</string>
+  <string name="presenter_title">Presentación</string>
+    <string name="plugins_title">Plugins</string>
+    <string name="custom_devices_title">Dispositivos por IP</string>
+    <string name="custom_devices_subtitle">Para dispositivos que no aparecen solos</string>
+</resources>

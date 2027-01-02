@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pref_plugin_digitizer">Планшет для рисования</string>
+  <string name="pref_plugin_mousepad">Удалённый ввод</string>
+  <string name="pref_plugin_mpris">Элементы управления мультимедиа</string>
+  <string name="pref_plugin_runcommand">Запуск команд</string>
+  <string name="device_list_empty">Нет устройств</string>
+  <string name="open_settings">Настроить</string>
+  <string name="open_mpris_controls">Управление воспроизведением</string>
+  <string name="device_menu_plugins">Параметры модулей</string>
+  <string name="mpris_play">Воспроизведение</string>
+  <string name="mpris_pause">Приостановить</string>
+  <string name="mpris_previous">Предыдущая</string>
+  <string name="mpris_next">Следующая</string>
+  <string name="share">Совместное использование</string>
+  <string name="send_files">Отправить файлы</string>
+  <string name="refresh">Обновить</string>
+  <string name="unreachable_description">Это сопряжённое устройство недоступно. Проверьте, подключено ли оно к этой же локальной сети.</string>
+  <string name="findmyphone_found">Найдено</string>
+  <string name="close">Закрыть</string>
+  <string name="addcommand_explanation">Нет настроенных команд.</string>
+  <string name="clipboard_toast">Скопировано в буфер обмена</string>
+  <string name="runcommand_noruncommandplugin">На устройстве не задействован подключаемый модуль запуска команд</string>
+  <string name="devices">Устройства</string>
+  <string name="location_permission_needed_title">Требуется разрешение</string>
+  <string name="plugin_stats">Статистика модулей</string>
+</resources>

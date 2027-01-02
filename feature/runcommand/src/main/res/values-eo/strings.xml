@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="pairing_title">Override Connect Aparatojn</string>
+  <string name="add_command">Aldoni komandon</string>
+  <string name="addcommand_explanation2">Vi povas aldoni novajn komandojn en la Override Connect System Settings</string>
+  <string name="add_command_description">Vi povas aldoni komandojn sur la labortablo</string>
+  <string name="copy_url_to_clipboard">Kopii URL al tondujo</string>
+  <string name="runcommand_notpaired">La aparato ne estas parigita</string>
+  <string name="runcommand_nosuchdevice">Ne ekzistas tia aparato</string>
+</resources>

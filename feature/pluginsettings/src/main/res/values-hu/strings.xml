@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="remotekeyboard_editing_only_title">Távoli billentyűk kezelése csak szerkesztéskor</string>
+  <string name="mousepad_sensitivity_settings_title">Érintőtábla érzékenység beállítása</string>
+  <string name="mousepad_acceleration_profile_settings_title">Mutatógyorsítás beállítása</string>
+  <string name="mousepad_scroll_direction_title">Fordított görgetési irány</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Bal gombos kattintás</item>
+    <item>Jobb gombos kattintás</item>
+    <item>Középső gombos kattintás</item>
+    <item>Semmi</item>
+  </string-array>
+  <string-array name="mousepad_sensitivity_entries">
+    <item>Leglassabb</item>
+    <item>Leglassabb felett</item>
+    <item>Alapértelmezett</item>
+    <item>Alapértelmezett felett</item>
+    <item>Leggyorsabb</item>
+  </string-array>
+  <string-array name="mousepad_acceleration_profile_entries">
+    <item>Nincs gyorsítás</item>
+    <item>Leggyengébb</item>
+    <item>Gyengébb</item>
+    <item>Közepes</item>
+    <item>Erősebb</item>
+    <item>Legerősebb</item>
+  </string-array>
+  <string name="sendkeystrokes_pref_category_summary">Ez a modul lehetővé teszi más alkalmazások számára, hogy szövegrészleteket osszanak meg billentyűleütésként, amelyek elküldésre kerülnek a csatlakoztatott gépnek</string>
+  <string name="sendkeystrokes_pref_category_title">Billentyűleütések küldése</string>
+  <string name="sendkeystrokes_pref_enabled">Billentyleütések küldésének bekapcsolása</string>
+  <string name="sendkeystrokes_pref_enabled_summary">A „text/x-keystrokes” MIME-típusú adatok figyelése</string>
+  <string name="sendkeystrokes_safe_text_enabled">Biztonságos szöveg küldése azonnal</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Rövid, csak numerikus karakterláncok küldése megerősítés nélkül</string>
+  <string name="mpris_time_settings_title">Előre/visszatekerő gombok</string>
+  <string name="mpris_time_settings_summary">A gyors előre/visszatekerés idejének beállítása, amikor megnyomják</string>
+  <string-array name="mpris_time_entries">
+    <item>10 másodperc</item>
+    <item>20 másodperc</item>
+    <item>30 másodperc</item>
+    <item>1 perc</item>
+    <item>2 perc</item>
+  </string-array>
+  <string name="mpris_notification_settings_title">Médiavezérlő értesítéseinek megjelenítése</string>
+  <string name="mpris_notification_settings_summary">Lehetővé teszi a médialejátszók vezérlését a Override Connect megnyitása nélkül</string>
+  <string name="plugin_settings_with_name">%s beállításai</string>
+  <string name="share_notification_preference">Hangos értesítések</string>
+  <string name="share_notification_preference_summary">Rezgés és hanglejátszás fájl fogadásakor</string>
+  <string name="share_destination_customize_summary_disabled">A fogadott fájlok a Letöltésekben jelennek meg</string>
+  <string name="share_destination_customize_summary_enabled">A fájlok az alábbi mappában lesznek tárolva</string>
+  <string name="filter_apps_info">A kiválasztott alkalmazások értesítései szinkronizálódnak.</string>
+  <string name="sftp_preference_configured_storage_locations">Beállított tárolóhelyek</string>
+  <string name="sftp_preference_add_storage_location_title">Tárolóhely hozzáadása</string>
+  <string name="sftp_preference_edit_storage_location">Tárolóhely szerkesztése</string>
+  <string name="sftp_storage_preference_storage_location">Tárolóhely</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Ez a hely már be van állítva-</string>
+  <string name="sftp_storage_preference_click_to_select">kattintson a kiválasztáshoz</string>
+  <string name="sftp_storage_preference_display_name">Megjelenített név</string>
+  <string name="sftp_storage_preference_display_name_already_used">Ez a név már használatban van</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">A megjelenített név nem lehet üres</string>
+  <string name="sftp_action_mode_menu_delete">Törlés</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Top left</item>
+    <item>Top right</item>
+    <item>Bottom left</item>
+    <item>Bottom right</item>
+  </string-array>
+  <string name="telephony_pref_blocked_title">Blokkolt számok</string>
+  <string name="extra_options">További beállítások</string>
+  <string name="privacy_options">Adatvédelmi beállítások</string>
+  <string name="set_privacy_options">Adatvédelmi beállítások megadása</string>
+  <string name="block_contents">Értesítések tartalmának blokkolása</string>
+  <string name="block_images">Képek blokkolása az értesítésekben</string>
+  <string name="set_group_message_as_mms_title">Csoportos MMS küldése</string>
+  <string name="set_long_text_as_mms_title">Hosszú szöveg küldése MMS-ként</string>
+  <string name="convert_to_mms_after_title">Konvertálás MMS-sé</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>Egy üzenet után</item>
+    <item>Két üzenet után</item>
+    <item>Három üzenet után</item>
+    <item>Négy üzenet után</item>
+    <item>Öt üzenet után</item>
+  </string-array>
+</resources>

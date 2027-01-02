@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">Rewind</string>
+  <string name="mpris_ff">Fast-forward</string>
+  <string name="mpris_loop">Loop</string>
+  <string name="mpris_shuffle">Shuffle</string>
+  <string name="mpris_volume">Volume</string>
+  <string name="no_players_connected">No players found</string>
+  <string name="mpris_stop">Stop the current player</string>
+  <string name="mute">Mute</string>
+  <string name="mpris_open_url">Continue playing here</string>
+  <string name="cant_open_url">Cannot open URL to continue playing</string>
+</resources>

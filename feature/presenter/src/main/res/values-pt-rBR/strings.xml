@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="presenter_fullscreen">Tela cheia</string>
+  <string name="presenter_exit">Sair da apresentação</string>
+  <string name="presenter_change_zoom">Alterar zoom</string>
+  <string name="presenter_show_timer">Mostrar temporizador</string>
+  <string name="presenter_reset_timer">Redefinir temporizador</string>
+  <string name="presenter_zoom">Zoom</string>
+  <string name="presenter_zoom_in">Ampliar</string>
+  <string name="presenter_zoom_out">Reduzir</string>
+</resources>

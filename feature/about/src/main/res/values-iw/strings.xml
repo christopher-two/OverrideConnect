@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="report_bug">דיווח על תקלה</string>
+  <string name="source_code">קוד מקור</string>
+  <string name="authors">יוצרים</string>
+  <string name="maintainer_and_developer">מתחזק ומפתח</string>
+  <string name="developer">מפתח</string>
+  <string name="apple_support">תמיכה ב־macOS. עבודה על תמיכה ב־iOS</string>
+  <string name="bug_fixes_and_general_improvements">תיקוני תקלות ושיפורים כלליים</string>
+  <string name="samoilenko_yuri_task">מימוש SFTP, תיקוני תקלות ושיפורים כלליים</string>
+  <string name="aniket_kumar_task">שיפורים לתוסף המסרונים</string>
+  <string name="alex_fiestas_task">שיפורים לתוסף אנשי הקשר</string>
+  <string name="maxim_leshchenko_task">שיפורי ממשק משתמש ועמוד על אודות הזה</string>
+  <string name="holger_kaelberer_task">תוסף מקלדת מרוחקת ותיקוני תקלות</string>
+  <string name="saikrishna_arcot_task">תמיכה בשימוש במקלדת בתוסף הקלט המרוחק, תיקוני תקלות ושיפורים כלליים</string>
+  <string name="shellwen_chen_task">שיפור האבטחה ב־SFTP, שיפור תחזוקתיות המיזם הזה, תיקוני תקלות ושיפורים כלליים</string>
+  <string name="everyone_else">כל מי שתרם ל־Override Connect לאורך השנים</string>
+</resources>

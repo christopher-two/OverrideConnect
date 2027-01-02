@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="unknown_device">Unbekanntes Gerät</string>
+  <string name="share_to">Teilen mit …</string>
+  <string name="unreachable_share_toast">Die Adresse wird geteilt, sobald das Gerät das nächste Mal verbunden ist.</string>
+</resources>

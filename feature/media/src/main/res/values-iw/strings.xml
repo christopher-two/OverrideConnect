@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="mpris_rew">דילוג אחורה</string>
+  <string name="mpris_ff">דילוג קדימה</string>
+  <string name="mpris_loop">בלולאה</string>
+  <string name="mpris_shuffle">ערבוב</string>
+  <string name="mpris_volume">עוצמה</string>
+  <string name="no_players_connected">לא נמצאו נגנים</string>
+  <string name="mpris_stop">עצירת הנגן הנוכחי</string>
+  <string name="mute">השתקה</string>
+  <string name="mpris_open_url">להמשיך לנגן מכאן</string>
+  <string name="cant_open_url">לא ניתן לפתוח כתובת להמשיך לנגן</string>
+</resources>

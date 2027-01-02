@@ -1,6 +1,6 @@
 # Arquitectura Compose — Override Connect Android
 
-Documento técnico de la arquitectura actual de la UI basada en **Jetpack Compose** de Override Connect Android. Todas las afirmaciones se basan en la inspección directa del código fuente del repositorio (`src/main/java` y `src/main/res`). Las rutas de los enlaces son relativas a esta carpeta `docs/`.
+Documento técnico de la arquitectura actual de la UI basada en **Jetpack Compose** de Override Connect Android. Todas las afirmaciones se basan en la inspección directa del código fuente del repositorio (la app en `src`, y los módulos `core`, `feature` y `plugins`). Las rutas de los enlaces son relativas a esta carpeta `docs/`.
 
 > **Alcance**: pantallas Compose, navegación, estado, tema, actividades independientes, acceso a singletons/plugins y frontera de migración XML. No sustituye la documentación de plugins del proyecto; el inventario funcional de plugins se puede ampliar en `plugins/`.
 
@@ -56,26 +56,27 @@ flowchart TD
 
 ## 2. Estructura general del proyecto
 
-### 2.1 Módulo único y capas
+### 2.1 Módulos y capas
 
-El proyecto tiene una sola fuente de código en `src/main/java/org/kde/kdeconnect/` y recursos en `src/main/res/`. La organización de paquetes es:
+La app es el módulo raíz. `plugins` y cada carpeta de `core` y `feature` son módulos de Gradle ([decisión 0002](decisions/0002-modulos-de-gradle.md)). Su contenido completo está en [development.md](development.md), sección 3.1. Los principales:
 
 | Paquete | Responsabilidad | Ejemplos |
 |---|---|---|
-| `org.kde.kdeconnect.core.device` | Dispositivo, emparejamiento, protocolo (`protocol`) y contrato de plugin (`plugin`) | [Device.kt](../src/main/java/org/kde/kdeconnect/core/device/Device.kt), [PairingHandler.kt](../src/main/java/org/kde/kdeconnect/core/device/PairingHandler.kt), [Plugin.kt](../src/main/java/org/kde/kdeconnect/core/device/plugin/Plugin.kt) |
-| `org.kde.kdeconnect.app` | Composición: aplicación, actividad principal, servicio en segundo plano, módulos de Koin y registro de rutas | [KdeConnect.kt](../src/main/java/org/kde/kdeconnect/app/KdeConnect.kt), [MainActivity.kt](../src/main/java/org/kde/kdeconnect/app/MainActivity.kt), [BackgroundService.kt](../src/main/java/org/kde/kdeconnect/app/connection/BackgroundService.kt), [AppModules.kt](../src/main/java/org/kde/kdeconnect/app/di/AppModules.kt) |
-| `org.kde.kdeconnect.feature.*` | Features por capas. Ver la [decisión 0001](decisions/0001-arquitectura-por-paquetes-y-koin.md) | [feature/runcommand](../src/main/java/org/kde/kdeconnect/feature/runcommand) |
-| `org.kde.kdeconnect.core.connection` | Contratos de conexión y enlaces LAN y Bluetooth | [DeviceLinks.kt](../src/main/java/org/kde/kdeconnect/core/connection/DeviceLinks.kt), [LanLinkProvider.kt](../src/main/java/org/kde/kdeconnect/core/connection/lan/LanLinkProvider.kt), [BluetoothLinkProvider.kt](../src/main/java/org/kde/kdeconnect/core/connection/bluetooth/BluetoothLinkProvider.kt) |
-| `org.kde.kdeconnect.core.common` | Dispatchers, preferencias, avisos, archivos, apps instaladas y extensiones de Android | [DefaultPreferences.kt](../src/main/java/org/kde/kdeconnect/core/common/preferences/DefaultPreferences.kt), [NotificationChannels.kt](../src/main/java/org/kde/kdeconnect/core/common/notifications/NotificationChannels.kt) |
-| `org.kde.kdeconnect.core.security` | Clave y certificado de este equipo, y sockets cifrados | [DeviceKeys.kt](../src/main/java/org/kde/kdeconnect/core/security/DeviceKeys.kt), [DeviceCertificate.kt](../src/main/java/org/kde/kdeconnect/core/security/DeviceCertificate.kt), [TlsSockets.kt](../src/main/java/org/kde/kdeconnect/core/security/TlsSockets.kt) |
-| `org.kde.kdeconnect.core.navigation` | Contrato con el que los plugins y los servicios abren pantallas sin conocer `app` | [AppScreens.kt](../src/main/java/org/kde/kdeconnect/core/navigation/AppScreens.kt) |
-| `org.kde.kdeconnect.core.ui` | Piezas de interfaz que conocen la app, como la base de las actividades Compose | [ComposeActivity.kt](../src/main/java/org/kde/kdeconnect/core/ui/ComposeActivity.kt) |
-| `org.kde.kdeconnect.plugins.*` | Protocolo de cada plugin. No tiene pantallas | [SMSPlugin.kt](../src/main/java/org/kde/kdeconnect/plugins/sms/SMSPlugin.kt), [SftpPlugin.kt](../src/main/java/org/kde/kdeconnect/plugins/sftp/SftpPlugin.kt) |
+| `org.kde.kdeconnect.core.device` | Dispositivo, emparejamiento y contrato de plugin (`plugin`) | [Device.kt](../core/device/src/main/java/org/kde/kdeconnect/core/device/Device.kt), [PairingHandler.kt](../core/device/src/main/java/org/kde/kdeconnect/core/device/PairingHandler.kt), [Plugin.kt](../core/device/src/main/java/org/kde/kdeconnect/core/device/plugin/Plugin.kt) |
+| `org.kde.kdeconnect.app` | Composición: aplicación, actividad principal, servicio en segundo plano, toda la inyección de dependencias y registro de rutas | [KdeConnect.kt](../src/main/java/org/kde/kdeconnect/app/KdeConnect.kt), [MainActivity.kt](../src/main/java/org/kde/kdeconnect/app/MainActivity.kt), [BackgroundService.kt](../src/main/java/org/kde/kdeconnect/app/connection/BackgroundService.kt), [AppModules.kt](../src/main/java/org/kde/kdeconnect/app/di/AppModules.kt) |
+| `org.kde.kdeconnect.feature.*` | Features por capas. Ver la [decisión 0001](decisions/0001-arquitectura-por-paquetes-y-koin.md) | [feature/runcommand](../feature/runcommand) |
+| `org.kde.kdeconnect.core.connection` | Contratos de conexión y enlaces LAN y Bluetooth | [DeviceLinks.kt](../core/connection/src/main/java/org/kde/kdeconnect/core/connection/DeviceLinks.kt), [LanLinkProvider.kt](../core/connection/src/main/java/org/kde/kdeconnect/core/connection/lan/LanLinkProvider.kt), [BluetoothLinkProvider.kt](../core/connection/src/main/java/org/kde/kdeconnect/core/connection/bluetooth/BluetoothLinkProvider.kt) |
+| `org.kde.kdeconnect.core.common` | Dispatchers, preferencias, avisos, archivos, apps instaladas y extensiones de Android | [DefaultPreferences.kt](../core/common/src/main/java/org/kde/kdeconnect/core/common/preferences/DefaultPreferences.kt), [NotificationChannels.kt](../core/common/src/main/java/org/kde/kdeconnect/core/common/notifications/NotificationChannels.kt) |
+| `org.kde.kdeconnect.core.security` | Clave y certificado de este equipo, y sockets cifrados | [DeviceKeys.kt](../core/security/src/main/java/org/kde/kdeconnect/core/security/DeviceKeys.kt), [DeviceCertificate.kt](../core/security/src/main/java/org/kde/kdeconnect/core/security/DeviceCertificate.kt), [TlsSockets.kt](../core/security/src/main/java/org/kde/kdeconnect/core/security/TlsSockets.kt) |
+| `org.kde.kdeconnect.core.protocol` | Paquetes, datos de un dispositivo y claves de los plugins | [NetworkPacket.kt](../core/protocol/src/main/java/org/kde/kdeconnect/core/protocol/NetworkPacket.kt) |
+| `org.kde.kdeconnect.core.ui` | Piezas de interfaz que conocen la app, como la base de las actividades Compose | [ComposeActivity.kt](../core/ui/src/main/java/org/kde/kdeconnect/core/ui/ComposeActivity.kt) |
+| `org.kde.kdeconnect.plugins.*` | Protocolo de cada plugin. No tiene pantallas. `AppScreens` es el contrato con el que abre las de la app | [SMSPlugin.kt](../plugins/src/main/java/org/kde/kdeconnect/plugins/sms/SMSPlugin.kt), [SftpPlugin.kt](../plugins/src/main/java/org/kde/kdeconnect/plugins/sftp/SftpPlugin.kt) |
 
 ### 2.2 Dónde vive cada pantalla
 
 ```text
 app/
+├── entry/             # Actividades que se abren desde fuera de la app
 ├── navigation/        # Registro de rutas y traducción de ToolScreen a ruta
 └── plugins/           # Acciones sin pantalla y permisos de los plugins
 core/
@@ -88,12 +89,12 @@ feature/
 └── navigation         # Rutas y navegadores
 ```
 
-Cada feature tiene `data`, `domain`, `presentation` y `di`. Los componentes compartidos están en [compose-components.md](compose-components.md).
+Cada feature tiene `data`, `domain` y `presentation`. Sus clases se registran en `app/di`. Los componentes compartidos están en [compose-components.md](compose-components.md).
 
 ### 2.3 Recursos y manifest
 
 - El manifest declara `android:name="org.kde.kdeconnect.app.KdeConnect"`, tema `KdeConnectTheme.NoActionBar`, `enableOnBackInvokedCallback="true"` y las actividades/servicios/receptores que se describen en la sección 7.
-- Los layouts XML existentes en `src/main/res/layout/` son únicamente `widget_remotecommandplugin.xml` y `list_item_entry.xml`, usados por `RemoteViews` (sección 9).
+- Los layouts XML existentes, en `plugins/src/main/res/layout/`, son únicamente `widget_remotecommandplugin.xml` y `list_item_entry.xml`, usados por `RemoteViews` (sección 9).
 - No existen menús XML, preferencias XML, animaciones XML ni layouts de pantallas tras la migración.
 
 ---
@@ -102,7 +103,7 @@ Cada feature tiene `data`, `domain`, `presentation` y `di`. Los componentes comp
 
 ### 3.1 `ComposeActivity`
 
-[ComposeActivity.kt](../src/main/java/org/kde/kdeconnect/core/ui/ComposeActivity.kt) es la base para las pantallas Compose:
+[ComposeActivity.kt](../core/ui/src/main/java/org/kde/kdeconnect/core/ui/ComposeActivity.kt) es la base para las pantallas Compose:
 
 ```kotlin
 abstract class ComposeActivity : ComponentActivity() {
@@ -157,7 +158,7 @@ Rutas, pilas, Atrás, modo ancho, transiciones e intents están descritos en [sc
 
 1. Añade la ruta a `RouteMain` o a `RouteApp`, solo con identificadores, y su título en `RouteTitles.kt`.
 2. Añade un método a `NavigationController`.
-3. Registra la pantalla en `app/navigation/MainEntries.kt` o `RootEntries.kt` y pásale callbacks, nunca el controlador.
+3. Registra la pantalla en `src/main/java/org/kde/kdeconnect/app/navigation/MainEntries.kt` o `RootEntries.kt` y pásale callbacks, nunca el controlador.
 4. Aplica `paddingValues` a la pantalla.
 
 ### 4.2 Intents y enlaces
@@ -167,23 +168,23 @@ Rutas, pilas, Atrás, modo ancho, transiciones e intents están descritos en [sc
 | Origen | Acción / extras | Resultado |
 |---|---|---|
 | [ServiceNotificationFactory.kt](../src/main/java/org/kde/kdeconnect/app/connection/ServiceNotificationFactory.kt) | Notificación persistente: abre `MainActivity`; si hay exactamente un dispositivo conectado añade `EXTRA_DEVICE_ID`. Usa `FLAG_ACTIVITY_CLEAR_TOP` y una acción única para evitar colisiones de `PendingIntent`. | Lista o dispositivo único conectado. |
-| [Device.kt](../src/main/java/org/kde/kdeconnect/core/device/Device.kt) | Notificación de emparejamiento: `PAIRING_PENDING`, acciones `PAIRING_ACCEPTED` / `PAIRING_REJECTED` con distintas acciones por dispositivo. | Abre el dispositivo o aplica aceptar/rechazar. |
-| [RemoteKeyboardService.kt](../src/main/java/org/kde/kdeconnect/plugins/remotekeyboardime/RemoteKeyboardService.kt) | `FLAG_FORCE_OVERVIEW` con `NEW_TASK | CLEAR_TOP` cuando no hay exactamente una instancia de plugin. | Muestra la lista de dispositivos. |
-| [PingPlugin.kt](../src/main/java/org/kde/kdeconnect/plugins/ping/PingPlugin.kt), [ReceiveNotificationsPlugin.kt](../src/main/java/org/kde/kdeconnect/plugins/receivenotifications/ReceiveNotificationsPlugin.kt) | Intent que entrega `AppScreens`, con `CLEAR_TOP`. | Abre la actividad principal. |
-| [SharePlugin.kt](../src/main/java/org/kde/kdeconnect/plugins/share/SharePlugin.kt) | `EXTRA_DEVICE_ID` para abrir el dispositivo al recibir un fichero, si el plugin decide abrir UI. | Pantalla del dispositivo. |
-| [RunCommandControlsProviderService.kt](../src/main/java/org/kde/kdeconnect/plugins/runcommand/RunCommandControlsProviderService.kt) | Si el dispositivo está alcanzable, `createToolIntent` con `ToolScreen.RunCommand`; si no, `EXTRA_DEVICE_ID`. | Comandos o dispositivo. |
+| [Device.kt](../core/device/src/main/java/org/kde/kdeconnect/core/device/Device.kt) | Notificación de emparejamiento: `PAIRING_PENDING`, acciones `PAIRING_ACCEPTED` / `PAIRING_REJECTED` con distintas acciones por dispositivo. | Abre el dispositivo o aplica aceptar/rechazar. |
+| [RemoteKeyboardService.kt](../plugins/src/main/java/org/kde/kdeconnect/plugins/remotekeyboardime/RemoteKeyboardService.kt) | `FLAG_FORCE_OVERVIEW` con `NEW_TASK | CLEAR_TOP` cuando no hay exactamente una instancia de plugin. | Muestra la lista de dispositivos. |
+| [PingPlugin.kt](../plugins/src/main/java/org/kde/kdeconnect/plugins/ping/PingPlugin.kt), [ReceiveNotificationsPlugin.kt](../plugins/src/main/java/org/kde/kdeconnect/plugins/receivenotifications/ReceiveNotificationsPlugin.kt) | Intent que entrega `AppScreens`, con `CLEAR_TOP`. | Abre la actividad principal. |
+| [SharePlugin.kt](../plugins/src/main/java/org/kde/kdeconnect/plugins/share/SharePlugin.kt) | `EXTRA_DEVICE_ID` para abrir el dispositivo al recibir un fichero, si el plugin decide abrir UI. | Pantalla del dispositivo. |
+| [RunCommandControlsProviderService.kt](../plugins/src/main/java/org/kde/kdeconnect/plugins/runcommand/RunCommandControlsProviderService.kt) | Si el dispositivo está alcanzable, `createToolIntent` con `ToolScreen.RunCommand`; si no, `EXTRA_DEVICE_ID`. | Comandos o dispositivo. |
 
 #### Deep links y otros filtros de intent
 
 - **`MainActivity` no tiene intent-filter de deep link**; su navegación desde fuera se basa en extras y en `singleTop` + `onNewIntent`.
-- **Enlaces de comandos**: [RunCommandUrlActivity.kt](../src/main/java/org/kde/kdeconnect/feature/runcommand/presentation/link/RunCommandUrlActivity.kt) acepta `ACTION_VIEW` y `NDEF_DISCOVERED`:
+- **Enlaces de comandos**: [RunCommandUrlActivity.kt](../src/main/java/org/kde/kdeconnect/app/entry/RunCommandUrlActivity.kt) acepta `ACTION_VIEW` y `NDEF_DISCOVERED`:
   ```text
   kdeconnect://runcommand/{deviceId}/{commandKey}
   ```
   Ejecuta el comando, vibra y se cierra. Si no puede, explica por qué.
-- **Compartir**: [ShareActivity.kt](../src/main/java/org/kde/kdeconnect/feature/share/presentation/ShareActivity.kt) atiende `ACTION_SEND`, `ACTION_SEND_MULTIPLE` y el `share-target` de [shortcuts.xml](../src/main/res/xml/shortcuts.xml). Con `EXTRA_DEVICE_ID` o `Intent.EXTRA_SHORTCUT_ID` envía sin preguntar.
-- **Texto para teclear**: [SendKeystrokesActivity.kt](../src/main/java/org/kde/kdeconnect/feature/remoteinput/presentation/keystrokes/SendKeystrokesActivity.kt) atiende `ACTION_SEND` con `text/x-keystrokes`.
-- **Widget**: [RunCommandWidgetConfigActivity.kt](../src/main/java/org/kde/kdeconnect/feature/runcommand/presentation/widget/RunCommandWidgetConfigActivity.kt) configura el `AppWidget`.
+- **Compartir**: [ShareActivity.kt](../src/main/java/org/kde/kdeconnect/app/entry/ShareActivity.kt) atiende `ACTION_SEND`, `ACTION_SEND_MULTIPLE` y el `share-target` de [shortcuts.xml](../src/main/res/xml/shortcuts.xml). Con `EXTRA_DEVICE_ID` o `Intent.EXTRA_SHORTCUT_ID` envía sin preguntar.
+- **Texto para teclear**: [SendKeystrokesActivity.kt](../src/main/java/org/kde/kdeconnect/app/entry/SendKeystrokesActivity.kt) atiende `ACTION_SEND` con `text/x-keystrokes`.
+- **Widget**: [RunCommandWidgetConfigActivity.kt](../src/main/java/org/kde/kdeconnect/app/entry/RunCommandWidgetConfigActivity.kt) configura el `AppWidget`.
 - No se usa el deep linking de Navigation 3 en el proyecto; la navegación externa se resuelve manualmente con extras en `MainActivity`.
 
 ### 4.3 Dispositivo recordado
@@ -213,30 +214,30 @@ flowchart LR
 
 ### 5.2 ViewModels existentes
 
-Los crea Koin (`koinViewModel()` en `XRoot`) y reciben solo casos de uso.
+Los crea Koin en la app, que se los pasa a cada `XRoot`, y reciben solo casos de uso.
 
 | ViewModel | Responsabilidad |
 |---|---|
 | [MainViewModel](../src/main/java/org/kde/kdeconnect/app/presentation/MainViewModel.kt) | De la actividad: buscar dispositivos al empezar y al cambiar el nombre, responder al emparejamiento, permisos iniciales y último dispositivo |
-| [DeviceListViewModel](../src/main/java/org/kde/kdeconnect/feature/devicelist/presentation/DeviceListViewModel.kt) | Dispositivos, avisos, permisos y actualización |
-| [DeviceViewModel](../src/main/java/org/kde/kdeconnect/feature/device/presentation/DeviceViewModel.kt) | Un dispositivo y su emparejamiento. Recibe `deviceId` |
-| [PluginListViewModel](../src/main/java/org/kde/kdeconnect/feature/pluginlist/presentation/PluginListViewModel.kt) | Plugins de un dispositivo y estadísticas. Recibe `deviceId` |
-| [SettingsViewModel](../src/main/java/org/kde/kdeconnect/feature/settings/presentation/SettingsViewModel.kt) | Ajustes generales y cambio de nombre |
-| [AboutViewModel](../src/main/java/org/kde/kdeconnect/feature/about/presentation/about/AboutViewModel.kt), [LicensesViewModel](../src/main/java/org/kde/kdeconnect/feature/about/presentation/licenses/LicensesViewModel.kt) | Datos de la app y licencias |
-| [TrustedNetworksViewModel](../src/main/java/org/kde/kdeconnect/feature/trustednetworks/presentation/TrustedNetworksViewModel.kt) | Redes de confianza |
-| [CustomDevicesViewModel](../src/main/java/org/kde/kdeconnect/feature/customdevices/presentation/CustomDevicesViewModel.kt) | Dispositivos por IP |
-| [RunCommandViewModel](../src/main/java/org/kde/kdeconnect/feature/runcommand/presentation/commands/RunCommandViewModel.kt) | Comandos y su salida. `CommandLinkViewModel` ejecuta un enlace y `WidgetDeviceViewModel` configura un widget |
-| [PresenterViewModel](../src/main/java/org/kde/kdeconnect/feature/presenter/presentation/PresenterViewModel.kt) | Diapositivas, puntero, zoom y temporizador |
-| [TouchpadViewModel](../src/main/java/org/kde/kdeconnect/feature/remoteinput/presentation/touchpad/TouchpadViewModel.kt) | Ratón y teclado. Junto a él, `ComposeTextViewModel`, `BigscreenViewModel`, `DigitizerViewModel` y `SendKeystrokesViewModel` |
-| [ShareViewModel](../src/main/java/org/kde/kdeconnect/feature/share/presentation/ShareViewModel.kt) | Dispositivos posibles y envío. `SendFilesViewModel` envía los archivos elegidos |
-| [PlayerViewModel](../src/main/java/org/kde/kdeconnect/feature/media/presentation/player/PlayerViewModel.kt) | Reproducción, modo y ajustes. Los paneles tienen los suyos: `LyricsViewModel`, `CatalogViewModel`, `IdentifyViewModel` y `AudioOutputsViewModel` |
-| [PluginSettingsViewModel](../src/main/java/org/kde/kdeconnect/feature/pluginsettings/presentation/settings/PluginSettingsViewModel.kt) | Ajustes de cualquier plugin. Junto a él, `NotificationAppsViewModel` y `StorageLocationsViewModel` |
+| [DeviceListViewModel](../feature/devicelist/src/main/java/org/kde/kdeconnect/feature/devicelist/presentation/DeviceListViewModel.kt) | Dispositivos, avisos, permisos y actualización |
+| [DeviceViewModel](../feature/device/src/main/java/org/kde/kdeconnect/feature/device/presentation/DeviceViewModel.kt) | Un dispositivo y su emparejamiento. Recibe `deviceId` |
+| [PluginListViewModel](../feature/pluginlist/src/main/java/org/kde/kdeconnect/feature/pluginlist/presentation/PluginListViewModel.kt) | Plugins de un dispositivo y estadísticas. Recibe `deviceId` |
+| [SettingsViewModel](../feature/settings/src/main/java/org/kde/kdeconnect/feature/settings/presentation/SettingsViewModel.kt) | Ajustes generales y cambio de nombre |
+| [AboutViewModel](../feature/about/src/main/java/org/kde/kdeconnect/feature/about/presentation/about/AboutViewModel.kt), [LicensesViewModel](../feature/about/src/main/java/org/kde/kdeconnect/feature/about/presentation/licenses/LicensesViewModel.kt) | Datos de la app y licencias |
+| [TrustedNetworksViewModel](../feature/trustednetworks/src/main/java/org/kde/kdeconnect/feature/trustednetworks/presentation/TrustedNetworksViewModel.kt) | Redes de confianza |
+| [CustomDevicesViewModel](../feature/customdevices/src/main/java/org/kde/kdeconnect/feature/customdevices/presentation/CustomDevicesViewModel.kt) | Dispositivos por IP |
+| [RunCommandViewModel](../feature/runcommand/src/main/java/org/kde/kdeconnect/feature/runcommand/presentation/commands/RunCommandViewModel.kt) | Comandos y su salida. `CommandLinkViewModel` ejecuta un enlace y `WidgetDeviceViewModel` configura un widget |
+| [PresenterViewModel](../feature/presenter/src/main/java/org/kde/kdeconnect/feature/presenter/presentation/PresenterViewModel.kt) | Diapositivas, puntero, zoom y temporizador |
+| [TouchpadViewModel](../feature/remoteinput/src/main/java/org/kde/kdeconnect/feature/remoteinput/presentation/touchpad/TouchpadViewModel.kt) | Ratón y teclado. Junto a él, `ComposeTextViewModel`, `BigscreenViewModel`, `DigitizerViewModel` y `SendKeystrokesViewModel` |
+| [ShareViewModel](../feature/share/src/main/java/org/kde/kdeconnect/feature/share/presentation/ShareViewModel.kt) | Dispositivos posibles y envío. `SendFilesViewModel` envía los archivos elegidos |
+| [PlayerViewModel](../feature/media/src/main/java/org/kde/kdeconnect/feature/media/presentation/player/PlayerViewModel.kt) | Reproducción, modo y ajustes. Los paneles tienen los suyos: `LyricsViewModel`, `CatalogViewModel`, `IdentifyViewModel` y `AudioOutputsViewModel` |
+| [PluginSettingsViewModel](../feature/pluginsettings/src/main/java/org/kde/kdeconnect/feature/pluginsettings/presentation/settings/PluginSettingsViewModel.kt) | Ajustes de cualquier plugin. Junto a él, `NotificationAppsViewModel` y `StorageLocationsViewModel` |
 
 El comportamiento de cada pantalla está en [screens-and-navigation.md](screens-and-navigation.md), secciones 3 y 4.
 
 #### `CustomDevicesViewModel`
 
-- Lo crea Koin (`koinViewModel()` en `CustomDevicesRoot`) con `SavedStateHandle` y cuatro casos de uso.
+- Lo crea Koin, y `CustomDevicesRoot` lo recibe, con `SavedStateHandle` y cuatro casos de uso.
 - Publica `CustomDevicesState`, recibe `CustomDevicesAction` y emite `CustomDevicesEvent.DeviceDeleted` para ofrecer «Deshacer».
 - Aplica los cambios de uno en uno y vuelve a leer la lista guardada después de cada uno. El detalle está en la sección 3.6 de [screens-and-navigation.md](screens-and-navigation.md).
 
@@ -250,7 +251,7 @@ El comportamiento de cada pantalla está en [screens-and-navigation.md](screens-
 
 #### `DeviceRepository.observeDevices()`
 
-[DeviceRepository.kt](../src/main/java/org/kde/kdeconnect/core/device/DeviceRepository.kt) emite la lista actual y la vuelve a emitir cuando un dispositivo aparece, desaparece, cambia de nombre, se empareja, se desempareja, se conecta o se desconecta. `Device` es mutable: la lista puede traer las mismas instancias, así que no se debe filtrar con `distinctUntilChanged()`. Los cambios muy seguidos se juntan en uno.
+[DeviceRepository.kt](../core/device/src/main/java/org/kde/kdeconnect/core/device/DeviceRepository.kt) emite la lista actual y la vuelve a emitir cuando un dispositivo aparece, desaparece, cambia de nombre, se empareja, se desempareja, se conecta o se desconecta. `Device` es mutable: la lista puede traer las mismas instancias, así que no se debe filtrar con `distinctUntilChanged()`. Los cambios muy seguidos se juntan en uno.
 
 Lo observan `BackgroundService`, los repositorios de las features y `RunCommandWidgetUpdater`. Quien solo quiere los cambios y no la lista inicial usa `drop(1)`.
 
@@ -258,19 +259,19 @@ Lo observan `BackgroundService`, los repositorios de las features y `RunCommandW
 
 - `Device.addPairingCallback(...)` / `removePairingCallback(...)`: métodos `incomingPairRequest()`, `pairingSuccessful()`, `pairingFailed(error)`, `unpaired(device)`.
 - `Device.addPluginsChangedListener(...)` / `removePluginsChangedListener(...)`: `PluginsChangedListener.onPluginsChanged(device)`. Se invoca al final de `reloadPluginsFromSettings()`.
-- Las features no los registran: usan `Device.observePluginChanges()` y `Device.observePairingEvents()` ([DeviceObservers.kt](../src/main/java/org/kde/kdeconnect/core/device/DeviceObservers.kt)), que los convierten en `Flow` y los quitan al dejar de recogerlos.
+- Las features no los registran: usan `Device.observePluginChanges()` y `Device.observePairingEvents()` ([DeviceObservers.kt](../core/device/src/main/java/org/kde/kdeconnect/core/device/DeviceObservers.kt)), que los convierten en `Flow` y los quitan al dejar de recogerlos.
 - `Device.pairStatusFlow` publica el estado del emparejamiento. Cambia antes de que se muestre la notificación de una solicitud; por eso la pantalla la oculta con `PairingEvent.RequestedByPeer` y no con el estado.
 - `loadedPlugins`, `pluginsWithoutPermissions` y `pluginsWithoutOptionalPermissions` no son flujos: se releen con cada aviso de `observePluginChanges()`.
 - `MprisPlugin`, `SystemVolumePlugin` y `RunCommandPlugin` avisan con callbacks. Solo los registran los repositorios de `feature/media` y `feature/runcommand`, que los quitan al dejar de recoger el flujo.
 
 #### `Plugin` y UI
 
-[Plugin.kt](../src/main/java/org/kde/kdeconnect/core/device/plugin/Plugin.kt) define:
+[Plugin.kt](../core/device/src/main/java/org/kde/kdeconnect/core/device/plugin/Plugin.kt) define:
 ```kotlin
 data class PluginUiButton(val name: String, val onClick: (parentActivity: Activity) -> Unit)
 data class PluginUiMenuEntry(val name: String, val onClick: (parentActivity: Activity) -> Unit)
 ```
-El repositorio de `feature/device` los convierte en `PluginTool`, que solo tiene un `id`, la clave del plugin y el nombre. `PluginToolRunner` (`app/plugins`) ejecuta la acción o devuelve el `ToolScreen` que hay que abrir. El icono lo elige la interfaz según la clave del plugin. Para permisos, `Plugin` devuelve `PluginDialogSpec` y `PluginDialogHost` (Compose) lo muestra.
+El repositorio de `feature/device` los convierte en `PluginTool`, que solo tiene un `id`, la clave del plugin y el nombre. `PluginToolRunner` (`core/device`) ejecuta la acción o devuelve el `ToolScreen` que hay que abrir. El icono lo elige la interfaz según la clave del plugin. Para permisos, `Plugin` devuelve `PluginDialogSpec` y `PluginDialogHost` (Compose) lo muestra.
 
 ### 5.5 Ciclo de vida, efectos y limpieza
 
@@ -280,12 +281,12 @@ Se usa para registrar recursos que deben liberarse al salir de la composición o
 
 | Archivo | Recurso registrado | Limpieza en `onDispose` |
 |---|---|---|
-| [KdeTheme.kt](../src/main/java/org/kde/kdeconnect/core/designsystem/theme/KdeTheme.kt) | Listener de `DefaultPreferences` para `KEY_APP_THEME` | `unregisterOnSharedPreferenceChangeListener` |
-| [VolumeKeyEffect.kt](../src/main/java/org/kde/kdeconnect/core/ui/input/VolumeKeyEffect.kt) | Teclas de volumen del reproductor | Deja de recibirlas |
-| [SlideVolumeKeysEffect.kt](../src/main/java/org/kde/kdeconnect/feature/presenter/presentation/SlideVolumeKeysEffect.kt) | Teclas de volumen del presentador | Libera la sesión |
-| [HideSystemBarsEffect.kt](../src/main/java/org/kde/kdeconnect/core/ui/window/HideSystemBarsEffect.kt), [KeepScreenOnEffect.kt](../src/main/java/org/kde/kdeconnect/core/ui/window/KeepScreenOnEffect.kt) | Barras del sistema y pantalla encendida | Las dejan como estaban |
-| [ScreenChromeEffect.kt](../src/main/java/org/kde/kdeconnect/core/ui/shell/ScreenChromeEffect.kt) | Acciones y título que una pantalla pone en la barra del shell | Los quita |
-| [EasterEggWindow.kt](../src/main/java/org/kde/kdeconnect/feature/about/presentation/easteregg/EasterEggWindow.kt) | Orientación de la pantalla y color de las barras | Los deja como estaban |
+| [KdeTheme.kt](../core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/theme/KdeTheme.kt) | Listener de `DefaultPreferences` para `KEY_APP_THEME` | `unregisterOnSharedPreferenceChangeListener` |
+| [VolumeKeyEffect.kt](../core/ui/src/main/java/org/kde/kdeconnect/core/ui/input/VolumeKeyEffect.kt) | Teclas de volumen del reproductor | Deja de recibirlas |
+| [SlideVolumeKeysEffect.kt](../feature/presenter/src/main/java/org/kde/kdeconnect/feature/presenter/presentation/SlideVolumeKeysEffect.kt) | Teclas de volumen del presentador | Libera la sesión |
+| [HideSystemBarsEffect.kt](../core/ui/src/main/java/org/kde/kdeconnect/core/ui/window/HideSystemBarsEffect.kt), [KeepScreenOnEffect.kt](../core/ui/src/main/java/org/kde/kdeconnect/core/ui/window/KeepScreenOnEffect.kt) | Barras del sistema y pantalla encendida | Las dejan como estaban |
+| [ScreenChromeEffect.kt](../core/ui/src/main/java/org/kde/kdeconnect/core/ui/shell/ScreenChromeEffect.kt) | Acciones y título que una pantalla pone en la barra del shell | Los quita |
+| [EasterEggWindow.kt](../feature/about/src/main/java/org/kde/kdeconnect/feature/about/presentation/easteregg/EasterEggWindow.kt) | Orientación de la pantalla y color de las barras | Los deja como estaban |
 
 Patrón recomendado en el proyecto:
 
@@ -316,7 +317,7 @@ Usos representativos:
 
 ### 6.1 `KdeTheme`
 
-[KdeTheme.kt](../src/main/java/org/kde/kdeconnect/core/designsystem/theme/KdeTheme.kt):
+[KdeTheme.kt](../core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/theme/KdeTheme.kt):
 
 ```kotlin
 @Composable
@@ -363,7 +364,7 @@ fun KdeTheme(context: Context = LocalContext.current, content: @Composable () ->
 ```
 
 Características:
-- **Modos** definidos en [ThemePreferences.kt](../src/main/java/org/kde/kdeconnect/core/designsystem/theme/ThemePreferences.kt):
+- **Modos** definidos en [ThemePreferences.kt](../core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/theme/ThemePreferences.kt):
   | Constante | Valor | Comportamiento |
   |---|---|---|
   | `KEY_APP_THEME` | `"theme_pref"` | Clave en `DefaultPreferences` |
@@ -381,7 +382,7 @@ Características:
 
 - `ComposeActivity.onCreate` llama a `enableEdgeToEdge()` antes de `super.onCreate`.
 - Los composables usan `Scaffold` (que aporta padding de insets) y utilidades propias:
-  - `safeDrawingBottomPadding()` en [SafeDrawingBottomPadding.kt](../src/main/java/org/kde/kdeconnect/core/ui/window/SafeDrawingBottomPadding.kt), usada en `ConnectedDeviceContent` y `DeviceListRoot`.
+  - `safeDrawingBottomPadding()` en [SafeDrawingBottomPadding.kt](../core/ui/src/main/java/org/kde/kdeconnect/core/ui/window/SafeDrawingBottomPadding.kt), usada en `ConnectedDeviceContent` y `DeviceListRoot`.
   - Las pantallas reciben los márgenes del `Scaffold` del shell como `PaddingValues`.
 - `EasterEggScreen` configura `ComponentActivity.enableEdgeToEdge(statusBarStyle = ..., navigationBarStyle = ...)` con `SystemBarStyle.dark` para su fondo oscuro.
 - `HideSystemBarsEffect` (`core/ui/window`) oculta las barras en la tableta a pantalla completa y en el modo cine.
@@ -410,16 +411,16 @@ Características:
 
 - `Theme.Transparent` se usa solo para `ClipboardFloatingActivity` en el manifest.
 - [colors.xml](../src/main/res/values/colors.xml) solo contiene `launcher_background` (`#3daee9`); el resto de colores provienen de `MaterialTheme.colorScheme`.
-- [consts.xml](../src/main/res/values/consts.xml) define `plugins_columns = 2` (3 en `values-land` y `values-w820dp`), consumido por `ToolGrid` vía `LocalResources.current.getInteger(R.integer.plugins_columns)`.
-- [dimens.xml](../src/main/res/values/dimens.xml) define `key_height = 48dip` para el XML del teclado IME.
+- [consts.xml](../feature/device/src/main/res/values/consts.xml) define `plugins_columns = 2` (3 en `values-land` y `values-w820dp`), consumido por `ToolGrid` vía `LocalResources.current.getInteger(R.integer.plugins_columns)`.
+- [dimens.xml](../plugins/src/main/res/values/dimens.xml) define `key_height = 48dip` para el XML del teclado IME.
 
 ### 6.4 Componentes reutilizables y previews
 
-- `KdeTopAppBar` ([KdeTopAppBar.kt](../src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeTopAppBar.kt)): `TopAppBar` con título/subtítulo, icono de navegación y `actions`.
-- `KdeOverflowMenu` y `KdeDropdownMenu` ([KdeOverflowMenu.kt](../src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeOverflowMenu.kt)): menú de tres puntos a partir de una lista de `KdeMenuItem`.
+- `KdeTopAppBar` ([KdeTopAppBar.kt](../core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeTopAppBar.kt)): `TopAppBar` con título/subtítulo, icono de navegación y `actions`.
+- `KdeOverflowMenu` y `KdeDropdownMenu` ([KdeOverflowMenu.kt](../core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/KdeOverflowMenu.kt)): menú de tres puntos a partir de una lista de `KdeMenuItem`.
 - `KdeCard`, `KdeTextField`, `KdeBodyMediumText`/`KdeTitleMediumText`, `SectionHeader`, `DeviceDisconnectedOverlay`, `PluginDialogHost`.
-- Preferencias Compose en [components/preferences](../src/main/java/org/kde/kdeconnect/core/designsystem/components/preferences/): `PreferenceCategory`, `LongSummaryPreferenceCategory`, `PreferenceRow`, `SwitchPreferenceRow`, `ListPreferenceRow`, `SliderPreferenceRow`, `EditTextPreferenceRow`.
-- Anotaciones de preview: `KdeThemePreviews` (4 modos: portrait/landscape x light/dark) y `KdePortraitThemePreviews` en [previews](../src/main/java/org/kde/kdeconnect/core/designsystem/previews/). Las previews suelen envolver el contenido en `KdeTheme(context = LocalContext.current)`.
+- Preferencias Compose en [components/preferences](../core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/components/preferences/): `PreferenceCategory`, `LongSummaryPreferenceCategory`, `PreferenceRow`, `SwitchPreferenceRow`, `ListPreferenceRow`, `SliderPreferenceRow`, `EditTextPreferenceRow`.
+- Anotaciones de preview: `KdeThemePreviews` (4 modos: portrait/landscape x light/dark) y `KdePortraitThemePreviews` en [previews](../core/designsystem/src/main/java/org/kde/kdeconnect/core/designsystem/previews/). Las previews suelen envolver el contenido en `KdeTheme(context = LocalContext.current)`.
 
 ---
 
@@ -454,12 +455,14 @@ El detalle de cada una está en la sección 5 de [screens-and-navigation.md](scr
 
 ### 8.1 Koin y accesos heredados
 
-Koin se inicia en `KdeConnect.onCreate()` con los módulos de [AppModules.kt](../src/main/java/org/kde/kdeconnect/app/di/AppModules.kt). Entrega `DeviceRepository` y las dependencias de las features ([decisión 0001](decisions/0001-arquitectura-por-paquetes-y-koin.md)):
-- Actividades y servicios: `private val deviceRepository: DeviceRepository by inject()`.
-- `BroadcastReceiver` y clases que Android o `PluginFactory` crean: lo mismo, implementando `KoinComponent`.
-- Pantallas: `koinViewModel()` en el `XRoot`.
+Koin se inicia en `KdeConnect.onCreate()` con los módulos de [AppModules.kt](../src/main/java/org/kde/kdeconnect/app/di/AppModules.kt). Entrega `DeviceRepository` y las dependencias de las features ([decisión 0002](decisions/0002-modulos-de-gradle.md)):
+- Koin solo está en la app, con sus módulos en `app/di`. Lo comprueban los tests de `architecture`.
+- Actividades y servicios de la app: `private val deviceRepository: DeviceRepository by inject()`.
+- Plugins: por su constructor, definido en [PluginsModule.kt](../src/main/java/org/kde/kdeconnect/app/di/plugins/PluginsModule.kt).
+- Servicios, receptores y actividades del módulo `plugins`, que crea Android: [PluginDependencies](../plugins/src/main/java/org/kde/kdeconnect/plugins/PluginDependencies.kt), que entrega la clase `Application`.
+- Pantallas: el registro de rutas llama a `koinViewModel()` y se lo pasa al `XRoot`. Si una feature usa varios, los pide con un contrato propio, como `PlayerViewModels`.
 
-[CoreModule.kt](../src/main/java/org/kde/kdeconnect/core/di/CoreModule.kt) crea una sola vez lo que comparte toda la app: `DeviceKeys`, `DeviceCertificate`, `TlsSockets`, `LocalDevice`, `TrustedDevices`, `DeviceStats`, `PluginFactory`, `AppForeground` y `HttpClient`.
+[CoreModule.kt](../src/main/java/org/kde/kdeconnect/app/di/core/CoreModule.kt) crea una sola vez lo que comparte toda la app: `DeviceKeys`, `DeviceCertificate`, `TlsSockets`, `LocalDevice`, `TrustedDevices`, `DeviceStats`, `PluginFactory`, `AppForeground` y `HttpClient`.
 
 Queda un acceso heredado: `DefaultPreferences.get(context)`, para el archivo de preferencias global. No guarda estado.
 
@@ -467,7 +470,7 @@ Queda un acceso heredado: `DefaultPreferences.get(context)`, para el archivo de 
 
 [KdeConnect.kt](../src/main/java/org/kde/kdeconnect/app/KdeConnect.kt) solo inicializa. En `onCreate()` inicia Koin, el logging SLF4J, el certificado de este equipo (`DeviceCertificate.initialize()`), los canales de avisos (`NotificationChannels`) y `AppForeground`; después carga los dispositivos recordados, pide el nombre comercial del teléfono si falta y configura `StrictMode` en debug. El certificado va antes que los dispositivos: si hay que crear otro, olvida los emparejados, que ya no lo reconocerían.
 
-[DeviceRepositoryImpl.kt](../src/main/java/org/kde/kdeconnect/core/device/DeviceRepositoryImpl.kt) es única en el proceso:
+[DeviceRepositoryImpl.kt](../core/device/src/main/java/org/kde/kdeconnect/core/device/DeviceRepositoryImpl.kt) es única en el proceso:
 - `getDevices()`, `getDevice(id)` y la extensión `getPlugin<T>(id)` resuelven dispositivos y plugins.
 - `observeDevices()` avisa de los cambios a la interfaz y a los servicios (sección 5.4).
 - La extensión `observeDevice(id)` sigue a un dispositivo aunque se borre y se vuelva a encontrar. Una pantalla debe usarla en lugar de quedarse con el `Device` de `getDevice(id)`. Compara por instancia, porque `Device.equals` solo mira el identificador.
@@ -479,9 +482,9 @@ Queda un acceso heredado: `DefaultPreferences.get(context)`, para el archivo de 
 
 ### 8.3 `PluginFactory` y descubrimiento KSP
 
-[PluginFactory.kt](../src/main/java/org/kde/kdeconnect/core/device/plugin/PluginFactory.kt):
+[PluginFactory.kt](../core/device/src/main/java/org/kde/kdeconnect/core/device/plugin/PluginFactory.kt):
 - `annotation class LoadablePlugin`; los plugins se anotan con `@LoadablePlugin`.
-- KSP genera `com.albertvaka.classindexksp.LoadablePlugin` (configurado en `build.gradle.kts` con `ksp { arg("com.albertvaka.classindexksp.annotations", "org.kde.kdeconnect.core.device.plugin.LoadablePlugin") }`).
+- KSP genera `com.albertvaka.classindexksp.LoadablePlugin` (configurado en `plugins/build.gradle.kts` con `ksp { arg("com.albertvaka.classindexksp.annotations", "org.kde.kdeconnect.core.device.plugin.LoadablePlugin") }`).
 - La primera vez que se usa, instancia cada plugin de la lista generada, ejecuta `setContext(context, null)` y construye un mapa `pluginKey -> PluginInfo` con metadatos (`displayName`, `description`, `isEnabledByDefault`, `hasSettings`, `supportedPacketTypes`, `outgoingPacketTypes`, `instantiableClass`, etc.).
 - `instantiatePluginForDevice(pluginKey, device)` crea una instancia nueva con `setContext(context, device)`.
 - `pluginsForCapabilities(incoming, outgoing)` decide qué plugins son compatibles con las capacidades del dispositivo.
@@ -490,13 +493,13 @@ Queda un acceso heredado: `DefaultPreferences.get(context)`, para el archivo de 
 
 ### 8.4 `Device`, `Plugin` y ámbitos de preferencias
 
-[Device.kt](../src/main/java/org/kde/kdeconnect/core/device/Device.kt):
+[Device.kt](../core/device/src/main/java/org/kde/kdeconnect/core/device/Device.kt):
 - Un `Device` agrupa `DeviceInfo`, enlaces (`links`), `PairingHandler`, plugins y flujos observables `nameFlow` e `isReachableFlow`.
 - `supportedPlugins` se actualiza según capacidades; `loadedPlugins`, `pluginsWithoutPermissions` y `pluginsWithoutOptionalPermissions` determinan lo que la UI muestra como botones, ajustes y avisos de permisos.
 - `reloadPluginsFromSettings()` (en `@WorkerThread`, `@Synchronized`) decide si un plugin se instancia según estado de emparejamiento, alcance, permisos, enabled/disabled (`TrustedDevices.getSettings(deviceId)`) y `keepAliveWhenUnreachable`; al final llama a `onPluginsChanged()`.
 - Métodos expuestos a UI/actividades: `requestPairing()`, `acceptPairing()`, `cancelPairing()`, `unpair()`, `addPairingCallback`, `addPluginsChangedListener`, `getPlugin<T>()`, `getPluginIncludingWithoutPermissions(key)`, `setPluginEnabled`, `isPluginEnabled`, `reloadPluginsFromSettings`, `launchBackgroundReloadPluginsFromSettings`, `canSendPacketType`.
 
-[Plugin.kt](../src/main/java/org/kde/kdeconnect/core/device/plugin/Plugin.kt):
+[Plugin.kt](../core/device/src/main/java/org/kde/kdeconnect/core/device/plugin/Plugin.kt):
 - `pluginKey = getPluginKey(javaClass)` (nombre simple de la clase).
 - `setContext(context, device)` asigna `device`, `preferences` y contexto; `preferences` se elige según `settingsScope`:
   - `APP_WIDE` (obsoleto para nuevos): `DefaultPreferences.get(context)` (`${packageName}_preferences`).
@@ -507,7 +510,7 @@ Queda un acceso heredado: `DefaultPreferences.get(context)`, para el archivo de 
 
 ### 8.5 `DefaultPreferences` y otros `SharedPreferences`
 
-[DefaultPreferences.kt](../src/main/java/org/kde/kdeconnect/core/common/preferences/DefaultPreferences.kt):
+[DefaultPreferences.kt](../core/common/src/main/java/org/kde/kdeconnect/core/common/preferences/DefaultPreferences.kt):
 
 ```kotlin
 object DefaultPreferences {
@@ -556,10 +559,10 @@ Los repositorios las observan con `SharedPreferences.observeKeys(keys)`. Las pan
 
 | Recurso XML | Ubicación | Uso real | Motivo de permanencia |
 |---|---|---|---|
-| `widget_remotecommandplugin.xml` | [layout/widget_remotecommandplugin.xml](../src/main/res/layout/widget_remotecommandplugin.xml) | `RemoteViews(BuildConfig.APPLICATION_ID, R.layout.widget_remotecommandplugin)` en `RunCommandWidgetProvider` | Los widgets de app usan `RemoteViews`; no se puede incrustar Compose directamente en un widget |
-| `list_item_entry.xml` | [layout/list_item_entry.xml](../src/main/res/layout/list_item_entry.xml) | `RemoteViews(context.packageName, R.layout.list_item_entry)` en `RunCommandWidgetDataProvider` | Fila de lista del `RemoteViewsService`/`RemoteViewsFactory` del widget |
+| `widget_remotecommandplugin.xml` | [layout/widget_remotecommandplugin.xml](../plugins/src/main/res/layout/widget_remotecommandplugin.xml) | `RemoteViews(context.packageName, R.layout.widget_remotecommandplugin)` en `RunCommandWidgetProvider` | Los widgets de app usan `RemoteViews`; no se puede incrustar Compose directamente en un widget |
+| `list_item_entry.xml` | [layout/list_item_entry.xml](../plugins/src/main/res/layout/list_item_entry.xml) | `RemoteViews(context.packageName, R.layout.list_item_entry)` en `RunCommandWidgetDataProvider` | Fila de lista del `RemoteViewsService`/`RemoteViewsFactory` del widget |
 | `remotecommandplugin_widget.xml` | [xml/remotecommandplugin_widget.xml](../src/main/res/xml/remotecommandplugin_widget.xml) | `android.appwidget.provider` metadata en manifest | Metadatos de plataforma del widget |
-| `remotekeyboardplugin_keyboard.xml` | [xml/remotekeyboardplugin_keyboard.xml](../src/main/res/xml/remotekeyboardplugin_keyboard.xml) | `Keyboard(this, R.xml.remotekeyboardplugin_keyboard)` en `RemoteKeyboardService` | Layout XML del teclado del `InputMethodService` con `KeyboardView`; es un servicio de sistema, no una pantalla Compose |
+| `remotekeyboardplugin_keyboard.xml` | [xml/remotekeyboardplugin_keyboard.xml](../plugins/src/main/res/xml/remotekeyboardplugin_keyboard.xml) | `Keyboard(this, R.xml.remotekeyboardplugin_keyboard)` en `RemoteKeyboardService` | Layout XML del teclado del `InputMethodService` con `KeyboardView`; es un servicio de sistema, no una pantalla Compose |
 | `remotekeyboardplugin_method.xml` | [xml/remotekeyboardplugin_method.xml](../src/main/res/xml/remotekeyboardplugin_method.xml) | `android.view.im` metadata del servicio IME | Configuración de plataforma del método de entrada |
 | `mouse_receiver_service.xml` / `xml-v34/mouse_receiver_service.xml` | [xml/mouse_receiver_service.xml](../src/main/res/xml/mouse_receiver_service.xml), [xml-v34/mouse_receiver_service.xml](../src/main/res/xml-v34/mouse_receiver_service.xml) | Configuración de `KdeConnectAccessibilityService` | Metadatos de accesibilidad; la variante v34 añade `flagInputMethodEditor` |
 | `shortcuts.xml` | [xml/shortcuts.xml](../src/main/res/xml/shortcuts.xml) | Meta-data `android.app.shortcuts` en `MainActivity` | Share target del launcher hacia `ShareActivity` |
@@ -568,7 +571,7 @@ Los repositorios las observan con `SharedPreferences.observeKeys(keys)`. Las pan
 | `data_extraction_rules.xml` | [xml/data_extraction_rules.xml](../src/main/res/xml/data_extraction_rules.xml) | `android:dataExtractionRules` | Reglas de backup/transferencia |
 | `styles.xml` | [values/styles.xml](../src/main/res/values/styles.xml) | Tema de ventana de la aplicación y `Theme.Transparent` | Solo configuración de ventana/ventana flotante; colores/tipografía en Compose |
 | `colors.xml` | [values/colors.xml](../src/main/res/values/colors.xml) | `launcher_background` | Recurso de icono adaptive, no color de UI |
-| `consts.xml`, `dimens.xml` | [values/consts.xml](../src/main/res/values/consts.xml), [values/dimens.xml](../src/main/res/values/dimens.xml) | `plugins_columns` y `key_height` | `plugins_columns` lo consume `ToolGrid`; `key_height` lo consume el XML del IME |
+| `consts.xml`, `dimens.xml` | [values/consts.xml](../feature/device/src/main/res/values/consts.xml), [values/dimens.xml](../plugins/src/main/res/values/dimens.xml) | `plugins_columns` y `key_height` | `plugins_columns` lo consume `ToolGrid`; `key_height` lo consume el XML del IME |
 | `strings.xml` y traducciones, drawables vectoriales, mipmaps | `src/main/res/values-*`, `drawable-*`, `mipmap-*` | Textos/iconos/launcher | Recursos normales de Android |
 | `AndroidManifest.xml` | [AndroidManifest.xml](../src/main/AndroidManifest.xml) | Actividades, servicios, receptores, permisos | Declaración de plataforma |
 
@@ -619,7 +622,7 @@ No quedan layouts de pantallas, menús XML, preferencias XML (`res/xml/*_prefere
 10. **Verificación**:
     - Antes de cerrar cambios, comprobar que no se añadieron layouts XML de pantalla:
       ```bash
-      find src/main/res/layout -type f
+      find . -path '*/src/main/res/layout/*' -type f
       # Solo deben quedar widget_remotecommandplugin.xml y list_item_entry.xml
       ```
     - Ejecutar las tareas de Gradle del proyecto (`./gradlew testDebugUnitTest`, `assembleDebug`, `assembleRelease`, `lintDebug`) según el flujo de desarrollo.
@@ -629,9 +632,9 @@ No quedan layouts de pantallas, menús XML, preferencias XML (`res/xml/*_prefere
 1. Definir si es una ruta o una Activity independiente.
 2. Crearla en su feature, con `XRoot`, `XScreen`, `State`, `Action` y `ViewModel`, reutilizando los componentes de `core/designsystem`.
 3. Si es ruta: seguir la sección 4.1. Si requiere `deviceId`, volver a la lista cuando el dispositivo no exista.
-4. Si es Activity: extender `ComposeActivity`, declararla en `AndroidManifest.xml` y usar `setComposeContent` con `StandaloneShell`.
+4. Si es Activity: crearla en `app/entry`, extender `ComposeActivity`, declararla en `AndroidManifest.xml` y usar `setComposeContent` con `StandaloneShell`.
 5. Para plugins: seguir la sección 7 de [plugins.md](plugins.md). Si solo tiene ajustes, basta con describirlos en `feature/pluginsettings`.
-6. Añadir textos a `strings.xml` y usar `AppIcons`/`MaterialIcons.Filled` para iconos nuevos; no crear layouts XML ni drawables de iconos nuevos salvo recursos de plataforma.
+6. Añadir textos al `strings.xml` de su módulo y usar `AppIcons`/`MaterialIcons.Filled` para iconos nuevos; no crear layouts XML ni drawables de iconos nuevos salvo recursos de plataforma.
 7. Añadir previews con `@KdeThemePreviews`/`KdeTheme` donde aplique.
 8. Probar ciclo de vida: rotación, salida de pantalla, recreación y limpieza de listeners.
 
