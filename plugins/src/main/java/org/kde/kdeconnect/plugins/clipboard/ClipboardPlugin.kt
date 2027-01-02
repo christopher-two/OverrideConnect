@@ -53,7 +53,11 @@ class ClipboardPlugin(
             (PACKET_TYPE_CLIPBOARD_CONNECT) -> {
                 val packetTime = np.getLong("timestamp")
                 // If the packetTime is 0, it means the timestamp is unknown (so do nothing).
-                if (packetTime == 0L || packetTime < clipboardListener.updateTimestamp) {
+                if (packetTime == 0L) {
+                    return false
+                }
+                val localTime = localClipboardTimestamp()
+                if (localTime == null || packetTime < localTime) {
                     return false
                 }
                 if ("content" in np) { // change clipboard if content is in NetworkPacket
@@ -63,6 +67,21 @@ class ClipboardPlugin(
             }
             else -> throw UnsupportedOperationException("Unknown packet type: ${np.type}")
         }
+    }
+
+    /**
+     * When the clipboard of the phone last changed, in epoch milliseconds. Null if it can't be known, as when the
+     * app can't watch it in the background nor read it for lack of focus: then it mustn't be overwritten.
+     */
+    private fun localClipboardTimestamp(): Long? {
+        val systemTimestamp = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            context.getSystemService<ClipboardManager>()?.primaryClipDescription?.timestamp ?: 0L
+        } else {
+            0L
+        }
+        // Without automatic sync, the listener misses what is copied in other apps, so its timestamp may be stale
+        if (!canSyncAutomatically(context) && systemTimestamp <= 0L) return null
+        return maxOf(clipboardListener.updateTimestamp, systemTimestamp)
     }
 
     private val observer: ClipboardObserver = object : ClipboardObserver {
