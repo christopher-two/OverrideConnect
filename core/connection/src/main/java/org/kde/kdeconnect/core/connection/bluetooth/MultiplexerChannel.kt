@@ -34,24 +34,33 @@ internal class MultiplexerChannel(private val multiplexer: ConnectionMultiplexer
     fun read(b: ByteArray, off: Int, len: Int): Int {
         if (len == 0) return 0
         while (true) {
-            val canRequestMore = lock.withLock {
+            val count = lock.withLock {
                 val count = minOf(readBuffer.position(), len)
                 if (count > 0) {
                     takeFromBuffer(b, off, count)
-                    return count
+                } else if (!isOpen) {
+                    return -1
                 }
-                if (!isOpen) return -1
-                requestedReadAmount < BUFFER_SIZE
+                count
             }
-            if (canRequestMore) {
-                multiplexer.requestRead(id)
-            }
+            requestMoreIfNeeded()
+            if (count > 0) return count
             lock.withLock {
                 if (!isOpen) return -1
                 if (readBuffer.position() <= 0) {
                     awaitChange()
                 }
             }
+        }
+    }
+
+    /** How much more we can ask for without overflowing the buffer. Call with the lock held. */
+    fun requestableAmount(): Int = BUFFER_SIZE - readBuffer.position() - requestedReadAmount
+
+    /** Asks for more before we run out of data, so the other end doesn't have to stop sending. */
+    private fun requestMoreIfNeeded() {
+        if (lock.withLock { isOpen && requestableAmount() >= MIN_READ_REQUEST }) {
+            multiplexer.requestRead(id)
         }
     }
 
@@ -112,6 +121,9 @@ internal class MultiplexerChannel(private val multiplexer: ConnectionMultiplexer
     }
 
     companion object {
-        const val BUFFER_SIZE = 4096
+        // The other end can't send more than this per round trip, so a small value limits the transfer speed. This
+        // is the most that fits in the 2 bytes of a READ message.
+        const val BUFFER_SIZE = 65535
+        private const val MIN_READ_REQUEST = BUFFER_SIZE / 2
     }
 }

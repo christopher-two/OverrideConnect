@@ -25,6 +25,10 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket, dispatchers: Ap
 
     private val channels = mutableMapOf(DefaultChannel to MultiplexerChannel(this, DefaultChannel))
     private val channelsLock = ReentrantLock()
+
+    // Writing can block until the other end reads, so never write while holding [channelsLock]: the listening
+    // thread needs it, and if both ends stop reading neither can finish writing.
+    private val writeLock = ReentrantLock()
     private var isOpen = true
 
     init {
@@ -54,14 +58,16 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket, dispatchers: Ap
     @Throws(IOException::class)
     fun newChannel(): UUID {
         val id = UUID.randomUUID()
+        // Added before telling the other end, which can ask for data as soon as it knows about it
         channelsLock.withLock {
-            try {
-                socket.outputStream.write(MessageHeader(MessageHeader.OPEN_CHANNEL, id, 0).toBuffer().array())
-            } catch (e: IOException) {
-                onConnectionBroken()
-                throw e
-            }
+            if (!isOpen) throw IOException("Connection closed!")
             channels[id] = MultiplexerChannel(this, id)
+        }
+        try {
+            writeToSocket(MessageHeader(MessageHeader.OPEN_CHANNEL, id, 0).toBuffer().array())
+        } catch (e: IOException) {
+            onConnectionBroken()
+            throw e
         }
         return id
     }
@@ -100,59 +106,61 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket, dispatchers: Ap
         val message = MessageHeader(MessageHeader.PROTOCOL_VERSION, UUID(0, 0), 4).toBuffer()
         message.putShort(PROTOCOL_VERSION.toShort()) // The oldest one that it understands
         message.putShort(PROTOCOL_VERSION.toShort()) // The newest one
-        socket.outputStream.write(message.array())
+        writeToSocket(message.array())
     }
 
     internal fun closeChannel(id: UUID) {
-        channelsLock.withLock {
-            if (channels.remove(id) != null) {
-                writeOrBreak(MessageHeader(MessageHeader.CLOSE_CHANNEL, id, 0).toBuffer().array())
-            }
-        }
+        channelsLock.withLock { channels.remove(id) } ?: return
+        writeOrBreak(MessageHeader(MessageHeader.CLOSE_CHANNEL, id, 0).toBuffer().array())
     }
 
     /** Asks for as many bytes as there is room for in the buffer of the channel. */
     internal fun requestRead(id: UUID) {
-        channelsLock.withLock {
+        val message = channelsLock.withLock {
             val channel = channels[id] ?: return
             channel.lock.withLock {
                 if (!channel.isOpen) return
-                val amount = BUFFER_SIZE - channel.readBuffer.position() - channel.requestedReadAmount
+                val amount = channel.requestableAmount()
                 if (amount <= 0) return
                 channel.requestedReadAmount += amount
-                val message = MessageHeader(MessageHeader.READ, id, 2).toBuffer().putShort(amount.toShort())
-                writeOrBreak(message.array())
                 channel.lockCondition.signalAll()
+                MessageHeader(MessageHeader.READ, id, 2).toBuffer().putShort(amount.toShort())
             }
         }
+        writeOrBreak(message.array())
     }
 
     /** Sends as much as the other end has asked for, and returns how many bytes that was. */
     internal fun write(id: UUID, data: ByteArray, offset: Int, length: Int): Int {
-        channelsLock.withLock {
+        val count = channelsLock.withLock {
             val channel = channels[id] ?: return 0
-            val count = channel.lock.withLock {
+            channel.lock.withLock {
                 if (!channel.isOpen) return 0
                 minOf(channel.freeWriteAmount, length, BUFFER_SIZE).also { channel.freeWriteAmount -= it }
             }
-            if (count > 0) {
-                val message = MessageHeader(MessageHeader.WRITE, id, count).toBuffer().put(data, offset, count)
-                writeOrBreak(message.array())
-            }
-            return count
         }
+        if (count > 0) {
+            val message = MessageHeader(MessageHeader.WRITE, id, count).toBuffer().put(data, offset, count)
+            writeOrBreak(message.array())
+        }
+        return count
     }
 
     @Throws(IOException::class)
     internal fun flush() {
-        channelsLock.withLock {
-            if (isOpen) socket.outputStream.flush()
+        if (channelsLock.withLock { isOpen }) {
+            writeLock.withLock { socket.outputStream.flush() }
         }
+    }
+
+    @Throws(IOException::class)
+    private fun writeToSocket(message: ByteArray) {
+        writeLock.withLock { socket.outputStream.write(message) }
     }
 
     private fun writeOrBreak(message: ByteArray) {
         try {
-            socket.outputStream.write(message)
+            writeToSocket(message)
         } catch (e: IOException) {
             Log.w(TAG, "Couldn't write to the socket", e)
             onConnectionBroken()
