@@ -92,7 +92,7 @@ class Device internal constructor(
     private val scope = CoroutineScope(SupervisorJob() + dispatchers.io)
     private val sendQueue = PacketSendQueue(scope) { np, callback -> sendPacketBlocking(np, callback) }
 
-    /** Hold it to modify [links], or to start and stop [sendQueue], so that it always runs while there are links. */
+    /** Hold it to modify [links], or to use [sendQueue], so that it always runs while there are links. */
     private val connectionLock = Any()
 
     fun supportsPacketType(type: String): Boolean =
@@ -215,17 +215,15 @@ class Device internal constructor(
             throw CertificateException("The certificate of the new ${link.name} doesn't match the one of $deviceId")
         }
 
-        val unsent: List<QueuedPacket>
         val wasEmpty: Boolean
         synchronized(connectionLock) {
             // Start sending before adding the link, as packets can't be queued until then
-            unsent = sendQueue.start()
+            sendQueue.start()
             wasEmpty = links.isEmpty()
             // Keep the links sorted by priority
             val index = links.indexOfFirst { it.linkProvider.priority < link.linkProvider.priority }
             if (index == -1) links.add(link) else links.add(index, link)
         }
-        sendQueue.fail(unsent)
 
         link.addPacketReceiver(this)
 
@@ -333,7 +331,12 @@ class Device internal constructor(
      */
     @AnyThread
     fun sendPacket(np: NetworkPacket, callback: SendPacketStatusCallback) {
-        sendQueue.add(QueuedPacket(np, callback))
+        val packet = QueuedPacket(np, callback)
+        // Lock so removeLink() can't stop the queue between the check and adding the packet
+        val queued = synchronized(connectionLock) { sendQueue.add(packet) }
+        if (!queued) {
+            sendQueue.fail(listOf(packet))
+        }
     }
 
     @AnyThread

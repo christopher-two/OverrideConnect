@@ -16,7 +16,7 @@ import org.kde.kdeconnect.core.protocol.SendPacketStatusCallback
 
 /**
  * Sends the packets of a device one by one, in the order in which they were added, while it's connected.
- * [start] and [stop] are not thread safe: the device holds a lock around them.
+ * [start], [stop] and [add] are not thread safe: the device holds a lock around them.
  */
 internal class PacketSendQueue(
     private val scope: CoroutineScope,
@@ -24,21 +24,14 @@ internal class PacketSendQueue(
 ) {
     private val channel = Channel<QueuedPacket>(Channel.UNLIMITED)
 
-    @Volatile
     private var job: Job? = null
 
-    /**
-     * Does nothing if it has already started. Returns the packets that were left behind, which the caller has to
-     * [fail].
-     */
-    fun start(): List<QueuedPacket> {
-        if (job != null) return emptyList()
-        // Packets that raced with stop() could still be in the channel, don't send them now
-        return drain().also {
-            job = scope.launch {
-                for ((np, callback) in channel) {
-                    send(np, callback)
-                }
+    /** Does nothing if it has already started. */
+    fun start() {
+        if (job != null) return
+        job = scope.launch {
+            for ((np, callback) in channel) {
+                send(np, callback)
             }
         }
     }
@@ -50,13 +43,8 @@ internal class PacketSendQueue(
         return drain()
     }
 
-    fun add(packet: QueuedPacket) {
-        if (job == null) {
-            fail(listOf(packet))
-        } else {
-            channel.trySend(packet)
-        }
-    }
+    /** Returns false if it isn't running, and then the caller has to [fail] the packet. */
+    fun add(packet: QueuedPacket): Boolean = job != null && channel.trySend(packet).isSuccess
 
     private fun drain(): List<QueuedPacket> = buildList {
         while (true) {
